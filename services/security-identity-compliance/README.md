@@ -22,7 +22,7 @@ Service names link to lessons as they are published. **Existing customers only**
 - AWS Firewall Manager
 - AWS GovCloud (US)
 - AWS IAM Identity Center
-- [AWS Identity and Access Management (IAM)](aws-iam/README.md)
+- [AWS Identity and Access Management (IAM)](aws-iam.md)
 - AWS Key Management Service (KMS)
 - AWS Network Firewall
 - AWS Network Security Manager

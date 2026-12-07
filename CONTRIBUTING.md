@@ -3,7 +3,7 @@
 ## One service per pull request
 
 1. Start from the latest `origin/main`. Use a branch such as `learn/aws-iam` for a lesson or `docs/learning-roadmap` for a repository-wide documentation change.
-2. Copy the [lesson outline](templates/service-lesson.md) and [reference outline](templates/service-references.md) into the new service folder. Keep prerequisite services to the context needed by the lesson and link to their own material when available.
+2. Copy the [lesson template](templates/service-lesson.md) to `services/<category>/<service-name>.md`. Keep the lesson, practice, and references in that file. Give prerequisite services brief context and link to their own lessons when available.
 3. Link the lesson from the service entry in its `services/<category>/README.md`. Update any other category indexes that list the service to point to the same lesson. Add focused commits with descriptive messages and review the staged diff with `git diff --cached` and `git diff --cached --check`.
 4. Push the feature branch and open a pull request targeting `main`. Include what the reviewer should check, how you verified the lesson and references, and how you validated any lab or scenario.
 5. Resolve review feedback on the branch. A human reviews and merges the pull request into `main`. Squash merging is a good default for one lesson. [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)

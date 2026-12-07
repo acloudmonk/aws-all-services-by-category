@@ -1,33 +1,41 @@
 # Service name
 
-Add a relative link to the lesson's `references.md`. State the intended level and the estimated study time.
+Link back to the category index. Introduce the service and record when the references were reviewed. Keep the lesson and all references in `services/<category>/<service-name>.md`.
 
-## Learning objectives and prerequisites
+## Official documentation and service essentials
 
-Define what the learner should be able to explain, design, and verify after this lesson. Link prerequisite lessons and identify the required tools or permissions.
+Link the official service overview, user guide, FAQ or official substitute, tutorials, API and CLI references, pricing, quotas, endpoints, and regional or lifecycle information where applicable. Add short notes explaining which resources to use for each question.
 
-## What it does and when to use it
+## Topic-wise references
 
-Explain the problem it solves. Give a realistic use case, an example of when to choose another service, and the architectural trade-off behind each choice.
+Group topics by level or learning order. Pair each topic with relevant documentation and a short explanation. Include prerequisites, important service concepts, and architecture decisions that the learner should understand.
 
-## How it works
+## Development and troubleshooting tools
 
-Explain the core resources, how requests or data flow, and where the service sits in an AWS architecture. Include the relevant account, Region, Availability Zone, or global scope. Add a small diagram when it helps explain the flow.
+Link relevant AWS and community tools and explain what they help verify or diagnose. Treat tools that need AWS access as reading references.
 
-## Security and operations
+## Videos and training
 
-Cover the relevant access model, encryption, networking, logging, monitoring, failure modes, and recovery. Identify what AWS operates and what the workload owner configures.
+Include relevant AWS and independent creator videos. Group service overviews and topic-specific videos where it helps navigation. Include the creator and what each video teaches. Select useful resources without a minimum or maximum count. Add official courses, events, or workshops where relevant.
 
-## Costs, quotas, and availability
+## DevOps and infrastructure as code
 
-Explain what drives billing, the main quotas, the Region or feature limitations, and the current AWS lifecycle status. Link to the sources and record when you verified them.
+Link useful SDK, IaC, automation, and integration references. Explain where they fit in a typical implementation.
 
-## Account-free exercise
+## Security and enterprise architecture
+
+Cover the relevant access model, encryption, networking, monitoring, failure modes, and governance. Link official architecture guidance and examples.
+
+## Account-free practice
 
 Use fictional resources and a design exercise or a local simulation. List the prerequisites, assumptions, instructions, expected success and failure cases, and what the exercise can verify. Include cleanup for any files a local tool creates.
 
 Record the verification method and evidence. **Design exercise** means the result was derived from documented behavior. **Simulated** means a local tool ran the model. **Tested in sandbox** applies only when there is prior sandbox evidence to cite. Repo exercises and checks use account-free methods.
 
-## Knowledge check
+## Study plan
 
-Include a few questions with explanations. Use at least one scenario that asks the learner to justify a service choice or diagnose an operational issue.
+Sequence the main topics and pair them with short exercises or design prompts. Use a duration appropriate to the service.
+
+## Start-here bookmarks
+
+List the most useful references for a learner's first pass.

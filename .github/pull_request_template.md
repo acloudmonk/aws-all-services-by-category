@@ -12,7 +12,7 @@
 
 - [ ] The PR covers one service lesson or one focused repository change.
 - [ ] The relevant category indexes point to the canonical lesson, where applicable.
-- [ ] The references include the official AWS guide, the FAQ or documented substitute, and four or five reviewed videos when available.
+- [ ] The service lesson is one Markdown file with the official guide, FAQ or documented substitute, pricing, quotas, and endpoints where applicable. Video references include useful AWS and independent creator material when available.
 - [ ] The exercise works without an AWS account and records its verification method, expected result, and limits.
 - [ ] Markdown and internal links pass `rumdl check .`.
 - [ ] The staged content, examples, and attachments have been checked for credentials and private data.

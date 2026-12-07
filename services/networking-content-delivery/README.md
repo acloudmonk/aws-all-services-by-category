@@ -12,7 +12,7 @@ Service names link to lessons as they are published. **Existing customers only**
 | 2 | Amazon Application Recovery Controller (ARC) | Provides recovery controls for shifting application traffic during disruptions. |
 | 3 | Amazon CloudFront | Caches and delivers web content through a global network of edge locations. |
 | 4 | Amazon Route 53 | Provides authoritative DNS, domain registration, routing policies, and health checks. |
-| 5 | Amazon Virtual Private Cloud (VPC) | Creates isolated virtual networks with configurable subnets, routes, and security controls. |
+| 5 | [Amazon Virtual Private Cloud (VPC)](amazon-vpc.md) | Creates isolated virtual networks with configurable subnets, routes, and security controls. |
 | 6 | Amazon VPC Lattice | Connects application services across VPCs and accounts with traffic and access controls. |
 | 7 | AWS Cloud Map | Publishes service endpoints in a registry so applications can discover them dynamically. |
 | 8 | AWS Direct Connect | Provides dedicated network connections between customer environments and AWS. |

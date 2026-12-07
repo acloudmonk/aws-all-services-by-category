@@ -2,7 +2,7 @@
 
 [Security, Identity & Compliance](README.md)
 
-IAM controls who can access AWS resources and what they can do. Study the basics first, then move into policy evaluation, federation, cross-account access, and enterprise guardrails. All repository exercises use fictional resources and can be done offline with a text editor. Resources reviewed December 7, 2026.
+IAM controls who can access AWS resources and what they can do. Study the basics first, then move into policy evaluation, federation, cross-account access, and enterprise guardrails. Resources reviewed December 7, 2026.
 
 ## Official documentation and service essentials
 
@@ -91,42 +91,12 @@ Use console demos as viewing material. Older recordings can show a different int
 - Review [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html) and [AWS Control Tower](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html) for multi-account governance. See the [AWS Security Blog](https://aws.amazon.com/blogs/security/) for architecture examples.
 - Map audit evidence to [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html), configuration visibility to [AWS Config](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html), and security findings to [AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html).
 
-## Account-free practice
-
-**Verification** Design exercise. The exercise uses documented IAM evaluation rules with fictional resources and needs no sign-in, CLI call, or deployment.
-
-A reporting worker with an existing role session in the same fictional account reads known keys under `reports/`. Assume the example policy supplies the only applicable grant and that there are no other policy restrictions or customer-managed KMS keys.
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::example-iam-learning-reports/reports/*"
-    }
-  ]
-}
-```
-
-Predict each result and explain which action and resource match. Then consider how an applicable explicit deny would change your analysis. Use the [policy evaluation guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) and [S3 IAM reference](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html) to check your reasoning.
-
-| Action | Target |
-| --- | --- |
-| `s3:GetObject` | `reports/weekly.csv` |
-| `s3:GetObject` | `finance/payroll.csv` |
-| `s3:PutObject` | `reports/weekly.csv` |
-| `s3:ListBucket` | The bucket itself |
-
-For more practice, draw a trust relationship between two fictional accounts, compare federated workforce access with a workload role, or review a policy for permissions that could be narrowed.
-
 ## Seven-day study plan
 
-| Day | Study focus | Account-free practice |
+| Day | Study focus | Suggested activity |
 | --- | --- | --- |
 | 1 | Users, groups, roles, and policies | Map people and workloads to identity choices. |
-| 2 | Policy conditions and evaluation | Work through the reporting-worker example. |
+| 2 | Policy conditions and evaluation | Read an official policy example and trace which statements apply to a fictional request. |
 | 3 | STS, federation, and cross-account access | Sketch a role assumption and temporary credential flow. |
 | 4 | SCPs, RCPs, ABAC, and permissions boundaries | Identify which control addresses each fictional guardrail requirement. |
 | 5 | IAM with Terraform, GitHub Actions, and EKS | Read the role and trust examples and trace what they declare. |

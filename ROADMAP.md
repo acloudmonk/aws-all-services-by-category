@@ -26,9 +26,9 @@ CONTRIBUTING.md                            # Authoring, Git, and credential hand
 .github/pull_request_template.md           # Manual review checklist
 templates/service-lesson.md                # Reusable lesson and references outline
 services/<category>/README.md              # Category service list and lesson links
-services/<category>/<service-name>.md     # One lesson with references and practice
+services/<category>/<service-name>.md     # One lesson with its references
 ```
 
 Use lowercase, hyphenated category and service names, such as `services/security-identity-compliance/aws-iam.md`. Keep one canonical lesson per service. For cross-listed services, link other catalog entries to that same lesson. Cover editions and features in the parent lesson when they share its core model and workflow. Give a distinct product its own lesson when it has separate concepts and workflows.
 
-A catalog listing becomes a published lesson when its pull request is reviewed and merged. Add the service Markdown file and link the service name from its category index in that same PR. Update any other category indexes that list the service so they point to the same lesson. For the first lesson, use IAM to explain roles, policies, and temporary credentials, and include a least-privilege policy evaluation exercise. [IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
+A catalog listing becomes a published lesson when its pull request is reviewed and merged. Add the service Markdown file and link the service name from its category index in that same PR. Update any other category indexes that list the service so they point to the same lesson. The first lesson uses IAM to explain roles, policies, and temporary credentials. [IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)

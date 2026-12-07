@@ -19,13 +19,14 @@ The phases establish study order. After the first pass, return to each category 
 ## Repository layout
 
 ```text
-README.md                                  # Category catalog and lesson links
+README.md                                  # Links to category indexes
 ROADMAP.md                                 # Study order and coverage rules
 CONTRIBUTING.md                            # Authoring, Git, and credential handling
 .gitignore                                 # Local AWS and lab artifacts
 .github/pull_request_template.md           # Manual review checklist
 templates/service-lesson.md                # Reusable lesson outline
 templates/service-references.md            # Reusable source and video format
+services/<category>/README.md              # Category service list and lesson links
 services/<category>/<service>/
   README.md                                # One service lesson
   references.md                            # Official sources and curated videos
@@ -34,4 +35,4 @@ services/<category>/<service>/
 
 Use lowercase, hyphenated directory names, such as `services/security-identity-compliance/aws-iam/`. Keep one canonical lesson per service. For cross-listed services, link other catalog entries to that same lesson. Cover editions and features in the parent lesson when they share its core model and workflow. Give a distinct product its own lesson when it has separate concepts and workflows.
 
-A catalog listing becomes a published lesson when its pull request is reviewed and merged. Replace the corresponding service name in the catalog with a link in the same PR. This makes the catalog the coverage tracker. For the first lesson, use IAM to explain roles, policies, and temporary credentials, and include a least-privilege policy evaluation exercise. [IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
+A catalog listing becomes a published lesson when its pull request is reviewed and merged. Create the service folder and link the service name from its category index in that same PR. Update any other category indexes that list the service so they point to the same lesson. For the first lesson, use IAM to explain roles, policies, and temporary credentials, and include a least-privilege policy evaluation exercise. [IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)

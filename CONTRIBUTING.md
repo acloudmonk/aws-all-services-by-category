@@ -1,0 +1,18 @@
+# Contributing
+
+## One service per pull request
+
+1. Start from the latest `origin/main`. Use a branch such as `learn/aws-iam` for a lesson or `docs/learning-roadmap` for a repository-wide documentation change.
+2. Copy the [lesson outline](templates/service-lesson.md) and [reference outline](templates/service-references.md) into the new service folder. Keep prerequisite services to the context needed by the lesson and link to their own material when available.
+3. Update the service's catalog entry in `README.md` with the lesson link. Add focused commits with descriptive messages and review the staged diff with `git diff --cached` and `git diff --cached --check`.
+4. Push the feature branch and open a pull request targeting `main`. Include what the reviewer should check, how you verified the lesson and references, and how you validated any lab or scenario.
+5. Resolve review feedback on the branch. A human reviews and merges the pull request. Squash merging is a good default for one lesson, followed by deletion of the merged feature branch. [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)
+
+When repository settings are available, protect `main` with pull-request-only changes and block force pushes. Require one approving review when an independent reviewer is available. Start with Markdown and internal link checks, and make those checks required once they run reliably. Enable GitHub secret scanning and push protection where available for the repository. [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [GitHub leak prevention](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks)
+
+## Credentials and lab data
+
+- Keep AWS API keys, secret access keys, session tokens, GitHub tokens, passwords, private keys, and local credential files out of commits, examples, screenshots, and logs. Use obvious placeholders such as `<ACCOUNT_ID>` and synthetic data. Redact real account identifiers, private endpoints, and personal data from shared output.
+- Use a sandbox and an AWS CLI profile backed by federation or IAM Identity Center for hands-on work. Use IAM roles for workloads. If future GitHub Actions need AWS access, use GitHub OIDC to assume a narrowly scoped role with short-lived credentials. Lesson validation can run locally without AWS credentials. [IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) · [GitHub OIDC with AWS](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+- Keep generated state, downloads, and local diagnostics in ignored paths. Verify new patterns with `git check-ignore -v <path>`. Review staged content even when `.gitignore` is in place. Git continues tracking files that were already committed. [Git ignore rules](https://git-scm.com/docs/gitignore)
+- If a real credential is exposed, revoke or rotate it promptly through the issuing service. Then follow the repository's sensitive data removal procedure. [Removing sensitive data from GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)

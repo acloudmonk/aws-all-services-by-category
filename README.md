@@ -4,6 +4,8 @@ A catalog of AWS services, product families, and developer tools, grouped using 
 
 Last reviewed December 7, 2026.
 
+Use the [learning roadmap](ROADMAP.md) to choose a service and the [contribution guide](CONTRIBUTING.md) to prepare a lesson for review.
+
 **Existing customers only** marks restricted onboarding. Follow the AWS lifecycle notices for dates, feature-specific restrictions, and regional exceptions.
 
 ## Categories

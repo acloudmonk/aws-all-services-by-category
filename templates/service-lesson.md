@@ -1,6 +1,6 @@
 # Service name
 
-[Service references](references.md)
+Add a relative link to the lesson's `references.md`. State the intended level and the estimated study time.
 
 ## Learning objectives and prerequisites
 
@@ -22,11 +22,11 @@ Cover the relevant access model, encryption, networking, logging, monitoring, fa
 
 Explain what drives billing, the main quotas, the Region or feature limitations, and the current AWS lifecycle status. Link to the sources and record when you verified them.
 
-## Hands-on lab or architecture exercise
+## Account-free exercise
 
-For a lab, list the sandbox and permission prerequisites, the Region and tools, the expected billable resources, the steps and expected result, and how to clean up and confirm removal. Use synthetic data and local credential profiles.
+Use fictional resources and a design exercise or a local simulation. List the prerequisites, assumptions, instructions, expected success and failure cases, and what the exercise can verify. Include cleanup for any files a local tool creates.
 
-For a scenario exercise, state the constraints, ask the learner to propose a design or migration, and provide a way to check the result.
+Record the verification method and evidence. **Design exercise** means the result was derived from documented behavior. **Simulated** means a local tool ran the model. **Tested in sandbox** applies only when there is prior sandbox evidence to cite. Repo exercises and checks use account-free methods.
 
 ## Knowledge check
 

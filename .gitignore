@@ -25,6 +25,7 @@ samconfig.local.*
 cdk.out/
 
 # Per-learner files and lab output
+.venv/
 .local/
 lab-output/
 *.log

@@ -6,4 +6,6 @@
 
 Service names link to lessons as they are published. **Existing customers only** marks restricted onboarding. See the [AWS lifecycle sources](../../README.md#aws-sources) for details.
 
-- Amazon Braket
+| S. No. | Service name | Description |
+| ---: | --- | --- |
+| 1 | Amazon Braket | Runs quantum workloads on supported hardware and simulators through a managed service. |

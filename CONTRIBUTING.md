@@ -3,13 +3,33 @@
 ## One service per pull request
 
 1. Start from the latest `origin/main`. Use a branch such as `learn/aws-iam` for a lesson or `docs/learning-roadmap` for a repository-wide documentation change.
-2. Copy the [lesson outline](templates/service-lesson.md) and [reference outline](templates/service-references.md) into the new service folder. Keep prerequisite services to the context needed by the lesson and link to their own material when available.
+2. Copy the [lesson template](templates/service-lesson.md) to `services/<category>/<service-name>.md`. Keep the lesson and references in that file. Give prerequisite services brief context and link to their own lessons when available.
 3. Link the lesson from the service entry in its `services/<category>/README.md`. Update any other category indexes that list the service to point to the same lesson. Add focused commits with descriptive messages and review the staged diff with `git diff --cached` and `git diff --cached --check`.
 4. Push the feature branch and open a pull request targeting `main`. Include what the reviewer should check, how you verified the lesson and references, and how you validated any lab or scenario.
 5. Resolve review feedback on the branch. A human reviews and merges the pull request into `main`. Squash merging is a good default for one lesson. [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)
 6. Complete the [local branch cleanup](#local-branch-cleanup) after the merge. GitHub automatically deletes the remote source branch when repository rules allow it. [Automatic branch deletion](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches)
 
-When repository settings are available, protect `main` with pull-request-only changes and block force pushes. Require one approving review when an independent reviewer is available. Start with Markdown and internal link checks, and make those checks required once they run reliably. Enable GitHub secret scanning and push protection where available for the repository. [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [GitHub leak prevention](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks)
+Use the IAM pilot PR to fix lesson template issues surfaced by the pilot. Once the template is approved, propose changes that affect every lesson in a separate PR.
+
+When repository settings are available, protect `main` with pull-request-only changes and block force pushes. Require one approving review when an independent reviewer is available. Make the documentation check required after it runs reliably. Enable GitHub secret scanning and push protection where available for the repository. [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [GitHub leak prevention](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks)
+
+## Documentation checks
+
+With Python 3 installed, create a local virtual environment from the repository root. GitHub Actions runs the same checks on pull requests.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps -r requirements-docs.txt
+.venv\Scripts\rumdl.exe check .
+```
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: --no-deps -r requirements-docs.txt
+.venv/bin/rumdl check .
+```
+
+The checks validate Markdown formatting and internal file and heading links. Review external references separately before publishing a lesson.
 
 ## Local branch cleanup
 

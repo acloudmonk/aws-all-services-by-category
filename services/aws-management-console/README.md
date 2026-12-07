@@ -6,7 +6,9 @@
 
 Service names link to lessons as they are published. **Existing customers only** marks restricted onboarding. See the [AWS lifecycle sources](../../README.md#aws-sources) for details.
 
-- Amazon Q
-- AWS Console Mobile Application
-- AWS Management Console
-- AWS Sign-In
+| S. No. | Service name | Description |
+| ---: | --- | --- |
+| 1 | Amazon Q | A family of generative AI assistants for tasks such as answering questions and helping developers. |
+| 2 | AWS Console Mobile Application | Lets operators view supported AWS resources and respond to issues from a mobile device. |
+| 3 | AWS Management Console | Provides a browser-based interface for configuring and inspecting AWS services. |
+| 4 | AWS Sign-In | Handles authentication and account access for supported AWS sign-in methods. |

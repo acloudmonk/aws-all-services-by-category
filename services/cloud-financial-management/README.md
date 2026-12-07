@@ -10,7 +10,7 @@ Service names link to lessons as they are published. **Existing customers only**
 | ---: | --- | --- |
 | 1 | AWS Billing and Cost Management | Provides tools to review invoices, allocate charges, and track AWS costs and usage. |
 | 2 | AWS Billing Conductor | Models custom rates and billing groups for internal chargeback or partner billing. |
-| 3 | AWS Budgets | Tracks cost or usage against thresholds and can notify teams when spending deviates. |
+| 3 | [AWS Budgets](aws-budgets.md) | Tracks cost or usage against thresholds and can notify teams when spending deviates. |
 | 4 | AWS Cost Anomaly Detection | Uses statistical models to flag unusual changes in AWS spending. |
 | 5 | AWS Cost Explorer | Explores historical spending and usage by dimensions such as service, account, and tag. |
 | 6 | AWS Data Exports (including Cost and Usage Reports) | Exports detailed billing and usage datasets for reporting or downstream analysis. |

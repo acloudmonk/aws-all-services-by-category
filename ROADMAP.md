@@ -2,7 +2,7 @@
 
 Study one service at a time. Start with the dependencies that recur across AWS, then follow the category tracks. Use the [service catalog](README.md#categories) as the coverage list. The services shown below are starting points for each track.
 
-Before the first hands-on lesson, set up a sandbox account or an approved training environment. Confirm the account and Region, use federated temporary credentials with MFA, and set a budget alert. An alert can notify you about spending. Check the pricing and cleanup instructions before deploying resources. [IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) · [AWS CLI sign-in with IAM Identity Center](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) · [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+All lessons and verification are account-free. Work from public documentation and use fictional resources, local simulations, or design exercises. Complete the exercises without AWS credentials, console sign-in, API requests, or deployments. Discuss pricing and cleanup as architecture topics when they help explain the service.
 
 ## Study order
 
@@ -14,7 +14,7 @@ Before the first hands-on lesson, set up a sandbox account or an approved traini
 | 4. Operations and migration | Cryptography & PKI, Migration & Transfer, Customer Enablement Services, High Performance Computing | AWS KMS → AWS Certificate Manager → AWS DataSync → AWS Database Migration Service → AWS Support → AWS Parallel Computing Service |
 | 5. Specialized workloads | Internet of Things, Media Services, End User Computing, Business Applications, Game Development, Blockchain, Quantum Computing, Satellite, Marketplace, Partner Central | AWS IoT Core → Amazon Interactive Video Service → Amazon WorkSpaces → Amazon Connect Customer → Amazon GameLift Servers → Amazon Managed Blockchain → Amazon Braket → AWS Ground Station → AWS Marketplace → AWS Partner Central |
 
-The phases establish study order. After the first pass, return to each category and work through its remaining catalog entries using their prerequisites. For example, finish IAM policies and roles before IAM Identity Center, and cover Amazon ECR and Amazon ECS before moving to Amazon EKS. Prefer an architecture exercise for preview, restricted, retired, or impractical-to-deploy offerings. Verify current availability before writing the lesson. [AWS service lifecycle](https://docs.aws.amazon.com/general/latest/gr/service-lifecycle.html)
+The phases establish study order. After the first pass, return to each category and work through its remaining catalog entries using their prerequisites. For example, finish IAM policies and roles before IAM Identity Center, and cover Amazon ECR and Amazon ECS before moving to Amazon EKS. Use an offline design or migration exercise when a service is preview-only, restricted, or retired. Verify current availability before writing the lesson. [AWS service lifecycle](https://docs.aws.amazon.com/general/latest/gr/service-lifecycle.html)
 
 ## Repository layout
 
@@ -30,7 +30,7 @@ services/<category>/README.md              # Category service list and lesson li
 services/<category>/<service>/
   README.md                                # One service lesson
   references.md                            # Official sources and curated videos
-  lab/                                     # Optional runnable lab assets and cleanup
+  lab/                                     # Optional assets for an account-free exercise
 ```
 
 Use lowercase, hyphenated directory names, such as `services/security-identity-compliance/aws-iam/`. Keep one canonical lesson per service. For cross-listed services, link other catalog entries to that same lesson. Cover editions and features in the parent lesson when they share its core model and workflow. Give a distinct product its own lesson when it has separate concepts and workflows.

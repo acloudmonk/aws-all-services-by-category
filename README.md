@@ -40,6 +40,37 @@ Open a category to see its services and published lessons.
 - [Serverless](services/serverless/README.md)
 - [Storage](services/storage/README.md)
 
+## General AWS learning resources
+
+### Getting started and training
+
+- [Getting Started with AWS](https://aws.amazon.com/getting-started/) — cloud fundamentals and tutorials.
+- [AWS Skill Builder](https://skillbuilder.aws/) — courses and learning plans. Some material requires a sign-in or subscription.
+- [AWS Certification](https://aws.amazon.com/certification/) — certification paths, exam guides, and preparation resources.
+- [AWS FAQs](https://aws.amazon.com/faqs/) — frequently asked questions about AWS products and cloud concepts.
+
+### Videos, presentations, and podcasts
+
+- [Amazon Web Services YouTube playlists](https://www.youtube.com/c/amazonwebservices/playlists) — tutorials and demonstrations organized by topic.
+- [AWS Events on YouTube](https://www.youtube.com/c/AWSEventsChannel) — conference sessions, keynotes, and technical talks.
+- [AWS Events Content](https://aws.amazon.com/events/events-content/) — downloadable presentation decks from AWS events.
+- [AWS Podcasts](https://aws.amazon.com/podcasts/) — interviews and discussions about cloud technology.
+
+### Architecture, case studies, and cost
+
+- [AWS Architecture Center](https://aws.amazon.com/architecture/) — reference architectures, diagrams, and design guidance.
+- [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/) — questions and practices for evaluating workload designs.
+- [AWS Prescriptive Guidance](https://aws.amazon.com/prescriptive-guidance/) — implementation patterns and guidance for migration and modernization.
+- [AWS Whitepapers and Guides](https://aws.amazon.com/whitepapers/) — technical papers and reference guides.
+- [AWS Customer Case Studies](https://aws.amazon.com/solutions/case-studies/) — examples of how organizations use AWS.
+- [AWS Pricing Calculator](https://calculator.aws/) — model estimated costs for a hypothetical workload.
+
+### News and community
+
+- [What's New at AWS](https://aws.amazon.com/new/) — service launches and feature announcements.
+- [AWS Blogs](https://aws.amazon.com/blogs/) — technical articles, walkthroughs, and release explanations.
+- [AWS Builder Center Community](https://builder.aws.com/community) — user groups, community events, and ways to meet other builders.
+
 ## AWS sources
 
 - [AWS product catalog](https://aws.amazon.com/products/)

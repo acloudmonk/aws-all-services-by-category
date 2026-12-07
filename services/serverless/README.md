@@ -6,13 +6,15 @@
 
 Service names link to lessons as they are published. **Existing customers only** marks restricted onboarding. See the [AWS lifecycle sources](../../README.md#aws-sources) for details.
 
-- Amazon API Gateway
-- Amazon DynamoDB
-- Amazon EventBridge
-- Amazon Simple Notification Service (SNS)
-- Amazon Simple Queue Service (SQS)
-- Amazon Simple Storage Service (S3)
-- AWS AppSync
-- AWS Fargate
-- AWS Lambda
-- AWS Step Functions
+| S. No. | Service name | Description |
+| ---: | --- | --- |
+| 1 | Amazon API Gateway | Publishes and manages REST, HTTP, and WebSocket APIs for application backends. |
+| 2 | Amazon DynamoDB | Stores key-value and document data in tables designed for predictable access at scale. |
+| 3 | Amazon EventBridge | Routes events from applications and AWS services to configured targets using event rules. |
+| 4 | Amazon Simple Notification Service (SNS) | Publishes messages to subscribers through topics, including queues, functions, and notification endpoints. |
+| 5 | Amazon Simple Queue Service (SQS) | Buffers messages in queues so producers and consumers can run independently. |
+| 6 | Amazon Simple Storage Service (S3) | Stores objects in buckets with controls for access, storage class, and lifecycle. |
+| 7 | AWS AppSync | Creates managed GraphQL and real-time APIs that connect applications to their data sources. |
+| 8 | AWS Fargate | Runs containers on ECS or EKS without operating an underlying fleet of servers. |
+| 9 | AWS Lambda | Executes code in response to requests or events without provisioning servers. |
+| 10 | AWS Step Functions | Orchestrates AWS services and application steps with state machines, retries, and branching. |

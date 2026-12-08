@@ -8,7 +8,7 @@ Service names link to lessons as they are published. **Existing customers only**
 
 | S. No. | Service name | Description |
 | ---: | --- | --- |
-| 1 | Amazon API Gateway | Publishes and manages REST, HTTP, and WebSocket APIs for application backends. |
+| 1 | [Amazon API Gateway](../serverless/amazon-api-gateway.md) | Publishes and manages REST, HTTP, and WebSocket APIs for application backends. |
 | 2 | Amazon Application Recovery Controller (ARC) | Provides recovery controls for shifting application traffic during disruptions. |
 | 3 | Amazon CloudFront | Caches and delivers web content through a global network of edge locations. |
 | 4 | Amazon Route 53 | Provides authoritative DNS, domain registration, routing policies, and health checks. |

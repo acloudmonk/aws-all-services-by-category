@@ -15,6 +15,6 @@ Service names link to lessons as they are published. **Existing customers only**
 | 5 | Amazon Simple Queue Service (SQS) | Buffers messages in queues so producers and consumers can run independently. |
 | 6 | [Amazon Simple Storage Service (S3)](../storage/amazon-s3.md) | Stores objects in buckets with controls for access, storage class, and lifecycle. |
 | 7 | AWS AppSync | Creates managed GraphQL and real-time APIs that connect applications to their data sources. |
-| 8 | AWS Fargate | Runs containers on ECS or EKS without operating an underlying fleet of servers. |
-| 9 | AWS Lambda | Executes code in response to requests or events without provisioning servers. |
+| 8 | [AWS Fargate](../compute/aws-fargate.md) | Runs containers on ECS or EKS without operating an underlying fleet of servers. |
+| 9 | [AWS Lambda](../compute/aws-lambda.md) | Executes code in response to requests or events without provisioning servers. |
 | 10 | AWS Step Functions | Orchestrates AWS services and application steps with state machines, retries, and branching. |

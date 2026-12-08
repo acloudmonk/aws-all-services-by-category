@@ -48,12 +48,30 @@ If the instance starts but is unreachable, distinguish a failed status check or 
 
 ## Videos and training
 
+### Foundations
+
 | Topic | Video | Creator | What to watch for |
 | --- | --- | --- | --- |
 | Instance launch | [Getting Started with EC2](https://www.youtube.com/watch?v=nJ-djerESW0) | AWS Developers | Instance types and launch configuration. |
 | Instance configuration | [Amazon EC2 basics](https://www.youtube.com/watch?v=YH_DVenJHII) | Tiny Technical Tutorials | Independent walkthrough of choosing an AMI and instance type. |
+
+### Topic deep dives
+
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
 | Launch templates | [EC2 Auto Scaling groups and launch templates](https://www.youtube.com/watch?v=st4qpzz2FGc) | Cameron McKenzie | Follow how the launch settings are reused when a group creates or replaces instances. |
 | Scaling and recovery | [How EC2 Auto Scaling works](https://www.youtube.com/watch?v=rcWgcFMlwFw) | Digital Cloud Training | Learn the relationship between group capacity, instance health, and replacement. |
+| Block storage | [Amazon EBS with EC2](https://aws.amazon.com/video/watch/d2f5929a04c/) | Amazon Web Services | Trace how a root or data volume is selected at launch, attached, and cleaned up. |
+| Instance metadata | [Set IMDSv2 as the default for EC2 launches](https://www.youtube.com/watch?v=B9HPYzVk_dM) | SrcCodes | Find where account defaults apply and compare them with instance and launch-template settings. |
+| Operator access | [Use Session Manager to control instance access](https://www.youtube.com/watch?v=BHUC1WGlR00) | Amazon Web Services | Identify the IAM and connectivity dependencies for an administrative session. |
+| Spot capacity | [EC2 Spot instance flexibility](https://www.youtube.com/watch?v=Q1reO81kqpY) | Amazon Web Services | Learn why flexibility in instance selection improves the capacity options available to an interruptible workload. |
+| Instance troubleshooting | [Diagnose an unreachable Linux instance that fails status checks](https://www.youtube.com/watch?v=YttXHhPiAo0) | Amazon Web Services | Follow the first checks for an unreachable instance and connect them to the system and guest status distinction. |
+
+### Project walkthrough
+
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Load-balanced web application | [Scalable web application with an ALB and Auto Scaling](https://www.youtube.com/watch?v=mH5yDF3PiaU) | Tech With Helen | Trace how the listener, target group, launch template, and Auto Scaling group work together in a complete deployment. |
 
 ## DevOps and infrastructure as code
 

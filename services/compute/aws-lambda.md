@@ -48,13 +48,31 @@ Separate a handler error, a timeout, and a throttle. Inspect the metrics and log
 
 ## Videos and training
 
+### Foundations
+
 | Topic | Video | Creator | What to watch for |
 | --- | --- | --- | --- |
 | Invocation overview | [AWS Lambda Introduction](https://www.youtube.com/watch?v=iUIWG0h2D84) | Be A Better Dev | Independent explanation of events and function execution. |
 | Function walkthrough | [AWS Lambda for Absolute Beginners](https://www.youtube.com/watch?v=QuMy8acc6eQ) | AWS with Jaymit | Independent walkthrough of the function model and console. |
+
+### Topic deep dives
+
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
 | Event-driven design | [Building event-driven applications with EventBridge](https://aws.amazon.com/video/watch/72d88daae62/) | Amazon Web Services | Broader context for routing events to consumers. |
 | Idempotency | [Idempotency with Powertools for AWS Lambda](https://www.youtube.com/watch?v=v-A8iP0hSLQ) | Rahul Nath | See how a .NET function can safeguard side effects against duplicate processing. |
 | Batch processing and retries | [Lambda SQS batch processing with Powertools](https://www.youtube.com/watch?v=vWYj6JwuiZ4) | Rahul Nath | Focus on how the consumer handles individual records and reports batch outcomes. |
+| Concurrency | [AWS Lambda concurrency explained](https://www.youtube.com/watch?v=KHACnNKTefI) | James Eastham | Work through concurrency concepts and compare the controls used to reserve or pre-initialize capacity. |
+| Observability | [Debug Lambda functions with CloudWatch Logs Live Tail](https://www.youtube.com/watch?v=g0i-Yu3XwdM) | AWS Developers | See how the log stream helps connect a failing request with function output. |
+| VPC reachability | [Give a VPC-connected Lambda function internet access](https://www.youtube.com/watch?v=vANJzXzh6cU) | Amazon Web Services | Trace private-subnet egress and the NAT path for a public dependency. |
+| Performance and cost | [AWS Lambda performance tuning](https://www.youtube.com/watch?v=j5URBon7YiU) | AWS Events | Use the tuning workflow to connect memory settings, execution time, and cost. |
+| Releases | [Lambda versions, aliases, and canary deployment](https://www.youtube.com/watch?v=4SEXOJUmO9I) | AWS Tutorials | Review how a stable alias can direct traffic during a version rollout. |
+
+### Project walkthrough
+
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Report-upload workflow | [S3 file upload and Lambda trigger](https://www.youtube.com/watch?v=QpXcfxW_H4Q) | Cloud Guru | Use the walkthrough to trace an object upload to an invocation. Apply the guide's filtering and duplicate-delivery considerations to that flow. |
 
 ## DevOps and infrastructure as code
 

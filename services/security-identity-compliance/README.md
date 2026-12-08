@@ -18,18 +18,18 @@ Service names link to lessons as they are published. **Existing customers only**
 | 8 | Amazon Verified Permissions | Evaluates fine-grained authorization decisions for applications using Cedar policies. |
 | 9 | AWS Artifact | Provides AWS compliance reports, certifications, and selected legal agreements for review. |
 | 10 | AWS Audit Manager | Collects evidence to help assess workloads against audit frameworks. **Availability** existing customers only. |
-| 11 | AWS Certificate Manager | Issues or imports TLS certificates and integrates them with supported AWS services. |
+| 11 | [AWS Certificate Manager](../cryptography-pki/aws-certificate-manager.md) | Issues or imports TLS certificates and integrates them with supported AWS services. |
 | 12 | AWS Continuum (includes AWS Security Agent) | Analyzes software and cloud security risks across development and deployment workflows. |
 | 13 | AWS Directory Service | Provides managed directory options such as Microsoft Active Directory integration for AWS workloads. |
 | 14 | AWS Firewall Manager | Applies common firewall and security policies across accounts and resources. |
 | 15 | AWS GovCloud (US) | Provides isolated AWS Regions designed for eligible US government and regulated workloads. |
 | 16 | AWS IAM Identity Center | Centralizes workforce sign-in and assigned access to AWS accounts and applications. |
 | 17 | [AWS Identity and Access Management (IAM)](aws-iam.md) | Controls access to AWS resources through principals, roles, and policies. |
-| 18 | AWS Key Management Service (KMS) | Creates and controls cryptographic keys used by applications and integrated AWS services. |
+| 18 | [AWS Key Management Service (KMS)](../cryptography-pki/aws-kms.md) | Creates and controls cryptographic keys used by applications and integrated AWS services. |
 | 19 | AWS Network Firewall | Inspects and filters VPC traffic through managed stateful and stateless rules. |
 | 20 | AWS Network Security Manager | Centralizes configuration and deployment of network security protections. |
 | 21 | AWS Payment Cryptography | Provides cryptographic functions and key management for payment processing workloads. |
-| 22 | AWS Private Certificate Authority | Operates private certificate authorities that issue certificates for internal systems and identities. |
+| 22 | [AWS Private Certificate Authority](../cryptography-pki/aws-private-certificate-authority.md) | Operates private certificate authorities that issue certificates for internal systems and identities. |
 | 23 | AWS Resource Access Manager | Shares supported resources across AWS accounts or organization boundaries. |
 | 24 | AWS Secrets Manager | Stores and retrieves secrets and can rotate supported credentials automatically. |
 | 25 | AWS Security Hub | Aggregates security findings and surfaces correlated risks for investigation and remediation. |

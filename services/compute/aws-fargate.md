@@ -46,11 +46,13 @@ For an ECS task that never reaches RUNNING, review the stopped reason. Check ima
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Introduction to AWS Fargate](https://www.youtube.com/watch?v=4CHu1ErN51o) | Amazon Web Services | Relationship between Fargate and a container orchestrator. |
-| [AWS Fargate: serverless container management](https://aws.amazon.com/video/watch/ef7b705bd03/) | Amazon Web Services | Container sizing and orchestration considerations. |
-| [ECS on EC2 versus Fargate](https://www.youtube.com/watch?v=DVrGXjjkpig) | Be A Better Dev | Independent comparison of host ownership, scheduling, and fit. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Service overview | [Introduction to AWS Fargate](https://www.youtube.com/watch?v=4CHu1ErN51o) | Amazon Web Services | Relationship between Fargate and a container orchestrator. |
+| Container sizing | [AWS Fargate: serverless container management](https://aws.amazon.com/video/watch/ef7b705bd03/) | Amazon Web Services | Container sizing and orchestration considerations. |
+| Compute model comparison | [ECS on EC2 versus Fargate](https://www.youtube.com/watch?v=DVrGXjjkpig) | Be A Better Dev | Independent comparison of host ownership, scheduling, and fit. |
+| Private-subnet project | [ECS Fargate application with an ALB and RDS](https://www.youtube.com/watch?v=OGAKPr_UfB0) | RealWorldDevOps | Trace which components face the load balancer and which stay in private subnets. |
+| Private dependencies | [ECS Fargate VPC endpoints as a NAT alternative](https://www.youtube.com/watch?v=68cERUTP2kE) | Cleber Gasparoto | Follow image and service connectivity through endpoints. This walkthrough is in Portuguese. |
 
 ## DevOps and infrastructure as code
 

@@ -46,9 +46,12 @@ When compute nodes fail to scale, distinguish insufficient capacity, queue const
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [What is AWS ParallelCluster?](https://www.youtube.com/watch?v=gmw7A3kOh60) | HPC Tech Shorts | An overview of cluster components and workload fit. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Cluster overview | [What is AWS ParallelCluster?](https://www.youtube.com/watch?v=gmw7A3kOh60) | HPC Tech Shorts | An overview of cluster components and workload fit. |
+| Queues and capacity | [Configure multiple queues and instance types](https://www.youtube.com/watch?v=C4iSNjcW5O4) | HPC Tech Shorts | Review how different submission requirements map to queue and compute settings. |
+| Shared storage project | [CryoEM analysis with ParallelCluster and FSx for Lustre](https://www.youtube.com/watch?v=24QVburwONo) | HPC Tech Shorts | Trace how the example makes shared datasets available to a compute fleet. |
+| Tool selection | [ParallelCluster or PCS: how to choose](https://www.youtube.com/watch?v=vB9GNWA5fws) | HPC Tech Shorts | Compare cluster and scheduler ownership before selecting a deployment model. |
 
 [AWS ParallelCluster documentation](https://docs.aws.amazon.com/parallelcluster/)
 

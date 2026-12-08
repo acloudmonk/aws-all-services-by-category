@@ -47,9 +47,12 @@ If a package update does not appear, check the distribution release and pinned r
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [What is Amazon Linux 2023?](https://www.youtube.com/watch?v=sxPqBT19bfA) | Amazon Web Services | Overview of AL2023 and the release model. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Service overview | [What is Amazon Linux 2023?](https://www.youtube.com/watch?v=sxPqBT19bfA) | Amazon Web Services | Overview of AL2023 and the release model. |
+| OS release model | [Amazon Linux 2023 and beyond](https://www.youtube.com/watch?v=VRqazCsTbZk) | AWS Events | Review the design and lifecycle of AL2023. Check the current release policy for dates. |
+| Getting started | [Introduction to Amazon Linux 2023](https://www.youtube.com/watch?v=nQ0kNOw68MI) | Fahd Mirza | See how the Linux distribution appears in an EC2 workflow before studying fleet maintenance. |
+| Security updates | [Keep an EC2 Linux instance updated](https://www.youtube.com/watch?v=9OPIU5ox5VU) | Amazon Web Services | Learn the general patching workflow. Cross-check AL2023 repository behavior in its own guide. |
 
 ## DevOps and infrastructure as code
 

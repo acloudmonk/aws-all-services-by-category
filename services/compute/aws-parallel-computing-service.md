@@ -46,10 +46,12 @@ For a pending Slurm job, check its resource request, queue, and eligible node gr
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [AWS HPC portfolio and PCS](https://www.youtube.com/watch?v=0w6Yp8nURGA) | HPC Tech Shorts | How PCS fits within AWS HPC options. |
-| [Configuring EFA with PCS](https://www.youtube.com/watch?v=5hkA-y4alB0) | HPC Tech Shorts | Topic-specific discussion of tightly coupled network configuration. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| HPC service comparison | [AWS HPC portfolio and PCS](https://www.youtube.com/watch?v=0w6Yp8nURGA) | HPC Tech Shorts | How PCS fits within AWS HPC options. |
+| EFA networking | [Configuring EFA with PCS](https://www.youtube.com/watch?v=5hkA-y4alB0) | HPC Tech Shorts | Topic-specific discussion of tightly coupled network configuration. |
+| Compute node images | [Create and use a custom AMI for PCS](https://www.youtube.com/watch?v=3ysMkZrDlGI) | HPC Tech Shorts | Connect the worker image to the cluster and compute node group decisions. |
+| Scheduler operating model | [ParallelCluster or PCS: how to choose](https://www.youtube.com/watch?v=vB9GNWA5fws) | HPC Tech Shorts | Compare what AWS manages with what the research team must operate. |
 
 [AWS HPC Blog PCS getting-started kit](https://aws.amazon.com/blogs/hpc/jumpstart-your-hpc-journey-with-the-aws-parallel-computing-service-getting-started-kit/)
 

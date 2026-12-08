@@ -46,10 +46,12 @@ Separate template/schema errors, local runtime or dependency errors, and CloudFo
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Getting Started with AWS SAM](https://www.youtube.com/watch?v=1dzihtC5LJ0) | Amazon Web Services | Official introduction to SAM templates and the CLI. Review current command syntax in the docs. |
-| [Mastering AWS SAM](https://www.youtube.com/watch?v=QBBewrKR1qg) | AWS Developers | Topic-specific view of the developer and deployment workflow. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Template overview | [Getting Started with AWS SAM](https://www.youtube.com/watch?v=1dzihtC5LJ0) | Amazon Web Services | Official introduction to SAM templates and the CLI. Review current command syntax in the docs. |
+| Development workflow | [Mastering AWS SAM](https://www.youtube.com/watch?v=QBBewrKR1qg) | AWS Developers | Topic-specific view of the developer and deployment workflow. |
+| Lambda application walkthrough | [AWS SAM tutorial with a Lambda example](https://www.youtube.com/watch?v=MipjLaTp5nA) | Be A Better Dev | Follow how the template connects application code and function configuration. |
+| Local validation | [Test Lambda locally with SAM](https://www.youtube.com/watch?v=AUQRyl1SNcU) | Be A Better Dev | See how a sample event exercises a handler and where local testing fits in the workflow. |
 
 ## DevOps and infrastructure as code
 

@@ -46,10 +46,12 @@ If an environment turns unhealthy after a release, inspect deployment events, pl
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Deploy ASP.NET Core on Elastic Beanstalk](https://aws.amazon.com/video/watch/bb4f4c5ba7c/) | Amazon Web Services | Official walkthrough of a platform deployment. |
-| [Deploy a web application with Elastic Beanstalk](https://www.youtube.com/watch?v=Ht1COADOsNI) | Tiny Technical Tutorials | Independent console walkthrough of application and environment settings. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Platform deployment | [Deploy ASP.NET Core on Elastic Beanstalk](https://aws.amazon.com/video/watch/bb4f4c5ba7c/) | Amazon Web Services | Official walkthrough of a platform deployment. |
+| Application walkthrough | [Deploy a web application with Elastic Beanstalk](https://www.youtube.com/watch?v=Ht1COADOsNI) | Tiny Technical Tutorials | Independent console walkthrough of application and environment settings. |
+| Release policies | [Elastic Beanstalk deployment policies explained](https://www.youtube.com/watch?v=Lt5FNegTJLQ) | Advanced Tech Tutor (ATT) | Compare release policies by temporary capacity, exposure to bad versions, and rollback implications. |
+| Blue/green cutover | [Elastic Beanstalk blue/green deployment](https://www.youtube.com/watch?v=T1N2KwGxGsY) | K21Academy | Follow the two-environment release pattern and the traffic switch. |
 
 ## DevOps and infrastructure as code
 

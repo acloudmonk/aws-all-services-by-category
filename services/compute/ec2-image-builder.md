@@ -47,9 +47,11 @@ Separate build, test, and distribution failures. Inspect component logs for the 
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Automate image creation with EC2 Image Builder](https://www.youtube.com/watch?v=K5d2VdByohs) | Amazon Web Services | Official overview of automating machine image creation. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Service overview | [Automate image creation with EC2 Image Builder](https://www.youtube.com/watch?v=K5d2VdByohs) | Amazon Web Services | Official overview of automating machine image creation. |
+| Image automation workflow | [Back to Basics: Automating Virtual Machine Image Creation](https://www.youtube.com/watch?v=SdldcfRV8Gc) | Amazon Web Services | Review the build, validation, and release stages as separate decisions. |
+| Build and test project | [Build and test images with EC2 Image Builder](https://www.youtube.com/watch?v=iw8TFEJp0fc) | Infra with Serge | Follow the pipeline, image recipe, and test choices in a worked example. |
 
 ## DevOps and infrastructure as code
 

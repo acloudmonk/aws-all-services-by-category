@@ -46,11 +46,13 @@ For a job stuck in RUNNABLE, check whether available compute can meet its resour
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Scalable machine learning with AWS Batch](https://www.youtube.com/watch?v=7fTCk6uxMwI) | AWS Developers | Official example of mapping batch processing workloads to AWS Batch. |
-| [AWS Batch tutorial](https://www.youtube.com/watch?v=BzRUKk3A3l4) | Cameron McKenzie | Job definitions, queues, and compute types. |
-| [AWS Batch explained](https://www.youtube.com/watch?v=j37Mx9ttHEU) | CloudWolf AWS | Independent comparison of execution options. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Project example | [Scalable machine learning with AWS Batch](https://www.youtube.com/watch?v=7fTCk6uxMwI) | AWS Developers | Official example of mapping batch processing workloads to AWS Batch. |
+| Job definitions and queues | [AWS Batch tutorial](https://www.youtube.com/watch?v=BzRUKk3A3l4) | Cameron McKenzie | Job definitions, queues, and compute types. |
+| Execution options | [AWS Batch explained](https://www.youtube.com/watch?v=j37Mx9ttHEU) | CloudWolf AWS | Independent comparison of execution options. |
+| How scheduling works | [How AWS Batch works](https://www.youtube.com/watch?v=T4aAWrGHmxQ) | Amazon Web Services | Review how submissions move through queues to eligible compute. |
+| Spot capacity | [AWS Batch on EC2 Spot Instances](https://www.youtube.com/watch?v=qPU9FzuAKIw) | Amazon Web Services | Consider the capacity and interruption trade-offs when selecting Spot for batch work. |
 
 ## DevOps and infrastructure as code
 

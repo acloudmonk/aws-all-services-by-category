@@ -46,10 +46,11 @@ For a deployment failure, separate image access or build issues from application
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Deploy a web app with AWS App Runner](https://aws.amazon.com/video/watch/5ff9f227de2/) | Amazon Web Services | Legacy service workflow and deployment settings. |
-| [App Runner overview and console walkthrough](https://www.youtube.com/watch?v=TKirecwhJ2c) | Be A Better Dev | Independent explanation of source and image-based deployment. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Existing deployment | [Deploy a web app with AWS App Runner](https://aws.amazon.com/video/watch/5ff9f227de2/) | Amazon Web Services | Legacy service workflow and deployment settings. |
+| Service walkthrough | [App Runner overview and console walkthrough](https://www.youtube.com/watch?v=TKirecwhJ2c) | Be A Better Dev | Independent explanation of source and image-based deployment. |
+| Migration destination | [Build applications with Amazon ECS Express Mode](https://www.youtube.com/watch?v=z9JUEQjpGgY) | Containers from the Couch | Evaluate the AWS-recommended destination’s service setup, ingress, and deployment model. This covers the target platform. |
 
 ## DevOps and infrastructure as code
 

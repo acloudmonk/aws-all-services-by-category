@@ -48,11 +48,13 @@ Separate a handler error, a timeout, and a throttle. Inspect the metrics and log
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [AWS Lambda Introduction](https://www.youtube.com/watch?v=iUIWG0h2D84) | Be A Better Dev | Independent explanation of events and function execution. |
-| [AWS Lambda for Absolute Beginners](https://www.youtube.com/watch?v=QuMy8acc6eQ) | AWS with Jaymit | Independent walkthrough of the function model and console. |
-| [Building event-driven applications with EventBridge](https://aws.amazon.com/video/watch/72d88daae62/) | Amazon Web Services | Broader context for routing events to consumers. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Invocation overview | [AWS Lambda Introduction](https://www.youtube.com/watch?v=iUIWG0h2D84) | Be A Better Dev | Independent explanation of events and function execution. |
+| Function walkthrough | [AWS Lambda for Absolute Beginners](https://www.youtube.com/watch?v=QuMy8acc6eQ) | AWS with Jaymit | Independent walkthrough of the function model and console. |
+| Event-driven design | [Building event-driven applications with EventBridge](https://aws.amazon.com/video/watch/72d88daae62/) | Amazon Web Services | Broader context for routing events to consumers. |
+| Idempotency | [Idempotency with Powertools for AWS Lambda](https://www.youtube.com/watch?v=v-A8iP0hSLQ) | Rahul Nath | See how a .NET function can safeguard side effects against duplicate processing. |
+| Batch processing and retries | [Lambda SQS batch processing with Powertools](https://www.youtube.com/watch?v=vWYj6JwuiZ4) | Rahul Nath | Focus on how the consumer handles individual records and reports batch outcomes. |
 
 ## DevOps and infrastructure as code
 

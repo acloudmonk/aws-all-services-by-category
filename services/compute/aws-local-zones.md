@@ -46,9 +46,11 @@ If the requested placement fails, check account opt-in, zone name, supported ins
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [AWS Local Zones explainer](https://www.youtube.com/watch?v=gYezwKIEFTc) | Amazon Web Services | Metro-area placement and the relationship with the parent Region. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Service overview | [AWS Local Zones explainer](https://www.youtube.com/watch?v=gYezwKIEFTc) | Amazon Web Services | Metro-area placement and the relationship with the parent Region. |
+| Low-latency architecture | [Delivering low-latency applications at the edge](https://www.youtube.com/watch?v=IwxDiDCJA7E) | AWS Events | Compare placement choices and look for how a local workload uses its parent Region. |
+| Workload selection | [AWS from the cloud to the edge](https://www.youtube.com/watch?v=_1quMnn2TI0) | AWS Events | Compare Local Zones and Outposts, using workloads such as gaming and latency-sensitive financial services. |
 
 ## DevOps and infrastructure as code
 

@@ -48,10 +48,12 @@ If the instance starts but is unreachable, distinguish a failed status check or 
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Getting Started with EC2](https://www.youtube.com/watch?v=nJ-djerESW0) | AWS Developers | Instance types and launch configuration. |
-| [Amazon EC2 basics](https://www.youtube.com/watch?v=YH_DVenJHII) | Tiny Technical Tutorials | Independent walkthrough of choosing an AMI and instance type. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Instance launch | [Getting Started with EC2](https://www.youtube.com/watch?v=nJ-djerESW0) | AWS Developers | Instance types and launch configuration. |
+| Instance configuration | [Amazon EC2 basics](https://www.youtube.com/watch?v=YH_DVenJHII) | Tiny Technical Tutorials | Independent walkthrough of choosing an AMI and instance type. |
+| Launch templates | [EC2 Auto Scaling groups and launch templates](https://www.youtube.com/watch?v=st4qpzz2FGc) | Cameron McKenzie | Follow how the launch settings are reused when a group creates or replaces instances. |
+| Scaling and recovery | [How EC2 Auto Scaling works](https://www.youtube.com/watch?v=rcWgcFMlwFw) | Digital Cloud Training | Learn the relationship between group capacity, instance health, and replacement. |
 
 ## DevOps and infrastructure as code
 

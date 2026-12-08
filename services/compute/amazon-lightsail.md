@@ -47,10 +47,12 @@ For a site that works by IP and fails by name, compare the DNS record with the c
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Introduction to Amazon Lightsail Tutorials](https://www.youtube.com/watch?v=AESGb6Juulw) | Amazon Web Services | Entry point for the product's guided learning series. |
-| [AWS Lightsail getting started](https://www.youtube.com/watch?v=HycwRoU6lwk) | Doug's Coding Corner | Independent walkthrough of selecting and launching a small server. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Service overview | [Introduction to Amazon Lightsail Tutorials](https://www.youtube.com/watch?v=AESGb6Juulw) | Amazon Web Services | Entry point for the product's guided learning series. |
+| Instance setup | [AWS Lightsail getting started](https://www.youtube.com/watch?v=HycwRoU6lwk) | Doug's Coding Corner | Independent walkthrough of selecting and launching a small server. |
+| Public entry point | [Lightsail WordPress, static IP, DNS, and TLS](https://www.youtube.com/watch?v=8riLeKD59Ow) | Neel's World | Trace the static IP, domain, and certificate roles in a small hosting project. |
+| Backup and recovery | [Back up Lightsail with automatic snapshots](https://www.youtube.com/watch?v=tFezV8tfkyc) | Mukesh's TechSpace | Find where snapshot scheduling fits in a recovery plan. |
 
 ## DevOps and infrastructure as code
 

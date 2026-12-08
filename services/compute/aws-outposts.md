@@ -46,9 +46,12 @@ When testing a design, distinguish local network failures from service-link fail
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Unboxing AWS Outposts Servers](https://aws.amazon.com/video/watch/ef5d787f707/) | Amazon Web Services | Site installation context and physical server form factor. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Physical installation | [Unboxing AWS Outposts Servers](https://aws.amazon.com/video/watch/ef5d787f707/) | Amazon Web Services | Site installation context and physical server form factor. |
+| Service link and local traffic | [AWS Outposts networking foundations](https://www.youtube.com/watch?v=mrnkvuH0--E) | AWS Events | Trace regional and local network paths. Check current specifications for the chosen hardware. |
+| Hybrid architecture | [AWS Outposts hybrid cloud use cases](https://www.youtube.com/watch?v=ET_knLLb3HI) | AWS Events | Compare use cases that keep the application and data path at the customer site. |
+| Hardware choices | [Next-generation AWS Outposts racks](https://www.youtube.com/watch?v=Mu231AhT1AE) | Amazon Web Services | Review the newer rack form factor and its fit for on-premises capacity planning. |
 
 ## DevOps and infrastructure as code
 

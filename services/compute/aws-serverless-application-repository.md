@@ -46,9 +46,11 @@ Distinguish a publication visibility error from a CloudFormation deployment fail
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [AWS Serverless Application Repository launch overview](https://www.youtube.com/watch?v=3KqAaXD72Tg) | Amazon Web Services | Publisher and consumer model. Treat the older interface as illustrative. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Service overview | [AWS Serverless Application Repository launch overview](https://www.youtube.com/watch?v=3KqAaXD72Tg) | Amazon Web Services | Publisher and consumer model. Treat the older interface as illustrative. |
+| Publishing and adoption | [Serverless Application Repository re:Invent breakout](https://www.youtube.com/watch?v=ZguvcM_wqoo) | Amazon Web Services | Use the full launch-era session for the publication and consumption model. Check current docs for the workflow. |
+| Related template authoring | [Deep Dive into AWS SAM](https://www.youtube.com/watch?v=CIdUU6rNdk4) | Amazon Web Services | Background on authoring and reviewing the SAM templates that repository applications package. |
 
 ## DevOps and infrastructure as code
 

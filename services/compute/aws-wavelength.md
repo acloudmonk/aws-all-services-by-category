@@ -46,9 +46,11 @@ If a user cannot reach the edge application, check provider coverage and the cho
 
 ## Videos and training
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [AWS Wavelength technical deep dive](https://www.youtube.com/watch?v=bgIGR88yOQ0) | Amazon Web Services | Carrier connectivity and a reference architecture. Recheck current locations and provider support. |
+| Topic | Video | Creator | What to watch for |
+| --- | --- | --- | --- |
+| Carrier networking | [AWS Wavelength technical deep dive](https://www.youtube.com/watch?v=bgIGR88yOQ0) | Amazon Web Services | Carrier connectivity and a reference architecture. Recheck current locations and provider support. |
+| Edge design comparison | [Delivering low-latency applications at the edge](https://www.youtube.com/watch?v=IwxDiDCJA7E) | AWS Events | Compare Wavelength Zones with other AWS placement options and follow the latency-sensitive request path. |
+| Carrier-connected workloads | [AWS Wavelength at the 5G edge](https://www.youtube.com/watch?v=AQ-GbAFDvpM) | AWS Events | Use the launch-era examples to understand the carrier placement model. Recheck today's locations and providers. |
 
 ## DevOps and infrastructure as code
 

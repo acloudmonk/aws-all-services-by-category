@@ -1,0 +1,88 @@
+# Amazon Personalize
+
+[Machine Learning & Artificial Intelligence](README.md) · [Amazon SageMaker AI](amazon-sagemaker-ai.md) · [AWS Glue](../analytics/aws-glue.md)
+
+Amazon Personalize builds recommenders from interaction data and can use item or user data. Compare ranking quality and explicit eligibility rules. Choose an interaction data model and a recommendation strategy, then evaluate filters and release behavior. References reviewed December 8, 2026.
+
+## Official documentation and service essentials
+
+| Resource | Use it for |
+| --- | --- |
+| [User guide](https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html) | Read the core service model and supported workflows. |
+| [Official FAQ](https://aws.amazon.com/personalize/faqs/) | Check common questions and service scope. |
+| [Pricing](https://aws.amazon.com/personalize/pricing/) | Review billing units and related charges. |
+| [API reference](https://docs.aws.amazon.com/personalize/latest/dg/API_Reference.html) | Review request shapes, operations, and configuration settings. |
+| [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/personalize.html) | Check regional connectivity and service limits. |
+| [Getting started](https://docs.aws.amazon.com/personalize/latest/dg/getting-started.html) | Walk through the first supported workflow. |
+
+## Topic-wise references
+
+| Topic | What to understand |
+| --- | --- |
+| [Datasets, recipes and serving](https://docs.aws.amazon.com/personalize/latest/dg/terms.html) | Connect interactions, items and users to a domain recommender or a custom recipe and solution version. Choose online or batch delivery based on the product surface. |
+| [Recommendation filters](https://docs.aws.amazon.com/personalize/latest/dg/filter.html) | Define eligibility requirements such as inventory or geography separately from ranking. Monitor the inventory and interactions that affect filter results. |
+| [Batch recommendations](https://docs.aws.amazon.com/personalize/latest/dg/getting-batch-recommendations.html) | Record batch input and output identity, how frequently the output changes, and how the consumer handles a missing or stale batch. |
+
+### Review recommendations for a small catalog
+
+**Design exercise** using fictional inputs.
+
+A mock bookseller expects a candidate list for one synthetic reader. Its first ranked item goes out of stock before the recommendation is shown.
+
+Keep ranking and eligibility separate. Compare candidate order with the current inventory rule, and define a fallback for a list that becomes too short.
+
+Filtering can honor current catalog constraints and reduce coverage. A generic fallback maintains the panel and may lower relevance, so measure it separately.
+
+Out-of-stock book B1 is suppressed. Book B2 can appear if eligible. A test with all candidates removed uses the agreed fallback.
+
+## Development and troubleshooting tools
+
+| Symptom | First checks |
+| --- | --- |
+| Recommendation list shrinks suddenly | Check candidate count, filter events, item attribute updates and whether the failure affects only cold users or a whole cohort. [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/filter.html) |
+
+## Videos and training
+
+Use public recordings as viewing material. Check documentation for current behavior, interface details, and supported options.
+
+### Foundations
+
+| Video | Creator | What to watch for |
+| --- | --- | --- |
+| [Amazon Personalize Overview and Demo: Build Custom Recommendations with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=qdpNYn110Bo) | Sahil Mahajan | Map interaction data to recommended items. |
+
+### Topic deep dives
+
+| Video | Creator | What to watch for |
+| --- | --- | --- |
+| [Use Amazon Personalize Recommenders for Common Business Use Cases \| Amazon Web Services](https://www.youtube.com/watch?v=NN6sM0Dj_Cg) | Amazon Web Services | Compare recommender types across common use cases. |
+| [A/B Testing with Amazon Personalize](https://aws.amazon.com/video/watch/f6222dcb153/) | Amazon Web Services | Plan how to measure recommendation changes in an A/B comparison. |
+| [Amazon Personalize Best Practices Guide](https://aws.amazon.com/video/watch/119072824c7/) | Amazon Web Services | Identify checks for data preparation and serving changes. |
+
+### Architecture and project walkthroughs
+
+| Video | Creator | What to watch for |
+| --- | --- | --- |
+| [Amazon Personalize for E-commerce Recommendations](https://aws.amazon.com/video/watch/806a3c9e0e2/) | Amazon Web Services | Follow the data-to-product workflow for an ecommerce example. |
+
+## DevOps and infrastructure as code
+
+Version dataset schema, event mappings, recipe, filters and evaluation outcomes. Agree a holdout or A/B decision rule and a fallback model. [Personalize solution version workflow](https://docs.aws.amazon.com/personalize/latest/dg/create-solution.html)
+
+## Security and enterprise architecture
+
+Pseudonymize interaction identities, scope ingestion and serving permissions, and assign owners for data freshness, ranking assessment and opt-out policies. [Personalize security](https://docs.aws.amazon.com/personalize/latest/dg/security.html)
+
+## Study plan
+
+| Session | Outcome |
+| --- | --- |
+| 1 | Match each data field to the right dataset. |
+| 2 | Filter one ranked list by current inventory. |
+| 3 | Explain how to measure ranking and fallback quality independently. |
+
+## Start-here bookmarks
+
+- [Overview](https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html) for service boundaries and terminology.
+- [Datasets, recipes and serving](https://docs.aws.amazon.com/personalize/latest/dg/terms.html) for the first design decision.
+- [Batch recommendations](https://docs.aws.amazon.com/personalize/latest/dg/getting-batch-recommendations.html) for a workflow or operating concern to review next.

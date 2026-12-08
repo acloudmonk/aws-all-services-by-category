@@ -22,6 +22,9 @@ Amazon Rekognition returns analysis of supported image and video inputs. Assess 
 | [Image labels and confidence](https://docs.aws.amazon.com/rekognition/latest/dg/labels.html) | Read category, confidence and location evidence where returned. Measure precision and misses on a labeled sample that resembles the intended image conditions. |
 | [Image and video workflows](https://docs.aws.amazon.com/rekognition/latest/dg/how-it-works-operations-intro.html) | Choose an operation according to media type, turnaround and how an application consumes results. Keep supported formats and request limits in the ingestion contract. |
 | [Feature lifecycle](https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html) | Verify feature availability separately. AWS lists Streaming Events and Batch Image Content Moderation in maintenance. Ordinary image-label evaluation in this lesson uses separate capabilities. |
+| [Custom Labels evaluation](https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/im-metrics-use.html) | Evaluate class-level precision and recall on held-out images. Keep similar product photos and repeated camera views together when splitting data so the evaluation represents new inputs. |
+| [Stored-video job lifecycle](https://docs.aws.amazon.com/rekognition/latest/dg/api-video.html) | Use the job ID to correlate completion with numbered results and timestamps. Check source permissions, notification status and pagination independently of recognition confidence. |
+| [Operating a Custom Labels model](https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/running-model.html) | Review when hosted capacity starts accruing cost, when the inference model is ready, and who stops it after a test. Keep start and stop decisions separate from label acceptance. |
 
 ### Review product images for visible packaging
 
@@ -35,11 +38,21 @@ A higher threshold can reduce incorrect automatic tags and increase manual revie
 
 The clear parcel image is tagged under the toy threshold. The dim image remains unverified and can be corrected by the reviewer.
 
+| Fixture | Packaging label confidence | Expected route at a sample cutoff of 85 |
+| --- | ---: | --- |
+| Clear parcel | 96 | Record the candidate label and its evidence. |
+| Dim parcel | 63 | Send to the review queue. |
+| No label returned | No score | Keep the result unresolved and inspect the input. |
+
+For a stored video, model a 15-second clip with the parcel first visible at second 8. Keep the timestamp with the label and reconcile all paginated results before comparing detection timing. A completion notification confirms job status. The labeled fixture establishes whether the result is correct.
+
 ## Development and troubleshooting tools
 
 | Symptom | First checks |
 | --- | --- |
 | An expected label disappears across a batch | Check media quality, exact operation filters and label threshold, then compare against the labeled fixture before modifying the workflow. [AWS guidance](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectLabels.html) |
+| Custom class accuracy drops on a new photo set | Compare labels and representative examples by camera and lighting. Check threshold and model version, then look for classes missing from the holdout. [AWS guidance](https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/im-metrics-use.html) |
+| Job completes and the output is incomplete | Retrieve every page for the expected job and inspect the sort mode and timestamps. Compare the returned items with the approved sample video. [AWS guidance](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetLabelDetection.html) |
 
 ## Videos and training
 
@@ -57,12 +70,14 @@ Use public recordings as viewing material. Check documentation for current behav
 | --- | --- | --- |
 | [Amazon Rekognition Explained: Labels, Text, Faces, Content Moderation \| AIF-C01 Ch 7](https://www.youtube.com/watch?v=KOR94wTfO-s) | Technical Syntax | Focus on label and moderation concepts covered in the overview. |
 | [Quickly Create Rekognition Custom Labels Dataset Using Images In Amazon S3](https://www.youtube.com/watch?v=AXK3rhe1_FI) | Amazon Web Services | Focus on dataset setup and labels before a training run. |
+| [Training A Rekognition Custom Labels Model \| Amazon Web Services](https://www.youtube.com/watch?v=662YN3jeJWU) | Amazon Web Services | Follow a Custom Labels training workflow and locate the evaluation step. |
 
 ### Architecture and project walkthroughs
 
 | Video | Creator | What to watch for |
 | --- | --- | --- |
 | [Create Amazon Rekognition Custom Labels Project using Images in Amazon S3 \| Amazon Web Services](https://www.youtube.com/watch?v=Mse5Jgh9n3M) | Amazon Web Services | See how an S3 image dataset fits a custom label project. |
+| [AWS Supports You \| Diving Deep into Amazon Rekognition](https://www.youtube.com/watch?v=hH63wn0Y4QI) | Amazon Web Services | Compare image and stored-video operations using an AWS technical session. |
 
 ## DevOps and infrastructure as code
 

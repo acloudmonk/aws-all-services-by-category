@@ -21,6 +21,8 @@ Nova Act supports agents that perform bounded workflows in browser interfaces. S
 | --- | --- |
 | [Structured steps and interfaces](https://docs.aws.amazon.com/nova-act/latest/userguide/interfaces.html) | Choose an interface for a supported browser workflow. Use clear task boundaries and predictable expected outcomes when reviewing automation reliability. |
 | [Local development and testing design](https://docs.aws.amazon.com/nova-act/latest/userguide/step-2-develop-locally.html) | Model supported task steps, check expected browser state, and set a path for changes to a page or missing data. |
+| [Workflow runs and evidence](https://docs.aws.amazon.com/nova-act/latest/userguide/step-4-review-workflow-runs.html) | Review the run and its steps to locate the last known page state, observed values, and reason for failure. Track whether a workflow reached the intended acceptance step. |
+| [Human intervention](https://docs.aws.amazon.com/nova-act/latest/userguide/hitl.html) | Plan a bounded handoff for a state that requires human judgment. Review who may decide, what context they need, and how an expired request is recorded. |
 
 ### Check a mock catalog status page
 
@@ -36,11 +38,14 @@ Fixtures should include the normal page, a result for `SKU-482`, and an empty ta
 
 The normal page yields a single synthetic inventory flag. A page with a different SKU or missing table yields an exception and no result.
 
+Record results with an explicit status such as `completed`, `needs_review` or `failed`. For the wrong-SKU page, return `needs_review` with the observed ID and avoid guessing the stock flag. In the empty-table case, preserve the diagnostic step and replay only from a known read-only state after the fixture has been corrected.
+
 ## Development and troubleshooting tools
 
 | Symptom | First checks |
 | --- | --- |
 | Browser sequence ends on the wrong item | Compare the requested SKU, deterministic page fixture and last observed state. Check whether assumptions about the page or login state changed. [AWS guidance](https://docs.aws.amazon.com/nova-act/latest/userguide/step-2-develop-locally.html) |
+| Run is marked successful but output is unusable | Compare the output against the required SKU and flag schema, and inspect the final recorded step. Count technical completion separately from correct business output. [AWS guidance](https://docs.aws.amazon.com/nova-act/latest/userguide/step-4-review-workflow-runs.html) |
 
 ## Videos and training
 
@@ -57,6 +62,7 @@ Use public recordings as viewing material. Check documentation for current behav
 | Video | Creator | What to watch for |
 | --- | --- | --- |
 | [Amazon Nova Act \| A New AWS Service](https://www.youtube.com/watch?v=OBNvaksQgec) | Amazon Science | Compare the browser interaction loop with the application contract. |
+| [Why 80% Reliability Isn't Good Enough — Felipe Blanes, Amazon AGI Lab](https://www.youtube.com/watch?v=Emo5FGGY-wM) | AI Engineer | Compare browser-agent reliability with end-to-end task completion in a talk by a member of the Nova Act team. |
 
 ### Architecture and project walkthroughs
 

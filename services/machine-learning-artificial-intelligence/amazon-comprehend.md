@@ -23,6 +23,9 @@ Comprehend extracts language signals from text and can train custom classifiers 
 | [Asynchronous analysis](https://docs.aws.amazon.com/comprehend/latest/dg/running-classifiers.html) | Compare batch file layout and job outputs with an online endpoint. Record the input set, model and output path so job retries can be reconciled. |
 | [PII identification](https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html) | Separate entity detection and redaction. Validate supported language and input types, and review potential false negatives before sharing. |
 | [Feature availability](https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html) | AWS lists Topic Modeling, Event Detection and Prompt Safety Classification in maintenance. Check feature-level availability while reviewing older examples. |
+| [Custom named entity detection](https://docs.aws.amazon.com/comprehend/latest/dg/custom-entity-recognition.html) | Use a custom entity recognizer when the task requires finding typed spans such as product or ticket IDs. Keep offsets and original text for review. A classifier is more appropriate for assigning a whole document to a queue. |
+| [Per-class evaluation](https://docs.aws.amazon.com/comprehend/latest/dg/cer-metrics.html) | Choose label-specific precision and recall thresholds based on error cost. Check whether the training and evaluation samples repeat customer phrasing or near-identical templates. |
+| [Flywheel and promotion decisions](https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html) | Track dataset and model versions when planning retraining. Use fresh evaluation evidence before making a new model the active version and preserve a version for comparison. |
 
 ### Triage fictional support messages
 
@@ -36,11 +39,22 @@ A catch-all queue protects uncertain cases and can add manual work. Tune the thr
 
 The two clear returns go to Returns. A low-confidence request stays in general triage and is counted separately during evaluation.
 
+| Fixture | Whole-message routing | Entity decision |
+| --- | --- | --- |
+| “Return SKU-481, please.” | Returns | A reviewed recognizer identifies the product ID span. |
+| “Can I send SKU-482 back?” | Returns | Check that the second product ID has an independent span. |
+| “When will it arrive?” | Delivery | Expect no product ID. |
+| “I need help with this.” | General triage | Do not infer a product or reason from missing evidence. |
+
+If the recognizer for product IDs incorrectly highlights the word “Return,” count a false positive for the entity task while evaluating the document route separately. Compare review-queue volume and error counts per label before moving the new model to production.
+
 ## Development and troubleshooting tools
 
 | Symptom | First checks |
 | --- | --- |
 | Custom analysis completes with missing records | Check input file splitting and check errors against the expected ID list. Review job role and output access before rerunning. [AWS guidance](https://docs.aws.amazon.com/comprehend/latest/dg/running-classifiers.html) |
+| Aggregate score improves and a smaller queue gets worse | Compare per-class recall, sample counts and label confusion on the same holdout before promotion. [AWS guidance](https://docs.aws.amazon.com/comprehend/latest/dg/concepts-custom.html) |
+| Redaction misses some sensitive values | Inspect difficult text, supported language and offsets, then use human review for output where residual disclosure matters. [AWS guidance](https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html) |
 
 ## Videos and training
 
@@ -58,6 +72,13 @@ Use public recordings as viewing material. Check documentation for current behav
 | --- | --- | --- |
 | [Classify documents with Amazon Comprehend - Part 1 \| Amazon Web Services](https://www.youtube.com/watch?v=QsqHvDPRSSQ) | Amazon Web Services | Follow an AWS custom document classification walkthrough. |
 | [Extract entities with Amazon Comprehend - Part 2 \| Amazon Web Services](https://www.youtube.com/watch?v=oDk5aOd400c) | Amazon Web Services | Compare extraction of text entities with document-level labels. |
+| [Detect PII Entities using Amazon Comprehend - Dabble Lab 283](https://www.youtube.com/watch?v=yxJDCtjazPs) | Dabble Lab | Follow a PII detection example and inspect the returned offsets and categories. |
+
+### Architecture and project walkthroughs
+
+| Video | Creator | What to watch for |
+| --- | --- | --- |
+| [AWS re:Invent 2020: Discovering insights from customer surveys at McDonald’s](https://www.youtube.com/watch?v=la2dHBYJPoI) | AWS Events | Review customer-survey analysis as an example of natural language processing connected to an operational workflow. |
 
 ## DevOps and infrastructure as code
 

@@ -22,6 +22,9 @@ Amazon Personalize builds recommenders from interaction data and can use item or
 | [Datasets, recipes and serving](https://docs.aws.amazon.com/personalize/latest/dg/terms.html) | Connect interactions, items and users to a domain recommender or a custom recipe and solution version. Choose online or batch delivery based on the product surface. |
 | [Recommendation filters](https://docs.aws.amazon.com/personalize/latest/dg/filter.html) | Define eligibility requirements such as inventory or geography separately from ranking. Monitor the inventory and interactions that affect filter results. |
 | [Batch recommendations](https://docs.aws.amazon.com/personalize/latest/dg/getting-batch-recommendations.html) | Record batch input and output identity, how frequently the output changes, and how the consumer handles a missing or stale batch. |
+| [Streaming interactions and freshness](https://docs.aws.amazon.com/personalize/latest/dg/recording-events.html) | Compare bulk history with real-time events for the selected use case. Keep identities, timestamps and event types consistent across recording and serving. Test how new users and late-arriving events are handled. |
+| [Offline metrics and live experiments](https://docs.aws.amazon.com/personalize/latest/dg/working-with-training-metrics.html) | Use offline precision, ranking and coverage metrics to screen versions. Evaluate user-facing changes with a measured A/B design that records exposure, fallback frequency, and the chosen outcome. |
+| [Keeping recommendations relevant](https://docs.aws.amazon.com/personalize/latest/dg/maintaining-relevance.html) | Review when recommendations react to events, when data needs updating, and when retraining or a new model is needed for the selected resource. |
 
 ### Review recommendations for a small catalog
 
@@ -35,11 +38,21 @@ Filtering can honor current catalog constraints and reduce coverage. A generic f
 
 Out-of-stock book B1 is suppressed. Book B2 can appear if eligible. A test with all candidates removed uses the agreed fallback.
 
+| Candidate rank | Item | Eligible under the toy stock rule | Result |
+| ---: | --- | --- | --- |
+| 1 | B1 | No | Suppress. |
+| 2 | B2 | Yes | Display first among eligible items. |
+| 3 | B3 | No | Suppress. |
+
+Track that one of three ranked candidates was eligible, separately from whether the reader clicks B2. For a new reader with no history, compare the approved fallback and the evaluated recommender response. A spike in fallback calls may suggest an inventory or event-ingestion issue rather than a weaker ranking model.
+
 ## Development and troubleshooting tools
 
 | Symptom | First checks |
 | --- | --- |
 | Recommendation list shrinks suddenly | Check candidate count, filter events, item attribute updates and whether the failure affects only cold users or a whole cohort. [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/filter.html) |
+| New interactions do not influence the list as expected | Review event ingestion, supported recipe behavior, user identifier and request context. Compare a new session with a user whose behavior is already represented. [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/recording-events.html) |
+| An offline ranking metric improves, but online conversion falls | Check that the exposure group saw the intended version and review coverage, fallback rate and sample mix before assigning the change to ranking. [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/working-with-training-metrics.html) |
 
 ## Videos and training
 
@@ -64,6 +77,7 @@ Use public recordings as viewing material. Check documentation for current behav
 | Video | Creator | What to watch for |
 | --- | --- | --- |
 | [Amazon Personalize for E-commerce Recommendations](https://aws.amazon.com/video/watch/806a3c9e0e2/) | Amazon Web Services | Follow the data-to-product workflow for an ecommerce example. |
+| [AWS On Air ft. Real-time Personalized Recommendations with Amazon Personalize](https://www.youtube.com/watch?v=us9Imf51e3Q) | AWS Events | Connect a real-time recommendation experience to its event and feedback path. |
 
 ## DevOps and infrastructure as code
 

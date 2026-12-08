@@ -22,6 +22,10 @@ Lex V2 recognizes an intent from input and gathers fields needed to complete it.
 | [Intents, slots and fallback](https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html) | Use example utterances to predict intent and prompt for required slots. Keep distinct paths for missing data, fallback, and confirmed fulfillment. |
 | [Versions and aliases](https://docs.aws.amazon.com/lexv2/latest/dg/versions-aliases.html) | Pin a release alias to a reviewed version and check locale and hook configuration. Retain an approved previous version for rollback. |
 | [Fulfillment hooks](https://docs.aws.amazon.com/lexv2/latest/dg/lambda.html) | Separate dialogue state from a backend action. Give the backend its own validation and authorization and design for retries. |
+| [Conversation state and response actions](https://docs.aws.amazon.com/lexv2/latest/dg/managing-conversations.html) | Trace a turn by session, intent state, dialog action and slot values. An elicitation should lead to another input turn. A completed fulfillment or fallback has its own user-visible message. |
+| [Recognition confidence and fallback](https://docs.aws.amazon.com/lexv2/latest/dg/confidence-scores.html) | Use test utterances to compare intent confidence and wrong-intent selections. A recognition score helps route uncertain input. Validate the resolved slot and resource permission independently in the backend. |
+| [Speech and streaming conversations](https://docs.aws.amazon.com/lexv2/latest/dg/start-stream-conversation.html) | Compare ordinary request-response with a streaming call for telephony or continuous audio. Test pauses, interruptions and spoken identifiers separately from typed utterances. |
+| [Test Workbench and conversation logs](https://docs.aws.amazon.com/lexv2/latest/dg/test-workbench.html) | Build a test set with expected intent and slot values for representative turns. Review transcription and inference errors separately, and check how the bot version behaves before moving an alias. |
 
 ### Model a read-only shipping-status bot
 
@@ -41,11 +45,25 @@ Permissive slot matching makes typing easier and creates more ambiguous inputs. 
 
 “Where is order-104?” reaches the mocked status path. “Where is it?” elicits the order ID. An unrelated query never calls the status provider.
 
+Use the following sequence to keep dialogue, authorization and the status lookup separate.
+
+| Turn | Bot action | Backend evidence |
+| --- | --- | --- |
+| The user asks “Where is it?” | Elicit the order ID in the status intent. | Zero order reads. |
+| The user responds “order-104.” | Normalize the ID, confirm its format and continue to fulfillment. | One authorized, read-only lookup returns the fictional `FULFILLED` status. |
+| A second session asks for an order owned by someone else. | Use the same intent but take the authorization failure path. | Return a generic response. Keep the order status private. |
+| The user asks to change an address. | Match the fallback path for this read-only bot. | Zero order reads or updates. |
+
+Before promoting an alias, replay the phrases against the same bot locale and version. For voice, try an utterance that sounds like “order one oh four” and inspect whether the slot resolves correctly. If the status system times out, return a retry or handoff message and count it separately from an unrecognized utterance.
+
 ## Development and troubleshooting tools
 
 | Symptom | First checks |
 | --- | --- |
 | Bot recognizes a phrase but calls the wrong hook | Check the bot alias, active version, locale and the dialogue hook for the resolved intent. Compare the returned dialog action with the intended state. [AWS guidance](https://docs.aws.amazon.com/lexv2/latest/dg/lambda.html) |
+| Bot repeatedly asks for the order ID | Inspect the slot's raw value, resolved value and validation response. Check the session state and whether the dialog code hook returned the expected next action. [AWS guidance](https://docs.aws.amazon.com/lexv2/latest/dg/managing-conversations.html) |
+| Typed test passes and voice test fails | Compare the transcript, locale and speech settings before changing the intent. Capture the failing audio and expected slot value in a controlled test set. [AWS guidance](https://docs.aws.amazon.com/lexv2/latest/dg/test-results-details-test-set.html) |
+| Failure appears after an alias promotion | Compare both alias mappings and their Lambda configuration. Run the small regression test against the previous approved version before switching traffic back. [AWS guidance](https://docs.aws.amazon.com/lexv2/latest/dg/versions-aliases.html) |
 
 ## Videos and training
 
@@ -62,16 +80,23 @@ Use public recordings as viewing material. Check documentation for current behav
 | Video | Creator | What to watch for |
 | --- | --- | --- |
 | [Associating a Lambda function to your Amazon Lex v2 bot \| Amazon Web Services](https://www.youtube.com/watch?v=57ZqpzHtQX4) | Amazon Web Services | Locate the hook configuration for an alias and locale. |
+| [Enabling dialog code hooks in Amazon Lex v2 \| Amazon Web Services](https://www.youtube.com/watch?v=xXwBu549G18) | Amazon Web Services | Follow the dialog code hook as distinct from the fulfillment hook. |
+| [Amazon Lex Test Workbench \| Amazon Web Services](https://www.youtube.com/watch?v=FNxm6wSD3i4) | Amazon Web Services | Review expected and actual results in Test Workbench. |
+| [AWS Lex Series (PART #5) \| Set Up Multiple Slots in a Lex Chatbot \| Step by Step Project Demo](https://www.youtube.com/watch?v=xhmc87tfIZA) | NextWork | Follow slot setup for a multi-field conversation. |
+| [Amazon Lex: Assisted NLU](https://www.youtube.com/watch?v=pqdWFHuwhJ0) | Amazon Connect Enablement | Review assisted intent recognition and compare it with the bot's fallback decisions. |
 
 ### Architecture and project walkthroughs
 
 | Video | Creator | What to watch for |
 | --- | --- | --- |
 | [Amazon Lex Chatbot Tutorial - Introduction and Demo - with AWS Lambda \| Lex V2 Architecture Example](https://www.youtube.com/watch?v=Am0_8MKgft8) | Architecture Bytes - AI | Follow a Lex V2 architecture example with Lambda fulfillment. |
+| [Conversational Chatbot - Part II: Using Amazon Lex + Amazon Connect](https://www.youtube.com/watch?v=9g8MQKfE_XQ) | Saborni Bhattacharya | Trace a voice chatbot from Lex into an Amazon Connect contact flow. Verify current integrations in the guides. |
 
 ## DevOps and infrastructure as code
 
 Version intents, locales, slot definitions and the bot alias mapping. Test utterance fixtures against the staged version before moving the production alias. [CloudFormation Lex Bot](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lex-bot.html)
+
+Include a test set for multi-turn slot capture, malformed and unauthorized IDs, and an unreachable fulfillment service. Give each deployment an alias and locale record. Approve the hook version and fallback behavior before switching a live alias.
 
 ## Security and enterprise architecture
 
@@ -81,9 +106,9 @@ Keep authentication, status authorization and backend access separate. Minimize 
 
 | Session | Outcome |
 | --- | --- |
-| 1 | Draw the intent-to-slot conversation. |
-| 2 | Trace the three synthetic utterances. |
-| 3 | Review how to roll back alias or hook configuration. |
+| 1 | Write two intent examples and specify the required slot and validation rule. |
+| 2 | Trace the four example paths. Explain which requests call the backend and what the failure message should say. |
+| 3 | Use an offline test matrix to separate intent, speech, and fulfillment errors. Document an alias rollback decision. |
 
 ## Start-here bookmarks
 

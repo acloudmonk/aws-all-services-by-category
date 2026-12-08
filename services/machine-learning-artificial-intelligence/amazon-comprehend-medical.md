@@ -21,6 +21,8 @@ Comprehend Medical extracts structured candidates from clinical text and can sug
 | --- | --- |
 | [Entities, traits and offsets](https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-entitiesv2.html) | Inspect how the output maps a finding back to source text, including negation traits and relationship evidence. Distinguish model confidence from clinical interpretation. |
 | [Terminology suggestions](https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-ontologies.html) | Review whether a supported terminology API returns candidates for the task. Keep entity text and model version alongside each proposed code. |
+| [PHI detection and evidence](https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-phi.html) | Review detected spans, categories and scores. Treat automated detection as one input to a de-identification workflow and review ambiguous or missed spans before sharing. |
+| [Text analysis batch jobs](https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-batchapi.html) | Match each batch result to its source object and capture job status. Compare with synchronous operations for short, interactive examples where supported. |
 
 ### Review synthetic note extraction
 
@@ -34,11 +36,14 @@ High thresholds can reduce review workload for obvious cases and omit low-confid
 
 An extracted span for ankle swelling is recognized as negated in the fixture. It does not become a confirmed finding.
 
+Consider a second fictional input with placeholder `[[DEMO_NAME]]` and an invented internal reference. Review whether each detected span maps to exactly the intended characters. Keep a separate test for what may be shared. A terminology suggestion, a negation trait and a privacy decision each answer a different question about the same note.
+
 ## Development and troubleshooting tools
 
 | Symptom | First checks |
 | --- | --- |
 | Candidate looks affirmative in downstream search | Review negation traits and the exact substring. Check whether serialization dropped traits or converted an unknown state into a positive assertion. [AWS guidance](https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-entitiesv2.html) |
+| A batch includes fewer outputs than source files | Match source keys with the job result record and check missing rows against the batch status and quotas. Review every failed item before using the aggregated output. [AWS guidance](https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-batchapi.html) |
 
 ## Videos and training
 

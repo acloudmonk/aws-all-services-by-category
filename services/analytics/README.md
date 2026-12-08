@@ -8,7 +8,7 @@ Service names link to lessons as they are published. **Existing customers only**
 
 | S. No. | Service name | Description |
 | ---: | --- | --- |
-| 1 | Amazon AppFlow | Moves data between software-as-a-service applications and AWS destinations through configured flows. |
+| 1 | [Amazon AppFlow](../application-integration/amazon-appflow.md) | Moves data between software-as-a-service applications and AWS destinations through configured flows. |
 | 2 | Amazon Athena | Runs SQL queries over data in Amazon S3 without provisioning a database server. |
 | 3 | Amazon CloudSearch | Indexes application content and serves search queries through managed search domains. **Availability** existing customers only. |
 | 4 | Amazon Data Firehose | Delivers incoming streams to storage and analytics destinations with optional buffering and transformation. |

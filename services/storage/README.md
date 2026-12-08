@@ -13,7 +13,7 @@ Service names link to lessons as they are published. **Existing customers only**
 | 3 | Amazon File Cache | Caches files from existing storage systems to accelerate access for data-intensive workloads. |
 | 4 | Amazon FSx | Provides managed file systems based on Lustre, NetApp ONTAP, OpenZFS, and Windows File Server. |
 | 5 | Amazon S3 Glacier Direct | Archives data in Glacier vaults using a dedicated API. **Availability** existing customers only. |
-| 6 | Amazon Simple Storage Service (S3) | Stores objects in buckets with controls for access, storage class, and lifecycle. |
+| 6 | [Amazon Simple Storage Service (S3)](amazon-s3.md) | Stores objects in buckets with controls for access, storage class, and lifecycle. |
 | 7 | AWS Backup | Centralizes backup scheduling, retention, monitoring, and recovery for supported resources. |
 | 8 | AWS Elastic Disaster Recovery | Replicates source servers to AWS and supports recovery launches during disruptions. |
 | 9 | AWS Snowball Edge | Provides physical devices for offline data transfer and selected edge workloads. **Availability** availability and support vary by Region. |

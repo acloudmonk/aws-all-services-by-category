@@ -17,17 +17,34 @@ Lambda runs application code in response to requests or events. Use a fictional 
 
 | Topic | What to know | Reference |
 | --- | --- | --- |
-| Invocation models | A synchronous caller waits for the response. An asynchronous invocation places the event in Lambda's queue. In an event source mapping, Lambda polls supported queues or streams, so retry and batching behavior depend on the source. | [Invoking Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html) |
 | Execution environment | Initialization can be reused between invocations. Durable application state belongs in external storage because a later invocation may use a new environment. | [Execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) |
 | Concurrency and failures | Reserved concurrency allocates and caps available concurrency for a function. Review throttling and retries together with the event source, including duplicate delivery and downstream limits. | [Understanding Lambda concurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) |
+| Invocation and retry boundary | A synchronous caller owns the retry decision. Lambda manages its asynchronous queue. Event source mappings poll queues or streams and apply source-specific batch and failure rules. | [AWS documentation](https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html) |
+| Function limits and concurrency | Concurrency is the number of in-flight invocations. Estimate it from requests per second and average duration. Standard functions also have a configurable timeout constrained by service quotas. | [AWS documentation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) |
 
 ### Design example
 
-An S3 upload event invokes a function that writes an index entry. Key the result by object identity and version so repeat delivery can be handled consistently. Design the notification filter so function outputs do not trigger the same workflow again.
+The fictional reporting app from the S3 lesson saves confirmed uploads under the `reports/` prefix. A Lambda function writes a compact index entry for each uploaded version. Design the consumer for repeat delivery and for rapid uploads during a batch.
+
+| Decision | Reasoning |
+| --- | --- |
+| Filter the input event | Filter for the source prefix and relevant object creation events. Keep metadata outputs in a different prefix or store so they do not re-enter the trigger. |
+| Address repeat delivery | Use the input bucket, key, and version ID for reports in the versioning-enabled bucket. Write the index using a conditional or otherwise idempotent operation so processing the same notification twice has the same effect. If the index needs the newest report only, design for out-of-order events separately. |
+| Size concurrency | At 40 events per second with mean processing time of 0.5 seconds, approximate steady concurrency is 20. Bursts, longer runtimes, and retries can increase it. Compare reserved concurrency and buffering behavior with the index store's accepted load. |
+| Handle failure | If processing fails persistently, retain enough event identity to investigate and replay safely. For direct asynchronous invocation, review retry settings and failure destinations. If SQS is placed between S3 and Lambda, use the SQS event source rules and consider partial batch responses. |
+
+A useful way to distinguish these patterns is to ask who controls the retry. In the direct design, Lambda handles the asynchronous invocation. When SQS buffers events, the event source mapping polls and acknowledges messages according to its processing result and queue configuration.
+
+[S3 event delivery and ordering](https://aws.amazon.com/blogs/storage/manage-event-ordering-and-duplicate-events-with-amazon-s3-event-notifications/) · [Lambda retry behavior](https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html) · [SQS error handling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)
 
 ## Development and troubleshooting tools
 
 Separate a handler error, a timeout, and a throttle. Inspect the metrics and logs for the function version and verify the source-specific retry and failure destination settings. [Lambda monitoring and troubleshooting](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| Errors increase without throttles | Inspect the exception, timeout, and event payload in the function logs. Check the downstream request and the execution role to separate input errors from dependency or permission failures. | [Lambda monitoring and troubleshooting](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) |
+| Queue backlog grows after a failure | Compare consumer capacity, event source batch behavior, visibility timeout, and downstream latency. If a single bad message causes a whole batch to be returned, evaluate partial batch responses. | [SQS error handling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) |
 
 ## Videos and training
 

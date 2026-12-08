@@ -20,14 +20,29 @@ AWS ParallelCluster is an open-source tool for deploying and managing HPC cluste
 | Cluster configuration | Version 3 uses a declarative configuration. Review the head node, scheduler, queues, compute resources, shared storage, and networking together. | [ParallelCluster configuration](https://docs.aws.amazon.com/parallelcluster/latest/ug/cluster-configuration-file-v3.html) |
 | Scaling and queue design | Choose queue resources and scaling limits based on the workload and available capacity. Consider how your head node and shared filesystem behave if compute nodes are replaced. | [ParallelCluster User Guide](https://docs.aws.amazon.com/parallelcluster/) |
 | Ownership trade-off | ParallelCluster deploys AWS resources that the customer manages through the tool. Compare that operational responsibility with the managed Slurm controller in PCS. | [AWS HPC FAQs](https://aws.amazon.com/hpc/faqs/) |
+| Versioned cluster configuration | Keep the configuration and the tool version together. Confirm which fields can be updated on an existing cluster and which changes require replacement or a controlled migration. | [AWS documentation](https://docs.aws.amazon.com/parallelcluster/latest/ug/cluster-configuration-file-v3.html) |
 
 ### Design example
 
-A research team runs simulations with steady shared data and a bursty worker fleet. Sketch the head node and scheduler, a Slurm queue, elastic compute capacity, and a persistent shared data path. Specify what can be rebuilt from configuration.
+A research lab runs analyses at the start of each week with almost no worker usage between runs. The lab owns the Slurm cluster and wants a reproducible way to replace it.
+
+| Component | Design choice |
+| --- | --- |
+| Head node | Size it for control and submission work, and document how researchers authenticate. Track the scheduler configuration and what state is tied to the head node. |
+| Compute queue | Use a queue with elastic workers for bursty jobs. Define acceptable instance types and a scaling limit that is consistent with available account capacity and expected throughput. |
+| Shared data | Store durable inputs, checkpoints, and results outside temporary node storage. Document ownership, backups, and how a replacement cluster would mount the existing data. |
+
+Compare costs when no jobs are running. Elastic compute nodes may scale down, while a head node and shared storage can still incur charges. Distinguish those steady costs from the per-job resources of a burst.
+
+[ParallelCluster v3 configuration](https://docs.aws.amazon.com/parallelcluster/latest/ug/cluster-configuration-file-v3.html) · [Scaling troubleshooting](https://docs.aws.amazon.com/parallelcluster/latest/ug/troubleshooting-v3-scaling-issues.html)
 
 ## Development and troubleshooting tools
 
 When compute nodes fail to scale, distinguish insufficient capacity, queue constraints, and failed bootstrap. Check cluster and scheduler diagnostics against the declared configuration. [ParallelCluster scaling troubleshooting](https://docs.aws.amazon.com/parallelcluster/latest/ug/troubleshooting-v3-scaling-issues.html)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| A queued job does not cause worker capacity to grow | Inspect the scheduler reason, queue requests, blocked scaling actions, provisioning failures, and bootstrap status. Compare the live configuration with the versioned YAML. | [ParallelCluster scaling troubleshooting](https://docs.aws.amazon.com/parallelcluster/latest/ug/troubleshooting-v3-scaling-issues.html) |
 
 ## Videos and training
 

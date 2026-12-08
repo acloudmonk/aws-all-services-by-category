@@ -20,14 +20,29 @@ Fargate supplies isolated compute for containers scheduled by Amazon ECS or Amaz
 | ECS and EKS | ECS runs tasks and services. In EKS, a Fargate profile selects eligible Kubernetes Pods using namespace and optional label selectors. | [EKS on Fargate](https://docs.aws.amazon.com/eks/latest/userguide/fargate.html) |
 | Runtime network | ECS Fargate tasks use awsvpc networking. Check the task subnet's path to the image registry, logging destination, and dependencies, together with security group rules. | [ECS task networking](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html) |
 | Sizing and capacity | Choose a supported CPU and memory combination. Compare On-Demand with Fargate Spot for eligible ECS workloads that can recover from interruption. | [Fargate pricing and capacity](https://aws.amazon.com/fargate/pricing/) |
+| Platform limits | Check CPU and memory combinations, platform version, and workload requirements before choosing Fargate. When using ECS, awsvpc networking gives each task a network interface and private address in the chosen subnet. | [AWS documentation](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html) |
 
 ### Design example
 
-Put the reporting worker in a private subnet. Identify how it reaches its image registry, reads a source object, and writes logs. Compare one larger task with multiple smaller tasks based on expected CPU, memory, throughput, and interruption tolerance.
+A reporting worker runs every 10 minutes as an ECS task and writes to S3. The task has no public IP. Define the OCI-compatible image, CPU and memory requests, container command, output location, and the subnet it uses.
+
+| Dependency | Configuration and design choice |
+| --- | --- |
+| Image registry | The execution role allows eligible image pulls. Provide a route through NAT or the applicable registry endpoints and other endpoint dependencies. If the task cannot pull its image, the application role is not the first permission to investigate. |
+| Report objects | Scope the task role to the designated S3 prefix. Route eligible same-Region S3 traffic through the VPC gateway endpoint. Verify that the endpoint policy and bucket policy permit the required actions. |
+| Scaling and cost | Compare measured duration, CPU and memory pressure, and overlap between runs. A smaller task may run longer or exhaust memory. Use requested resources and measured runtime to estimate the cost trade-off. |
+
+If one private subnet runs out of usable addresses, the scheduler may have compute capacity but still be unable to start a task there. Include address capacity in placement planning and review other subnet dependencies.
+
+[Fargate task networking](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html) · [Task execution role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html)
 
 ## Development and troubleshooting tools
 
 For an ECS task that never reaches RUNNING, review the stopped reason. Check image access, task execution permissions, subnet routes, and whether the selected task CPU and memory values are valid. [ECS stopped task errors](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| Task never starts in only one of two subnets | Compare subnet route tables and available IPv4 addresses, then check the stopped reason for an image pull or networking failure. Shared role settings make a configuration difference between zones a useful first clue. | [ECS stopped task errors](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html) |
 
 ## Videos and training
 

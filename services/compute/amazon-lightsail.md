@@ -20,14 +20,30 @@ Lightsail packages common application-hosting resources into simpler plans. Use 
 | Instances and blueprints | A blueprint supplies an operating system or an application stack. A bundle sets the resources and included usage for the chosen plan. | [Lightsail concepts](https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html) |
 | Stable entry point | A static IP can keep a DNS target stable when an instance must be replaced or rebooted. Check the association and the instance firewall together. | [Lightsail documentation](https://docs.aws.amazon.com/lightsail/) |
 | Recovery and growth | Plan snapshots and restores. If a site needs advanced VPC networking or a specialized instance family, review exporting eligible snapshots and moving to EC2. | [Lightsail FAQ](https://aws.amazon.com/lightsail/faq/) |
+| Snapshots and instance independence | A snapshot captures a point-in-time copy for recovery. Confirm snapshot frequency and whether any data or external service configuration must be recovered separately. | [AWS documentation](https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-snapshots-in-amazon-lightsail.html) |
 
 ### Design example
 
-For a small public site, sketch an instance blueprint, a static IP and DNS record, and a snapshot schedule. If recovery or scaling requires another instance, decide where state lives and how traffic switches over.
+A local shop wants to host a small informational site and needs a straightforward, monthly operating plan. Compare a bundled Lightsail virtual server with EC2 before choosing the network and recovery design.
+
+| Requirement | Design |
+| --- | --- |
+| Predictable starting resources | Compare bundle memory, disk, and data transfer allowance with the site's estimated needs. Include snapshots or other resources that are billed separately. |
+| Stable public entry point | Attach a static IP and point the domain's DNS to it. Keep the DNS owner and the Lightsail operator clear about who can change the record. Use HTTPS for visitors. |
+| Recovery after a failed upgrade | Preserve a known-good snapshot, restore into a replacement instance, verify site content and application health, then reassign the static IP after validation. Check database consistency and the age of the snapshot against the shop's recovery objective. |
+| When requirements grow | Reassess if the shop needs granular VPC routing, a specialized instance family, or an architecture beyond a small hosting bundle. Use the EC2 guide to compare ownership and cost. |
+
+A static IP gives the recovery plan a stable destination once it is attached to the replacement. It does not make a single instance highly available. For a site that must tolerate instance failure without interruption, plan multiple backends and state that survives replacement.
+
+[Static IPs](https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-static-ip-addresses-in-amazon-lightsail.html) · [Lightsail snapshots](https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-snapshots-in-amazon-lightsail.html)
 
 ## Development and troubleshooting tools
 
 For a site that works by IP and fails by name, compare the DNS record with the current static IP and check the listener and firewall. When restoring, verify the blueprint, OS, and architecture are supported. [Lightsail documentation](https://docs.aws.amazon.com/lightsail/)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| Domain works on one network but fails elsewhere | Compare the authoritative DNS record and the destination used by the client. Then verify firewall and listener behavior at the current address. | [Lightsail documentation](https://docs.aws.amazon.com/lightsail/) |
 
 ## Videos and training
 

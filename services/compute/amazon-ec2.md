@@ -18,16 +18,33 @@ EC2 provides virtual machines when you need control of the operating system, mac
 | Topic | What to know | Reference |
 | --- | --- | --- |
 | Launch inputs | An AMI supplies the starting operating system and software. The instance type determines the compute profile. Specify the subnet, security groups, storage mappings, and instance profile separately. | [EC2 concepts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html) |
-| Instance lifecycle | An EBS-backed instance can stop and start. Treat instance-store data as temporary and check each EBS volume's delete-on-termination setting. | [Instance lifecycle](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html) |
 | Capacity and pricing | Choose a family based on the workload. For interruptible jobs, design for Spot capacity loss before comparing the price with On-Demand or commitment-based options. | [Purchasing options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html) |
+| Lifecycle and replacement | An EBS-backed EC2 stop terminates the underlying placement and retains EBS volumes. A reboot preserves the instance and attached storage. Termination removes volumes with DeleteOnTermination enabled. Instance store data is lost when the instance stops or terminates. | [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html) |
+| Bootstrap and identity | On a typical Linux launch, user data runs at first boot. Keep initialization repeatable and obtain AWS credentials through an instance profile. Require IMDSv2 after ensuring the AMI and software support it. | [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) |
 
 ### Design example
 
-For the reporting API, sketch two instances in private subnets in different Availability Zones. Use a launch template to record the AMI and instance settings, put health-based routing in front, and store reports in S3. Decide what a replacement instance must rebuild and what data must survive it.
+A fictional team needs an internal API that returns reports from S3. It must survive the loss of one instance, while report data must survive replacement of the entire fleet. The VPC from the networking lesson supplies two private subnets in different Availability Zones.
+
+| Decision | Reasoning |
+| --- | --- |
+| Choose the launch inputs | Start from a versioned Amazon Linux 2023 AMI on a general-purpose instance family. Measure CPU, memory, and request latency before switching to compute- or memory-optimized capacity. Verify that the AMI and instance use the same CPU architecture. |
+| Put an internal load balancer in front | Let the load balancer send requests only to healthy targets. Allow the application port from the load balancer security group. Keep the instances private and plan a management path such as Systems Manager Session Manager. |
+| Define replacement and data boundaries | Use a launch template and a multi-AZ Auto Scaling group. Keep the report objects in S3. A replacement instance recreates the runtime from the image and startup configuration. A root EBS volume is an instance boot device, and its delete-on-termination setting is part of the design. |
+| Choose purchasing and recovery together | Compare On-Demand with commitments for steady baseline capacity. Evaluate Spot separately for a checkpointed report-generation worker that can tolerate interruptions. Budget separately for EBS, the load balancer, and data transfer. |
+
+If an instance loses its application process, a load balancer can stop routing to it once health checks fail. Whether the Auto Scaling group replaces it depends on the health checks configured for the group. Durability comes from the backing services and recovery plan for state, plus the ability to recreate a stateless instance from its launch inputs.
+
+[Launch templates](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-launch-template.html) · [Auto Scaling health checks](https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html) · [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html)
 
 ## Development and troubleshooting tools
 
 If the instance starts but is unreachable, distinguish a failed status check or startup script from a route, security group, or guest firewall problem. Work from the source subnet and the expected management path. [EC2 troubleshooting](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstances.html)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| Instance is running but fails status checks | Identify whether the system check points to underlying AWS infrastructure or the instance check points to the guest. Use the distinction to decide whether to investigate OS startup or replace capacity. | [EC2 status checks](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html) |
+| A healthy VM gets no requests | Verify target health and the configured port, security groups in both tiers, and the application listener. An instance passing EC2 status checks can still fail an application health check. | [Application Load Balancer target health](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) |
 
 ## Videos and training
 

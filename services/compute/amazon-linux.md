@@ -20,14 +20,30 @@ Amazon Linux is a family of AWS-maintained operating systems. This lesson focuse
 | Image and architecture | Match the AL2023 image architecture to the selected compute. EC2 AMIs and container base images have different operational purposes and package sets. | [AL2023 User Guide](https://docs.aws.amazon.com/linux/al2023/ug/what-is-amazon-linux.html) |
 | Versioned package repositories | AL2023 AMIs are tied to a specific repository release by default. Track the base image and repository version so image rebuilds and patch rollouts are reproducible. | [Deterministic upgrades](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html) |
 | Support windows | Consult the release and support policy for the OS version and packages in use before planning a migration from older Amazon Linux releases. | [Release cadence](https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html) |
+| Default boot and package behavior | Choose the AMI variant that fits the workload. AL2023 uses DNF and versioned repositories. Validate package availability and scripts copied from older releases before treating them as equivalent. | [AWS documentation](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html) |
 
 ### Design example
 
-For the reporting fleet, define which AL2023 AMI and repository version an image pipeline should consume. Propose a staged image replacement after a package security update and a rollback to a known-good AMI.
+The reporting fleet has a package security update to roll out. A deterministic image build records the AL2023 AMI, CPU architecture, repository release, and application dependencies. Use this sequence to keep rebuilds and rollout decisions auditable.
+
+| Stage | What the team records |
+| --- | --- |
+| Inspect | Identify the affected package and the Amazon Linux security advisory. Confirm which repository release contains the update. |
+| Build and verify | Produce a new image from explicit inputs. Verify that the application starts, its dependencies resolve, and its logs contain no errors. Use the same architecture as the deployment target. |
+| Roll out | Replace a small portion of the fleet with the new image and compare health checks before expanding. Preserve the previous launch template and image as a rollback path. |
+| Recover | Roll back to the previous image for a failed application rollout and track any security exposure until a corrected image is ready. Report data remains in its external store. |
+
+For an interactive troubleshooting session, distinguish the OS release from the package repository release. A package can be unavailable because of a pinned repository, architecture, or dependency constraint.
+
+[Amazon Linux Security Center](https://alas.aws.amazon.com/) · [Deterministic upgrades](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html)
 
 ## Development and troubleshooting tools
 
 If a package update does not appear, check the distribution release and pinned repository first. If a binary will not run, compare its architecture with that of the instance or image. [AL2023 release notes](https://docs.aws.amazon.com/linux/al2023/release-notes/)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| New build and an older instance show different package versions | Compare the AMI and repository releases before assuming the package update failed. Also check the architecture and package name. | [Deterministic upgrades](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html) |
 
 ## Videos and training
 

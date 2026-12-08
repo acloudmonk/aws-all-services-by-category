@@ -20,14 +20,29 @@ Local Zones extend selected AWS infrastructure from a parent Region into metro a
 | Parent Region and local placement | A subnet in a Local Zone belongs to a VPC in the parent Region. Place the latency-sensitive runtime locally and identify dependencies that remain in the Region. | [Local Zones overview](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html) |
 | Availability and capacity | Check which zones, services, resource dimensions, and availability options exist for the target metro. Treat the zone as a placement choice with its own constraints. | [Available Local Zones](https://docs.aws.amazon.com/local-zones/latest/ug/available-local-zones.html) |
 | Comparing edge choices | Use Local Zones to be closer to metro users, Wavelength to study carrier-network placement, and Outposts when running AWS infrastructure at a customer site is required. | [Local Zones FAQs](https://aws.amazon.com/about-aws/global-infrastructure/localzones/faqs/) |
+| Local network design | Consult the feature inventory for the specific zone and plan local and regional dependencies separately. Reserve a non-overlapping subnet CIDR before adding the placement. | [AWS documentation](https://docs.aws.amazon.com/local-zones/latest/ug/available-local-zones.html) |
 
 ### Design example
 
-Sketch a rendering API near a metro user base, with a data store in the parent Region. Identify which interactions stay local and which still cross the regional path. Compare the design with a regional deployment using end-to-end latency as the criterion.
+An interactive rendering API serves users in one metro and reads scene metadata from its parent Region. Its fictional budget is 35 ms end to end. Moving one component nearer to users only helps when the remaining calls fit the same budget.
+
+| Design question | Decision |
+| --- | --- |
+| Which work moves locally? | Put the rendering process and latency-sensitive cache in the local subnet if those services and instance types are offered. Keep slower background jobs regional. |
+| What still crosses the region? | Fetch scene metadata and persistent assets from the parent Region. If every frame makes several synchronous calls to that Region, reduce those calls or move the read path before claiming a latency benefit. |
+| What happens if local capacity is unavailable? | Define a regional fallback and which cache state is safe to reconstruct. Compare expected latency and recovery behavior with a regional-only architecture. |
+
+Check the correct AWS Local Zone and its parent Region before estimating deployment or transfer costs. A load balancer or storage capability available in a Region may have a different availability profile in a Local Zone.
+
+[Available Local Zones](https://docs.aws.amazon.com/local-zones/latest/ug/available-local-zones.html) · [AWS networking at the edge](https://docs.aws.amazon.com/prescriptive-guidance/latest/hybrid-cloud-best-practices/networking.html)
 
 ## Development and troubleshooting tools
 
 If the requested placement fails, check account opt-in, zone name, supported instance or volume type, and the subnet. If latency is still high, trace the full request path, including regional dependencies. [Local Zones User Guide](https://docs.aws.amazon.com/local-zones/)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| Local compute is healthy but response time is unchanged | Break the timing down by client transit, application processing, and backend data requests. A regional data call can dominate the end-to-end time even when the application runs close to the client. | [AWS networking at the edge](https://docs.aws.amazon.com/prescriptive-guidance/latest/hybrid-cloud-best-practices/networking.html) |
 
 ## Videos and training
 

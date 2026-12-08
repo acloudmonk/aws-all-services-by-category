@@ -20,14 +20,29 @@ Elastic Beanstalk deploys application versions to managed runtime environments b
 | Versions and environments | An application can have multiple versions and environments. A version is a deployable bundle, and an environment supplies a specific runtime configuration and capacity. | [Beanstalk concepts](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/concepts.html) |
 | Environment tiers | A web server environment serves HTTP requests. A worker environment processes work from a queue configured for that tier. | [Elastic Beanstalk Developer Guide](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html) |
 | Release strategy | Choose a deployment policy based on capacity, failure isolation, and rollback requirements. Immutable and traffic-splitting policies use additional capacity during release. | [Deployment policies](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html) |
+| Application health versus infrastructure health | Review load balancer and application health signals along with platform events. A healthy instance can run an application version that fails to answer the configured health check. | [AWS documentation](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.html) |
 
 ### Design example
 
-A team is replacing a web application version while preserving its database. Place persistent state outside the application environment and sketch a rollout with application health checks and a defined rollback trigger.
+A fictional reporting web app runs in a load-balanced environment with its database managed separately. The team wants a new release with a reversible traffic switch.
+
+| Option | What changes during rollout |
+| --- | --- |
+| Rolling update | The existing environment replaces or updates batches of instances. Check capacity during each batch and how requests behave if old and new versions coexist. |
+| Immutable deployment | Beanstalk launches new instances before replacing the old set. Check the temporary capacity and cost. The rollback boundary is the old fleet, as long as persistent state remains compatible. |
+| Blue/green environments | Deploy to a second environment, check its health and dependencies, then switch user traffic using the supported environment URL swap. Plan for DNS caching and keep the original environment available during the verification window. |
+
+An external database lets either environment continue to use the intended persistent state. If the release includes database changes, plan a schema transition compatible with both versions before assuming a traffic rollback also restores application behavior.
+
+[Deployment policies](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html) · [Blue/green deployments](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.html)
 
 ## Development and troubleshooting tools
 
 If an environment turns unhealthy after a release, inspect deployment events, platform logs, and the load balancer health check. Compare the failing settings with the last known-good application and environment configuration. [Elastic Beanstalk troubleshooting](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/troubleshooting.html)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| New environment serves the health path but application requests fail | Check actual request routes, database access, and environment properties. A minimal health response can succeed while business requests depend on a missing resource. | [Enhanced health reporting](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.html) |
 
 ## Videos and training
 

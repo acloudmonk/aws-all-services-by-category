@@ -20,14 +20,29 @@ AWS Parallel Computing Service (PCS) runs Slurm clusters with a managed schedule
 | Managed Slurm cluster | AWS manages Slurm controller components. Choose the scheduler configuration and define how users reach and submit jobs to the cluster. | [What is AWS PCS?](https://docs.aws.amazon.com/pcs/latest/userguide/what-is-service.html) |
 | Queues and node groups | Queues represent scheduling destinations. Compute node groups describe capacity such as instance families, scaling limits, and launch configuration. | [AWS PCS User Guide](https://docs.aws.amazon.com/pcs/) |
 | Storage and interconnect | Match the workload's shared filesystem and inter-node network to its communication pattern. Review Elastic Fabric Adapter when supported jobs require tightly coupled networking. | [PCS FAQs](https://aws.amazon.com/pcs/faqs/) |
+| Compute group configuration | Review instance choices, capacity range, launch template, permissions, and scheduler-facing settings for the compute node group. A job queue must map to eligible capacity before jobs can run. | [AWS documentation](https://docs.aws.amazon.com/pcs/latest/userguide/working-with_cng_create.html) |
 
 ### Design example
 
-Separate a flexible independent analysis queue from a tightly coupled simulation queue. State which job requirements drive the choice of compute, placement, and shared storage. Decide which failed jobs can be resubmitted safely.
+A simulation team runs two job classes. Independent reports can tolerate interruptions and use commodity capacity. A tightly coupled simulation needs a supported high-bandwidth interconnect and a shared dataset.
+
+| Workload | Queue and node-group design |
+| --- | --- |
+| Independent reports | Map a general-purpose queue to a flexible node group. Use checkpointing or deterministic shard outputs when considering interruptible capacity. |
+| Tightly coupled simulation | Select a compatible node configuration and placement strategy. Evaluate whether EFA is required and match the shared filesystem throughput to the expected concurrent reads. |
+| Both queues | Trace the login or submission path to the managed Slurm controller and then to workers. Record which volumes are durable and what role the workers use to access data. |
+
+A PENDING job for a large simulation can have a different cause from a node that booted but failed to register. Inspect the scheduler's reason and node provisioning evidence before changing the queue.
+
+[Create a PCS cluster](https://docs.aws.amazon.com/pcs/latest/userguide/working-with_clusters_create.html) · [Create a compute node group](https://docs.aws.amazon.com/pcs/latest/userguide/working-with_cng_create.html)
 
 ## Development and troubleshooting tools
 
 For a pending Slurm job, check its resource request, queue, and eligible node groups. Separate a placement or scaling block from a failed node bootstrap or inaccessible shared filesystem. [PCS User Guide](https://docs.aws.amazon.com/pcs/)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| Jobs are pending although compute nodes exist | Check that the requested resources and queue match an eligible node group. Then look for unregistered or unhealthy nodes and failed access to the shared filesystem. | [PCS User Guide](https://docs.aws.amazon.com/pcs/) |
 
 ## Videos and training
 

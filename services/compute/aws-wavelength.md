@@ -20,14 +20,29 @@ Wavelength places selected AWS infrastructure in telecommunications provider net
 | Zone and parent Region | A Wavelength subnet is part of a VPC in an associated AWS Region. Evaluate which compute and storage options are available locally and where other services run. | [What is AWS Wavelength?](https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html) |
 | Carrier network path | Where supported, a carrier gateway provides connectivity between the subnet and the telecommunications provider network. Trace which users can reach the application and which network carries return traffic. | [Wavelength Developer Guide](https://docs.aws.amazon.com/wavelength/) |
 | Placement comparison | Compare Wavelength and Local Zones based on where users connect, whether the relevant carrier and location support the workload, and what latency remains through regional dependencies. | [Available Wavelength Zones](https://docs.aws.amazon.com/wavelength/latest/developerguide/available-wavelength-zones.html) |
+| Connectivity is location-specific | Check zone support and the relevant telecommunications provider before designing access. Use the service documentation to decide where carrier addressing and carrier gateway routing apply. | [AWS documentation](https://docs.aws.amazon.com/wavelength/latest/developerguide/available-wavelength-zones.html) |
 
 ### Design example
 
-A mobile application needs low-latency processing while connected to a supported carrier. Draw the path from the client to edge compute and from edge compute to a regional API. Explain how the client would fall back when the edge path is unavailable.
+A mobile app needs near-real-time feedback for users on a supported carrier. Use an edge processor near the client and a regional service for state that must persist.
+
+| Stage | Expected flow |
+| --- | --- |
+| Discover the destination | Use an application entry point that can select the edge endpoint only where supported. The client can choose the regional endpoint if it is outside the intended provider path or the edge health check fails. |
+| Process a request locally | Trace client traffic through the carrier network to the Wavelength workload. Review the relevant subnet route, carrier gateway if applicable, and the application security rules. |
+| Persist shared data | Send state that must outlive the edge process to the regional dependency. Compare end-to-end performance if this requires a synchronous regional round trip. |
+
+The same endpoint can behave differently for a test from a regional VPC and for a device on the intended carrier. A meaningful design review states the client network, direction, and failover behavior for both scenarios.
+
+[Wavelength zones](https://docs.aws.amazon.com/wavelength/latest/developerguide/available-wavelength-zones.html) · [Wavelength Developer Guide](https://docs.aws.amazon.com/wavelength/)
 
 ## Development and troubleshooting tools
 
 If a user cannot reach the edge application, check provider coverage and the chosen zone, then review subnet routes, addressing, and security rules. Avoid confusing regional network tests with the end user's carrier path. [Wavelength Developer Guide](https://docs.aws.amazon.com/wavelength/)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| Regional test succeeds but a carrier-connected client cannot connect | Check the client's provider and intended zone, then trace carrier connectivity, subnet routing, and the application's listener and authentication settings. | [Wavelength Developer Guide](https://docs.aws.amazon.com/wavelength/) |
 
 ## Videos and training
 

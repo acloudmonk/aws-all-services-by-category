@@ -20,14 +20,29 @@ The Serverless Application Repository (SAR) distributes deployable serverless ap
 | Authoring and publishing | A publisher describes an application with a SAM template and application metadata. Review the difference between a publishable release and the stack an adopter creates. | [Publishing applications](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-publishing-applications.html) |
 | Version and visibility | Pin the intended semantic version and review application sharing. A publication can be shared selectively or made public according to its resource policy and supported settings. | [SAR Developer Guide](https://docs.aws.amazon.com/serverlessrepo/) |
 | Deployment review | Deployment creates AWS resources through CloudFormation. Review template parameters, dependencies, and requested capabilities before approving use. | [Deploying applications](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-consuming-applications.html) |
+| Version and deployment authority | Review application sharing separately from deployment permissions. A caller able to discover an application can still lack privileges or sufficient capabilities to create its resources. | [AWS documentation](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-consuming-applications.html) |
 
 ### Design example
 
-A platform team packages an internal file-processing component. Propose a versioning scheme, an approval path for new parameters or IAM capabilities, and a rollback to the last reviewed release.
+A central platform team publishes an application that generates record summaries. Two internal application teams adopt the release through a SAM template, and the platform team wants to add a new permission in the next version.
+
+| Decision | Review outcome |
+| --- | --- |
+| Who can publish and see it? | The build team publishes versioned artifacts. The platform owner controls application visibility and shares with intended adopters only. |
+| Which release do adopters consume? | Pin the reviewed semantic version in the consuming template. Read the version's parameters and requested IAM capabilities before allowing an upgrade. |
+| What does rollback mean? | Revert to a known-good version only after checking changes to persistent resources and outputs. Inspect whether replacement or deletion would affect data created by the newer release. |
+
+Treat the repository as the distribution channel. The repository stores the application definition and versions, while the adopter's CloudFormation deployment creates resources that need their own security, cost, and recovery review.
+
+[Publishing applications](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-publishing-applications.html) · [Deploying applications](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-consuming-applications.html)
 
 ## Development and troubleshooting tools
 
 Distinguish a publication visibility error from a CloudFormation deployment failure. Check the exact application version, access policy, template parameters, and requested capabilities. [SAR Developer Guide](https://docs.aws.amazon.com/serverlessrepo/)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| The application is visible but deployment does not start | Check the specific version, input parameters, and required capabilities. The deployment identity still needs permission for CloudFormation and supported downstream operations. | [Deploying applications](https://docs.aws.amazon.com/serverlessrepo/latest/devguide/serverlessrepo-consuming-applications.html) |
 
 ## Videos and training
 

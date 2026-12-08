@@ -20,14 +20,29 @@ App Runner operated a web service from source code or a container image with man
 | Source or image | A source deployment needs build and start settings. An image deployment consumes a prebuilt image that must start the web process and listen on the configured port. | [App Runner overview](https://docs.aws.amazon.com/apprunner/latest/dg/what-is-apprunner.html) |
 | Health and scaling | Review health checks, instance size, and auto scaling for a request-driven service. Separate application startup from steady-state request handling. | [Developer Guide](https://docs.aws.amazon.com/apprunner/) |
 | Migration decision | Inventory the service URL, custom domains, dependencies, secrets, and VPC access before selecting an alternative such as Amazon ECS Express Mode. | [Availability and migration guidance](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html) |
+| Outbound VPC access | A VPC connector routes application outbound traffic through selected subnets. Treat access to a private dependency and access to public destinations as separate paths. The connector does not make an incoming service endpoint private. | [AWS documentation](https://docs.aws.amazon.com/apprunner/latest/dg/network-vpc.html) |
 
 ### Design example
 
-A legacy reporting API runs on App Runner and reads a private data source. Sketch a replacement with the same DNS name and access profile. Define a health check, a cutover plan, and a way to return traffic if the new endpoint fails.
+An existing App Runner service exposes the reporting API over HTTPS and calls a private database. Its replacement must keep the request contract and resolve the same dependency. Work through the AWS migration guidance before choosing the destination.
+
+| Migration decision | What to preserve or verify |
+| --- | --- |
+| Image and workload identity | Record the exact deployable image, listening port, health path, and workload permissions. Verify that the replacement's role can access the same dependency without reusing long-lived credentials. |
+| Routing and failures | Define the public entry point and the private database path separately. Test health from the new entry point and check that the database allows traffic from the replacement network configuration. |
+| Metrics and cutover | Check the error rate and latency, review any custom domain or certificate changes, and agree on the rollback point before moving production traffic. Keep the existing endpoint available while cutover is reversible. |
+
+AWS closed App Runner to new customers. For a new design, compare the recommended ECS Express Mode option with the team's need for HTTP ingress, application scaling, network visibility, and deployment ownership. Existing service documentation is useful for migration inventory and troubleshooting.
+
+[App Runner availability and migration guidance](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html)
 
 ## Development and troubleshooting tools
 
 For a deployment failure, separate image access or build issues from application startup, port, and health-check failures. For a private dependency, check the service's outbound networking configuration. [App Runner Developer Guide](https://docs.aws.amazon.com/apprunner/)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| Health checks fail after replacing the image | Check the configured port and path against the new container. A successful image pull only verifies the artifact, and an unhealthy process can still prevent deployment. | [App Runner Developer Guide](https://docs.aws.amazon.com/apprunner/) |
 
 ## Videos and training
 

@@ -20,14 +20,29 @@ AWS Batch queues containerized jobs and schedules them on compute that meets the
 | Job definitions | A definition describes the container image, resource requests, and execution settings. A job submission chooses the definition and supplies runtime inputs. | [Batch components](https://docs.aws.amazon.com/batch/latest/userguide/batch_components.html) |
 | Queues and compute | The scheduler evaluates jobs in a queue and eligible compute environments. Compare supported ECS, Fargate, and EKS options with the workload's resource requests and placement constraints. | [AWS Batch User Guide](https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html) |
 | Retries and parallel work | Choose retry behavior for temporary failures. Use array jobs when input shards can run separately, and make output writes safe to repeat. | [Job retries](https://docs.aws.amazon.com/batch/latest/userguide/job_retries.html) |
+| Job states and retries | A RUNNABLE job is ready for placement. STARTING covers initialization such as image pulls. RUNNING begins after initialization. A retry applies to attempts, so a previously written result can still exist when an attempt starts again. | [AWS documentation](https://docs.aws.amazon.com/batch/latest/userguide/job_states.html) |
 
 ### Design example
 
-Split a nightly CSV generation job by customer. Have each shard write to a deterministic S3 key, then run an aggregation job after all shards finish. Decide which failures should be retried and which should stop the run.
+A reporting team needs to process 200 independent customer exports before a shared summary starts. Model this as one array job with 200 child jobs and a downstream aggregation job. Give each child a stable shard index and output key so a retry can safely produce the same result.
+
+| Condition | Decision |
+| --- | --- |
+| Most shards use similar CPU and memory | Start with common resource requests in the job definition. If a few outliers need substantially more memory, route them through a separate job definition or queue so normal shards stay inexpensive. |
+| A worker is interrupted or loses a transient dependency | Make intermediate outputs safe to repeat. Use a bounded retry strategy that retries temporary failures. Fail immediately for a malformed input so the team sees and fixes it. |
+| The summary is triggered | Wait for the required predecessors. Check their expected results before writing the final output. Keep the partial customer files separate from the published summary. |
+
+For containerized work, compare compute environments on compatibility and throughput before comparing rates. Estimate processing cost from requested resources, runtime, and retry overhead rather than from the number of queued jobs alone.
+
+[Array jobs](https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html) · [Automated job retries](https://docs.aws.amazon.com/batch/latest/userguide/job_retries.html)
 
 ## Development and troubleshooting tools
 
 For a job stuck in RUNNABLE, check whether available compute can meet its resource requests and whether the linked environments are enabled. For a job that starts and fails, inspect the reason and container logs. [Jobs stuck in RUNNABLE](https://docs.aws.amazon.com/batch/latest/userguide/job_stuck_in_runnable.html)
+
+| Symptom | What to check | Reference |
+| --- | --- | --- |
+| Job starts but fails before writing output | Check the attempt exit code and log stream. A repeated input validation failure belongs in a fail-fast rule; an interruption or known transient dependency may warrant a retry. | [Job retries and evaluation rules](https://docs.aws.amazon.com/batch/latest/userguide/job_retries.html) |
 
 ## Videos and training
 

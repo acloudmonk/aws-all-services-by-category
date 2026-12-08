@@ -9,7 +9,7 @@ Service names link to lessons as they are published. **Existing customers only**
 | S. No. | Service name | Description |
 | ---: | --- | --- |
 | 1 | Amazon API Gateway | Publishes and manages REST, HTTP, and WebSocket APIs for application backends. |
-| 2 | Amazon DynamoDB | Stores key-value and document data in tables designed for predictable access at scale. |
+| 2 | [Amazon DynamoDB](../databases/amazon-dynamodb.md) | Stores key-value and document data in tables designed for predictable access at scale. |
 | 3 | Amazon EventBridge | Routes events from applications and AWS services to configured targets using event rules. |
 | 4 | Amazon Simple Notification Service (SNS) | Publishes messages to subscribers through topics, including queues, functions, and notification endpoints. |
 | 5 | Amazon Simple Queue Service (SQS) | Buffers messages in queues so producers and consumers can run independently. |

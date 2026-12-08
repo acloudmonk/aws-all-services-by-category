@@ -23,7 +23,7 @@ References reviewed December 9, 2026.
 - **Core runtime and components.** Identify the nucleus, component recipes, artifacts, dependencies and runtime platform. Inspect how the run user and system configuration affect what the component can use. [Core runtime and components](https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-components.html)
 - **Component recipes and versioning.** Pin artifacts and dependency versions, and review lifecycle and configuration changes. Use a small representative device cohort to verify compatibility before a wider deployment. [Component recipes and versioning](https://docs.aws.amazon.com/greengrass/v2/developerguide/component-recipe-reference.html)
 - **Local messaging and cloud exchange.** Choose an appropriate local IPC or approved cloud messaging operation. Scope the component's access and decide which messages should leave the site. Keep local state useful during a WAN outage. [Local messaging and cloud exchange](https://docs.aws.amazon.com/greengrass/v2/developerguide/interprocess-communication.html)
-- **Buffering and replay.** Assess the documented stream manager capabilities for a supported destination, or design explicit storage for an application spool. Set capacity and retention, define what happens when storage fills, and acknowledge durable acceptance before removing a buffered record. [Buffering and replay](https://docs.aws.amazon.com/greengrass/v2/developerguide/manage-data-streams.html)
+- **Buffering and replay.** Assess the documented stream manager capabilities for a supported destination, or design explicit storage for an application spool. Set capacity and retention, define what happens when storage fills, and acknowledge durable acceptance before removing a buffered record. Estimate the lower bound as bytes per record × peak records per second × expected outage duration. Allow additional headroom for metadata, growth and the time it takes to clear the backlog after reconnect. [Buffering and replay](https://docs.aws.amazon.com/greengrass/v2/developerguide/manage-data-streams.html)
 - **Deployments and failure policy.** Choose the target device or group, component versions and failure-handling behavior. Confirm rollout state and component health on the actual device cohort before moving to more devices. [Deployments and failure policy](https://docs.aws.amazon.com/greengrass/v2/developerguide/create-deployments.html)
 - **Operations and version transitions.** Use the V2 docs for components, permissions and deployment state. Map prior dependencies and local messaging behavior when reviewing a V1 installation. [AWS lists V1 in full shutdown](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html). [Operations and version transitions](https://docs.aws.amazon.com/greengrass/v2/developerguide/migrate-from-v1.html)
 
@@ -151,9 +151,9 @@ For retention, export and size limits, start with the [Stream manager guide](htt
 
 ## Study plan
 
-1. Map the boundary between a core device, a local component and an AWS destination.
-2. Run the local replay and explain the duplicate and conflicting cases.
-3. Define what you would observe during a failed rollout and how to restore an approved component version.
+1. Read about [Greengrass components](https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-components.html) and watch the [first deployment walkthrough](https://www.youtube.com/watch?v=DcppAQ9ENvA). Map the core, component, local data source and cloud destination.
+2. Run the [offline replay](#replay-buffered-readings-from-a-fictional-gateway). Explain which state belongs to the edge application and which state belongs to the receiver.
+3. Use the [deployment guide](https://docs.aws.amazon.com/greengrass/v2/developerguide/create-deployments.html) to outline the evidence you need before expanding a rollout and after a failed deployment.
 
 ## Start-here bookmarks
 

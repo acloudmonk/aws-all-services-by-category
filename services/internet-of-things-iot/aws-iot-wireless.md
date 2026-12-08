@@ -22,7 +22,7 @@ References reviewed December 9, 2026.
 - **Device and service profiles.** Profiles describe device capabilities and network service characteristics. Confirm the device configuration and regional parameters before interpreting a join failure or changing the application rule. [Device and service profiles](https://docs.aws.amazon.com/iot-wireless/latest/developerguide/lorawan-define-profiles.html)
 - **Destinations, payload format and decoding.** A destination selects rule processing. Decode the application bytes using the sensor’s documented payload version, then attach units, source identity and a timestamp before validating the measurement. [Destinations, payload format and decoding](https://docs.aws.amazon.com/iot-wireless/latest/developerguide/lorawan-destination-rules.html)
 - **Downlinks and delivery constraints.** Inspect queued downlinks and the device class before interpreting delayed delivery. For Class A, receive windows follow an uplink, so remote settings need realistic latency expectations. [Downlinks and delivery constraints](https://docs.aws.amazon.com/iot-wireless/latest/developerguide/lorawan-downlink-queue.html)
-- **Amazon Sidewalk.** Sidewalk has its own network coverage, device onboarding and service quotas. Check its regional availability and product requirements independently of LoRaWAN. [Amazon Sidewalk](https://docs.aws.amazon.com/iot-wireless/latest/developerguide/iot-sidewalk.html)
+- **Amazon Sidewalk.** Review Sidewalk coverage and device onboarding separately from LoRaWAN. A Sidewalk destination can invoke an IoT rule directly or publish to a broker topic for multiple consumers. Choose the application path based on whether the decoded data needs MQTT fan-out. [Sidewalk destinations](https://docs.aws.amazon.com/iot-wireless/latest/developerguide/iot-sidewalk-destination-create.html) [Amazon Sidewalk](https://docs.aws.amazon.com/iot-wireless/latest/developerguide/iot-sidewalk.html)
 
 ### Decode an uplink from a fictional warehouse meter
 
@@ -50,6 +50,8 @@ References reviewed December 9, 2026.
 
 - [Getting Started with AWS IoT Core for LoRaWAN](https://www.youtube.com/watch?v=6-ZrdRjqdTk) · Amazon Web Services. Identify the registration and connectivity stages for devices and gateways.
 
+- [Introduction to Amazon Sidewalk](https://www.youtube.com/watch?v=FoCGFmnXHao) · Nordic Semiconductor. Compare the Sidewalk network model with the LoRaWAN gateway path and review the current AWS onboarding guide.
+
 ### Topic deep dives
 
 - [Get started with AWS IoT Core for LoRaWAN FUOTA | Amazon Web Services](https://www.youtube.com/watch?v=0Yd6PFwL-IM) · Amazon Web Services. Follow a wireless firmware update workflow and identify the device capabilities it needs.
@@ -59,7 +61,7 @@ For the Sidewalk-specific onboarding and network path, use the [Amazon Sidewalk 
 
 ## DevOps and infrastructure as code
 
-- **CloudFormation IoTWireless Destination.** Inspect the rule expression and role ARN together. Deploy the rule and trusted role before assigning the destination to a group of devices. [CloudFormation IoTWireless Destination](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iotwireless-destination.html)
+- **CloudFormation IoTWireless Destination.** Review `ExpressionType`, `Expression` and `RoleArn` together. An expression can point to a rule or to an MQTT topic. Review the trusted role and the receiver before assigning the destination to devices. [CloudFormation IoTWireless Destination](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iotwireless-destination.html)
 
 ## Security and enterprise architecture
 
@@ -68,9 +70,9 @@ For the Sidewalk-specific onboarding and network path, use the [Amazon Sidewalk 
 
 ## Study plan
 
-1. Draw the path from end device to gateway, network server, destination and application.
-2. Decode a known fixture, reject a malformed payload and choose a stable deduplication identifier.
-3. Use the status of each hop to determine whether a fault is in coverage, onboarding or processing.
+1. Watch the [LoRaWAN onboarding overview](https://www.youtube.com/watch?v=6-ZrdRjqdTk) and the [Sidewalk introduction](https://www.youtube.com/watch?v=FoCGFmnXHao). Draw each path and mark where the application destination receives data.
+2. Use the [warehouse meter fixture](#decode-an-uplink-from-a-fictional-warehouse-meter) to decode a valid sample, reject an unknown version and choose an application deduplication key.
+3. Watch the [Network Analyzer walkthrough](https://www.youtube.com/watch?v=Qk9pkhL8xjc). Choose what evidence separates a LoRaWAN join failure, a healthy uplink and a decoder failure.
 
 ## Start-here bookmarks
 

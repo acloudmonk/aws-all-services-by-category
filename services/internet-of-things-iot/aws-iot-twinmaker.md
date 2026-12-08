@@ -69,9 +69,9 @@ References reviewed December 9, 2026.
 
 ## Study plan
 
-1. Sketch a workspace with entities, components and stable equipment identifiers.
-2. Trace a property history query through the connector and compare chart and scene bindings.
-3. Explain how you would distinguish fresh, stale and missing data in the same view.
+1. Watch the [digital twin walkthrough](https://aws.amazon.com/video/watch/f2257e7f57b/) and read the [entity setup guide](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/twinmaker-gs-entity.html). Map the warehouse workspace, aisle entity and temperature property.
+2. Read the [time-series connector guide](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/time-series-data-connectors.html). Compare the query time range and property identifiers used by the trend and scene.
+3. Use the [fictional display](#diagnose-a-fictional-warehouse-twin-display) to explain how the operator distinguishes fresh, stale and missing data in the same view.
 
 ## Start-here bookmarks
 

@@ -71,9 +71,9 @@ Use the [Connected Mobility guidance](https://docs.aws.amazon.com/guidance/lates
 
 ## Study plan
 
-1. Map the catalog, model, decoder and campaign boundary.
-2. Review the synthetic collection outcome and identify evidence for a bad unit or missing output.
-3. Write parity checks for a supported replacement before moving the workload.
+1. Watch the [FleetWise overview](https://www.youtube.com/watch?v=SkrMnurmzJU) and read the [decoder manifest guide](https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/decoder-manifests.html). Distinguish the signal definition, vehicle model, decoder and collection campaign.
+2. Apply the [fictional campaign](#review-a-fictional-warehouse-cart-telemetry-campaign) to each input and identify evidence for a wrong unit, a failed filter or a missing destination record.
+3. Read the [connected mobility architecture](https://docs.aws.amazon.com/guidance/latest/connected-mobility-on-aws/solution-overview.html). Write parity checks for the same inputs, timestamps and destination schema before moving an existing workload.
 
 ## Start-here bookmarks
 

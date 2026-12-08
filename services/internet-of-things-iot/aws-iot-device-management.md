@@ -73,9 +73,9 @@ For details on staged firmware and abort behavior, use the [Jobs configuration g
 
 ## Study plan
 
-1. Build an inventory and choose an explicit pilot cohort.
-2. Walk both pilot outcomes and decide the rollout state.
-3. Compare a job execution trace with the application health criteria.
+1. Watch the [thing groups walkthrough](https://www.youtube.com/watch?v=fRFJLnfK_0I) and read [fleet indexing](https://docs.aws.amazon.com/iot/latest/developerguide/iot-indexing.html). Choose a fixed pilot cohort from the fictional inventory.
+2. Use the [Jobs configuration guide](https://docs.aws.amazon.com/iot/latest/developerguide/jobs-configurations-details.html) to choose a rollout rate and an abort condition for the [firmware scenario](#release-a-fictional-sensor-firmware-update).
+3. Read the [job lifecycle](https://docs.aws.amazon.com/iot/latest/developerguide/iot-jobs-lifecycle.html). Classify both pilot outcomes, then specify which independent telemetry checks must pass before the next wave.
 
 ## Start-here bookmarks
 

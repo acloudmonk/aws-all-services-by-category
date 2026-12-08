@@ -18,7 +18,7 @@ References reviewed December 9, 2026.
 ## Topic-wise references
 
 - **Host, module and interface.** Check a qualified module, supported host interface, power and wiring assumptions. Separate sensing and local decisions on the host from the module's supported connectivity functions. [Host, module and interface](https://docs.aws.amazon.com/iot-expresslink/latest/programmersguide/elpg-hardware.html)
-- **Run states and asynchronous events.** Track command responses, module run state and delayed events. Distinguish a successful host-to-module exchange from actual connectivity and accepted delivery. [Run states and asynchronous events](https://docs.aws.amazon.com/iot-expresslink/latest/programmersguide/elpg-event-handling.html)
+- **Run states and asynchronous events.** Every serial exchange starts at the host. The module queues asynchronous events and signals them on the Event pin. A host with limited pins can poll instead. Track local command acceptance, connectivity and downstream receipt as three separate observations. [Run states and asynchronous events](https://docs.aws.amazon.com/iot-expresslink/latest/programmersguide/elpg-event-handling.html)
 - **Onboarding and unique identity.** Trace manufacturer-supported identities and the approved onboarding workflow. Keep a device identifier and intended provisioning state in inventory. Protect credentials and onboarding artifacts. [Onboarding and unique identity](https://docs.aws.amazon.com/iot-expresslink/latest/oemonboardingguide/oemog.html)
 - **Module updates and host compatibility.** Compare module firmware and host compatibility and define when a small pilot is approved. Confirm behavior on reset or interrupted update and keep a recovery route available. [Module updates and host compatibility](https://docs.aws.amazon.com/iot-expresslink/latest/programmersguide/elpg-ota-updates.html)
 
@@ -36,6 +36,7 @@ References reviewed December 9, 2026.
 | Module responds to a local command | Mark the interface ready. |
 | Connection attempt is pending | Retain the queued measurement and show a retryable state. |
 | Connection succeeds | Submit the queued sample and record the downstream delivery outcome separately. |
+| Reset occurs before the application confirms delivery | On restart, look for the pending reading in the host queue. If the design requires it to survive a power loss, use persistent host storage and replay the same event ID. |
 
 ## Development and troubleshooting tools
 
@@ -53,7 +54,8 @@ References reviewed December 9, 2026.
 
 ### Architecture and project walkthroughs
 
-- [Automating IoT Device Provisioning with AWS](https://aws.amazon.com/video/watch/e1eab3865e2/) · Amazon Web Services. Use this related provisioning session to position module identity in a broader production workflow.
+- [Get started with AWS ExpressLink and STM32](https://www.youtube.com/watch?v=IPsFjMB-Fi0) · STMicroelectronics. Follow the host and module setup and compare it with the hardware and commands in the programmer's guide.
+- [Easily Connect to AWS Cloud with ExpressLink Over Wi-Fi -- AWS, u-blox and Mouser](https://www.youtube.com/watch?v=oeEjft0K6SA) · EE Journal. Review a Wi-Fi module example with AWS and u-blox. Use the current module documentation to verify hardware details.
 
 Use the [ExpressLink update guide](https://docs.aws.amazon.com/iot-expresslink/latest/programmersguide/elpg-ota-updates.html) for module firmware events and update handling.
 
@@ -68,9 +70,9 @@ Use the [ExpressLink update guide](https://docs.aws.amazon.com/iot-expresslink/l
 
 ## Study plan
 
-1. Draw the host and module boundary.
-2. Trace a command response, disconnect and reconnect in the mock sequence.
-3. Plan a compatibility check and approval step for a module firmware change.
+1. Watch the [ExpressLink overview](https://www.youtube.com/watch?v=6K9knXZpC8A) and read the [hardware guide](https://docs.aws.amazon.com/iot-expresslink/latest/programmersguide/elpg-hardware.html). Draw the host, serial interface and module boundary.
+2. Use the [event commands](https://docs.aws.amazon.com/iot-expresslink/latest/programmersguide/elpg-event-handling.html) to classify each step in the [mock reconnect](#diagnose-a-fictional-module-reconnect) and decide when to release the pending reading.
+3. Compare the [STM32 walkthrough](https://www.youtube.com/watch?v=IPsFjMB-Fi0) with the [update guide](https://docs.aws.amazon.com/iot-expresslink/latest/programmersguide/elpg-ota-updates.html). Write down which host and module versions must be tested together and what the host does after an interrupted update.
 
 ## Start-here bookmarks
 

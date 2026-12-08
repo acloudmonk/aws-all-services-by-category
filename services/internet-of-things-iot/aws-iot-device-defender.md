@@ -29,14 +29,14 @@ References reviewed December 9, 2026.
 
 **Verification** Design exercise.
 
-- **Requirements.** An audit fixture flags an overly broad device policy shared by two test sensor groups. One pilot device can be checked locally against its own telemetry path and a peer's path.
+- **Requirements.** An audit fixture flags a shared device policy with a misplaced MQTT wildcard in a deny statement. Use the finding's [reason code and policy semantics](https://docs.aws.amazon.com/iot-device-defender/latest/devguide/audit-chk-iot-misconfigured-policies.html) to review the pilot's telemetry and maintenance paths on paper.
 - **Design.** Identify the attached policy and owners, review all legitimate topics, and design a least-privilege replacement. Use the approved test matrix to confirm normal publishing and rejection of the unrelated path before extending the change.
 - **Trade-off.** A broad remediation can disconnect legitimate devices. A scoped canary adds a review step and helps identify required paths. Record the prior approved configuration for recovery.
 - **Expected result.** The sample accepts the sensor's own telemetry path, rejects its peer's path, and closes the audit item only after a follow-up review.
 
 | Finding evidence | Pilot check | Decision |
 | --- | --- | --- |
-| Shared policy covers both sensor paths | Own path publishes and peer path is denied with the candidate policy | Expand to the second group after its normal paths pass the same checks. |
+| Shared policy contains an MQTT wildcard in an IoT policy deny | Own path publishes and peer path is denied with the candidate policy | Expand to the second group after its normal paths pass the same checks. |
 | A legitimate subscription is missing | Device can publish but cannot receive the approved maintenance message | Pause the change and review subscription and receive permissions. |
 
 ## Development and troubleshooting tools
@@ -58,10 +58,11 @@ References reviewed December 9, 2026.
 
 - [Managing AWS IoT Device Fleets](https://aws.amazon.com/video/watch/d06026b1648/) · Amazon Web Services. Place security reviews in the broader fleet operations workflow.
 
-For current Detect alternatives and their operational trade-offs, use the [official availability and migration guide](https://docs.aws.amazon.com/iot-device-defender/latest/devguide/dd-detect-availability-change.html).
+For hands-on concepts around choosing and verifying mitigation, use the [written Audit tutorial](https://docs.aws.amazon.com/iot-device-defender/latest/devguide/audit-tutorial.html) as a reference and apply the steps to the fictional findings above. For current Detect alternatives, use the [availability and migration guide](https://docs.aws.amazon.com/iot-device-defender/latest/devguide/dd-detect-availability-change.html).
 
 ## DevOps and infrastructure as code
 
+- **CloudFormation account audit configuration.** Review which checks are enabled in `AuditCheckConfigurations` and what the audit role in `RoleArn` can read. Give mitigation its own approval and permissions. [AccountAuditConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iot-accountauditconfiguration.html)
 - **Device Defender audit commands.** Version enabled checks, audit scope and validation rules. Keep change approval and remediation effects reviewable and separate from routine reporting. [Device Defender audit commands](https://docs.aws.amazon.com/iot-device-defender/latest/devguide/AuditCommands.html)
 
 ## Security and enterprise architecture
@@ -71,9 +72,9 @@ For current Detect alternatives and their operational trade-offs, use the [offic
 
 ## Study plan
 
-1. Select an audit check and identify its evidence.
-2. Walk the two topic outcomes and review how a change could affect the pilot.
-3. Propose a recheck and an accountable owner before closing the finding.
+1. Read the [Audit checks](https://docs.aws.amazon.com/iot-device-defender/latest/devguide/device-defender-audit-checks.html) and watch the [Audit walkthrough](https://www.youtube.com/watch?v=ydS9Z55ylcU). Pick one check and name the configuration evidence it needs.
+2. Work through the [overbroad policy example](#review-an-overbroad-policy-in-a-fictional-fleet). Predict the effect on the pilot's own telemetry path, peer path and maintenance subscription.
+3. Read the [mitigation actions guide](https://docs.aws.amazon.com/iot-device-defender/latest/devguide/dd-mitigation-actions.html). Decide who approves a policy change, how to recover from a device disconnect and what evidence closes the finding.
 
 ## Start-here bookmarks
 

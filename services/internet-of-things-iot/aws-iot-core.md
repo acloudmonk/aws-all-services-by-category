@@ -23,6 +23,7 @@ References reviewed December 9, 2026.
 - **MQTT sessions and delivery.** Choose topic names, client identity, and quality of service for the workload. Plan reconnect and retry behavior explicitly. QoS 1 allows repeats, so keep an application event ID and handle duplicates at the consumer. [MQTT sessions and delivery](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html)
 - **Authorization and tenant boundaries.** Review Connect, Publish, Subscribe and Receive separately. A topic filter belongs to the subscription authorization check and an actual topic belongs to the message check. Scope device actions to their permitted identities and paths. [Authorization and tenant boundaries](https://docs.aws.amazon.com/iot/latest/developerguide/iot-policies.html)
 - **Rules, routing, and error actions.** Use a rule to select traffic and map the required payload fields into the downstream contract. Review destination-role permissions and error handling. A message accepted by the broker can still fail to reach an action's destination. [Rules, routing, and error actions](https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html)
+- **Broker routing and Basic Ingest.** Use a regular MQTT topic when devices or applications subscribe to the same stream. If telemetry only feeds an IoT rule, Basic Ingest uses the rule's reserved topic and bypasses the broker, avoiding broker messaging charges on that path. Its QoS 1 acknowledgment confirms delivery to the rules engine. Check rule action results separately for downstream delivery. [Basic Ingest](https://docs.aws.amazon.com/iot/latest/developerguide/iot-basic-ingest.html)
 - **Desired and reported state.** Use a shadow for device state. Separate the requested configuration from the state confirmed by the device, and use versions and timestamps to review stale updates. Keep historical measurements in a telemetry path. [Desired and reported state](https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html)
 - **Monitoring, quotas, and cost.** Review connection, authorization and rule-action evidence with timestamps and client identifiers. Estimate messaging, connectivity, rules, and connected service costs. Check endpoint, Region, and account limits for expected fleet load. [Monitoring, quotas, and cost](https://docs.aws.amazon.com/iot/latest/developerguide/cloud-watch-logs.html)
 
@@ -72,7 +73,7 @@ The [Greengrass replay exercise](aws-iot-greengrass.md#replay-buffered-readings-
 
 ## DevOps and infrastructure as code
 
-- **CloudFormation IoT TopicRule.** Version topic contracts, validated fields, deployment permissions and error routing. Review a policy test for an allowed and a denied device before changing production access. [CloudFormation IoT TopicRule](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iot-topicrule.html)
+- **CloudFormation IoT TopicRule.** Review `TopicRulePayload.Sql`, `Actions` and `ErrorAction` together. Scope the action role to the intended destination, then validate a matching topic, an out-of-scope device and a destination error against the proposed change. [CloudFormation IoT TopicRule](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iot-topicrule.html)
 
 ## Security and enterprise architecture
 
@@ -81,9 +82,9 @@ The [Greengrass replay exercise](aws-iot-greengrass.md#replay-buffered-readings-
 
 ## Study plan
 
-1. Trace one message through identity, authorization, MQTT and the rule destination.
-2. Use the fixture's permitted and denied topic cases and predict the effects of an unapproved subscription.
-3. Connect the broker result to the Greengrass replay exercise and SiteWise data checks.
+1. Read the [MQTT guide](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html) and watch the [ingestion overview](https://www.youtube.com/watch?v=d0Dlc-wS18Q). Draw the certificate, IoT policy, broker, rule and destination in request order.
+2. Use the [warehouse design](#route-fictional-warehouse-sensor-readings) to predict the permitted and denied publishes. Decide whether the telemetry path still needs MQTT subscribers before considering Basic Ingest.
+3. Use the [rule error action guide](https://docs.aws.amazon.com/iot/latest/developerguide/rule-error-handling.html) and [Greengrass replay exercise](aws-iot-greengrass.md#replay-buffered-readings-from-a-fictional-gateway) to explain which acknowledgment confirms receipt and which evidence confirms downstream storage.
 
 ## Start-here bookmarks
 

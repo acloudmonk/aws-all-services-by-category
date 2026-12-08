@@ -73,9 +73,9 @@ References reviewed December 9, 2026.
 
 ## Study plan
 
-1. Draw the periodic sampler and network task, including who owns each sample buffer.
-2. Calculate the queue capacity and predict behavior during a three-sample backlog.
-3. Plan to verify timing, stack use and reset evidence on the intended hardware.
+1. Read the [scheduler guide](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-kernel-scheduler.html) and watch the [RTOS introduction](https://www.youtube.com/watch?v=F321087yYy4). Draw the sampler and network task and define who owns each sample buffer.
+2. Watch the [queue walkthrough](https://www.youtube.com/watch?v=pHJ3lxOoWeI), then predict the [two-slot queue](#budget-a-fictional-microcontrollers-telemetry-queue) contents and drop count at each tick.
+3. Use the [stack usage guide](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/02-Stack-usage-and-stack-overflow-checking) to plan how you would measure timing, stack use and reset evidence on the intended board.
 
 ## Start-here bookmarks
 

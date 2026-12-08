@@ -22,6 +22,7 @@ References reviewed December 9, 2026.
 - **Attributes, measurements, transforms and metrics.** Use attributes for reference information, measurements for observations, transforms for derived values, and metrics for configured aggregations. Verify unit, quality, type and time behavior with representative rows. [Attributes, measurements, transforms and metrics](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-properties.html)
 - **Cloud ingestion and identity mapping.** Map a valid record to an asset property or approved alias and inspect per-entry errors. Preserve event time and quality before ingestion. Decide in the application how to treat repeated or conflicting measurements. [Cloud ingestion and identity mapping](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/ingest-api-batch-putasset.html)
 - **Edge gateway and supported collection.** Review supported gateway, source protocol, hardware and network requirements. Confirm the source can report the expected channels and test behavior when source data or cloud connectivity is unavailable. [Edge gateway and supported collection](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/configure-gateway-ggv2.html)
+- **Real-time and buffered destinations.** With an MQTT-enabled V3 gateway, apply path filters for sources that need real-time delivery or buffered delivery through Amazon S3. Choose using the signal's latency requirement, connection reliability and the expected ingest delay after reconnect. [Gateway destinations and path filters](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/gw-destinations.html)
 - **Time-series queries and operator views.** Compare raw property history with a derived metric. Confirm the exact asset, unit, timestamp window and quality filters in operational dashboards. Choose the visualization and storage paths that meet retention and cost requirements. [Time-series queries and operator views](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/query-industrial-data.html)
 - **Availability of SiteWise features.** The Data Processing Pack and SiteWise Monitor are in maintenance mode. Core SiteWise and the collection pack remain available. Compare the current edge collection path and the [SiteWise Monitor migration guidance](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html) before reusing earlier examples. [Availability of SiteWise features](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/iotsitewise-dpp-availability-change.html)
 
@@ -77,9 +78,9 @@ Use the [Greengrass replay exercise](aws-iot-greengrass.md#replay-buffered-readi
 
 ## Study plan
 
-1. Define the aisle, sensor mapping, units and property decisions.
-2. Reconcile three source points against the sample metric and a repeat event.
-3. Explain how to diagnose a missing source, an ingestion error, and a dashboard calculation mismatch.
+1. Read about [asset properties](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-properties.html) and watch the [modeling and metrics lesson](https://www.youtube.com/watch?v=axyT5v9PkpA). Define the aisle model, measurement property and unit.
+2. Reconcile the [three source points](#validate-a-fictional-warehouse-temperature-metric) against the expected mean. Explain how a different window or invalid measurement changes the comparison.
+3. Read [gateway destinations and filters](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/gw-destinations.html) and watch the [gateway troubleshooting guide](https://www.youtube.com/watch?v=DwUYQYEoWFA). Identify where you would check a missing source, dropped property or incorrect visualization.
 
 ## Start-here bookmarks
 

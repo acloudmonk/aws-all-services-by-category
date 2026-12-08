@@ -1,0 +1,55 @@
+# AWS Local Zones
+
+[Compute](README.md) · [Amazon VPC](../networking-content-delivery/amazon-vpc.md) · [AWS Wavelength](aws-wavelength.md) · [AWS Outposts](aws-outposts.md)
+
+Local Zones extend selected AWS infrastructure from a parent Region into metro areas. Use a latency-sensitive rendering service to evaluate placement, supported features, and dependency paths. References reviewed December 8, 2026.
+
+## Official documentation and service essentials
+
+| Resource | Use it for |
+| --- | --- |
+| [Product overview](https://aws.amazon.com/about-aws/global-infrastructure/localzones/) · [User guide](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html) · [FAQ](https://aws.amazon.com/about-aws/global-infrastructure/localzones/faqs/) | Start with the service model and current capabilities. |
+| [Pricing and cost reference](https://aws.amazon.com/about-aws/global-infrastructure/localzones/pricing/) | Check the chosen zone, supported instance type, storage, and data path. Include cross-zone and parent-Region traffic where it is relevant. |
+| [Available zones](https://docs.aws.amazon.com/local-zones/latest/ug/available-local-zones.html) | Check availability and relevant resource constraints before designing a workload. |
+| [AWS CLI reference](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-availability-zones.html) | Read parameter names and the API concepts behind common operations. |
+
+## Topic-wise references
+
+| Topic | What to know | Reference |
+| --- | --- | --- |
+| Parent Region and local placement | A subnet in a Local Zone belongs to a VPC in the parent Region. Place the latency-sensitive runtime locally and identify dependencies that remain in the Region. | [Local Zones overview](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html) |
+| Availability and capacity | Check which zones, services, resource dimensions, and availability options exist for the target metro. Treat the zone as a placement choice with its own constraints. | [Available Local Zones](https://docs.aws.amazon.com/local-zones/latest/ug/available-local-zones.html) |
+| Comparing edge choices | Use Local Zones to be closer to metro users, Wavelength to study carrier-network placement, and Outposts when running AWS infrastructure at a customer site is required. | [Local Zones FAQs](https://aws.amazon.com/about-aws/global-infrastructure/localzones/faqs/) |
+
+### Design example
+
+Sketch a rendering API near a metro user base, with a data store in the parent Region. Identify which interactions stay local and which still cross the regional path. Compare the design with a regional deployment using end-to-end latency as the criterion.
+
+## Development and troubleshooting tools
+
+If the requested placement fails, check account opt-in, zone name, supported instance or volume type, and the subnet. If latency is still high, trace the full request path, including regional dependencies. [Local Zones User Guide](https://docs.aws.amazon.com/local-zones/)
+
+## Videos and training
+
+| Video | Creator | Focus |
+| --- | --- | --- |
+| [AWS Local Zones explainer](https://www.youtube.com/watch?v=gYezwKIEFTc) | Amazon Web Services | Metro-area placement and the relationship with the parent Region. |
+
+## DevOps and infrastructure as code
+
+Review how the subnet specifies its zone and CIDR. Parameterize placement and keep a separate decision for regional fallback. [CloudFormation EC2 subnet](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-subnet.html)
+
+## Security and enterprise architecture
+
+Check inbound entry points, subnet routing, and access to dependencies in the parent Region. Record how the system behaves if the local workload or a regional dependency loses connectivity. [Local Zones User Guide](https://docs.aws.amazon.com/local-zones/)
+
+## Study plan
+
+1. Map the workload and its data path to metro and regional components.
+2. Check feature availability for a hypothetical zone.
+3. Compare latency, cost, and fallback with a regional design.
+
+## Start-here bookmarks
+
+- [User guide](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html) · [FAQ](https://aws.amazon.com/about-aws/global-infrastructure/localzones/faqs/)
+- [Local Zones overview](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html) · [Pricing and cost reference](https://aws.amazon.com/about-aws/global-infrastructure/localzones/pricing/)

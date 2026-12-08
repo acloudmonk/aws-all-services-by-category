@@ -1,15 +1,15 @@
 # Contributing
 
-## One service per pull request
+## One category per pull request
 
-1. Start from the latest `origin/main`. Use a branch such as `learn/aws-iam` for a lesson or `docs/learning-roadmap` for a repository-wide documentation change.
-2. Copy the [lesson template](templates/service-lesson.md) to `services/<category>/<service-name>.md`. Keep the lesson and references in that file. Give prerequisite services brief context and link to their own lessons when available.
+1. Start from the latest `origin/main`. Use a branch such as `learn/compute` for a category or `docs/learning-roadmap` for a repository-wide documentation change.
+2. Group the service lessons for one category in the PR. Copy the [lesson template](templates/service-lesson.md) to `services/<category>/<service-name>.md` for each service. Keep each lesson and its references in that file. Give prerequisite services brief context and link to their own lessons when available.
 3. Link the lesson from the service entry in its `services/<category>/README.md`. Update any other category indexes that list the service to point to the same lesson. Add focused commits with descriptive messages and review the staged diff with `git diff --cached` and `git diff --cached --check`.
-4. Push the feature branch and open a pull request targeting `main`. Include what the reviewer should check, how you verified the lesson and references, and how you validated any lab or scenario.
-5. Resolve review feedback on the branch. A human reviews and merges the pull request into `main`. Squash merging is a good default for one lesson. [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)
+4. Push the feature branch and open a pull request targeting `main`. Include what the reviewer should check, how you verified the lessons and references, and how you validated any lab or scenario.
+5. Resolve review feedback on the branch. A human reviews and merges the pull request into `main`. Squash merging is a good default for a category. [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)
 6. Complete the [local branch cleanup](#local-branch-cleanup) after the merge. GitHub automatically deletes the remote source branch when repository rules allow it. [Automatic branch deletion](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches)
 
-Use the IAM pilot PR to fix lesson template issues surfaced by the pilot. Once the template is approved, propose changes that affect every lesson in a separate PR.
+Propose changes to the shared lesson template in a separate PR.
 
 When repository settings are available, protect `main` with pull-request-only changes and block force pushes. Require one approving review when an independent reviewer is available. Make the documentation check required after it runs reliably. Enable GitHub secret scanning and push protection where available for the repository. [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [GitHub leak prevention](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks)
 

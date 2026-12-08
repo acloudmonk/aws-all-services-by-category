@@ -12,5 +12,5 @@ Service names link to lessons as they are published. **Existing customers only**
 | 2 | Amazon Elastic Container Service (ECS) | Schedules and runs container tasks and services on AWS compute. |
 | 3 | Amazon Elastic Kubernetes Service (EKS) | Provides a managed Kubernetes control plane for deploying and operating containers. |
 | 4 | AWS App2Container | Analyzes existing applications and helps package them into containers for migration. |
-| 5 | AWS Fargate | Runs containers on ECS or EKS without operating an underlying fleet of servers. |
+| 5 | [AWS Fargate](../compute/aws-fargate.md) | Runs containers on ECS or EKS without operating an underlying fleet of servers. |
 | 6 | Red Hat OpenShift Service on AWS | Runs Red Hat OpenShift as a managed platform on AWS. |

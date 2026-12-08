@@ -41,7 +41,7 @@ Service names link to lessons as they are published. **Existing customers only**
 | 31 | AWS Toolkit for JetBrains | Adds AWS development, deployment, and resource tooling to supported JetBrains IDEs. |
 | 32 | AWS Toolkit for Microsoft Azure DevOps | Adds AWS build and deployment tasks to Azure DevOps pipelines. |
 | 33 | AWS Toolkit for Visual Studio Code | Adds AWS development and deployment workflows to Visual Studio Code. |
-| 34 | AWS Tools for PowerShell | Provides PowerShell cmdlets for managing resources and calling AWS APIs. |
+| 34 | [AWS Tools for PowerShell](../management-governance/aws-tools-for-powershell.md) | Provides PowerShell cmdlets for managing resources and calling AWS APIs. |
 | 35 | AWS X-Ray | Traces requests through distributed applications to help identify errors and latency. |
 | 36 | Kiro | Provides an AI development environment for turning specifications into implementation plans and code. |
 | 37 | Porting Assistant for .NET | Assesses .NET Framework applications and dependencies for migration to modern .NET. |

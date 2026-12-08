@@ -16,6 +16,6 @@ Service names link to lessons as they are published. **Existing customers only**
 | 6 | AWS Data Exports (including Cost and Usage Reports) | Exports detailed billing and usage datasets for reporting or downstream analysis. |
 | 7 | AWS FinOps Agent | Uses AI to help investigate costs and identify cost optimization opportunities. **Availability** preview. |
 | 8 | AWS Flat-Rate Plans | Bundles supported AWS capabilities into plans with predictable flat-rate pricing. |
-| 9 | AWS Payments Manager | Helps organizations manage payments for AWS invoices across accounts. |
+| 9 | [AWS Payments Manager](../management-governance/aws-payments-manager.md) | Helps organizations manage payments for AWS invoices across accounts. |
 | 10 | AWS Pricing Calculator | Estimates the cost of a workload from selected services, Regions, and usage assumptions. |
 | 11 | Savings Plans | Reduces eligible usage charges in exchange for a committed hourly spend over a term. |

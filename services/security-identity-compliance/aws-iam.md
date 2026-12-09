@@ -2,7 +2,7 @@
 
 [Security, Identity & Compliance](README.md) · [IAM Identity Center](aws-iam-identity-center.md) · [AWS Security Token Service](aws-security-token-service.md)
 
-IAM controls who can access AWS resources and what they can do. Study the basics first, then move into policy evaluation, federation, cross-account access, and enterprise guardrails. Resources reviewed December 7, 2026.
+IAM controls who can access AWS resources and what they can do. Study the basics first, then move into policy evaluation, federation, cross-account access, and enterprise guardrails. Resources reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -74,20 +74,21 @@ Use console demos as viewing material. Older recordings can show a different int
 
 ### Service overviews
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [AWS IAM Overview in 7 minutes](https://www.youtube.com/watch?v=y8cbKJAo3B4) | Be A Better Dev | A short introduction to IAM identities and policies. |
-| [AWS IAM Deep Dive](https://www.youtube.com/watch?v=KVPI975y0LA) | Dheeraj Choudhary | A walkthrough of users, groups, roles, and policies. |
-| [Security best practices with AWS IAM](https://www.youtube.com/watch?v=SMjvtxXOXdU) | AWS Events | Federation, permissions, and least privilege in practice. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS IAM Overview in 7 minutes \| Beginner Overview](https://www.youtube.com/watch?v=y8cbKJAo3B4) | Be A Better Dev | 2020-03 | A short introduction to IAM identities and policies. |
+| [AWS IAM Deep Dive - Users, Groups, Roles & Policies Explained](https://www.youtube.com/watch?v=KVPI975y0LA) | DheerajTechInsight | 2025-10 | A walkthrough of users, groups, roles, and policies. |
+| [AWS re:Inforce 2022 - Security best practices with AWS IAM (IAM201)](https://www.youtube.com/watch?v=SMjvtxXOXdU) | AWS Events | 2022-07 | Federation, permissions, and least privilege in practice. |
 
 ### Videos by topic
 
-| Topic | Video | Creator |
-| --- | --- | --- |
-| Workload roles | [Secure access to AWS services using IAM roles](https://www.youtube.com/watch?v=wY7FOFaPNuE) | Amazon Web Services |
-| Policy conditions | [IAM Policy Evaluation Series: Conditions](https://www.youtube.com/watch?v=4PJienr4gZI) | Amazon Web Services |
-| Policy evaluation | [IAM policy power hour](https://www.youtube.com/watch?v=MKhkLqN0AyY) | AWS Events |
-| Access reviews | [IAM Access Analyzer deep dive](https://www.youtube.com/watch?v=IJVe5GxEo44) | AWS Events |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Secure Access to AWS Services Using AWS Identity and Access Management (IAM) Roles](https://www.youtube.com/watch?v=wY7FOFaPNuE) | Amazon Web Services | 2018-04 | Trace an EC2 workload role from the instance profile to a permitted AWS call. |
+| [IAM Policy Evaluation Series: Conditions \| Amazon Web Services](https://www.youtube.com/watch?v=4PJienr4gZI) | Amazon Web Services | 2024-08 | Follow the context keys and operators that determine whether an IAM statement applies. |
+| [AWS re:Inforce 2024 - IAM policy power hour (IAM304)](https://www.youtube.com/watch?v=MKhkLqN0AyY) | AWS Events | 2024-06 | Reason through explicit deny and the combined effect of IAM policies, boundaries and organization controls. |
+| [AWS re:Invent 2025 - IAM Access Analyzer Deep Dive: From Configuration to Remediation (SEC340)](https://www.youtube.com/watch?v=IJVe5GxEo44) | AWS Events | 2025-12 | Compare external access and policy validation use cases before reviewing a proposed permission change. |
+| [Authenticate GitHub Actions with AWS Using OIDC — No Secrets Needed](https://www.youtube.com/watch?v=Sdzd4N6L5Hg) | Integrations Ninjas | Unknown | Review the trust relationship needed for a GitHub Actions job to request a short-lived AWS role session. Verify the repository and environment conditions against the current OIDC guidance. |
 
 - [AWS Skill Builder](https://skillbuilder.aws/) · [AWS Security training](https://aws.amazon.com/training/learn-about/security/) · [AWS Workshops](https://workshops.aws/) — look up identity courses, workshops, and learning paths. Some resources require sign-in or an AWS environment to complete.
 - [AWS Events](https://www.youtube.com/@AWSEventsChannel) · [AWS Developers](https://www.youtube.com/@awsdevelopers) — follow AWS conference sessions and developer walkthroughs.
@@ -95,18 +96,22 @@ Use console demos as viewing material. Older recordings can show a different int
 
 ## DevOps and infrastructure as code
 
-| Topic | References |
-| --- | --- |
-| Terraform | [AWS provider IAM role](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role) · [Terraform AWS IAM modules](https://github.com/terraform-aws-modules/terraform-aws-iam) |
-| AWS infrastructure as code | [CloudFormation IAM resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_IAM.html) · [AWS CDK IAM constructs](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_iam-readme.html) |
-| SDK and CI/CD | [Boto3 IAM](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/iam.html) · [GitHub Actions OIDC](https://github.com/aws-actions/configure-aws-credentials) · [Policy validation workshop resources](https://aws.amazon.com/iam/resources/) |
-| Workload identity | [EKS IRSA](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) · [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) · [ECS task roles](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) · [Lambda execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) · [EC2 roles](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) |
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Terraform | Review the trust policy, session limits and state impact. Read the module interfaces separately from the underlying role resource. | [AWS provider IAM role](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role) · [Terraform AWS IAM modules](https://github.com/terraform-aws-modules/terraform-aws-iam) |
+| AWS infrastructure as code | Compare role trust and attached permissions. Use AWS CDK assertions to review synthesized IAM policy changes. | [CloudFormation IAM resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_IAM.html) · [AWS CDK IAM constructs](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_iam-readme.html) |
+| Identity in delivery workflows | Review IAM API operations and OIDC setup for short-lived workflow sessions. Confirm scope before allowing deployment access. | [Boto3 IAM](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/iam.html) · [GitHub Actions OIDC](https://github.com/aws-actions/configure-aws-credentials) · [Policy validation workshop resources](https://aws.amazon.com/iam/resources/) |
+| Workload identity | Compare how Kubernetes, containers, functions and instances receive workload identity. Locate the trust or attachment that supplies each role. | [EKS IRSA](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) · [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) · [ECS task roles](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) · [Lambda execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) · [EC2 roles](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) |
+| AWS CLI and SDK | Review the request inputs and response fields for policy validation. Use synthetic values for any local readback checks. | [CLI validate-policy](https://docs.aws.amazon.com/cli/latest/reference/accessanalyzer/validate-policy.html) · [Boto3 accessanalyzer](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/accessanalyzer.html) |
+| CI/CD or operational review | Review a fictional OIDC trust change for issuer, audience, repository and branch or environment subject. Add Access Analyzer policy validation to the design review and inspect the findings before promotion. | [CLI validate-policy](https://docs.aws.amazon.com/cli/latest/reference/accessanalyzer/validate-policy.html) · [GitHub Actions OIDC](https://github.com/aws-actions/configure-aws-credentials) |
 
 ## Security and enterprise architecture
 
-- Use [AWS Security Reference Architecture](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/welcome.html) and the [Well-Architected Security Pillar](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html) to review identity, guardrails, and operational responsibilities.
-- Review [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html) and [AWS Control Tower](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html) for multi-account governance. See the [AWS Security Blog](https://aws.amazon.com/blogs/security/) for architecture examples.
-- Map audit evidence to [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html), configuration visibility to [AWS Config](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html), and security findings to [AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html).
+| Design concern | What to review |
+| --- | --- |
+| Identity guardrails | Use [AWS Security Reference Architecture](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/welcome.html) and the [Well-Architected Security Pillar](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html) to review identity, guardrails, and operational responsibilities. |
+| Multi-account governance | Review [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html) and [AWS Control Tower](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html) for multi-account governance. See the [AWS Security Blog](https://aws.amazon.com/blogs/security/) for architecture examples. |
+| Operational and audit evidence | Map audit evidence to [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html), configuration visibility to [AWS Config](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html), and security findings to [AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html). |
 
 ## Study plan
 

@@ -8,8 +8,10 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [Storage Gateway overview](https://aws.amazon.com/storagegateway/) · [FAQ](https://aws.amazon.com/storagegateway/faqs/) · [Pricing](https://aws.amazon.com/storagegateway/pricing/)
-- [API reference](https://docs.aws.amazon.com/storagegateway/latest/APIReference/) · [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/sg.html) · [Gateway quotas](https://docs.aws.amazon.com/storagegateway/latest/tgw/resource-gateway-limits.html)
+| Resource | Use it for |
+| --- | --- |
+| [Storage Gateway overview](https://aws.amazon.com/storagegateway/) · [FAQ](https://aws.amazon.com/storagegateway/faqs/) · [Pricing](https://aws.amazon.com/storagegateway/pricing/) | Compare file, block and tape gateway use cases and the charges for underlying AWS services. |
+| [API reference](https://docs.aws.amazon.com/storagegateway/latest/APIReference/) · [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/sg.html) · [Gateway quotas](https://docs.aws.amazon.com/storagegateway/latest/tgw/resource-gateway-limits.html) | Find gateway and share operations. Check endpoint and resource limits for the selected gateway family. |
 
 ## Topic-wise references
 
@@ -44,40 +46,52 @@ A client write, a visible destination object, and a verified restore are differe
 
 ## Development and troubleshooting tools
 
-| Symptom | Evidence to inspect |
-| --- | --- |
-| A direct S3 update is absent from a file share | Check the expected cache refresh and the source of truth for writers. [Refresh cache](https://docs.aws.amazon.com/filegateway/latest/files3/refresh-cache.html) |
-| File share works and objects arrive late | Check gateway cache, upload status, WAN capacity and access to the bucket. [File share troubleshooting](https://docs.aws.amazon.com/filegateway/latest/files3/troubleshooting-file-share-issues.html) |
-| A gateway appears offline | Check appliance health, DNS, connectivity, firewall rules and AWS endpoint access. [Offline troubleshooting](https://repost.aws/knowledge-center/storage-gateway-troubleshoot-offline) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A direct S3 update is absent from a file share | Check the expected cache refresh and the source of truth for writers. | [Refresh cache](https://docs.aws.amazon.com/filegateway/latest/files3/refresh-cache.html) |
+| File share works and objects arrive late | Check gateway cache, upload status, WAN capacity and access to the bucket. | [File share troubleshooting](https://docs.aws.amazon.com/filegateway/latest/files3/troubleshooting-file-share-issues.html) |
+| A gateway appears offline | Check appliance health, DNS, connectivity, firewall rules and AWS endpoint access. | [Offline troubleshooting](https://repost.aws/knowledge-center/storage-gateway-troubleshoot-offline) |
 
 ## Videos and training
 
-- [AWS | Episode 70 | AWS Storage Gateway Overview | Understanding AWS Storage Gateway](https://www.youtube.com/watch?v=Ud7ijj2i8g4) · DGR Uploads. Compare gateway families in a third-party overview.
-- [Intro to AWS Storage Gateway | File Gateway](https://www.youtube.com/watch?v=-PgcdDTR9Yc) · StratusGrid. Focus on File Gateway, client access and the S3 path.
-- [AWS re:Invent 2020: Get on-premises access to cloud storage in minutes with AWS Storage Gateway](https://www.youtube.com/watch?v=UPswVZ2Qm7U) · AWS Events. Compare hybrid design and connectivity assumptions with the current guides.
-- [AWS Storage Gateway: Escape the pain of physical tape management | AWS Public Sector](https://www.youtube.com/watch?v=FgxdJmfKSFs) · AWS Public Sector. Trace virtual tape and restore considerations.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS \| Episode 70 \| AWS Storage Gateway Overview \| Understanding AWS Storage Gateway](https://www.youtube.com/watch?v=Ud7ijj2i8g4) | DGR Uploads | 2025-05 | Compare gateway families in a third-party overview. |
+| [Intro to AWS Storage Gateway \| File Gateway](https://www.youtube.com/watch?v=-PgcdDTR9Yc) | StratusGrid | 2024-07 | Focus on File Gateway, client access and the S3 path. |
+| [AWS re:Invent 2020: Get on-premises access to cloud storage in minutes with AWS Storage Gateway](https://www.youtube.com/watch?v=UPswVZ2Qm7U) | AWS Events | 2021-02 | Compare hybrid design and connectivity assumptions with the current guides. |
+| [AWS Storage Gateway: Escape the pain of physical tape management \| AWS Public Sector](https://www.youtube.com/watch?v=FgxdJmfKSFs) | AWS Public Sector | 2020-07 | Trace virtual tape and restore considerations. |
 
 ### Volume and tape workflows
 
-- [What Is Volume Gateway | AWS Storage](https://www.youtube.com/watch?v=D6TO4EMBYIw) · ClouDolus. Compare Volume Gateway with the file and tape models through a third-party overview.
-- [Getting Started with Gateway-Cached volumes on AWS Storage Gateway](https://www.youtube.com/watch?v=Bb8nk0oWJbU) · Amazon Web Services. Follow cached iSCSI volume setup. Consult the current guide for appliance and console requirements.
-- [Switch From Tape to Cloud Backups – AWS Storage Gateway - AWS Tech Tips](https://www.youtube.com/watch?v=8BzSz6BSfc4) · Amazon Web Services. Trace the tape workflow from backup software to cloud-backed storage.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [What Is Volume Gateway \| AWS Storage](https://www.youtube.com/watch?v=D6TO4EMBYIw) | ClouDolus | 2024-07 | Compare Volume Gateway with the file and tape models through a third-party overview. |
+| [Getting Started with Gateway-Cached volumes on AWS Storage Gateway](https://www.youtube.com/watch?v=Bb8nk0oWJbU) | Amazon Web Services | 2012-10 | Follow cached iSCSI volume setup. Consult the current guide for appliance and console requirements. |
+| [Switch From Tape to Cloud Backups – AWS Storage Gateway - AWS Tech Tips](https://www.youtube.com/watch?v=8BzSz6BSfc4) | Amazon Web Services | 2018-02 | Trace the tape workflow from backup software to cloud-backed storage. |
 
 ## DevOps and infrastructure as code
 
-- Version gateway type, share or volume definitions, bucket scope and recovery acceptance checks. Review appliance deployment and local disk roles on the actual platform. [API reference](https://docs.aws.amazon.com/storagegateway/latest/APIReference/)
-- Observe cache, upload and network signals independently. Preserve an application-level retry, restore and cutover plan.
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the bucket KMS, ownership, lifecycle and permissions separately from activating the gateway and configuring the share through Storage Gateway. | [CloudFormation S3 Bucket for File Gateway](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html) |
+| Terraform AWS provider | Review client access, role and bucket path. Keep appliance activation and cached disk ownership explicit. | [Terraform storagegateway_nfs_file_share](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/storagegateway_nfs_file_share) |
+| AWS CLI and SDK | Review share status, cache settings and bucket location with the file or appliance owner. Compare upload backlog with observed application writes and direct S3 changes. | [CLI describe-nfs-file-shares](https://docs.aws.amazon.com/cli/latest/reference/storagegateway/describe-nfs-file-shares.html) · [Boto3 storagegateway](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/storagegateway.html) · [API reference](https://docs.aws.amazon.com/storagegateway/latest/APIReference/) |
+| CI/CD or operational review | Use fictional local writes and independent S3 changes to review upload visibility, cache refresh timing, application retries and restore acceptance. | [S3 File Gateway cache refresh](https://docs.aws.amazon.com/filegateway/latest/files3/refresh-cache.html) |
 
 ## Security and enterprise architecture
 
-- Restrict gateway administration and client access to intended networks, and limit AWS role and storage permissions to approved resources.
-- Review share authentication, encrypted transport and local appliance access. Model separate AWS storage, request and transfer charges alongside appliance and gateway costs. [Pricing](https://aws.amazon.com/storagegateway/pricing/)
+| Design concern | What to review |
+| --- | --- |
+| Gateway, share and bucket permissions | Restrict gateway administration and client access to intended networks, and limit AWS role and storage permissions to approved resources. |
+| Cache and upload evidence | Review share authentication, encrypted transport and local appliance access. Model separate AWS storage, request and transfer charges alongside appliance and gateway costs. [Pricing](https://aws.amazon.com/storagegateway/pricing/) |
 
 ## Study plan
 
-1. Compare file, block and tape interfaces using the [Storage Gateway overview](https://aws.amazon.com/storagegateway/).
-2. Work through the [three-client design](#choose-a-gateway-and-verify-durable-delivery) and identify which recovery observation proves each workflow works.
-3. Explain what a cache refresh changes when another writer updates S3.
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Compare file, block and tape interfaces using the [Storage Gateway overview](https://aws.amazon.com/storagegateway/). | Match the client access protocol and recovery medium to S3 File Gateway, Volume Gateway or Tape Gateway. |
+| 2 | Work through the [three-client design](#choose-a-gateway-and-verify-durable-delivery). | Identify which recovery observation proves each workflow works. |
+| 3 | Explain what a cache refresh changes when another writer updates S3. | Distinguish a refresh of the file view from upload completion and prove that the intended object is durable. |
 
 ## Start-here bookmarks
 

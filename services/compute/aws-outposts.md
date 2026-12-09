@@ -2,7 +2,7 @@
 
 [Compute](README.md) · [Amazon VPC](../networking-content-delivery/amazon-vpc.md) · [AWS Local Zones](aws-local-zones.md)
 
-Outposts brings selected AWS infrastructure and managed services to a customer site. Use a fictional factory application to study local data paths, parent-Region dependencies, ownership, and capacity. References reviewed December 8, 2026.
+Outposts brings selected AWS infrastructure and managed services to a customer site. Use a fictional factory application to study local data paths, parent-Region dependencies, ownership, and capacity. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -24,6 +24,8 @@ Outposts brings selected AWS infrastructure and managed services to a customer s
 
 ### Design example
 
+**Verification** Design exercise.
+
 A factory needs a local alert when a production machine reports a fault. The alert must remain local during a temporary WAN outage. The compliance team also needs historical data delivered to a regional analytics service after connectivity returns.
 
 | Path | What must be true |
@@ -40,32 +42,42 @@ The design review needs two diagrams: one for local device traffic and one for s
 
 When testing a design, distinguish local network failures from service-link failures and exhausted local capacity. Check the affected hardware form factor, subnet, routes, and expected service behavior. [AWS Outposts documentation](https://docs.aws.amazon.com/outposts/)
 
-| Symptom | What to check | Reference |
+| Symptom | First checks and evidence | References |
 | --- | --- | --- |
 | Local traffic works but regional operations fail | Verify service-link alarms and the documented behavior of the affected AWS service for that hardware. Local application reachability alone does not establish that its regional control plane is healthy. | [Outposts documentation](https://docs.aws.amazon.com/outposts/) |
+| A local instance cannot be replaced after host capacity is consumed | Review available Outpost capacity, supported instance types and which local workload can tolerate reduced capacity. Consider Regional fallback only where the data path and latency allow it. | [Outposts User Guide](https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html) |
 
 ## Videos and training
 
-| Topic | Video | Creator | What to watch for |
+| Video | Creator | Published | Focus |
 | --- | --- | --- | --- |
-| Physical installation | [Unboxing AWS Outposts Servers](https://aws.amazon.com/video/watch/ef5d787f707/) | Amazon Web Services | Site installation context and physical server form factor. |
-| Service link and local traffic | [AWS Outposts networking foundations](https://www.youtube.com/watch?v=mrnkvuH0--E) | AWS Events | Trace regional and local network paths. Check current specifications for the chosen hardware. |
-| Hybrid architecture | [AWS Outposts hybrid cloud use cases](https://www.youtube.com/watch?v=ET_knLLb3HI) | AWS Events | Compare use cases that keep the application and data path at the customer site. |
-| Hardware choices | [Next-generation AWS Outposts racks](https://www.youtube.com/watch?v=Mu231AhT1AE) | Amazon Web Services | Review the newer rack form factor and its fit for on-premises capacity planning. |
+| [Unboxing AWS Outposts Servers Tutorial](https://aws.amazon.com/video/watch/ef5d787f707/) | Amazon Web Services | 2024-11 | **Physical installation.** Site installation context and physical server form factor. |
+| [AWS re:Invent 2020: AWS Outposts: Networking foundations](https://www.youtube.com/watch?v=mrnkvuH0--E) | AWS Events | 2021-02 | **Service link and local traffic.** Trace regional and local network paths. Check current specifications for the chosen hardware. |
+| [AWS re:Invent 2020: AWS Outposts: An in-depth look at hybrid cloud use cases](https://www.youtube.com/watch?v=ET_knLLb3HI) | AWS Events | 2021-02 | **Hybrid architecture.** Compare use cases that keep the application and data path at the customer site. |
+| [Next-gen AWS Outposts racks: Built for tomorrow’s on-premises demands \| Amazon Web Services](https://www.youtube.com/watch?v=Mu231AhT1AE) | Amazon Web Services | 2025-04 | **Hardware choices.** Review the newer rack form factor and its fit for on-premises capacity planning. |
 
 ## DevOps and infrastructure as code
 
-Review the Outpost ARN used to describe site placement. Keep network routes and regional dependencies visible alongside the subnet definition. [CloudFormation EC2 subnet](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-subnet.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the Outpost ARN used to describe site placement. Keep network routes and regional dependencies visible alongside the subnet definition. | [CloudFormation EC2 subnet](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-subnet.html) |
+| Terraform AWS provider | Review the Outpost ARN, VPC, subnet CIDR and local-routing ownership. Track ordering and on-site capacity as separate operating steps. | [Terraform subnet](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/subnet) |
+| AWS CLI and SDK | Read identity, lifecycle status and site linkage. Separately verify supported instance types and the local gateway or local network interface path. | [CLI get-outpost](https://docs.aws.amazon.com/cli/latest/reference/outposts/get-outpost.html) · [Boto3 outposts](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/outposts.html) |
+| CI/CD or operational review | Use a fictional factory outage to review local application traffic, service-link loss and measured spare capacity. Assign owners to the physical site and AWS-side recovery. | [Outposts service link](https://docs.aws.amazon.com/outposts/latest/userguide/region-connectivity.html) |
 
 ## Security and enterprise architecture
 
-Assign ownership for physical access, site power, network resilience, and AWS account controls. Define which traffic may leave the site and how operators would recognize a failed service link. [AWS Outposts User Guide](https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html)
+| Design concern | What to review |
+| --- | --- |
+| Physical controls and service-link ownership | Assign ownership for physical access, site power, network resilience, and AWS account controls. Define which traffic may leave the site and how operators would recognize a failed service link. [AWS Outposts User Guide](https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html) |
 
 ## Study plan
 
-1. Compare rack and server placement needs.
-2. Draw local traffic and the service link as separate paths.
-3. Describe the site's capacity and outage assumptions.
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Compare rack and server placement needs. | Identify the physical, networking and capacity assumptions for a rack versus server. |
+| 2 | Draw local traffic and the service link as separate paths. | Show the distinct paths used by local client traffic and Regional control-plane functions. |
+| 3 | Describe the site's capacity and outage assumptions. | Document spare capacity and the limits of recovery during site or service-link loss. |
 
 ## Start-here bookmarks
 

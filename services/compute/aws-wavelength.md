@@ -2,7 +2,7 @@
 
 [Compute](README.md) · [AWS Local Zones](aws-local-zones.md) · [Amazon VPC](../networking-content-delivery/amazon-vpc.md)
 
-Wavelength places selected AWS infrastructure in telecommunications provider networks for latency-sensitive applications. Use a fictional carrier-connected application to reason about zone placement, access paths, and failure handling. References reviewed December 8, 2026.
+Wavelength places selected AWS infrastructure in telecommunications provider networks for latency-sensitive applications. Use a fictional carrier-connected application to reason about zone placement, access paths, and failure handling. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -24,6 +24,8 @@ Wavelength places selected AWS infrastructure in telecommunications provider net
 
 ### Design example
 
+**Verification** Design exercise.
+
 A mobile app needs near-real-time feedback for users on a supported carrier. Use an edge processor near the client and a regional service for state that must persist.
 
 | Stage | Expected flow |
@@ -40,31 +42,41 @@ The same endpoint can behave differently for a test from a regional VPC and for 
 
 If a user cannot reach the edge application, check provider coverage and the chosen zone, then review subnet routes, addressing, and security rules. Avoid confusing regional network tests with the end user's carrier path. [Wavelength Developer Guide](https://docs.aws.amazon.com/wavelength/)
 
-| Symptom | What to check | Reference |
+| Symptom | First checks and evidence | References |
 | --- | --- | --- |
 | Regional test succeeds but a carrier-connected client cannot connect | Check the client's provider and intended zone, then trace carrier connectivity, subnet routing, and the application's listener and authentication settings. | [Wavelength Developer Guide](https://docs.aws.amazon.com/wavelength/) |
+| An edge endpoint works but becomes unreachable after subnet replacement | Compare the new subnet's association and carrier gateway route with the previous configuration. Confirm the workload has the required carrier-facing addressing. | [Wavelength carrier gateways](https://docs.aws.amazon.com/wavelength/latest/developerguide/carrier-gateways.html) |
 
 ## Videos and training
 
-| Topic | Video | Creator | What to watch for |
+| Video | Creator | Published | Focus |
 | --- | --- | --- | --- |
-| Carrier networking | [AWS Wavelength technical deep dive](https://www.youtube.com/watch?v=bgIGR88yOQ0) | Amazon Web Services | Carrier connectivity and a reference architecture. Recheck current locations and provider support. |
-| Edge design comparison | [Delivering low-latency applications at the edge](https://www.youtube.com/watch?v=IwxDiDCJA7E) | AWS Events | Compare Wavelength Zones with other AWS placement options and follow the latency-sensitive request path. |
-| Carrier-connected workloads | [AWS Wavelength at the 5G edge](https://www.youtube.com/watch?v=AQ-GbAFDvpM) | AWS Events | Use the launch-era examples to understand the carrier placement model. Recheck today's locations and providers. |
+| [AWS Wavelength - Technical Deep Dive and Q&A](https://www.youtube.com/watch?v=bgIGR88yOQ0) | Amazon Web Services | 2020-08 | **Carrier networking.** Carrier connectivity and a reference architecture. Recheck current locations and provider support. |
+| [AWS re:Invent 2024 - Delivering low-latency applications at the edge (HYB307)](https://www.youtube.com/watch?v=IwxDiDCJA7E) | AWS Events | 2024-12 | **Edge design comparison.** Compare Wavelength Zones with other AWS placement options and follow the latency-sensitive request path. |
+| [AWS re:Invent 2020: AWS Wavelength: Run apps with ultra-low latency at 5G edge](https://www.youtube.com/watch?v=AQ-GbAFDvpM) | AWS Events | 2021-02 | **Carrier-connected workloads.** Use the launch-era examples to understand the carrier placement model. Recheck today's locations and providers. |
 
 ## DevOps and infrastructure as code
 
-Review the VPC and gateway relationship and keep the zone-specific subnet and route settings distinct from the regional fallback. [CloudFormation carrier gateway](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-carriergateway.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the VPC and gateway relationship and keep the zone-specific subnet and route settings distinct from the regional fallback. | [CloudFormation carrier gateway](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-carriergateway.html) |
+| Terraform AWS provider | Review VPC association and carrier-route dependencies. Keep a separate Regional fallback and confirm current deployment support. | [Terraform ec2_carrier_gateway](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ec2_carrier_gateway) |
+| AWS CLI and SDK | Read carrier gateway status and VPC linkage. Compare subnet placement and routes with the client carrier and the intended Regional path. | [CLI describe-carrier-gateways](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-carrier-gateways.html) · [Boto3 ec2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2.html) |
+| CI/CD or operational review | Review fictional client paths from the intended carrier and from other networks. Define the availability criteria for moving the workload back to the parent Region. | [Wavelength carrier gateways](https://docs.aws.amazon.com/wavelength/latest/developerguide/carrier-gateways.html) |
 
 ## Security and enterprise architecture
 
-Restrict application entry points to intended clients and require application-layer authentication. Decide which data may be processed at the edge and what is sent to the parent Region. [AWS Wavelength FAQs](https://aws.amazon.com/wavelength/faqs/)
+| Design concern | What to review |
+| --- | --- |
+| Carrier access and data placement | Restrict application entry points to intended clients and require application-layer authentication. Decide which data may be processed at the edge and what is sent to the parent Region. [AWS Wavelength FAQs](https://aws.amazon.com/wavelength/faqs/) |
 
 ## Study plan
 
-1. Trace the carrier and regional network paths.
-2. Compare which users would benefit from Local Zones or Wavelength.
-3. Describe a fallback when the local carrier path is unavailable.
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Trace the carrier and regional network paths. | Show separate paths for approved carrier clients and Regional dependencies. |
+| 2 | Compare which users would benefit from Local Zones or Wavelength. | Identify the user network and latency result that would justify either placement. |
+| 3 | Describe a fallback when the local carrier path is unavailable. | Record a Regional endpoint, switching signal and access requirements for fallback. |
 
 ## Start-here bookmarks
 

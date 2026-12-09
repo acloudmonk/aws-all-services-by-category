@@ -1,6 +1,6 @@
 # AWS Identity and Access Management (IAM)
 
-[Security, Identity & Compliance](README.md)
+[Security, Identity & Compliance](README.md) · [IAM Identity Center](aws-iam-identity-center.md) · [AWS Security Token Service](aws-security-token-service.md)
 
 IAM controls who can access AWS resources and what they can do. Study the basics first, then move into policy evaluation, federation, cross-account access, and enterprise guardrails. Resources reviewed December 7, 2026.
 
@@ -42,7 +42,24 @@ IAM controls who can access AWS resources and what they can do. Study the basics
 | [Cross-account policy evaluation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html) · [IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) | Check the applicable controls on each side of a cross-account request and understand findings that flag access. |
 | [Enterprise IAM architecture](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/iam-resources.html) · [IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) | Design identity management for multiple environments with least privilege and temporary credentials. |
 
-## Policy development and troubleshooting tools
+### Trace a fictional policy decision
+
+**Verification** Design exercise.
+
+- **Requirements.** A reporting workload can read approved objects but cannot change them. Its identity also needs to stay within the team's permission boundary.
+- **Design.** Check the principal, target and action. Review the applicable identity policy, permission boundary and explicit denies in each case. In this model the caller uses a role and has no resource-based grants.
+- **Trade-off.** Narrow permissions reduce blast radius. Changes to an application path must include policy tests and an ownership review.
+- **Expected result.** The approved read succeeds. A write outside the boundary and an explicit deny both produce a denial.
+
+| Request | Evidence | Result |
+| --- | --- | --- |
+| Read a permitted report | Identity allow, within the boundary, no explicit deny | Allowed |
+| Change a report | Identity allow, outside the boundary | Denied |
+| Read a restricted report | Identity allow plus applicable explicit deny | Denied |
+
+[Policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html)
+
+## Development and troubleshooting tools
 
 | Resource | Use it for |
 | --- | --- |
@@ -91,7 +108,7 @@ Use console demos as viewing material. Older recordings can show a different int
 - Review [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html) and [AWS Control Tower](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html) for multi-account governance. See the [AWS Security Blog](https://aws.amazon.com/blogs/security/) for architecture examples.
 - Map audit evidence to [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html), configuration visibility to [AWS Config](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html), and security findings to [AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html).
 
-## Seven-day study plan
+## Study plan
 
 | Day | Study focus | Suggested activity |
 | --- | --- | --- |

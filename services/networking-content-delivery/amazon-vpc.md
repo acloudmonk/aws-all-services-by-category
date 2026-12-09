@@ -93,39 +93,52 @@ The arrows show outbound routes. The public subnets use `0.0.0.0/0` to reach the
 
 ## Development and troubleshooting tools
 
-| Question | Where to look |
-| --- | --- |
-| Which path should traffic take? | Identify the source subnet and its associated route table, then match the destination. Check the return path, relevant security group rules, and both directions in subnet ACLs. [Route priority](https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html) |
-| Which network component blocks reachability? | Reachability Analyzer evaluates supported configuration paths without sending packets. Use its result to identify missing routes or restrictive rules. [How Reachability Analyzer works](https://docs.aws.amazon.com/vpc/latest/reachability/how-reachability-analyzer-works.html) |
-| What traffic was observed? | VPC Flow Logs capture network flow metadata such as addresses, ports, protocol, and accept or reject status. Read flow records as evidence of traffic rather than application content. [VPC Flow Logs](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html) |
-| Why does a private endpoint hostname fail? | Check how the name resolves from the workload network, whether the route and endpoint security rules permit the connection, and whether applicable endpoint or service policies allow the request. [DNS for interface endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html) |
+| Question | First checks and evidence | References |
+| --- | --- | --- |
+| Which path should traffic take? | Identify the source subnet and its associated route table, then match the destination. Check the return path, relevant security group rules, and both directions in subnet ACLs. | [Route priority](https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html) |
+| Which network component blocks reachability? | Reachability Analyzer evaluates supported configuration paths without sending packets. Use its result to identify missing routes or restrictive rules. | [How Reachability Analyzer works](https://docs.aws.amazon.com/vpc/latest/reachability/how-reachability-analyzer-works.html) |
+| What traffic was observed? | VPC Flow Logs capture network flow metadata such as addresses, ports, protocol, and accept or reject status. Read flow records as evidence of traffic rather than application content. | [VPC Flow Logs](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html) |
+| Why does a private endpoint hostname fail? | Check how the name resolves from the workload network, whether the route and endpoint security rules permit the connection, and whether applicable endpoint or service policies allow the request. | [DNS for interface endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html) |
 
 ## Videos and training
 
 Use console demos as viewing material. Check current AWS documentation for pricing, interface changes, and newer connectivity options.
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [Introduction to Amazon VPC](https://www.youtube.com/watch?v=3FumWkHSusY) | Be A Better Dev | Independent introduction to address spaces, subnets, route tables, and VPC concepts. |
-| [AWS VPC Beginner to Pro](https://www.youtube.com/watch?v=g2JOHLHh4rI) | freeCodeCamp.org | Longer independent walkthrough of VPC components. Use current AWS docs for feature and console differences. |
-| [AWS Networking Foundations: VPC to Hybrid](https://aws.amazon.com/video/watch/93425b7df63/) | Amazon Web Services | Relates VPC components to hybrid network design. |
-| [How can I connect to my Amazon VPC?](https://www.youtube.com/watch?v=gkJL1SnhwLA) | Amazon Web Services | Reviews connectivity options, including VPC peering and Transit Gateway. |
-| [Advanced VPC designs and capabilities](https://aws.amazon.com/video/watch/b3869053f98/) | Amazon Web Services | Explores IP address management, private connectivity, and larger network designs. |
-| [AWS Networking Fundamentals: Connect, secure and scale (NET208)](https://www.youtube.com/watch?v=nXBqxnp5ybY) | AWS Events | Compare network access, segmentation and traffic distribution across an AWS architecture. |
+### Foundations
+
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon VPC (with Console Tutorial)](https://www.youtube.com/watch?v=3FumWkHSusY) | Be A Better Dev | 2024-05 | Independent introduction to address spaces, subnets, route tables, and VPC concepts. |
+| [AWS VPC Beginner to Pro - Virtual Private Cloud Tutorial](https://www.youtube.com/watch?v=g2JOHLHh4rI) | freeCodeCamp.org | 2021-10 | Longer independent walkthrough of VPC components. Use current AWS docs for feature and console differences. |
+| [AWS Networking Foundations: VPC to Hybrid](https://aws.amazon.com/video/watch/93425b7df63/) | Amazon Web Services | 2024-11 | Relates VPC components to hybrid network design. |
+| [AWS re:Invent 2025 - AWS Networking Fundamentals: Connect, secure and scale (NET208)](https://www.youtube.com/watch?v=nXBqxnp5ybY) | AWS Events | 2025-12 | Compare network access, segmentation and traffic distribution across an AWS architecture. |
+
+### Connectivity, design and troubleshooting
+
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How can I connect to my Amazon VPC?](https://www.youtube.com/watch?v=gkJL1SnhwLA) | Amazon Web Services | 2023-09 | Reviews connectivity options, including VPC peering and Transit Gateway. |
+| [Advanced VPC Designs and New Capabilities](https://aws.amazon.com/video/watch/b3869053f98/) | Amazon Web Services | 2024-11 | Explores IP address management, private connectivity, and larger network designs. |
+| [AWS VPC Tutorial: Build Complete Network from Scratch with Public/Private Subnets \| Hands-On Lab](https://www.youtube.com/watch?v=1AUNE78UOco) | Namrata Mulwani | 2025-12 | Follow a complete VPC build and trace the public and private subnet route table associations before attempting the fictional two-AZ design. |
+| [Keep Your Network Traffic in AWS with VPC Endpoints \| Overview and Tutorial](https://www.youtube.com/watch?v=jo3X_aay4Vs) | Be A Better Dev | 2023-06 | Compare a gateway endpoint with an interface endpoint. Trace the route table, endpoint network interface and DNS choices. |
+| [AWS VPC Reachability Analyzer Tutorial \| Troubleshoot EC2 to RDS MySQL Connectivity](https://www.youtube.com/watch?v=-0lKPTXD_5Q) | IAAS Academy | 2025-12 | Use the EC2-to-RDS scenario to distinguish what Reachability Analyzer can infer from configuration from what an application probe measures. |
 
 ## DevOps and infrastructure as code
 
-| Reference | What to review |
-| --- | --- |
-| [CloudFormation VPC](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-vpc.html) · [CloudFormation route table](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-routetable.html) | Trace how a VPC and its routing resources fit together. Review explicit subnet route table associations so workloads use the intended routes. |
-| [Terraform AWS provider VPC resource](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc) · [Terraform AWS VPC module](https://github.com/terraform-aws-modules/terraform-aws-vpc) | Read how CIDRs, AZs, subnet tiers, and gateway options appear as configuration inputs. |
-| [VPC API actions](https://docs.aws.amazon.com/ec2/latest/devguide/OperationList-query-vpc.html) | Find operations to inspect subnet associations, routes, network interfaces, and endpoints. |
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Trace how a VPC and its routing resources fit together. Review explicit subnet route table associations so workloads use the intended routes. | [CloudFormation VPC](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-vpc.html) · [CloudFormation route table](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-routetable.html) |
+| Terraform AWS provider | Read how CIDRs, AZs, subnet tiers, and gateway options appear as configuration inputs. | [Terraform AWS provider VPC resource](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc) · [Terraform AWS VPC module](https://github.com/terraform-aws-modules/terraform-aws-vpc) |
+| AWS CLI and SDK | Use `describe-route-tables` to inspect subnet associations, route targets and route state. Check network interfaces and endpoints separately when a route alone does not explain the observed path. | [CLI describe-route-tables](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html) · [Boto3 ec2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2.html) · [VPC API actions](https://docs.aws.amazon.com/ec2/latest/devguide/OperationList-query-vpc.html) |
+| CI/CD or operational review | Review a synthetic route table diff before promotion. Include a more specific S3 path, ordinary internet egress and an app subnet assigned to the wrong route table. Record the proposed rollback. | [VPC route priority](https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html) |
 
 ## Security and enterprise architecture
 
-- Use routing to define available paths and security controls to restrict what flows through them. Limit security group access to needed ports and sources. When applying custom network ACLs, account for the return path and relevant ephemeral ports. [VPC infrastructure security](https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html)
-- Plan address allocation before connecting workloads across accounts or on premises. Consider IP Address Manager when multiple teams need coordinated allocations. [Amazon VPC IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html) · [AWS Security Reference Architecture networking guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/network.html)
-- Compare availability and operating cost together. A same-AZ zonal NAT path avoids depending on another AZ's gateway, while a gateway endpoint can handle eligible S3 traffic without NAT processing. Review the actual workload's public IPv4, NAT, endpoint, and data transfer requirements. [Amazon VPC pricing](https://aws.amazon.com/vpc/pricing/)
+| Design concern | What to review |
+| --- | --- |
+| Network path and traffic controls | Use routing to define available paths and security controls to restrict what flows through them. Limit security group access to needed ports and sources. When applying custom network ACLs, account for the return path and relevant ephemeral ports. [VPC infrastructure security](https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html) |
+| Address planning and ownership | Plan address allocation before connecting workloads across accounts or on premises. Consider IP Address Manager when multiple teams need coordinated allocations. [Amazon VPC IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html) · [AWS Security Reference Architecture networking guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/network.html) |
+| Egress availability and cost | Compare availability and operating cost together. A same-AZ zonal NAT path avoids depending on another AZ's gateway, while a gateway endpoint can handle eligible S3 traffic without NAT processing. Review the actual workload's public IPv4, NAT, endpoint, and data transfer requirements. [Amazon VPC pricing](https://aws.amazon.com/vpc/pricing/) |
 
 ## Study plan
 

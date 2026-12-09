@@ -2,7 +2,7 @@
 
 [Management & Governance](README.md) · [AWS Resource Groups](aws-resource-groups.md) · [AWS Organizations](aws-organizations.md)
 
-Tag Editor finds resources across selected services and applies tag changes in bulk. Locate supported resources and design a safe bulk tag change with a reviewed target list. References reviewed December 8, 2026.
+Tag Editor finds resources across selected services and applies tag changes in bulk. Locate supported resources and design a safe bulk tag change with a reviewed target list. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -34,35 +34,41 @@ Every fictional update has an expected before and after result. Untouched produc
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A resource stays untagged after the planned edit | Check support for its type, Region and write permissions. Distinguish a filtered-out resource from an API operation that reports a failure. [AWS guidance](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_TagResources.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A resource stays untagged after the planned edit | Check support for its type, Region and write permissions. Distinguish a filtered-out resource from an API operation that reports a failure. | [AWS guidance](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_TagResources.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Consult the linked AWS documentation for current service behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How can I tag my AWS resources to divide up my bill by cost center or project?](https://www.youtube.com/watch?v=HmXkLtSYHtk) | Amazon Web Services | Tagging for cost attribution. |
-| [AWS Tagging, Tag Editor & Resource Groups Hands-On \| Organize, Manage Your AWS Resources Efficiently](https://www.youtube.com/watch?v=ummnoSdZiv4) | ImTechnos | Bulk tag editing walkthrough. |
-| [Managing organization policies with AWS Organizations Tag Policies \| Amazon Web Services](https://www.youtube.com/watch?v=rRoYOeh2AXs) | Amazon Web Services | Related tag policy governance. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How can I tag my AWS resources to divide up my bill by cost center or project?](https://www.youtube.com/watch?v=HmXkLtSYHtk) | Amazon Web Services | 2024-12 | Tagging for cost attribution. |
+| [AWS Tagging, Tag Editor & Resource Groups Hands-On \| Organize, Manage Your AWS Resources Efficiently](https://www.youtube.com/watch?v=ummnoSdZiv4) | ImTechnos | 2025-05 | Bulk tag editing walkthrough. |
+| [Managing organization policies with AWS Organizations Tag Policies \| Amazon Web Services](https://www.youtube.com/watch?v=rRoYOeh2AXs) | Amazon Web Services | 2025-09 | Related tag policy governance. |
 
 ## DevOps and infrastructure as code
 
-Review the request’s ARN list and response failure map. Keep consistent tagging in IaC and preserve the planned before and after state. [Implementation reference](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_TagResources.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and scope review | Review the request’s ARN list and response failure map. Keep consistent tagging in IaC and preserve the planned before and after state. | [Implementation reference](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_TagResources.html) |
+| AWS CLI and SDK | Compare the returned resources and tags with an approved inventory. Check supported tagging scope and any per-resource failures before claiming a bulk edit is complete. | [CLI get-resources](https://docs.aws.amazon.com/cli/latest/reference/resourcegroupstaggingapi/get-resources.html) · [Boto3 resourcegroupstaggingapi](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/resourcegroupstaggingapi.html) |
+| CI/CD or operational review | Compare a reviewed list of synthetic targets and tag deltas with a fixture that contains excluded resources and per-resource failures. Preserve the rollback list and identify each owning template. | [TagResources failure map](https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_TagResources.html) |
 
 ## Security and enterprise architecture
 
-Review tag policies and any attribute-based access selections before bulk changes. Avoid storing secrets or personal data in tag values. [AWS architecture or security guidance](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+| Design concern | What to review |
+| --- | --- |
+| Tag changes and reviewed ownership | Review tag policies and any attribute-based access selections before bulk changes. Avoid storing secrets or personal data in tag values. [AWS architecture or security guidance](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the user guide and explain the difference between find and scope resources and tag edits and policy impact in this service. |
-| 2 | Filter a sample inventory and produce a reviewable tag delta with a rollback list. |
-| 3 | Use the sample symptom, “A resource stays untagged after the planned edit”, to choose the first check and explain how its result would change the next check. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read the service guide and compare the components in the topic table. | Read the user guide and explain the difference between find and scope resources and tag edits and policy impact in this service. |
+| 2 | Work through [Repair ownership tags](#repair-ownership-tags). | Filter a sample inventory and produce a reviewable tag delta with a rollback list. |
+| 3 | Review the troubleshooting evidence and the change decision. | Use the sample symptom, “A resource stays untagged after the planned edit”, to choose the first check and explain how its result would change the next check. |
 
 ## Start-here bookmarks
 

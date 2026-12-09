@@ -2,7 +2,7 @@
 
 [Management & Governance](README.md) · [Amazon EC2](../compute/amazon-ec2.md) · [Amazon CloudWatch](amazon-cloudwatch.md)
 
-Amazon EC2 Auto Scaling adjusts the number of EC2 instances in a group as demand or health changes. Choose group bounds, a scaling signal, and an instance replacement strategy for a multi-AZ workload. References reviewed December 8, 2026.
+Amazon EC2 Auto Scaling adjusts the number of EC2 instances in a group as demand or health changes. Choose group bounds, a scaling signal, and an instance replacement strategy for a multi-AZ workload. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -36,35 +36,42 @@ When demand rises, desired capacity can increase. Check target health and group 
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| New instances keep getting replaced | Read scaling activity and the target group health reason. Check the launch template version, application startup time, health grace period, and availability of capacity. [AWS guidance](https://docs.aws.amazon.com/autoscaling/ec2/userguide/CHAP_Troubleshooting.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| New instances keep getting replaced | Read scaling activity and the target group health reason. Check the launch template version, application startup time, health grace period, and availability of capacity. | [AWS guidance](https://docs.aws.amazon.com/autoscaling/ec2/userguide/CHAP_Troubleshooting.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Consult the linked AWS documentation for current service behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Auto Scaling \| Guia fácil para escalar EC2 automaticamente \[Ideal para iniciantes\]](https://www.youtube.com/watch?v=0oeV6NOZMmY) | Descomplicando Cloud | Beginner guide to EC2 scaling. |
-| [AWS Auto Scaling Explained – EC2 Auto Scaling Groups](https://www.youtube.com/watch?v=aJUsPKBymD4) | ExamPro | Group bounds and behavior. |
-| [AWS Auto Scaling Group Instance Refresh option for Zero Downtime configuration change](https://www.youtube.com/watch?v=08MuGliiCKE) | Aviz Academy \| AWS with Avinash Reddy | Instance refresh and replacement planning. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Auto Scaling \| Guia fácil para escalar EC2 automaticamente [Ideal para iniciantes]](https://www.youtube.com/watch?v=0oeV6NOZMmY) | Descomplicando Cloud | 2025-03 | Beginner guide to EC2 scaling. |
+| [AWS Auto Scaling Explained – EC2 Auto Scaling Groups](https://www.youtube.com/watch?v=aJUsPKBymD4) | ExamPro | 2026-08 | Group bounds and behavior. |
+| [AWS Auto Scaling Group Instance Refresh option for Zero Downtime configuration change](https://www.youtube.com/watch?v=08MuGliiCKE) | Aviz Academy \| AWS with Avinash Reddy | 2026-02 | Instance refresh and replacement planning. |
 
 ## DevOps and infrastructure as code
 
-Inspect MinSize, MaxSize, health checks, and the launch-template version as one deployment contract. [Implementation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-autoscaling-autoscalinggroup.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Inspect MinSize, MaxSize, health checks, and the launch-template version as one deployment contract. | [Implementation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-autoscaling-autoscalinggroup.html) |
+| Terraform AWS provider | Review the launch template version, subnet set, health checks and capacity bounds together. Check how the group will react to a launch-template update. | [Terraform autoscaling_group](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/autoscaling_group) |
+| AWS CLI and SDK | Compare desired capacity, lifecycle states and health checks with the group's intended template version. Use scaling activities when a replacement reason is unclear. | [CLI describe-auto-scaling-groups](https://docs.aws.amazon.com/cli/latest/reference/autoscaling/describe-auto-scaling-groups.html) · [Boto3 autoscaling](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/autoscaling.html) |
+| CI/CD or operational review | Trace a fictional instance refresh. Check the minimum healthy capacity and name the known-good launch-template version to restore if the rollout is stopped. | [EC2 Auto Scaling instance refresh](https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html) |
 
 ## Security and enterprise architecture
 
-Own health probes with the app team. Keep N+1 capacity during maintenance and account for quotas and AZ disruption. [AWS architecture or security guidance](https://docs.aws.amazon.com/autoscaling/ec2/userguide/healthcheck.html)
+| Design concern | What to review |
+| --- | --- |
+| Instance identity, health and replacement | Own health probes with the app team. Keep N+1 capacity during maintenance and account for quotas and AZ disruption. [AWS architecture or security guidance](https://docs.aws.amazon.com/autoscaling/ec2/userguide/healthcheck.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the user guide and explain the difference between group and launch template and target tracking in this service. |
-| 2 | Trace a scaling and refresh timeline and decide whether the group remains above its availability floor. |
-| 3 | Use the sample symptom, “New instances keep getting replaced”, to choose the first check and explain how its result would change the next check. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read the service guide and compare the components in the topic table. | Read the user guide and explain the difference between group and launch template and target tracking in this service. |
+| 2 | Work through [Evening checkout traffic](#evening-checkout-traffic). | Trace a scaling and refresh timeline and decide whether the group remains above its availability floor. |
+| 3 | Review the troubleshooting evidence and the change decision. | Use the sample symptom, “New instances keep getting replaced”, to choose the first check and explain how its result would change the next check. |
 
 ## Start-here bookmarks
 

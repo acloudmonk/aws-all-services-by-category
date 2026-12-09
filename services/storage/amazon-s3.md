@@ -33,6 +33,14 @@ Amazon S3 stores data as objects in buckets. Use it for reports, backups, static
 | [Archive access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html) | Check the application's retrieval time requirement. Glacier Instant Retrieval provides immediate access. Glacier Flexible Retrieval and Deep Archive generally require a restore before reading the archived object. |
 | [Lifecycle transitions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html) · [Expiration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html) | A transition changes the storage class. An expiration applies deletion behavior based on versioning state. Review current and noncurrent versions separately. Rules can affect objects already in the bucket, and the default transition behavior excludes objects under 128 KB unless configured otherwise. |
 
+### Application access and data patterns
+
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Presigned access | Use a short-lived URL for a single operation that the signing principal is allowed to perform. Treat it as bearer access, and check CORS separately for a browser upload. | [Presigned URL behavior](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) · [S3 CORS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html) |
+| Multipart upload | Trace initiation, upload of parts and completion or abort. Pick a checksum strategy and review a lifecycle rule for abandoned uploads. | [Multipart upload overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html) |
+| S3 Tables | Use a table bucket when the workload needs managed Apache Iceberg tables. Review catalog and query-engine integration when comparing it with a general-purpose data bucket. | [S3 Tables guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html) |
+
 ### A fictional reporting application
 
 **Verification** Design exercise.
@@ -61,43 +69,62 @@ The app writes a 2 MiB CSV at `reports/2026/12/weekly.csv` in a private, version
 
 ## Development and troubleshooting tools
 
-| Question | Where to look |
-| --- | --- |
-| Why did the app get a 403? | Check the requester, operation, bucket or object ARN, and identity, bucket, and endpoint policies. For SSE-KMS objects, check key usage permissions. Review applicable public-access restrictions and explicit denies. [Troubleshoot S3 access denied](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html) |
-| Why did an object fail to transition? | Check the rule's prefix, object size, age, version state, and transition constraints. Use the documented timing and eligibility rules to distinguish a delay from a mismatch. [Troubleshoot S3 Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-lifecycle.html) |
-| Why is storage usage still growing? | Look for noncurrent versions and incomplete multipart uploads. Use S3 Storage Lens to identify storage trends and review eligible lifecycle actions separately. [S3 Storage Lens](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html) · [Lifecycle actions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html) |
-| Which object requests were made? | Review which S3 data events were enabled in CloudTrail for the bucket and operation. Use the S3 logging options to choose the evidence needed for an investigation. [Logging S3 API calls with CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging.html) |
+| Question | First checks and evidence | References |
+| --- | --- | --- |
+| Why did the app get a 403? | Check the requester, operation, bucket or object ARN, and identity, bucket, and endpoint policies. For SSE-KMS objects, check key usage permissions. Review applicable public-access restrictions and explicit denies. | [Troubleshoot S3 access denied](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html) |
+| Why did an object fail to transition? | Check the rule's prefix, object size, age, version state, and transition constraints. Use the documented timing and eligibility rules to distinguish a delay from a mismatch. | [Troubleshoot S3 Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-lifecycle.html) |
+| Why is storage usage still growing? | Look for noncurrent versions and incomplete multipart uploads. Use S3 Storage Lens to identify storage trends and review eligible lifecycle actions separately. | [S3 Storage Lens](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html) · [Lifecycle actions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html) |
+| Which object requests were made? | Review which S3 data events were enabled in CloudTrail for the bucket and operation. Use the S3 logging options to choose the evidence needed for an investigation. | [Logging S3 API calls with CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging.html) |
 
 ## Videos and training
 
 Use console walkthroughs as viewing material. Review current AWS documentation for pricing, defaults, and interface changes.
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [AWS S3 Tutorial for Beginners](https://www.youtube.com/watch?v=tfU0JEZjcsg) | Be A Better Dev | Independent introduction to buckets and objects with a console walkthrough. Use current AWS docs for defaults shown in older demos. |
-| [Amazon S3 Bucket Creation Tutorial](https://aws.amazon.com/video/watch/5c76e13b7fe/) | Amazon Web Services | Bucket settings, versioning, and server-side encryption. |
-| [Understanding Amazon S3 Lifecycle Management Policies](https://www.youtube.com/watch?v=c5PKWc_n2Kc) | Amazon Web Services | How lifecycle rules govern transitions and retention. |
-| [Configuring Amazon S3 Access Policies](https://aws.amazon.com/video/watch/140878c424c/) | Amazon Web Services | Public access controls and policies. |
-| [Optimizing Amazon S3 Storage and Performance](https://aws.amazon.com/video/watch/70d82a08dd0/) | Amazon Web Services | Storage and performance design considerations. |
-| [Deep dive on Amazon S3 (STG407)](https://www.youtube.com/watch?v=S4swTRi1i0w) | AWS Events | Explore current S3 architecture and design. |
-| [Additional checksum algorithms for Amazon S3](https://www.youtube.com/watch?v=Xt6Lv4LrBQE) | Amazon Web Services | Match upload and validation behavior to the chosen checksum. |
-| [Cross-account replication with Object Lock](https://www.youtube.com/watch?v=o0rASDZgwXk) | Amazon Web Services | Review versioning, retention and cross-account considerations. |
+### Foundations and architecture
+
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS S3 Tutorial For Beginners](https://www.youtube.com/watch?v=tfU0JEZjcsg) | Be A Better Dev | 2021-10 | Independent introduction to buckets and objects with a console walkthrough. Use current AWS docs for defaults shown in older demos. |
+| [Amazon S3 Bucket Creation Tutorial](https://aws.amazon.com/video/watch/5c76e13b7fe/) | Amazon Web Services | 2024-11 | Bucket settings, versioning, and server-side encryption. |
+| [AWS re:Invent 2025 - Deep dive on Amazon S3 (STG407)](https://www.youtube.com/watch?v=S4swTRi1i0w) | AWS Events | 2025-12 | Explore current S3 architecture and design. |
+| [Optimizing Amazon S3 Storage and Performance](https://aws.amazon.com/video/watch/70d82a08dd0/) | Amazon Web Services | 2024-11 | Storage and performance design considerations. |
+
+### Access, lifecycle and recovery
+
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Configuring Amazon S3 Access Policies](https://aws.amazon.com/video/watch/140878c424c/) | Amazon Web Services | 2024-11 | Public access controls and policies. |
+| [Understanding Amazon S3 Lifecycle Management Policies \| Amazon Web Services](https://www.youtube.com/watch?v=c5PKWc_n2Kc) | Amazon Web Services | 2024-03 | How lifecycle rules govern transitions and retention. |
+| [Additional checksum algorithms for Amazon S3 \| Amazon Web Services](https://www.youtube.com/watch?v=Xt6Lv4LrBQE) | Amazon Web Services | 2022-03 | Match upload and validation behavior to the chosen checksum. |
+| [How can I set up cross-account replication across my Amazon S3 buckets with Object Lock?](https://www.youtube.com/watch?v=o0rASDZgwXk) | Amazon Web Services | 2026-10 | Review versioning, retention and cross-account considerations. |
+
+### Application, data and infrastructure walkthroughs
+
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [The Last Amazon S3 Video You'll Need To Watch (Presigned URLs, Multipart Upload)](https://www.youtube.com/watch?v=yAoKmP76oL4) | Milan Jovanović | 2024-09 | Follow an independent multipart upload and presigned URL walkthrough. Identify who creates the URL, which operation it allows, and how the client completes the upload. |
+| [AWS S3 Bucket Policies & Versioning: How to Manage Permissions & Protect Data](https://www.youtube.com/watch?v=ux67VD3DFfY) | Analytics Vidhya | 2026-02 | Use a third-party bucket policy and versioning demo to trace who can read the bucket and how an overwrite or delete affects object versions. |
+| [Understanding Amazon S3 Tables: Architecture, performance, and integration](https://www.youtube.com/watch?v=e1ypMWSHgsM) | AWS Events | 2025-03 | Trace the storage and catalog integration for Iceberg tables. Compare the table bucket use case with the general purpose bucket in this guide. |
+| [Deploy AWS CloudFront with S3 Using Terraform \| Production-Ready CDN Setup 🚀](https://www.youtube.com/watch?v=0c-ndN6e-s4) | Cloud Guru | 2026-01 | Review a Terraform project that pairs S3 and CloudFront. Check the bucket policy and distribution access against the current AWS private-origin guidance. |
 
 [Official S3 video library](https://aws.amazon.com/s3/videos/) · [S3 developer resources](https://aws.amazon.com/s3/resources/)
 
 ## DevOps and infrastructure as code
 
-| Reference | What to review |
-| --- | --- |
-| [CloudFormation S3 bucket resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html) · [CloudFormation bucket policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucketpolicy.html) | Trace how infrastructure declares settings such as encryption, versioning, lifecycle, and resource policies. |
-| [Terraform AWS S3 bucket resource](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket) · [Terraform lifecycle configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_lifecycle_configuration) | Review how Terraform models the bucket and its lifecycle rules. |
-| [Boto3 S3 reference](https://docs.aws.amazon.com/boto3/latest/reference/services/s3.html) · [S3 API operations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_Operations.html) | Find object operations, version-aware reads, and multipart upload APIs. |
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Trace how infrastructure declares settings such as encryption, versioning, lifecycle, and resource policies. | [CloudFormation S3 bucket resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html) · [CloudFormation bucket policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucketpolicy.html) |
+| Terraform AWS provider | Review how Terraform models the bucket and its lifecycle rules. | [Terraform AWS S3 bucket resource](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket) · [Terraform lifecycle configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_lifecycle_configuration) |
+| AWS CLI and SDK | Use `get-bucket-lifecycle-configuration` and version-aware reads as separate review inputs. Compare rule scope and expired or retained versions against the intended recovery policy. | [CLI get-bucket-lifecycle-configuration](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html) · [Boto3 S3 reference](https://docs.aws.amazon.com/boto3/latest/reference/services/s3.html) · [S3 API operations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_Operations.html) |
+| CI/CD or operational review | Review a synthetic manifest of current versions, noncurrent versions, delete markers and incomplete uploads. Compare the proposed lifecycle rules against retention and restore requirements before approval. | [Lifecycle configuration examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html) |
 
 ## Security and enterprise architecture
 
-- Keep the report bucket private with Block Public Access. For new general purpose buckets, Bucket owner enforced Object Ownership disables ACLs by default. Use scoped policies to grant access. Test the design against intended role and endpoint combinations on paper before enforcing a service perimeter. [Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) · [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
-- Use versioning to recover from unintended overwrites. Evaluate Object Lock for write-once retention requirements and replication for requirements involving another bucket or Region. Document who can change retention policies and how a recovery would work. [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) · [S3 Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html)
-- Review lifecycle costs and recovery expectations together. A lower storage rate can trade against retrieval charges and restore time. Use the workload's access pattern and retention requirements to choose the class. [S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) · [S3 pricing](https://aws.amazon.com/s3/pricing/)
+| Design concern | What to review |
+| --- | --- |
+| Bucket access and encryption | Keep the report bucket private with Block Public Access. For new general purpose buckets, Bucket owner enforced Object Ownership disables ACLs by default. Use scoped policies to grant access. Test the design against intended role and endpoint combinations on paper before enforcing a service perimeter. [Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) · [Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) |
+| Retention, replication and recovery | Use versioning to recover from unintended overwrites. Evaluate Object Lock for write-once retention requirements and replication for requirements involving another bucket or Region. Document who can change retention policies and how a recovery would work. [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) · [S3 Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html) |
+| Lifecycle economics and restore readiness | Review lifecycle costs and recovery expectations together. A lower storage rate can trade against retrieval charges and restore time. Use the workload's access pattern and retention requirements to choose the class. [S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) · [S3 pricing](https://aws.amazon.com/s3/pricing/) |
 
 ## Study plan
 

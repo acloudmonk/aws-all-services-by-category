@@ -36,6 +36,12 @@ A client write, a visible destination object, and a verified restore are differe
 | iSCSI legacy host | Volume Gateway | Verify volume readiness and recover a test filesystem from a snapshot |
 | Backup tape | Tape Gateway | Validate catalog and demonstrate a sample restore path |
 
+### Verify an upload, volume recovery and tape restore
+
+1. **File Gateway.** Obtain a stable list of reports accepted by the source. Wait for applicable upload-completion evidence, then reconcile expected objects and their checksums in S3. `NotifyWhenUploaded` provides an upload checkpoint for files written up to the request. A cache refresh is the separate path for exposing objects changed directly in S3 to the gateway's file listing. [NotifyWhenUploaded](https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_NotifyWhenUploaded.html) · [Refresh cache](https://docs.aws.amazon.com/filegateway/latest/files3/refresh-cache.html)
+2. **Volume Gateway.** For the iSCSI host, choose cached or stored volumes based on where primary data must live and how recovery will work. Select a completed recovery point and create a separate volume from the snapshot for verification. Connect an approved recovery host, confirm filesystem consistency, then check a known application record. Preserve the original until the recovery owner signs off. [Volume Gateway data model](https://docs.aws.amazon.com/storagegateway/latest/vgw/StorageGatewayConcepts.html) · [Create a volume](https://docs.aws.amazon.com/storagegateway/latest/vgw/GettingStartedCreateVolumes.html) · [Volume status](https://docs.aws.amazon.com/storagegateway/latest/vgw/StorageVolumeStatuses.html)
+3. **Tape Gateway.** Record the needed tape and backup job in the backup application's catalog. Follow the archive retrieval workflow, wait for the tape to be available to the selected gateway and recover a known file through the backup application. Measure the complete restore path, including waiting for the tape. [Retrieve archived tapes](https://docs.aws.amazon.com/storagegateway/latest/tgw/retrieving-archived-tapes-vtl.html)
+
 ## Development and troubleshooting tools
 
 | Symptom | Evidence to inspect |
@@ -50,6 +56,12 @@ A client write, a visible destination object, and a verified restore are differe
 - [Intro to AWS Storage Gateway | File Gateway](https://www.youtube.com/watch?v=-PgcdDTR9Yc) · StratusGrid. Focus on File Gateway, client access and the S3 path.
 - [AWS re:Invent 2020: Get on-premises access to cloud storage in minutes with AWS Storage Gateway](https://www.youtube.com/watch?v=UPswVZ2Qm7U) · AWS Events. Compare hybrid design and connectivity assumptions with the current guides.
 - [AWS Storage Gateway: Escape the pain of physical tape management | AWS Public Sector](https://www.youtube.com/watch?v=FgxdJmfKSFs) · AWS Public Sector. Trace virtual tape and restore considerations.
+
+### Volume and tape workflows
+
+- [What Is Volume Gateway | AWS Storage](https://www.youtube.com/watch?v=D6TO4EMBYIw) · ClouDolus. Compare Volume Gateway with the file and tape models through a third-party overview.
+- [Getting Started with Gateway-Cached volumes on AWS Storage Gateway](https://www.youtube.com/watch?v=Bb8nk0oWJbU) · Amazon Web Services. Follow cached iSCSI volume setup. Consult the current guide for appliance and console requirements.
+- [Switch From Tape to Cloud Backups – AWS Storage Gateway - AWS Tech Tips](https://www.youtube.com/watch?v=8BzSz6BSfc4) · Amazon Web Services. Trace the tape workflow from backup software to cloud-backed storage.
 
 ## DevOps and infrastructure as code
 

@@ -17,6 +17,19 @@ References reviewed December 9, 2026.
 - **Mount and authorization.** A mount target provides a network path to EFS. An access point can enforce a root directory and POSIX identity. When using IAM authorization, evaluate filesystem policy and client identity alongside POSIX permissions. [Access points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html)
 - **Performance and cost.** Workload behavior depends on concurrency, operation size, metadata activity and the selected throughput mode. Choose storage and lifecycle settings with access patterns and charges in mind. [Performance](https://docs.aws.amazon.com/efs/latest/ug/performance.html) · [Pricing](https://aws.amazon.com/efs/pricing/)
 
+### Diagnose a mount and a file operation separately
+
+For Worker B, assume an approved mount target and a security group that permits NFS from the client. Use the EFS mount helper with TLS and IAM authorization. Limit Worker B's filesystem permissions to its access point and confirm that the access point enforces the intended UID/GID and root directory. Evaluate IAM for the mount and write operations, then evaluate POSIX permission for the specific file or directory. [Mounting with IAM](https://docs.aws.amazon.com/efs/latest/ug/mounting-IAM-option.html) · [EFS client actions and condition keys](https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html) · [POSIX permission model](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-nfs-permissions.html)
+
+| Evidence for Worker B | Expected result | First check |
+| --- | --- | --- |
+| NFS traffic times out before authentication | No mount | DNS, mount target and the client-to-target security group path |
+| Network healthy, effective permissions allow `ClientMount` and lack `ClientWrite` | Read access is possible where POSIX permits it. Writes fail. | Filesystem and identity policies for the selected access point |
+| Mount and write actions authorized, directory is owned by UID 1001 with mode 0755, access point enforces UID 2002 | Reads may succeed, but UID 2002 cannot create a file there | Effective identity and directory ownership and mode |
+| Mount and write actions authorized, directory is owned by access point UID 2002 with mode 0750 | Worker B can create files in the test directory | Confirm parent directory traversal and intended root |
+
+`ClientRootAccess` is a separate EFS permission related to root identity. Leave it out of this non-root workload's access design. Compare the ECS example for how task roles, access points and network controls combine. [EFS IAM authorization](https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html) · [EFS for ECS and Fargate project](https://aws.amazon.com/blogs/containers/developers-guide-to-using-amazon-efs-with-amazon-ecs-and-aws-fargate-part-2/)
+
 ### Trace shared storage access for two applications
 
 **Verification** Design exercise.
@@ -46,6 +59,14 @@ References reviewed December 9, 2026.
 - [Amazon EFS file system creation, mounting & settings](https://www.youtube.com/watch?v=Aux37Nwe5nc) · Amazon Web Services. Follow the AWS setup and mount workflow.
 - [How to create and Mount an Amazon EFS Filesystem](https://www.youtube.com/watch?v=I9GO3mYeNAM) · Digital Cloud Training. Cross-check the client mount path in an independent example.
 - [AWS re:Invent 2024 - Simple Elastic File Systems: A Deep Dive into Amazon EFS (STG344)](https://www.youtube.com/watch?v=m03ICK5ZsA0) · AWS Events. Compare the performance and scaling decisions across workload types.
+
+### Identity, access points and container integration
+
+- [What is aws access points EFS (Elastic File System) | Aws Training Tutorial | Aws Beginner Guide](https://www.youtube.com/watch?v=bnma8wKJDwE) · MyLearningSense. Follow an independent explanation of the access point's role.
+- [AWS re:Invent 2020: Security best practices with Amazon EFS](https://www.youtube.com/watch?v=tIK6BBo_9n0) · AWS Events. Connect filesystem policy and network controls. Use the current IAM guide for exact permissions.
+- [AWS re:Invent 2020: Modernize your applications with containers using Amazon EFS](https://www.youtube.com/watch?v=wO9CxU17ckE) · AWS Events. Compare shared filesystem configuration and identity in a container deployment.
+
+Use the current EFS and ECS documentation alongside these walkthroughs for console steps and role settings.
 
 ## DevOps and infrastructure as code
 

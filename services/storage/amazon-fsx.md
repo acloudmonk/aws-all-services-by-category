@@ -22,6 +22,17 @@ References reviewed December 9, 2026.
 
 Review the deployment type, failover and client access behavior for the chosen engine. Measure file counts, operation sizes, metadata hot spots and throughput across workload peaks. Verify backup and replication features for the specific file system. [FSx selection guide](https://aws.amazon.com/fsx/when-to-choose-fsx/)
 
+### Validate performance, failover and restore by engine
+
+| Engine | Performance evidence | Recovery acceptance test |
+| --- | --- | --- |
+| Windows File Server | Compare file-server and storage utilization with SMB client latency. Check throughput capacity before increasing storage size. [Windows performance troubleshooting](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/performance-troubleshooting.html) | For Multi-AZ, verify representative clients reconnect after file-server failover and can read and write. For backup recovery, validate shares, ACLs and directory access on the restored filesystem. [Windows availability and failover](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/high-availability-multiAZ.html) |
+| Lustre | Separate metadata pressure from bulk throughput. Identify whether the limiting factor is client concurrency, filesystem throughput or dataset access. [Lustre performance](https://docs.aws.amazon.com/fsx/latest/LustreGuide/performance.html) | Use scratch for reproducible temporary data. For persisted outputs, verify that required files are durable in the chosen filesystem or repository and that the correct recoverable copy is identified. [Lustre deployment options](https://docs.aws.amazon.com/fsx/latest/LustreGuide/using-fsx-lustre.html) |
+| NetApp ONTAP | Inspect workload latency and pressure on the storage or throughput resources chosen for the workload. Record which SVM, protocol and endpoints clients use. [ONTAP deployment options](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/high-availability-AZ.html) | Check the actual client and protocol path during failover. For backup recovery, verify the target system and volume plus client identity, mounts and application state. [ONTAP availability and durability](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/high-availability-AZ.html) |
+| OpenZFS | Measure NFS latency and throughput for representative read and write patterns. Record whether a result came from a warm cache. [OpenZFS User Guide](https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html) | Review deployment availability, then validate the application's recovered dataset from a volume snapshot or backup as supported. Mount the recovery copy and confirm permissions and data separately. [OpenZFS availability](https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/availability-durability.html) · [Snapshots](https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/snapshots-openzfs.html) |
+
+Failover and restore answer different questions. Failover checks continuity during an infrastructure fault. Restore checks whether a known earlier dataset can be read and used. Use the supported backup and restore procedure for the engine and resource type. [AWS Backup FSx restore](https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-fsx.html)
+
 ### Choose file systems for four fictional workloads
 
 **Verification** Design exercise.
@@ -58,6 +69,13 @@ Review the deployment type, failover and client access behavior for the chosen e
 - [Introduction to Amazon FSx for NetApp ONTAP - Demo](https://www.youtube.com/watch?v=JcKsOUYoJYA) · Amazon Web Services. Trace ONTAP setup and file access.
 - [Getting Started with Amazon FSx for OpenZFS - AWS Online Tech Talks](https://www.youtube.com/watch?v=LmnJ5R0VLQc) · AWS Developers. Identify the OpenZFS deployment and file-system capabilities.
 - [Configure & use Amazon FSx for Lustre with Amazon EKS Pods](https://www.youtube.com/watch?v=IOT0pZ2c0BE) · Amazon Web Services. Study Lustre mounting and client integration through an EKS example.
+
+### Persistence and recovery scenarios
+
+- [Amazon FSx for Lustre: Persistent Storage Overview](https://www.youtube.com/watch?v=ttCAqwnN_Qo) · AWS Events. Compare persistent Lustre with scratch for workload and data-lifetime decisions.
+- [Back up databases on AWS in seconds, restore in minutes with Amazon FSx for NetApp ONTAP](https://www.youtube.com/watch?v=ohU4lDRuB6M) · NetApp Cloud. Study a vendor demonstration of database backup and recovery with ONTAP. Treat its speeds as scenario-specific.
+
+Use the engine-specific guides above for current snapshot, failover and restore support.
 
 ## DevOps and infrastructure as code
 

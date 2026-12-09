@@ -32,6 +32,18 @@ References reviewed December 9, 2026.
 | Replication delayed | 10 min | 40 min | RPO failure |
 | Dependency verification blocked | 4 min | Unknown | Hold cutover |
 
+### Trace the drill through failback
+
+| Stage | Evidence or action | Proceed when |
+| --- | --- | --- |
+| Select a recovery point | Compare replication health and available point in time against the five-minute objective | The recovery point is approved and its application consistency expectations are documented |
+| Launch in the drill network | Verify instance and subnet placement and allow access only to the drill dependencies | Both tiers start and an approved test transaction succeeds |
+| Recover production traffic | Verify the production network, old writer state and client routing. Record elapsed time through application readiness. | One environment owns writes and the recovery owner approves the traffic change |
+| Prepare failback | Match the procedure to the destination type, verify replication toward the return environment, measure lag and validate the return network | The return target has the expected dataset, capacity and ownership |
+| Return traffic and close | Stop writes at the approved point, finish the planned final synchronization, verify the return server and confirm service health | Client reads and writes reach the designated environment and the audit record is complete |
+
+The 40-minute walkthrough above is the assumed recovery timeline. Measure the failback separately. Consult the applicable process before choosing either an on-premises or cross-Region return. [Recovery and failback guide](https://docs.aws.amazon.com/drs/latest/userguide/failback.html) · [On-premises failback](https://docs.aws.amazon.com/drs/latest/userguide/failback-performing.html) · [Cross-Region architecture guidance](https://docs.aws.amazon.com/guidance/latest/deploying-cross-region-disaster-recovery-with-aws-elastic-disaster-recovery/failback.html)
+
 ## Development and troubleshooting tools
 
 | Symptom | Evidence to inspect |
@@ -48,6 +60,11 @@ References reviewed December 9, 2026.
 - [AWS re:Invent 2022: AWS On Air ft. AWS Failback for AWS Elastic Disaster Recovery | AWS Events](https://www.youtube.com/watch?v=Ok-vpV8b1Hs) · AWS Events. Follow failback as a separate operational step and use current docs for exact requirements.
 
 Use the [DRS recovery guide](https://docs.aws.amazon.com/drs/latest/userguide/preparing-failover.html) for current drill and recovery settings. The failback launch recording uses an older interface.
+
+### Independent walkthrough and failback tooling
+
+- [AWS elastic disaster recovery complete tutorial with demo | How to set up AWS DR service](https://www.youtube.com/watch?v=HCiUdil3xiU) · Concepts of Cloud. Trace replication and recovery setup from an independent creator.
+- [How to Use the AWS DRS Mass Failback Automation Client (DRSFA)](https://www.youtube.com/watch?v=7sxL8Oy4EpE) · Amazon Web Services. See how multiple return operations are coordinated. Verify the current supported target and prerequisites.
 
 ## DevOps and infrastructure as code
 

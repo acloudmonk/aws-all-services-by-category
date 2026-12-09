@@ -51,6 +51,13 @@ slow recovery: needs follow-up
 failed application check: needs follow-up
 ```
 
+### Turn restore jobs into application recovery evidence
+
+- Select a supported protected resource and recovery point. Review the destination account, encryption access, network prerequisites and restore metadata for that resource. For independent copy or recovery boundaries, confirm availability for the resource type and Region before applying the design. [Cross-account copies](https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html) · [Feature availability](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html)
+- Match the completed test restore to a validation routine. In the AWS reference project, an EventBridge rule starts validation, and the workflow reports validation status to AWS Backup. Use `PutRestoreValidationResult` only after the checks for that specific restore job finish. [Validation workflow](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing-validation.html) · [AWS reference project](https://aws.amazon.com/blogs/storage/implementing-restore-testing-for-recovery-validation-using-aws-backup/) · [PutRestoreValidationResult](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_PutRestoreValidationResult.html)
+- For a fictional database, record the chosen recovery timestamp and test completion time, open the restored database in an isolated environment, and query one known record and an application-level invariant. A missing record fails verification even if the infrastructure job completed. Record validation before the test resource's cleanup window closes. [Restore testing](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html)
+- If considering a logically air-gapped vault, compare resource support, recovery access, sharing and approvals separately from the test workload. Include approval availability in the recovery drill where used. [Logically air-gapped vault](https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html) · [Multi-party approval](https://docs.aws.amazon.com/aws-backup/latest/devguide/multipartyapproval.html)
+
 ## Development and troubleshooting tools
 
 | Symptom | Evidence to inspect |
@@ -65,6 +72,12 @@ failed application check: needs follow-up
 - [AWS Backup Demo: Cross-Account & Cross-Region Backup](https://www.youtube.com/watch?v=dCy7ixko3tE) · Amazon Web Services. Trace cross-account and cross-Region copy boundaries.
 - [AWS Backup Restore testing Demo](https://www.youtube.com/watch?v=IiXFN-ka_Ts) · Amazon Web Services. See how a restore test produces recovery evidence.
 - [AWS re:Invent 2025 - Building resilience against ransomware using AWS Backup (STG412)](https://www.youtube.com/watch?v=ARkahJFwaZQ) · AWS Events. Study recovery architecture and isolation using AWS Backup.
+
+### Restore validation and isolated recovery
+
+- [AWS Backup: Learn how to validate & verify your data recovery readiness | AWS OnAir Los Angeles 2024](https://www.youtube.com/watch?v=FQg9qqplXZg) · AWS Events. Define the application checks that establish recovery readiness.
+- [AWS Backup logically air-gapped vault demo](https://www.youtube.com/watch?v=Oncp7awcwj4) · Amazon Web Services. Trace backup vault boundaries and a separate recovery path.
+- [AWS Backup Multi-party approval for logically air-gapped vaults demo](https://www.youtube.com/watch?v=ZhitKIyHPms) · Amazon Web Services. Identify the approval flow and operator responsibilities during recovery.
 
 ## DevOps and infrastructure as code
 

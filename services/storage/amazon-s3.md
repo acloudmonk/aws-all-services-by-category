@@ -2,7 +2,7 @@
 
 [Storage](README.md) · [Serverless](../serverless/README.md) · [AWS IAM](../security-identity-compliance/aws-iam.md) · [AWS Budgets](../cloud-financial-management/aws-budgets.md) · [Amazon VPC](../networking-content-delivery/amazon-vpc.md)
 
-Amazon S3 stores data as objects in buckets. Use it for reports, backups, static assets, or data lake files that applications access by key. This guide follows a fictional reporting application from storing a CSV to controlling its access and archiving it. No deployment is needed. References reviewed December 8, 2026.
+Amazon S3 stores data as objects in buckets. Use it for reports, backups, static assets, or data lake files that applications access by key. This guide follows a fictional reporting application from storing a CSV to controlling its access and archiving it. No deployment is needed. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -35,6 +35,13 @@ Amazon S3 stores data as objects in buckets. Use it for reports, backups, static
 
 ### A fictional reporting application
 
+**Verification** Design exercise.
+
+- **Requirements.** Serve frequent reads for 90 days, keep the report private and retain approved versions.
+- **Design.** Use a general purpose bucket with versioning, a same-Region gateway endpoint and a prefix-scoped lifecycle rule.
+- **Trade-off.** Archival storage lowers long-term storage cost. Readiness depends on acceptable retrieval delay, charges and the team's recovery test.
+- **Expected result.** The report is immediately readable while hot, and the older archived report remains recoverable under documented retention and restore policies.
+
 The app writes a 2 MiB CSV at `reports/2026/12/weekly.csv` in a private, versioning-enabled bucket. Reports are read frequently for 90 days. Older reports may take hours to retrieve and remain subject to the team's retention policy.
 
 | Decision | Design |
@@ -45,6 +52,12 @@ The app writes a 2 MiB CSV at `reports/2026/12/weekly.csv` in a private, version
 | Archive and retain | Keep current reports in S3 Standard, then consider transitioning the matching prefix to S3 Glacier Flexible Retrieval after 90 days. Review transition fees, minimum storage duration, and restore costs. Set a separate noncurrent-version retention rule only after the team approves how long old versions must remain recoverable. |
 
 [Using IAM with S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html) · [S3 gateway endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) · [Default encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.html) · [SSE-KMS](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html)
+
+### Verify integrity and recovery
+
+- Choose a supported checksum for upload and destination verification. For multipart objects, compare the appropriate checksum type and algorithm. [Upload integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html)
+- If replicating, verify source and destination prerequisites, permissions, encryption and observed replication status. Test recovery from the destination before treating it as ready. [Replication requirements](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html)
+- Use [Glacier Direct](amazon-s3-glacier-direct.md) to understand legacy vault migration, [AWS Backup](aws-backup.md) for managed recovery workflows, and [Storage Gateway](aws-storage-gateway.md) for S3-backed file access.
 
 ## Development and troubleshooting tools
 
@@ -66,6 +79,9 @@ Use console walkthroughs as viewing material. Review current AWS documentation f
 | [Understanding Amazon S3 Lifecycle Management Policies](https://www.youtube.com/watch?v=c5PKWc_n2Kc) | Amazon Web Services | How lifecycle rules govern transitions and retention. |
 | [Configuring Amazon S3 Access Policies](https://aws.amazon.com/video/watch/140878c424c/) | Amazon Web Services | Public access controls and policies. |
 | [Optimizing Amazon S3 Storage and Performance](https://aws.amazon.com/video/watch/70d82a08dd0/) | Amazon Web Services | Storage and performance design considerations. |
+| [Deep dive on Amazon S3 (STG407)](https://www.youtube.com/watch?v=S4swTRi1i0w) | AWS Events | Explore current S3 architecture and design. |
+| [Additional checksum algorithms for Amazon S3](https://www.youtube.com/watch?v=Xt6Lv4LrBQE) | Amazon Web Services | Match upload and validation behavior to the chosen checksum. |
+| [Cross-account replication with Object Lock](https://www.youtube.com/watch?v=o0rASDZgwXk) | Amazon Web Services | Review versioning, retention and cross-account considerations. |
 
 [Official S3 video library](https://aws.amazon.com/s3/videos/) · [S3 developer resources](https://aws.amazon.com/s3/resources/)
 

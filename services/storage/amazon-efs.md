@@ -1,0 +1,70 @@
+# Amazon Elastic File System (EFS)
+
+[Storage](README.md) · [Amazon VPC](../networking-content-delivery/amazon-vpc.md) · [Amazon EC2](../compute/amazon-ec2.md) · [Amazon FSx](amazon-fsx.md)
+
+Amazon EFS provides managed shared NFS storage. Learn to trace a mount, distinguish network and filesystem authorization, and choose resilience and throughput settings from workload needs.
+
+References reviewed December 9, 2026.
+
+## Official documentation and service essentials
+
+- [EFS User Guide](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html) · [FAQ](https://aws.amazon.com/efs/faq/) · [Pricing](https://aws.amazon.com/efs/pricing/)
+- [API reference](https://docs.aws.amazon.com/efs/latest/ug/api-reference.html) · [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/elasticfilesystem.html) · [Mount targets](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html)
+
+## Topic-wise references
+
+- **Regional or One Zone.** Pick the file system's availability scope before choosing client and mount-target placement. Confirm the mount path from every intended client AZ and understand a single-AZ dependency. [EFS User Guide](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html) · [Mount targets](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html)
+- **Mount and authorization.** A mount target provides a network path to EFS. An access point can enforce a root directory and POSIX identity. When using IAM authorization, evaluate filesystem policy and client identity alongside POSIX permissions. [Access points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html)
+- **Performance and cost.** Workload behavior depends on concurrency, operation size, metadata activity and the selected throughput mode. Choose storage and lifecycle settings with access patterns and charges in mind. [Performance](https://docs.aws.amazon.com/efs/latest/ug/performance.html) · [Pricing](https://aws.amazon.com/efs/pricing/)
+
+### Trace shared storage access for two applications
+
+**Verification** Design exercise.
+
+- **Requirements.** Workers A and B each need a shared directory. Worker B must stay within its own directory and write only when permitted.
+- **Design.** Choose a Regional file system with local mount targets for the intended AZs. Use two access points and separately review mount target network policy, client policy and directory ownership.
+- **Trade-off.** Separate application paths ease management but share the file system's performance and administrative boundary.
+- **Expected result.** Diagnose a mount timeout separately from a successful mount with a denied file operation.
+
+| Observation | First evidence |
+| --- | --- |
+| Worker cannot mount | Confirm DNS, mount target and NFS network permissions |
+| Worker mounts but cannot write | Check applicable IAM write authorization and enforced POSIX ownership |
+| Both workers slow under metadata load | Inspect performance metrics and operation concurrency before changing throughput |
+
+## Development and troubleshooting tools
+
+| Symptom | Evidence to inspect |
+| --- | --- |
+| Mount only fails from one AZ | Review mount target state, subnet and client network path. [Mount targets](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html) |
+| Client lands in the wrong directory | Verify access point configuration, root path and POSIX user. [Access points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html) |
+| Throughput fluctuates | Inspect the usage pattern, throughput mode and performance limits. [Performance](https://docs.aws.amazon.com/efs/latest/ug/performance.html) |
+
+## Videos and training
+
+- [EP-16: Amazon Elastic File System (EFS) | AWS Storage Explained](https://www.youtube.com/watch?v=EALnsrOwBDg) · Our Cloud School. Review how shared NFS differs from block and object storage.
+- [Amazon EFS file system creation, mounting & settings](https://www.youtube.com/watch?v=Aux37Nwe5nc) · Amazon Web Services. Follow the AWS setup and mount workflow.
+- [How to create and Mount an Amazon EFS Filesystem](https://www.youtube.com/watch?v=I9GO3mYeNAM) · Digital Cloud Training. Cross-check the client mount path in an independent example.
+- [AWS re:Invent 2024 - Simple Elastic File Systems: A Deep Dive into Amazon EFS (STG344)](https://www.youtube.com/watch?v=m03ICK5ZsA0) · AWS Events. Compare the performance and scaling decisions across workload types.
+
+## DevOps and infrastructure as code
+
+- Version file system, access points and mount targets. Review access-point identities and directory settings with application deployment changes. [CloudFormation AccessPoint](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-efs-accesspoint.html)
+- Include readiness probes for mountability and an application-specific file operation. Test multi-AZ placement and backup recovery with fictional workload requirements.
+
+## Security and enterprise architecture
+
+- Limit NFS access to approved clients, use encryption in transit where appropriate and review access-point and filesystem policy together. [Access points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html)
+- Separate filesystem ownership and workload permissions. Model storage-class, throughput and other applicable charges for the design. [Pricing](https://aws.amazon.com/efs/pricing/)
+
+## Study plan
+
+1. Draw client, mount target, access point and root directory as separate components.
+2. Walk through the [two-application design](#trace-shared-storage-access-for-two-applications) and identify the owner of each failed layer.
+3. Compare [throughput modes](https://docs.aws.amazon.com/efs/latest/ug/performance.html) for small-file and sequential workloads.
+
+## Start-here bookmarks
+
+- [Managing mount targets](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html) for network placement.
+- [EFS access points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html) for app-specific access.
+- [Performance](https://docs.aws.amazon.com/efs/latest/ug/performance.html) for sizing.

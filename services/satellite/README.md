@@ -8,4 +8,8 @@ Service names link to lessons as they are published. **Existing customers only**
 
 | S. No. | Service name | Description |
 | ---: | --- | --- |
-| 1 | AWS Ground Station | Provides managed ground antennas and scheduling for communicating with satellites and receiving data. |
+| 1 | [AWS Ground Station](aws-ground-station.md) | Provides managed ground antennas and scheduling for communicating with satellites and receiving data. |
+
+## Start here
+
+Read [AWS Ground Station](aws-ground-station.md) to connect contact scheduling, data delivery and troubleshooting. Run the fictional schedule and delivery example with local Python.

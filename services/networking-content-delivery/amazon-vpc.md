@@ -2,7 +2,7 @@
 
 [Networking & Content Delivery](README.md) · [AWS IAM](../security-identity-compliance/aws-iam.md) · [AWS Budgets](../cloud-financial-management/aws-budgets.md)
 
-Amazon VPC gives AWS workloads a logically isolated network with a defined address space, routes, and traffic controls. Read this guide to trace where packets go, identify what permits or blocks them, and choose how workloads connect to the internet or AWS services. The network below is fictional and needs no AWS account or deployment. References reviewed December 8, 2026.
+Amazon VPC gives AWS workloads a logically isolated network with a defined address space, routes, and traffic controls. Read this guide to trace where packets go, identify what permits or blocks them, and choose how workloads connect to the internet or AWS services. The network below is fictional and needs no AWS account or deployment. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -37,6 +37,13 @@ Amazon VPC gives AWS workloads a logically isolated network with a defined addre
 | [VPC peering and Transit Gateway](https://docs.aws.amazon.com/prescriptive-guidance/latest/secure-outbound-network-traffic/vpc-region-communication.html) | Peering directly connects two VPCs and does not provide transitive routing. Consider Transit Gateway when a central routing hub is needed. |
 
 ### A fictional two-AZ network
+
+**Verification** Design exercise.
+
+- **Requirements.** Two private application subnets need outbound IPv4 access and a private path to Amazon S3.
+- **Design.** Compare the same-AZ egress path with the more specific S3 endpoint route.
+- **Trade-off.** Zonal NAT gateways keep ordinary egress local to each AZ and introduce per-gateway cost and routing ownership.
+- **Expected result.** Ordinary internet destinations use the configured NAT gateway. The S3 prefix list selects the gateway endpoint for applicable requests.
 
 Use the private IPv4 range `10.20.0.0/16`. Each AZ has a public subnet for a zonal NAT gateway and a private subnet for application instances. Give each public NAT gateway an Elastic IP address. The application instances use private addresses. Both private route tables are associated with the same S3 gateway endpoint in this VPC.
 
@@ -75,6 +82,15 @@ The arrows show outbound routes. The public subnets use `0.0.0.0/0` to reach the
 | App A to App B at its private IP | The local VPC route handles the traffic. The relevant security group and network ACL rules still determine whether the flow is allowed. |
 | A public internet client to an app instance | This design provides no direct inbound internet path to the private instance. An application that needs inbound HTTPS could use an internet-facing load balancer in the public subnets and allow app traffic from its security group. |
 
+### Continue with connectivity and ingress
+
+| Goal | Lesson |
+| --- | --- |
+| Privately expose one service or resource to consumers | [AWS PrivateLink](aws-privatelink.md) |
+| Route between many networks and control propagation | [AWS Transit Gateway](aws-transit-gateway.md) |
+| Resolve private or hybrid DNS names | [Amazon Route 53](amazon-route-53.md) |
+| Distribute ingress to healthy targets | [Elastic Load Balancing](elastic-load-balancing.md) |
+
 ## Development and troubleshooting tools
 
 | Question | Where to look |
@@ -95,6 +111,7 @@ Use console demos as viewing material. Check current AWS documentation for prici
 | [AWS Networking Foundations: VPC to Hybrid](https://aws.amazon.com/video/watch/93425b7df63/) | Amazon Web Services | Relates VPC components to hybrid network design. |
 | [How can I connect to my Amazon VPC?](https://www.youtube.com/watch?v=gkJL1SnhwLA) | Amazon Web Services | Reviews connectivity options, including VPC peering and Transit Gateway. |
 | [Advanced VPC designs and capabilities](https://aws.amazon.com/video/watch/b3869053f98/) | Amazon Web Services | Explores IP address management, private connectivity, and larger network designs. |
+| [AWS Networking Fundamentals: Connect, secure and scale (NET208)](https://www.youtube.com/watch?v=nXBqxnp5ybY) | AWS Events | Compare network access, segmentation and traffic distribution across an AWS architecture. |
 
 ## DevOps and infrastructure as code
 

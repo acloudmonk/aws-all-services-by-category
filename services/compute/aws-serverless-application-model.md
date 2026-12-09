@@ -2,7 +2,7 @@
 
 [Compute](README.md) · [AWS Lambda](aws-lambda.md) · [AWS Serverless Application Repository](aws-serverless-application-repository.md)
 
-AWS SAM is a framework for describing serverless infrastructure and a CLI for developing it. Use a fictional event-driven application to learn how shorthand templates expand into CloudFormation resources. References reviewed December 8, 2026.
+AWS SAM is a framework for describing serverless infrastructure and a CLI for developing it. Use a fictional event-driven application to learn how shorthand templates expand into CloudFormation resources. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -24,6 +24,8 @@ AWS SAM is a framework for describing serverless infrastructure and a CLI for de
 
 ### Design example
 
+**Verification** Design exercise.
+
 The reporting team wants to define its S3-triggered Lambda indexer as code. Think through three layers: the SAM template the team reviews, the expanded CloudFormation resources, and the function invocation at runtime.
 
 | Review question | What the team checks |
@@ -40,32 +42,42 @@ SAM template validation is an authoring step. Release review still needs to acco
 
 Separate template/schema errors, local runtime or dependency errors, and CloudFormation failures. Inspect the transform and generated resources to identify which underlying service would report a configuration or permissions error. [SAM validate command](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-validate.html)
 
-| Symptom | What to check | Reference |
+| Symptom | First checks and evidence | References |
 | --- | --- | --- |
 | Handler works with a local event file but the design has no invocation path | Review the expanded event source and permissions model. Local invocation proves the handler can process an input, while the event infrastructure controls whether that input reaches it. | [SAM template specification](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html) |
+| The template validates but generates a broader role than intended | Inspect generated resource behavior and policy template expansion. Verify permissions for the function role and distinct permissions for the event source. | [Generated SAM resources](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources.html) |
 
 ## Videos and training
 
-| Topic | Video | Creator | What to watch for |
+| Video | Creator | Published | Focus |
 | --- | --- | --- | --- |
-| Template overview | [Getting Started with AWS SAM](https://www.youtube.com/watch?v=1dzihtC5LJ0) | Amazon Web Services | Official introduction to SAM templates and the CLI. Review current command syntax in the docs. |
-| Development workflow | [Mastering AWS SAM](https://www.youtube.com/watch?v=QBBewrKR1qg) | AWS Developers | Topic-specific view of the developer and deployment workflow. |
-| Lambda application walkthrough | [AWS SAM tutorial with a Lambda example](https://www.youtube.com/watch?v=MipjLaTp5nA) | Be A Better Dev | Follow how the template connects application code and function configuration. |
-| Local validation | [Test Lambda locally with SAM](https://www.youtube.com/watch?v=AUQRyl1SNcU) | Be A Better Dev | See how a sample event exercises a handler and where local testing fits in the workflow. |
+| [Getting Started with AWS SAM](https://www.youtube.com/watch?v=1dzihtC5LJ0) | Amazon Web Services | 2018-11 | **Template overview.** Official introduction to SAM templates and the CLI. Review current command syntax in the docs. |
+| [Mastering the AWS Serverless Application Model (AWS SAM) - AWS Online Tech Talks](https://www.youtube.com/watch?v=QBBewrKR1qg) | AWS Developers | 2020-09 | **Development workflow.** Topic-specific view of the developer and deployment workflow. |
+| [AWS SAM Tutorial (with a Lambda Example!)](https://www.youtube.com/watch?v=MipjLaTp5nA) | Be A Better Dev | 2021-01 | **Lambda application walkthrough.** Follow how the template connects application code and function configuration. |
+| [How To Test your AWS Lambda Locally with SAM](https://www.youtube.com/watch?v=AUQRyl1SNcU) | Be A Better Dev | 2021-04 | **Local validation.** See how a sample event exercises a handler and where local testing fits in the workflow. |
+| [CI/CD for AWS Lambda + API Gateway with GitHub Actions \| Deploy on Merge to main (OIDC + SAM)](https://www.youtube.com/watch?v=yQNUDzTrGak) | RegularPython | 2025-08 | Trace a SAM delivery pipeline from validation to deployment. Review the repository trust condition and distinguish the GitHub workflow role from the Lambda execution role. |
 
 ## DevOps and infrastructure as code
 
-Read the generated resource and permission implications of each shorthand resource. Keep environment-specific values as references or parameters. [AWS SAM specification](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS SAM and CloudFormation | Inspect the generated CloudFormation resources, invocation permissions and scoped roles before deploying a template. | [AWS SAM specification](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html) |
+| AWS SAM CLI | Use a local event fixture with an isolated handler or mocked dependencies. Separate handler output from permissions, event delivery and managed runtime behavior. | [SAM CLI sam local invoke](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-invoke.html) |
+| CI/CD or operational review | Use `sam validate --lint` for template checks and review a synthetic event fixture. Use the generated resource specification to inspect the permissions and event wiring. | [SAM CLI sam validate](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-validate.html) |
 
 ## Security and enterprise architecture
 
-Review generated roles and event invocation permissions. Use explicit, scoped policies when a shorthand grant is broader than expected, and keep real secrets out of templates and local event files. [SAM policy templates](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.html)
+| Design concern | What to review |
+| --- | --- |
+| Generated permissions and deployment authority | Review generated roles and event invocation permissions. Use explicit, scoped policies when a shorthand grant is broader than expected, and keep real secrets out of templates and local event files. [SAM policy templates](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.html) |
 
 ## Study plan
 
-1. Identify the transform and three underlying resources in a sample template.
-2. Describe what local invocation can and cannot verify.
-3. Explain the difference between deployment authority and a function execution role.
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Identify the transform and three underlying resources in a sample template. | Trace SAM shorthand to three concrete CloudFormation resources. |
+| 2 | Describe what local invocation can and cannot verify. | Describe which handler behavior a fixture exercises and which deployment checks still require separate design review. |
+| 3 | Explain the difference between deployment authority and a function execution role. | Name which principal can create resources and which role the function assumes. |
 
 ## Start-here bookmarks
 

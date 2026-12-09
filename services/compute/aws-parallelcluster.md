@@ -2,7 +2,7 @@
 
 [Compute](README.md) · [AWS Parallel Computing Service](aws-parallel-computing-service.md) · [Amazon VPC](../networking-content-delivery/amazon-vpc.md)
 
-AWS ParallelCluster is an open-source tool for deploying and managing HPC clusters in an AWS account. Use a fictional research team to study cluster configuration, scheduler operations, and cost. References reviewed December 8, 2026.
+AWS ParallelCluster is an open-source tool for deploying and managing HPC clusters in an AWS account. Use a fictional research team to study cluster configuration, scheduler operations, and cost. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -24,6 +24,8 @@ AWS ParallelCluster is an open-source tool for deploying and managing HPC cluste
 
 ### Design example
 
+**Verification** Design exercise.
+
 A research lab runs analyses at the start of each week with almost no worker usage between runs. The lab owns the Slurm cluster and wants a reproducible way to replace it.
 
 | Component | Design choice |
@@ -40,34 +42,44 @@ Compare costs when no jobs are running. Elastic compute nodes may scale down, wh
 
 When compute nodes fail to scale, distinguish insufficient capacity, queue constraints, and failed bootstrap. Check cluster and scheduler diagnostics against the declared configuration. [ParallelCluster scaling troubleshooting](https://docs.aws.amazon.com/parallelcluster/latest/ug/troubleshooting-v3-scaling-issues.html)
 
-| Symptom | What to check | Reference |
+| Symptom | First checks and evidence | References |
 | --- | --- | --- |
 | A queued job does not cause worker capacity to grow | Inspect the scheduler reason, queue requests, blocked scaling actions, provisioning failures, and bootstrap status. Compare the live configuration with the versioned YAML. | [ParallelCluster scaling troubleshooting](https://docs.aws.amazon.com/parallelcluster/latest/ug/troubleshooting-v3-scaling-issues.html) |
+| Workers launch but jobs still wait for capacity | Compare compute instance health with node registration and Slurm drain state. Inspect worker bootstrap and mount logs before scaling the queue again. | [ParallelCluster troubleshooting](https://docs.aws.amazon.com/parallelcluster/latest/ug/troubleshooting-v3.html) |
 
 ## Videos and training
 
-| Topic | Video | Creator | What to watch for |
+| Video | Creator | Published | Focus |
 | --- | --- | --- | --- |
-| Cluster overview | [What is AWS ParallelCluster?](https://www.youtube.com/watch?v=gmw7A3kOh60) | HPC Tech Shorts | An overview of cluster components and workload fit. |
-| Queues and capacity | [Configure multiple queues and instance types](https://www.youtube.com/watch?v=C4iSNjcW5O4) | HPC Tech Shorts | Review how different submission requirements map to queue and compute settings. |
-| Shared storage project | [CryoEM analysis with ParallelCluster and FSx for Lustre](https://www.youtube.com/watch?v=24QVburwONo) | HPC Tech Shorts | Trace how the example makes shared datasets available to a compute fleet. |
-| Tool selection | [ParallelCluster or PCS: how to choose](https://www.youtube.com/watch?v=vB9GNWA5fws) | HPC Tech Shorts | Compare cluster and scheduler ownership before selecting a deployment model. |
+| [What is AWS ParallelCluster?](https://www.youtube.com/watch?v=gmw7A3kOh60) | HPC Tech Shorts | 2022-11 | **Cluster overview.** An overview of cluster components and workload fit. |
+| [HOWTO configure multiple queues and instance types in AWS ParallelCluster](https://www.youtube.com/watch?v=C4iSNjcW5O4) | HPC Tech Shorts | 2021-03 | **Queues and capacity.** Review how different submission requirements map to queue and compute settings. |
+| [How to accelerate CryoEM Analysis with AWS ParallelCluster and FSx for Lustre](https://www.youtube.com/watch?v=24QVburwONo) | HPC Tech Shorts | 2021-03 | **Shared storage project.** Trace how the example makes shared datasets available to a compute fleet. |
+| [ParallelCluster or Parallel Computing Service - how to choose](https://www.youtube.com/watch?v=vB9GNWA5fws) | HPC Tech Shorts | 2025-10 | **Tool selection.** Compare cluster and scheduler ownership before selecting a deployment model. |
+| [Creating and tweaking Slurm queues for your clusters](https://www.youtube.com/watch?v=h72NVKYru0Y) | HPC Tech Shorts | 2023-05 | Compare Slurm partitions, queue update strategy and placement. This recording shows an older ParallelCluster interface, so verify current YAML fields in the v3 guide. |
 
 [AWS ParallelCluster documentation](https://docs.aws.amazon.com/parallelcluster/)
 
 ## DevOps and infrastructure as code
 
-Read the YAML structure for head node, networking, scheduling, and shared storage, then identify configuration changes that might need a controlled update. [ParallelCluster v3 configuration file](https://docs.aws.amazon.com/parallelcluster/latest/ug/cluster-configuration-file-v3.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the provider stack, the cluster YAML and the update strategy. Separate the cluster lifecycle from shared dataset and backup ownership. Read the YAML structure for head node, networking, scheduling, and shared storage, then identify configuration changes that might need a controlled update. | [ParallelCluster CloudFormation custom resource](https://docs.aws.amazon.com/parallelcluster/latest/ug/cloudformation-v3.html) · [ParallelCluster v3 configuration file](https://docs.aws.amazon.com/parallelcluster/latest/ug/cluster-configuration-file-v3.html) |
+| AWS ParallelCluster CLI | Compare cluster status and its deployed configuration with the checked-in YAML. Inspect Slurm queue and worker logs for workload-level evidence. | [ParallelCluster CLI describe-cluster](https://docs.aws.amazon.com/parallelcluster/latest/ug/pcluster.describe-cluster-v3.html) |
+| CI/CD or operational review | Review a YAML diff against documented update constraints. Use fictional jobs to distinguish a safe in-place change from a drain or cluster replacement. | [ParallelCluster cluster update policy](https://docs.aws.amazon.com/parallelcluster/latest/ug/using-pcluster-update-cluster-v3.html) |
 
 ## Security and enterprise architecture
 
-Control login access and job permissions independently. Review scheduler and file-system traffic, the authority of bootstrap scripts, and how to back up data before replacing the cluster. [ParallelCluster v3 documentation](https://docs.aws.amazon.com/parallelcluster/latest/ug/what-is-aws-parallelcluster.html)
+| Design concern | What to review |
+| --- | --- |
+| Cluster access, bootstrap and retained datasets | Control login access and job permissions independently. Review scheduler and file-system traffic, the authority of bootstrap scripts, and how to back up data before replacing the cluster. [ParallelCluster v3 documentation](https://docs.aws.amazon.com/parallelcluster/latest/ug/what-is-aws-parallelcluster.html) |
 
 ## Study plan
 
-1. Map the cluster configuration to the deployed resources.
-2. Design a scaling and storage approach for a fictional submission.
-3. Explain when managed PCS would simplify the operating model.
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Map the cluster configuration to the deployed resources. | Connect the head node, queues and filesystem to their declarations in YAML. |
+| 2 | Design a scaling and storage approach for a fictional submission. | Define a queue, worker scaling boundary and client-visible storage paths for a sample job. |
+| 3 | Explain when managed PCS would simplify the operating model. | Distinguish self-managed cluster lifecycle tasks from the managed scheduler model. |
 
 ## Start-here bookmarks
 

@@ -2,7 +2,7 @@
 
 [Compute](README.md) · [Amazon VPC](../networking-content-delivery/amazon-vpc.md) · [AWS IAM](../security-identity-compliance/aws-iam.md) · [Amazon S3](../storage/amazon-s3.md)
 
-EC2 provides virtual machines when you need control of the operating system, machine size, networking, and software installation. Use a fictional internal reporting API to connect a launch configuration to deployment, recovery, and cost decisions. References reviewed December 8, 2026.
+EC2 provides virtual machines when you need control of the operating system, machine size, networking, and software installation. Use a fictional internal reporting API to connect a launch configuration to deployment, recovery, and cost decisions. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -24,6 +24,8 @@ EC2 provides virtual machines when you need control of the operating system, mac
 
 ### Design example
 
+**Verification** Design exercise.
+
 A fictional team needs an internal API that returns reports from S3. It must survive the loss of one instance, while report data must survive replacement of the entire fleet. The VPC from the networking lesson supplies two private subnets in different Availability Zones.
 
 | Decision | Reasoning |
@@ -41,51 +43,62 @@ If an instance loses its application process, a load balancer can stop routing t
 
 If the instance starts but is unreachable, distinguish a failed status check or startup script from a route, security group, or guest firewall problem. Work from the source subnet and the expected management path. [EC2 troubleshooting](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstances.html)
 
-| Symptom | What to check | Reference |
+| Symptom | First checks and evidence | References |
 | --- | --- | --- |
 | Instance is running but fails status checks | Identify whether the system check points to underlying AWS infrastructure or the instance check points to the guest. Use the distinction to decide whether to investigate OS startup or replace capacity. | [EC2 status checks](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html) |
 | A healthy VM gets no requests | Verify target health and the configured port, security groups in both tiers, and the application listener. An instance passing EC2 status checks can still fail an application health check. | [Application Load Balancer target health](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) |
+| A launch template update has no effect on existing instances | Compare the version used by the group with versions on running instances. A template change needs a replacement or instance refresh plan. | [Instance refresh](https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html) |
 
 ## Videos and training
 
 ### Foundations
 
-| Topic | Video | Creator | What to watch for |
+| Video | Creator | Published | Focus |
 | --- | --- | --- | --- |
-| Instance launch | [Getting Started with EC2](https://www.youtube.com/watch?v=nJ-djerESW0) | AWS Developers | Instance types and launch configuration. |
-| Instance configuration | [Amazon EC2 basics](https://www.youtube.com/watch?v=YH_DVenJHII) | Tiny Technical Tutorials | Independent walkthrough of choosing an AMI and instance type. |
+| [Getting Started with EC2](https://www.youtube.com/watch?v=nJ-djerESW0) | AWS Developers | 2026-03 | **Instance launch.** Instance types and launch configuration. |
+| [UPDATED - Amazon/AWS EC2 Basics \| Create an EC2 Instance \| AWS Tutorials for Beginners](https://www.youtube.com/watch?v=YH_DVenJHII) | Tiny Technical Tutorials | 2024-11 | **Instance configuration.** Independent walkthrough of choosing an AMI and instance type. |
 
 ### Topic deep dives
 
-| Topic | Video | Creator | What to watch for |
+| Video | Creator | Published | Focus |
 | --- | --- | --- | --- |
-| Launch templates | [EC2 Auto Scaling groups and launch templates](https://www.youtube.com/watch?v=st4qpzz2FGc) | Cameron McKenzie | Follow how the launch settings are reused when a group creates or replaces instances. |
-| Scaling and recovery | [How EC2 Auto Scaling works](https://www.youtube.com/watch?v=rcWgcFMlwFw) | Digital Cloud Training | Learn the relationship between group capacity, instance health, and replacement. |
-| Block storage | [Amazon EBS with EC2](https://aws.amazon.com/video/watch/d2f5929a04c/) | Amazon Web Services | Trace how a root or data volume is selected at launch, attached, and cleaned up. |
-| Instance metadata | [Set IMDSv2 as the default for EC2 launches](https://www.youtube.com/watch?v=B9HPYzVk_dM) | SrcCodes | Find where account defaults apply and compare them with instance and launch-template settings. |
-| Operator access | [Use Session Manager to control instance access](https://www.youtube.com/watch?v=BHUC1WGlR00) | Amazon Web Services | Identify the IAM and connectivity dependencies for an administrative session. |
-| Spot capacity | [EC2 Spot instance flexibility](https://www.youtube.com/watch?v=Q1reO81kqpY) | Amazon Web Services | Learn why flexibility in instance selection improves the capacity options available to an interruptible workload. |
-| Instance troubleshooting | [Diagnose an unreachable Linux instance that fails status checks](https://www.youtube.com/watch?v=YttXHhPiAo0) | Amazon Web Services | Follow the first checks for an unreachable instance and connect them to the system and guest status distinction. |
+| [Auto Scaling AWS EC2 Instances Made Easy \| Autoscaling Groups & Launch Templates](https://www.youtube.com/watch?v=st4qpzz2FGc) | Cameron McKenzie | 2025-06 | **Launch templates.** Follow how the launch settings are reused when a group creates or replaces instances. |
+| [AWS EC2 Auto Scaling - How it Works](https://www.youtube.com/watch?v=rcWgcFMlwFw) | Digital Cloud Training | 2024-09 | **Scaling and recovery.** Learn the relationship between group capacity, instance health, and replacement. |
+| [Amazon EBS Tutorial: EC2 Storage Management](https://aws.amazon.com/video/watch/d2f5929a04c/) | Amazon Web Services | 2024-11 | **Block storage.** Trace how a root or data volume is selected at launch, attached, and cleaned up. |
+| [Make IMDSv2 as Default for All New Amazon EC2 Instance Launches In Your AWS Account - Here's How!](https://www.youtube.com/watch?v=B9HPYzVk_dM) | SrcCodes | 2024-04 | **Instance metadata.** Find where account defaults apply and compare them with instance and launch-template settings. |
+| [How can I use Session Manager to control access to my instances?](https://www.youtube.com/watch?v=BHUC1WGlR00) | Amazon Web Services | 2025-07 | **Operator access.** Identify the IAM and connectivity dependencies for an administrative session. |
+| [Amazon EC2 Spot Instances: Instance Flexibility and Why it Matters?](https://www.youtube.com/watch?v=Q1reO81kqpY) | Amazon Web Services | 2018-07 | **Spot capacity.** Learn why flexibility in instance selection improves the capacity options available to an interruptible workload. |
+| [Why is my EC2 Linux instance unreachable and failing its status checks?](https://www.youtube.com/watch?v=YttXHhPiAo0) | Amazon Web Services | 2025-02 | **Instance troubleshooting.** Follow the first checks for an unreachable instance and connect them to the system and guest status distinction. |
 
 ### Project walkthrough
 
-| Topic | Video | Creator | What to watch for |
+| Video | Creator | Published | Focus |
 | --- | --- | --- | --- |
-| Load-balanced web application | [Scalable web application with an ALB and Auto Scaling](https://www.youtube.com/watch?v=mH5yDF3PiaU) | Tech With Helen | Trace how the listener, target group, launch template, and Auto Scaling group work together in a complete deployment. |
+| [Deploy Scalable Web App on AWS with Application Load Balancer & Auto Scaling Groups \| AWS Project](https://www.youtube.com/watch?v=mH5yDF3PiaU) | Tech With Helen | 2025-06 | **Load-balanced web application.** Trace how the listener, target group, launch template, and Auto Scaling group work together in a complete deployment. |
+| [☁️ AWS Auto Scaling Nedir? Terraform ile Otomatik Ölçeklendirme (Launch Template, ASG, Demo!)](https://www.youtube.com/watch?v=HOKLm4G1O8Q) | Hüseyin BABAL | Unknown | Use the Turkish-language Terraform walkthrough to trace the launch template and Auto Scaling group. Identify the inputs and which launch template version would be restored during rollback. |
 
 ## DevOps and infrastructure as code
 
-Read the subnet, image, instance profile, and block-device properties. Compare direct instances with a reusable launch template when instances must be replaced predictably. [CloudFormation EC2 instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Read the subnet, image, instance profile, and block-device properties. Compare direct instances with a reusable launch template when instances must be replaced predictably. | [CloudFormation EC2 instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html) · [CloudFormation LaunchTemplate](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-launchtemplate.html) |
+| Terraform AWS provider | Review AMI version, instance profile, metadata options, block-device mappings and subnet strategy. Set the intended version in the Auto Scaling group. | [Terraform launch_template](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/launch_template) |
+| AWS CLI and SDK | Read instance and system status separately. Use launch-template version readback to determine which inputs produced an affected instance. | [CLI describe-instance-status](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-status.html) · [Boto3 ec2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2.html) |
+| CI/CD or operational review | Review a fictional replacement with a pinned AMI, target group health and a minimum healthy capacity. Define what pauses the rollout and which launch template version to restore. | [Instance refresh](https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html) |
 
 ## Security and enterprise architecture
 
-Give workloads a scoped IAM role through an instance profile. Plan an approved management path, patching, encrypted persistent storage, and backup. For the sample API, define how you would replace an instance in a failed AZ. [EC2 security](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html)
+| Design concern | What to review |
+| --- | --- |
+| Workload identity, management and replacement | Give workloads a scoped IAM role through an instance profile. Plan an approved management path, patching, encrypted persistent storage, and backup. For the sample API, define how you would replace an instance in a failed AZ. [EC2 security](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html) |
 
 ## Study plan
 
-1. Select an AMI, instance family, subnet, and storage for the reporting API.
-2. Explain what remains after stop, start, or termination.
-3. Identify which metrics would justify resizing and which workloads can tolerate Spot interruptions.
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Select an AMI, instance family, subnet, and storage for the reporting API. | Record a compatible CPU architecture, privately routed placement and a versioned boot image. |
+| 2 | Explain what remains after stop, start, or termination. | Distinguish persistent EBS, instance store and delete-on-termination behavior for each lifecycle action. |
+| 3 | Identify which metrics would justify resizing and which workloads can tolerate Spot interruptions. | Name the capacity measurements and one checkpoint or retry requirement for an interruptible worker. |
 
 ## Start-here bookmarks
 

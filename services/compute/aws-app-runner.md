@@ -2,7 +2,7 @@
 
 [Compute](README.md) · [AWS Fargate](aws-fargate.md) · [AWS Elastic Beanstalk](aws-elastic-beanstalk.md)
 
-App Runner operated a web service from source code or a container image with managed build, deployment, and request handling. AWS closed the service to new customers on April 30, 2026. Study this page for existing workloads and architecture comparisons. References reviewed December 8, 2026.
+App Runner operated a web service from source code or a container image with managed build, deployment, and request handling. AWS closed the service to new customers on April 30, 2026. Study this page for existing workloads and architecture comparisons. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -24,6 +24,8 @@ App Runner operated a web service from source code or a container image with man
 
 ### Design example
 
+**Verification** Design exercise.
+
 An existing App Runner service exposes the reporting API over HTTPS and calls a private database. Its replacement must keep the request contract and resolve the same dependency. Work through the AWS migration guidance before choosing the destination.
 
 | Migration decision | What to preserve or verify |
@@ -40,31 +42,41 @@ AWS closed App Runner to new customers. For a new design, compare the recommende
 
 For a deployment failure, separate image access or build issues from application startup, port, and health-check failures. For a private dependency, check the service's outbound networking configuration. [App Runner Developer Guide](https://docs.aws.amazon.com/apprunner/)
 
-| Symptom | What to check | Reference |
+| Symptom | First checks and evidence | References |
 | --- | --- | --- |
 | Health checks fail after replacing the image | Check the configured port and path against the new container. A successful image pull only verifies the artifact, and an unhealthy process can still prevent deployment. | [App Runner Developer Guide](https://docs.aws.amazon.com/apprunner/) |
+| The service is healthy but a private dependency times out | Review whether the VPC connector selects the intended subnets and whether its security group, routes and dependency firewall allow the outbound path. | [App Runner outbound VPC access](https://docs.aws.amazon.com/apprunner/latest/dg/network-vpc.html) |
 
 ## Videos and training
 
-| Topic | Video | Creator | What to watch for |
+| Video | Creator | Published | Focus |
 | --- | --- | --- | --- |
-| Existing deployment | [Deploy a web app with AWS App Runner](https://aws.amazon.com/video/watch/5ff9f227de2/) | Amazon Web Services | Legacy service workflow and deployment settings. |
-| Service walkthrough | [App Runner overview and console walkthrough](https://www.youtube.com/watch?v=TKirecwhJ2c) | Be A Better Dev | Independent explanation of source and image-based deployment. |
-| Migration destination | [Build applications with Amazon ECS Express Mode](https://www.youtube.com/watch?v=z9JUEQjpGgY) | Containers from the Couch | Evaluate the AWS-recommended destination’s service setup, ingress, and deployment model. This covers the target platform. |
+| [Deploy Web App with AWS App Runner](https://aws.amazon.com/video/watch/5ff9f227de2/) | Amazon Web Services | 2024-11 | **Existing deployment.** Legacy service workflow and deployment settings. |
+| [AWS App Runner Explained \| Overview and Console Walkthrough](https://www.youtube.com/watch?v=TKirecwhJ2c) | Be A Better Dev | 2021-05 | **Service walkthrough.** Independent explanation of source and image-based deployment. |
+| [Build production-ready applications with Amazon ECS Express Mode](https://www.youtube.com/watch?v=z9JUEQjpGgY) | Containers from the Couch | 2025-11 | **Migration destination.** Evaluate the AWS-recommended destination’s service setup, ingress, and deployment model. This covers the target platform. |
 
 ## DevOps and infrastructure as code
 
-Read how a service definition captures source configuration, runtime sizing, networking, and health checks. Use those settings as input to a migration plan. [CloudFormation App Runner service](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-apprunner-service.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Read how a service definition captures source configuration, runtime sizing, networking, and health checks. Use those settings as input to a migration plan. | [CloudFormation App Runner service](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-apprunner-service.html) |
+| Terraform AWS provider | For an eligible existing service, read source, auto scaling and VPC connector settings to inventory the workload before migration. | [Terraform apprunner_service](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/apprunner_service) |
+| AWS CLI and SDK | Read service status, health settings, image or source configuration and outbound networking. Compare those fields with the intended replacement contract. | [CLI describe-service](https://docs.aws.amazon.com/cli/latest/reference/apprunner/describe-service.html) · [Boto3 apprunner](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/apprunner.html) |
+| CI/CD or operational review | Use a fictional HTTPS API and private dependency to compare a replacement endpoint with the original. Review health, DNS, permission boundaries and when to reverse the cutover. | [App Runner availability and migration guidance](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html) |
 
 ## Security and enterprise architecture
 
-Distinguish the permissions needed to retrieve a build artifact from the workload role used by the running app. Inventory public or private ingress and connectivity requirements before changing platforms. [App Runner availability and migration guidance](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html)
+| Design concern | What to review |
+| --- | --- |
+| Artifact access and migration ownership | Distinguish the permissions needed to retrieve a build artifact from the workload role used by the running app. Inventory public or private ingress and connectivity requirements before changing platforms. [App Runner availability and migration guidance](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html) |
 
 ## Study plan
 
-1. Describe how an existing image moves from a registry to a running service.
-2. Find common failure points for a service with a private dependency.
-3. Compare migration options and document a rollback.
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Describe how an existing image moves from a registry to a running service. | Trace image access, process startup and health approval for the existing service. |
+| 2 | Find common failure points for a service with a private dependency. | Separate container health, outbound VPC access and private dependency authorization. |
+| 3 | Compare migration options and document a rollback. | Identify the cutover and rollback criteria for the existing endpoint. |
 
 ## Start-here bookmarks
 

@@ -2,7 +2,7 @@
 
 [Compute](README.md) · [Amazon EC2](amazon-ec2.md)
 
-Lightsail packages common application-hosting resources into simpler plans. Use a fictional small website to compare bundle convenience with the networking and scaling control available from individual AWS services. References reviewed December 8, 2026.
+Lightsail packages common application-hosting resources into simpler plans. Use a fictional small website to compare bundle convenience with the networking and scaling control available from individual AWS services. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -24,6 +24,8 @@ Lightsail packages common application-hosting resources into simpler plans. Use 
 
 ### Design example
 
+**Verification** Design exercise.
+
 A local shop wants to host a small informational site and needs a straightforward, monthly operating plan. Compare a bundled Lightsail virtual server with EC2 before choosing the network and recovery design.
 
 | Requirement | Design |
@@ -41,32 +43,43 @@ A static IP gives the recovery plan a stable destination once it is attached to 
 
 For a site that works by IP and fails by name, compare the DNS record with the current static IP and check the listener and firewall. When restoring, verify the blueprint, OS, and architecture are supported. [Lightsail documentation](https://docs.aws.amazon.com/lightsail/)
 
-| Symptom | What to check | Reference |
+| Symptom | First checks and evidence | References |
 | --- | --- | --- |
 | Domain works on one network but fails elsewhere | Compare the authoritative DNS record and the destination used by the client. Then verify firewall and listener behavior at the current address. | [Lightsail documentation](https://docs.aws.amazon.com/lightsail/) |
+| A restored site loads by IP but fails at its domain | Compare the static IP attachment, public DNS record and TLS certificate name and validity. Check which layer is still using the previous address. | [Lightsail DNS](https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-dns-in-amazon-lightsail.html) |
 
 ## Videos and training
 
-| Topic | Video | Creator | What to watch for |
+| Video | Creator | Published | Focus |
 | --- | --- | --- | --- |
-| Service overview | [Introduction to Amazon Lightsail Tutorials](https://www.youtube.com/watch?v=AESGb6Juulw) | Amazon Web Services | Entry point for the product's guided learning series. |
-| Instance setup | [AWS Lightsail getting started](https://www.youtube.com/watch?v=HycwRoU6lwk) | Doug's Coding Corner | Independent walkthrough of selecting and launching a small server. |
-| Public entry point | [Lightsail WordPress, static IP, DNS, and TLS](https://www.youtube.com/watch?v=8riLeKD59Ow) | Neel's World | Trace the static IP, domain, and certificate roles in a small hosting project. |
-| Backup and recovery | [Back up Lightsail with automatic snapshots](https://www.youtube.com/watch?v=tFezV8tfkyc) | Mukesh's TechSpace | Find where snapshot scheduling fits in a recovery plan. |
+| [Introduction to Amazon Lightsail Tutorials](https://www.youtube.com/watch?v=AESGb6Juulw) | Amazon Web Services | 2020-08 | **Service overview.** Entry point for the product's guided learning series. |
+| [AWS Lightsail Getting Started \| Tutorial](https://www.youtube.com/watch?v=HycwRoU6lwk) | Doug's Coding Corner | 2023-03 | **Instance setup.** Independent walkthrough of selecting and launching a small server. |
+| [How to Install WordPress on AWS Lightsail: Static IP, Domain & Free SSL](https://www.youtube.com/watch?v=8riLeKD59Ow) | Neel's World | 2024-08 | **Public entry point.** Trace the static IP, domain, and certificate roles in a small hosting project. |
+| [AWS Lightsail for Beginners - Backup your Lightsail Instance with Automatic Snapshots](https://www.youtube.com/watch?v=tFezV8tfkyc) | Mukesh's TechSpace | 2020-06 | **Backup and recovery.** Find where snapshot scheduling fits in a recovery plan. |
+| [How To Migrate AWS Lightsail Wordpress Website to EC2 Instance \| Export MySQL Database to RDS](https://www.youtube.com/watch?v=pZLa5OsuUAE) | towardsCloud dev | 2022-03 | Follow a WordPress migration to EC2 with a separate database. Track the site files, database export, DNS switch and rollback as separate tasks. |
 
 ## DevOps and infrastructure as code
 
-Review the blueprint, bundle, and networking properties and decide which site settings should live outside the instance definition. [CloudFormation Lightsail instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lightsail-instance.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the blueprint, bundle, and networking properties and decide which site settings should live outside the instance definition. | [CloudFormation Lightsail instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lightsail-instance.html) |
+| Terraform AWS provider | Review the bundle, OS blueprint and availability zone. Manage a static IP and application DNS separately from the lifecycle of the VM. | [Terraform lightsail_instance](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lightsail_instance) |
+| AWS CLI and SDK | Read back the instance and state. Verify static addressing and advertised application ports against the deployed site before troubleshooting DNS. | [CLI get-instance](https://docs.aws.amazon.com/cli/latest/reference/lightsail/get-instance.html) · [Boto3 lightsail](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/lightsail.html) |
+| CI/CD or operational review | Use a fictional site and snapshot inventory to rehearse validating content, TLS and the new destination before changing DNS. | [Lightsail instance snapshots](https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-instance-snapshots-in-amazon-lightsail.html) |
 
 ## Security and enterprise architecture
 
-Limit exposed ports to the application's needs. Keep the OS and site software patched, allocate backups independently of DNS, and write down who owns the domain and its certificates. [Lightsail User Guide](https://docs.aws.amazon.com/lightsail/)
+| Design concern | What to review |
+| --- | --- |
+| Site exposure and recovery ownership | Limit exposed ports to the application's needs. Keep the OS and site software patched, allocate backups independently of DNS, and write down who owns the domain and its certificates. [Lightsail User Guide](https://docs.aws.amazon.com/lightsail/) |
 
 ## Study plan
 
-1. Choose a bundle and compare its limits with the site's expected traffic.
-2. Trace name resolution, the static IP, and public firewall rules.
-3. Describe how to restore service from a snapshot or move the site to EC2.
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Choose a bundle and compare its limits with the site's expected traffic. | Document the plan limits and when measured resource demand would justify a different hosting model. |
+| 2 | Trace name resolution, the static IP, and public firewall rules. | Show what DNS resolves to and which paths and ports are allowed to the instance. |
+| 3 | Describe how to restore service from a snapshot or move the site to EC2. | Identify the snapshot, the validation step and the DNS rollback decision. |
 
 ## Start-here bookmarks
 

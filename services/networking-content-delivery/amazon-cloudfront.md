@@ -8,15 +8,19 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [Developer Guide](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html) · [FAQ](https://aws.amazon.com/cloudfront/faqs/) · [Pricing](https://aws.amazon.com/cloudfront/pricing/)
-- [API reference](https://docs.aws.amazon.com/cloudfront/latest/APIReference/) · [CloudFront endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/cf_region.html) · [CloudFront service quotas](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html)
-- [Create a distribution](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-creating-console.html) · [Flat-rate pricing plans](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html)
+| Resource | Use it for |
+| --- | --- |
+| [Developer Guide](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html) · [FAQ](https://aws.amazon.com/cloudfront/faqs/) · [Pricing](https://aws.amazon.com/cloudfront/pricing/) | Understand distribution behavior, origin access options and how CloudFront charges for delivery. |
+| [API reference](https://docs.aws.amazon.com/cloudfront/latest/APIReference/) · [CloudFront endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/cf_region.html) · [CloudFront service quotas](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html) | Look up distribution operations, service endpoints and minimum or maximum quotas when sizing the design. |
+| [Create a distribution](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-creating-console.html) · [Flat-rate pricing plans](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html) | Trace distribution setup and compare where the flat-rate pricing plan applies. |
 
 ## Topic-wise references
 
-- **Behaviors and origins.** CloudFront selects a cache behavior based on the request path and behavior order. Each behavior chooses an origin and policy set. Trace viewer HTTPS, behavior selection, cache lookup and an origin request on a miss. [Cache behavior settings](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html)
-- **Cache key, forwarding and freshness.** Include only values that materially change a cacheable response. Forward extra origin inputs using an origin request policy when those inputs do not change the cached response. Review TTL and origin cache controls together, especially for personalized responses. Prefer versioned assets when you control the name. [How cache and origin request policies work together](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-how-origin-request-policies-and-cache-policies-work-together.html)
-- **Origin access and error handling.** Use Origin Access Control for supported private S3 bucket origins. Verify origin domain, TLS and authorization independently of viewer access. For origin groups, review the supported failover conditions and methods before treating them as a disaster recovery plan. [Restrict S3 access](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) · [Origin failover](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Behaviors and origins | CloudFront selects a cache behavior based on the request path and behavior order. Each behavior chooses an origin and policy set. Trace viewer HTTPS, behavior selection, cache lookup and an origin request on a miss. | [Cache behavior settings](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html) |
+| Cache key, forwarding and freshness | Include only values that materially change a cacheable response. Forward extra origin inputs using an origin request policy when those inputs do not change the cached response. Review TTL and origin cache controls together, especially for personalized responses. Prefer versioned assets when you control the name. | [How cache and origin request policies work together](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-how-origin-request-policies-and-cache-policies-work-together.html) |
+| Origin access and error handling | Use Origin Access Control for supported private S3 bucket origins. Verify origin domain, TLS and authorization independently of viewer access. For origin groups, review the supported failover conditions and methods before treating them as a disaster recovery plan. | [Restrict S3 access](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) · [Origin failover](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html) |
 
 ### Compare two fictional cache keys
 
@@ -61,42 +65,56 @@ Path and language: 2 hits
 
 ## Development and troubleshooting tools
 
-| Symptom | Evidence to inspect |
-| --- | --- |
-| CloudFront returns 403 from a private S3 origin | Confirm which origin handled the path. Review OAC, bucket policies and key policy where applicable. [S3 origin access](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) |
-| Hit ratio falls after a change | Compare cache keys, TTL, invalidations, behavior order and request distribution. [Cache policy behavior](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-how-origin-request-policies-and-cache-policies-work-together.html) |
-| A 5xx appears only through the edge | Inspect origin connectivity, certificate and host configuration, and compare edge and origin access logs. [CloudFront troubleshooting](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/troubleshooting-response-errors.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| CloudFront returns 403 from a private S3 origin | Confirm which origin handled the path. Review OAC, bucket policies and key policy where applicable. | [S3 origin access](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) |
+| Hit ratio falls after a change | Compare cache keys, TTL, invalidations, behavior order and request distribution. | [Cache policy behavior](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-how-origin-request-policies-and-cache-policies-work-together.html) |
+| A 5xx appears only through the edge | Inspect origin connectivity, certificate and host configuration, and compare edge and origin access logs. | [CloudFront troubleshooting](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/troubleshooting-response-errors.html) |
 
 ## Videos and training
 
 ### Foundations
 
-- [Create an Amazon CloudFront Distribution and Website | Step-by-Step AWS CDN Tutorial for Beginners](https://www.youtube.com/watch?v=GUfAQUjA3a0) · Tiny Technical Tutorials. Follow an independent distribution and website setup.
-- [AWS CloudFront Caching and Behaviors](https://www.youtube.com/watch?v=h2o3a2YhQa0) · Digital Cloud Training. Trace which request metadata reaches a behavior or cache key.
-- [AWS re:Invent 2020: Improving website performance using Amazon CloudFront](https://www.youtube.com/watch?v=JUtM0hRoo8Q) · AWS Events. Compare website performance patterns with the current cache-policy documentation.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Create an Amazon CloudFront Distribution and Website \| Step-by-Step AWS CDN Tutorial for Beginners](https://www.youtube.com/watch?v=GUfAQUjA3a0) | Tiny Technical Tutorials | 2023-06 | Follow an independent distribution and website setup. |
+| [AWS CloudFront Caching and Behaviors](https://www.youtube.com/watch?v=h2o3a2YhQa0) | Digital Cloud Training | 2023-10 | Trace which request metadata reaches a behavior or cache key. |
+| [AWS re:Invent 2020: Improving website performance using Amazon CloudFront](https://www.youtube.com/watch?v=JUtM0hRoo8Q) | AWS Events | 2021-02 | Compare website performance patterns with the current cache-policy documentation. |
 
 ### Architecture and troubleshooting
 
-- [AWS CloudFront Signed URLs Explained | Cache TTL, Signed Cookies & S3 Deep Dive](https://www.youtube.com/watch?v=rL3WLesgyus) · Ravi Kumar. Map viewer access and signed requests to the caching design.
-- [How do I resolve the error "CloudFront wasn't able to connect to the origin"?](https://www.youtube.com/watch?v=VvQ0aZi59vQ) · Amazon Web Services. Identify the first evidence for an origin connection error.
-- [How do I resolve the CloudFront error "No Access-Control-Allow-Origin header?](https://www.youtube.com/watch?v=8P9JvEURHO4) · Amazon Web Services. Inspect CORS policy and origin behavior for browser requests.
-- [Amazon CloudFront Flat-Rate Pricing Plans](https://www.youtube.com/watch?v=MUlUUiAVzj0) · Amazon Web Services. Compare predictable bundle pricing with usage-based pricing.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS CloudFront Signed URLs Explained \| Cache TTL, Signed Cookies & S3 Deep Dive](https://www.youtube.com/watch?v=rL3WLesgyus) | Ravi Kumar | 2026-05 | Map viewer access and signed requests to the caching design. |
+| [How do I resolve the error "CloudFront wasn't able to connect to the origin"?](https://www.youtube.com/watch?v=VvQ0aZi59vQ) | Amazon Web Services | 2024-12 | Identify the first evidence for an origin connection error. |
+| [Troubleshoot a missing Access-Control-Allow-Origin header in CloudFront](https://www.youtube.com/watch?v=8P9JvEURHO4) | Amazon Web Services | 2022-02 | Inspect CORS policy and origin behavior for browser requests. |
+| [Amazon CloudFront Flat-Rate Pricing Plans \| Amazon Web Services](https://www.youtube.com/watch?v=MUlUUiAVzj0) | Amazon Web Services | 2026-06 | Compare predictable bundle pricing with usage-based pricing. |
+| [Deploy AWS CloudFront with S3 Using Terraform \| Production-Ready CDN Setup 🚀](https://www.youtube.com/watch?v=0c-ndN6e-s4) | Cloud Guru | 2026-01 | Trace the distribution and S3 origin in a Terraform project. Compare the configuration with the current AWS guidance for keeping the bucket private. |
+| [CloudFront Origin Access Control (OAC) - SCS-C03](https://www.youtube.com/watch?v=lN_2g0w4p40) | Cybr | 2026-03 | Use this independent walkthrough to trace how origin access control signs requests to a private S3 bucket and what the bucket policy must allow. |
 
 ## DevOps and infrastructure as code
 
-- Version path behaviors, origin declarations, cache and header policies. Review path overlap and TTLs in the same change. [CloudFormation Distribution](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudfront-distribution.html)
-- Deploy new immutable object paths before updating references. Verify edge and origin responses independently during a rollout and keep an explicit rollback path.
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review ordered cache behaviors, origin access control and separate cache and origin request policies. | [CloudFormation Distribution](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudfront-distribution.html) |
+| Terraform AWS provider | Inspect behavior precedence, TTLs and whether required origin request values are part of cache identity. | [Terraform cloudfront_distribution](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudfront_distribution) |
+| AWS CLI and SDK | Read behavior, origin and policy configuration. Use the configuration ETag to coordinate updates and distribution status as separate deployment evidence. | [CLI get-distribution-config](https://docs.aws.amazon.com/cli/latest/reference/cloudfront/get-distribution-config.html) · [Boto3 cloudfront](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/cloudfront.html) |
+| CI/CD or operational review | Compare two synthetic cache and origin response sets before promoting a distribution change. Preserve the last known-good configuration and publish versioned assets before switching references. | [CloudFront continuous deployment](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/continuous-deployment.html) |
 
 ## Security and enterprise architecture
 
-- Keep private origin access scoped to the distribution where possible. Apply appropriate viewer access and sensitive-cache handling. Set a retention policy for logs and minimize exposure of viewer identifiers. [Restrict S3 access](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
-- Compare cache savings with edge, origin and logging costs. Review requests, transfer, optional features and applicability of a flat-rate plan. [CloudFront pricing](https://aws.amazon.com/cloudfront/pricing/)
+| Design concern | What to review |
+| --- | --- |
+| Origin and viewer access | Keep private origin access scoped to the distribution where possible. Apply appropriate viewer access and sensitive-cache handling. Set a retention policy for logs and minimize exposure of viewer identifiers. [Restrict S3 access](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) |
+| Availability, freshness and cost | Compare cache savings with edge, origin and logging costs. Review requests, transfer, optional features and applicability of a flat-rate plan. [CloudFront pricing](https://aws.amazon.com/cloudfront/pricing/) |
 
 ## Study plan
 
-1. Draw the request path for a cache hit and an origin miss using [behavior settings](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html).
-2. Run the [cache-key comparison](#compare-two-fictional-cache-keys). Add a new response-varying field and decide whether it belongs in the key.
-3. Sketch a rollout and rollback for versioned assets served from a private bucket.
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Draw the request path for a cache hit and an origin miss using [behavior settings](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html). | Mark where the cache key is evaluated and what reaches the origin for a miss. |
+| 2 | Run the [cache-key comparison](#compare-two-fictional-cache-keys). | Add a new response-varying field and decide whether it belongs in the key. |
+| 3 | Sketch a rollout and rollback for versioned assets served from a private bucket. | Define the object version and distribution settings to return to, plus the responses that confirm rollback. |
 
 ## Start-here bookmarks
 

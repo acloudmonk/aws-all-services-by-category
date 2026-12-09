@@ -8,15 +8,19 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [User Guide](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) · [Product overview and use cases](https://aws.amazon.com/verified-access/) · [Pricing](https://aws.amazon.com/verified-access/pricing/)
-- [How Verified Access works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html) · [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/verified-access-service.html) · [EC2 Verified Access actions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVerifiedAccessEndpoint.html)
-- [Verified Access policies](https://docs.aws.amazon.com/verified-access/latest/ug/auth-policies.html)
+| Resource | Use it for |
+| --- | --- |
+| [User Guide](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) · [Product overview and use cases](https://aws.amazon.com/verified-access/) · [Pricing](https://aws.amazon.com/verified-access/pricing/) | Review the access model, supported applications and pricing before choosing a deployment. |
+| [How Verified Access works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html) · [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/verified-access-service.html) · [EC2 Verified Access actions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVerifiedAccessEndpoint.html) | Trace a request through trust providers and endpoint types, then check service limits and API properties. |
+| [Verified Access policies](https://docs.aws.amazon.com/verified-access/latest/ug/auth-policies.html) | Identify which policy applies and which identity or device signals it reads. |
 
 ## Topic-wise references
 
-- **Trust and policy evaluation.** A trust provider supplies identity or device attributes. A Verified Access instance connects trust sources to groups and application endpoints. Group and endpoint policies control access for their scope. Confirm claim names, issuer and available trust context before changing authorization. [How it works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html) · [Policies](https://docs.aws.amazon.com/verified-access/latest/ug/auth-policies.html)
-- **Endpoint types and protocols.** Choose the supported endpoint and client path for the actual application. Check requirements separately for HTTP and supported non-HTTP connectivity. Review DNS, certificate and client requirements before migration. [Verified Access User Guide](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html)
-- **Health remains separate from identity.** A rejected policy, missing session context and unavailable backend have different evidence. Keep access-policy decisions, endpoint access logs and load balancer or application health separate. [How Verified Access works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Trust and policy evaluation | A trust provider supplies identity or device attributes. A Verified Access instance connects trust sources to groups and application endpoints. Group and endpoint policies control access for their scope. Confirm claim names, issuer and available trust context before changing authorization. | [How it works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html) · [Policies](https://docs.aws.amazon.com/verified-access/latest/ug/auth-policies.html) |
+| Endpoint types and protocols | Choose the supported endpoint and client path for the actual application. Check requirements separately for HTTP and supported non-HTTP connectivity. Review DNS, certificate and client requirements before migration. | [Verified Access User Guide](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) |
+| Health remains separate from identity | A rejected policy, missing session context and unavailable backend have different evidence. Keep access-policy decisions, endpoint access logs and load balancer or application health separate. | [How Verified Access works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html) |
 
 ### Explain a fictional application access decision
 
@@ -63,37 +67,47 @@ finance-backend-down: authorized, backend unavailable
 
 ## Development and troubleshooting tools
 
-| Symptom | Evidence to inspect |
-| --- | --- |
-| A legitimate user is denied after sign-in | Inspect available identity and device context and review group and endpoint policy conditions. [Policies](https://docs.aws.amazon.com/verified-access/latest/ug/auth-policies.html) |
-| Authorization succeeds yet the app fails to load | Confirm backend health, listener or port, subnet and security group path. [How it works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html) |
-| One device class fails | Confirm device trust provider setup and expected client path for the protocol. [User Guide](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A legitimate user is denied after sign-in | Inspect available identity and device context and review group and endpoint policy conditions. | [Policies](https://docs.aws.amazon.com/verified-access/latest/ug/auth-policies.html) |
+| Authorization succeeds yet the app fails to load | Confirm backend health, listener or port, subnet and security group path. | [How it works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html) |
+| One device class fails | Confirm device trust provider setup and expected client path for the protocol. | [User Guide](https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html) |
 
 ## Videos and training
 
-- [AWS re:Inforce 2023 - Setting up AWS Verified Access (NIS223)](https://www.youtube.com/watch?v=GaDqIZ5bQBc) · AWS Events. Trace initial setup and the application endpoint request path.
-- [AWS Verified Access - How To Use Policy Assistant To Write Access Policies](https://www.youtube.com/watch?v=WhW3o170IEA) · Amazon Web Services. Inspect how policy conditions relate to trust context.
-- [Scaling AWS Verified Access With AWS Resource Access Manager](https://www.youtube.com/watch?v=7XRinQLaKDY) · Amazon Web Services. Review a shared deployment and operational ownership.
-- [AWS Verified Access now Supports connectivity over Non-HTTP(S) Protocols: Overview & Demo](https://www.youtube.com/watch?v=oxxFoZtFp_k) · Amazon Web Services. Compare non-HTTP and browser access flows.
-- [Secure access to apps with Zero Trust and AWS WAF using AWS Verified Access](https://www.youtube.com/watch?v=cPoNAG8bCmA) · Amazon Web Services. Trace which controls Verified Access and AWS WAF each apply.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Inforce 2023 - Setting up AWS Verified Access (NIS223)](https://www.youtube.com/watch?v=GaDqIZ5bQBc) | AWS Events | 2023-08 | Trace initial setup and the application endpoint request path. |
+| [AWS Verified Access - How To Use Policy Assistant To Write Access Policies \| Amazon Web Services](https://www.youtube.com/watch?v=WhW3o170IEA) | Amazon Web Services | 2024-01 | Inspect how policy conditions relate to trust context. |
+| [Scaling AWS Verified Access With AWS Resource Access Manager \| Amazon Web Services](https://www.youtube.com/watch?v=7XRinQLaKDY) | Amazon Web Services | 2023-10 | Review a shared deployment and operational ownership. |
+| [AWS Verified Access now Supports connectivity over Non-HTTP(S) Protocols: Overview & Demo](https://www.youtube.com/watch?v=oxxFoZtFp_k) | Amazon Web Services | 2025-01 | Compare non-HTTP and browser access flows. |
+| [Secure access to apps with Zero Trust and AWS WAF using AWS Verified Access \| Amazon Web Services](https://www.youtube.com/watch?v=cPoNAG8bCmA) | Amazon Web Services | 2023-05 | Trace which controls Verified Access and AWS WAF each apply. |
 
 Use [current policies](https://docs.aws.amazon.com/verified-access/latest/ug/auth-policies.html) for exact trust context and policy examples. Video interfaces can change.
 
 ## DevOps and infrastructure as code
 
-- Version policy text, trust provider references and endpoint configuration. Review expected denial cases and missing claims with fixtures before enabling a policy. [CloudFormation VerifiedAccessGroup](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-verifiedaccessgroup.html)
-- Test access and backend health separately. Keep a change record for trust provider updates and a restore plan for policy regressions.
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review trust-provider and endpoint ownership plus the group policy that applies across endpoints. | [CloudFormation VerifiedAccessGroup](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-verifiedaccessgroup.html) |
+| Terraform AWS provider | Review group-level policy settings and their relationship to endpoint policies and endpoint ownership. | [Terraform verifiedaccess_group](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/verifiedaccess_group) |
+| AWS CLI and SDK | Read endpoint association and type and compare them with the approved group and application network. Review authorization decisions and backend health separately. | [CLI describe-verified-access-endpoints](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-verified-access-endpoints.html) · [Boto3 ec2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2.html) |
+| CI/CD or operational review | Compare expected allow and deny decisions with fictional identity and device attributes. Record which access tests and backend health checks must pass before promoting policy changes. | [Verified Access policy language](https://docs.aws.amazon.com/verified-access/latest/ug/auth-policies.html) |
 
 ## Security and enterprise architecture
 
-- Limit operator access to trust providers and policies. Minimize identity claims retained in logs and ensure log reviewers can distinguish policy denials from downstream failures.
-- Maintain an approved recovery path for critical applications, and review current endpoint and data processing pricing. [Verified Access pricing](https://aws.amazon.com/verified-access/pricing/)
+| Design concern | What to review |
+| --- | --- |
+| Trust and access-policy ownership | Limit operator access to trust providers and policies. Minimize identity claims retained in logs and ensure log reviewers can distinguish policy denials from downstream failures. |
+| Request observability and cost | Maintain an approved recovery path for critical applications, and review current endpoint and data processing pricing. [Verified Access pricing](https://aws.amazon.com/verified-access/pricing/) |
 
 ## Study plan
 
-1. Map a trusted identity to an application endpoint using [How Verified Access works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html).
-2. Run the [access decision model](#explain-a-fictional-application-access-decision) and explain why missing posture and backend failures need different owners.
-3. Compare per-application access requirements with a [Client VPN access design](aws-vpn.md).
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Map a trusted identity to an application endpoint using [How Verified Access works](https://docs.aws.amazon.com/verified-access/latest/ug/how-it-works.html). | Show when identity and device attributes are checked and where endpoint backend health enters the path. |
+| 2 | Run the [access decision model](#explain-a-fictional-application-access-decision). | Explain why missing posture and backend failures need different owners. |
+| 3 | Compare per-application access requirements with a [Client VPN access design](aws-vpn.md). | Explain which access constraints can be enforced per application and which fit network-level VPN access. |
 
 ## Start-here bookmarks
 

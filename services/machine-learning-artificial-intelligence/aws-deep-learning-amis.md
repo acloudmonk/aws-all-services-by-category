@@ -35,9 +35,9 @@ A manifest mismatch stops promotion. A reviewed image case proceeds to a planned
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Framework runs on CPU in a GPU design | Check whether the instance and image support the accelerator, then compare the driver, framework build and active environment versions. [AWS guidance](https://docs.aws.amazon.com/dlami/latest/devguide/instance-select.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Framework runs on CPU in a GPU design | Check whether the instance and image support the accelerator, then compare the driver, framework build and active environment versions. | [AWS guidance](https://docs.aws.amazon.com/dlami/latest/devguide/instance-select.html) |
 
 ## Videos and training
 
@@ -47,37 +47,42 @@ The recordings cover historical setup workflows. Check current operating systems
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Getting started with the AWS Deep Learning AMI](https://www.youtube.com/watch?v=xgeZC0L6_MQ) | Julien Simon | Follow the original selection and setup of a deep-learning image. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Getting started with the AWS Deep Learning AMI](https://www.youtube.com/watch?v=xgeZC0L6_MQ) | Julien Simon | 2017-06 | Follow the original selection and setup of a deep-learning image. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Deep Learning setup](https://www.youtube.com/watch?v=8rjRfW4JM2I) | Jeremy Howard | See a historical training environment setup and verify all image and software assumptions in current documentation. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Deep Learning setup](https://www.youtube.com/watch?v=8rjRfW4JM2I) | Jeremy Howard | 2016-12 | See a historical training environment setup and verify all image and software assumptions in current documentation. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Recitation 1 \| Setting Up AWS Deep Learning AMI and Google Colab](https://www.youtube.com/watch?v=g9D2BfYnkmw) | Carnegie Mellon University Deep Learning | Review the university setup example and compare it with current releases. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Recitation 1 \| Setting Up AWS Deep Learning AMI and Google Colab](https://www.youtube.com/watch?v=g9D2BfYnkmw) | Carnegie Mellon University Deep Learning | 2019-08 | Review the university setup example and compare it with current releases. |
 
 ## DevOps and infrastructure as code
 
-Record approved regional image IDs and the source release. Review launch templates, disk encryption, patching cadence and a rollback image. [Amazon EC2 AMI lifecycle](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-lifecycle.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Record approved regional image IDs and the source release. Review launch templates, disk encryption, patching cadence and a rollback image. | [Amazon EC2 AMI lifecycle](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-lifecycle.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Amazon EC2 AMI lifecycle](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-lifecycle.html) |
 
 ## Security and enterprise architecture
 
-Restrict runtime identity and notebook access and use approved image sources. Assign owners for support dates, instance enforcement, patching and shutdown when work ends. [Deep Learning AMI support policy](https://docs.aws.amazon.com/dlami/latest/devguide/dlami-support-policy-table.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Restrict runtime identity and notebook access and use approved image sources. Assign owners for support dates, instance enforcement, patching and shutdown when work ends. [Deep Learning AMI support policy](https://docs.aws.amazon.com/dlami/latest/devguide/dlami-support-policy-table.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Choose one supported instance and image match. |
-| 2 | Explain the failure when the GPU path is incompatible. |
-| 3 | Define image promotion and rollback evidence for a synthetic workload. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Choose one supported instance and image match. |
+| 2 | Work through the example | Explain the failure when the GPU path is incompatible. |
+| 3 | Check operational evidence | Define image promotion and rollback evidence for a synthetic workload. |
 
 ## Start-here bookmarks
 

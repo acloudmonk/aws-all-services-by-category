@@ -42,10 +42,10 @@ Record results with an explicit status such as `completed`, `needs_review` or `f
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Browser sequence ends on the wrong item | Compare the requested SKU, deterministic page fixture and last observed state. Check whether assumptions about the page or login state changed. [AWS guidance](https://docs.aws.amazon.com/nova-act/latest/userguide/step-2-develop-locally.html) |
-| Run is marked successful but output is unusable | Compare the output against the required SKU and flag schema, and inspect the final recorded step. Count technical completion separately from correct business output. [AWS guidance](https://docs.aws.amazon.com/nova-act/latest/userguide/step-4-review-workflow-runs.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Browser sequence ends on the wrong item | Compare the requested SKU, deterministic page fixture and last observed state. Check whether assumptions about the page or login state changed. | [AWS guidance](https://docs.aws.amazon.com/nova-act/latest/userguide/step-2-develop-locally.html) |
+| Run is marked successful but output is unusable | Compare the output against the required SKU and flag schema, and inspect the final recorded step. Count technical completion separately from correct business output. | [AWS guidance](https://docs.aws.amazon.com/nova-act/latest/userguide/step-4-review-workflow-runs.html) |
 
 ## Videos and training
 
@@ -53,38 +53,43 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introducing Amazon Nova Act - Generally Available in AWS \| Amazon Web Services](https://www.youtube.com/watch?v=xVtjlBuWXOY) | Amazon Web Services | Review Nova Act's supported browser workflow model at launch. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introducing Amazon Nova Act - Generally Available in AWS \| Amazon Web Services](https://www.youtube.com/watch?v=xVtjlBuWXOY) | Amazon Web Services | 2025-12 | Review Nova Act's supported browser workflow model at launch. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Nova Act \| A New AWS Service](https://www.youtube.com/watch?v=OBNvaksQgec) | Amazon Science | Compare the browser interaction loop with the application contract. |
-| [Why 80% Reliability Isn't Good Enough — Felipe Blanes, Amazon AGI Lab](https://www.youtube.com/watch?v=Emo5FGGY-wM) | AI Engineer | Compare browser-agent reliability with end-to-end task completion in a talk by a member of the Nova Act team. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Nova Act \| A New AWS Service](https://www.youtube.com/watch?v=OBNvaksQgec) | Amazon Science | 2025-12 | Compare the browser interaction loop with the application contract. |
+| [Why 80% Reliability Isn't Good Enough — Felipe Blanes, Amazon AGI Lab](https://www.youtube.com/watch?v=Emo5FGGY-wM) | AI Engineer | 2026-10 | Compare browser-agent reliability with end-to-end task completion in a talk by a member of the Nova Act team. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Building Intelligent Agents with Amazon Nova Act](https://www.youtube.com/watch?v=Drvqv7Wezh0) | AWS Events | Follow a Nova Act workflow build and locate the application checks for the browser steps. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Building Intelligent Agents with Amazon Nova Act](https://www.youtube.com/watch?v=Drvqv7Wezh0) | AWS Events | 2026-01 | Follow a Nova Act workflow build and locate the application checks for the browser steps. |
 
 ## DevOps and infrastructure as code
 
-Version the allowed mock destinations, read-only intent, output schema and alternate page fixtures. Capture the failure state before considering retries. [AWS Nova Act SDK](https://github.com/aws/nova-act)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version the allowed mock destinations, read-only intent, output schema and alternate page fixtures. Capture the failure state before considering retries. | [AWS Nova Act SDK](https://github.com/aws/nova-act) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS Nova Act SDK](https://github.com/aws/nova-act) |
 
 ## Security and enterprise architecture
 
-Use approved sites and interaction scopes. Keep identity, human approvals and access decisions in reviewed controls and avoid exposing browser data beyond the intended task. [Nova Act AI Service Card](https://docs.aws.amazon.com/ai/responsible-ai/nova-act/overview.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use approved sites and interaction scopes. Keep identity, human approvals and access decisions in reviewed controls and avoid exposing browser data beyond the intended task. [Nova Act AI Service Card](https://docs.aws.amazon.com/ai/responsible-ai/nova-act/overview.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Write the page and output assumptions. |
-| 2 | Walk the normal page and two failure fixtures. |
-| 3 | Review who owns changes to the page or workflow. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Write the page and output assumptions. |
+| 2 | Work through the example | Walk the normal page and two failure fixtures. |
+| 3 | Check operational evidence | Review who owns changes to the page or workflow. |
 
 ## Start-here bookmarks
 

@@ -38,9 +38,9 @@ One repeated fixture event has a documented deduplication outcome, and a query s
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Documents arrive but searches return nothing | Check target index or collection, ingest logs and mappings, document timestamp and query filters, and the caller's data access permissions. [AWS guidance](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ingestion.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Documents arrive but searches return nothing | Check target index or collection, ingest logs and mappings, document timestamp and query filters, and the caller's data access permissions. | [AWS guidance](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ingestion.html) |
 
 ## Videos and training
 
@@ -48,35 +48,42 @@ Use public recordings as viewing material. Consult the AWS documentation for cur
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introducing Amazon OpenSearch Ingestion: Webinar and Demo \| AWS Events](https://www.youtube.com/watch?v=dmVKpZxgVak) | AWS Events | Study a walkthrough of managed ingestion and its pipeline model. |
-| [AWS re:Invent 2023 - Improve your search with vector capabilities in OpenSearch Service (ANT210)](https://www.youtube.com/watch?v=y7pxKfq8vtg) | AWS Events | Explore vector search design and its trade-offs. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introducing Amazon OpenSearch Ingestion: Webinar and Demo \| AWS Events](https://www.youtube.com/watch?v=dmVKpZxgVak) | AWS Events | 2023-05 | Study a walkthrough of managed ingestion and its pipeline model. |
+| [AWS re:Invent 2023 - Improve your search with vector capabilities in OpenSearch Service (ANT210)](https://www.youtube.com/watch?v=y7pxKfq8vtg) | AWS Events | 2023-12 | Explore vector search design and its trade-offs. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How to ingest data from S3 to OpenSearch Serverless using OSI](https://www.youtube.com/watch?v=l0Vv0vccxSc) | Amazon OpenSearch Service | Follow an S3 ingestion pipeline targeting a serverless collection. |
-| [Build the right ML search with OpenSearch Service \| Amazon Web Services](https://www.youtube.com/watch?v=A5AmrniMWqk) | Amazon Web Services | Follow an OpenSearch application build. |
-| [OpenSearch Vector Engine and Zero-ETL Integration](https://aws.amazon.com/video/watch/103911b1dd6/) | Amazon Web Services | Study how a supported zero-ETL integration feeds the vector engine. |
-| [Amazon OpenSearch Ingestion supports Amazon Security Lake event ingestion \| Amazon Web Services](https://www.youtube.com/watch?v=YHtXukqRAWM) | Amazon Web Services | See how OpenSearch Ingestion integrates with Security Lake event data. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How to ingest data from S3 to OpenSearch Serverless using OSI](https://www.youtube.com/watch?v=l0Vv0vccxSc) | Amazon OpenSearch Service | 2024-08 | Follow an S3 ingestion pipeline targeting a serverless collection. |
+| [Build the right ML search with OpenSearch Service \| Amazon Web Services](https://www.youtube.com/watch?v=A5AmrniMWqk) | Amazon Web Services | 2024-02 | Follow an OpenSearch application build. |
+| [OpenSearch Vector Engine and Zero-ETL Integration](https://aws.amazon.com/video/watch/103911b1dd6/) | Amazon Web Services | 2024-11 | Study how a supported zero-ETL integration feeds the vector engine. |
+| [Amazon OpenSearch Ingestion supports Amazon Security Lake event ingestion \| Amazon Web Services](https://www.youtube.com/watch?v=YHtXukqRAWM) | Amazon Web Services | 2023-08 | See how OpenSearch Ingestion integrates with Security Lake event data. |
 
 ## DevOps and infrastructure as code
 
-Version network and auth configuration, mappings, index policies and ingest contracts. Review how a migration reindexes and rolls back. [CloudFormation OpenSearch Service Domain](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-opensearchservice-domain.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Version network and auth configuration, mappings, index policies and ingest contracts. Review how a migration reindexes and rolls back. | [CloudFormation OpenSearch Service Domain](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-opensearchservice-domain.html) |
+| Terraform AWS provider | Review version, access policies, node sizing and encryption. Document snapshot and client recovery before changing the domain. | [Terraform opensearch_domain](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/opensearch_domain) |
+| AWS CLI and SDK | Inspect the request and response for `describe-domain`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-domain](https://docs.aws.amazon.com/cli/latest/reference/opensearch/describe-domain.html) · [Boto3 opensearch](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/opensearch.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation OpenSearch Service Domain](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-opensearchservice-domain.html) |
 
 ## Security and enterprise architecture
 
-Scope network and data permissions and keep sensitive payloads out of indexes and dashboards. Assign owners for mappings, retention and scale. [OpenSearch Service security](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope network and data permissions and keep sensitive payloads out of indexes and dashboards. Assign owners for mappings, retention and scale. [OpenSearch Service security](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Define a field mapping for release, time and endpoint. |
-| 2 | Trace a malformed event through ingestion. |
-| 3 | Choose an access and retention design for incident data. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Define a field mapping for release, time and endpoint. |
+| 2 | Work through the example | Trace a malformed event through ingestion. |
+| 3 | Check operational evidence | Choose an access and retention design for incident data. |
 
 ## Start-here bookmarks
 

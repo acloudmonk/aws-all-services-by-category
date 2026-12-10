@@ -33,37 +33,43 @@ The team can trace a sample commit to an approved digest in both designs and swi
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| New pipeline produces no candidate | Check source revision, trigger and connection identity, artifact paths and repository visibility. Check migrated permissions apart from build execution. [Reference](https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| New pipeline produces no candidate | Check source revision, trigger and connection identity, artifact paths and repository visibility. Check migrated permissions apart from build execution. | [Reference](https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon CodeCatalyst \| Amazon Web Services](https://www.youtube.com/watch?v=4_nQONMQ1ao) | Amazon Web Services | Historical project and workspace model. |
-| [From Zero to CodeCatalyst Hero - becoming an expert in less than 15 minutes #codecatalyst #code](https://www.youtube.com/watch?v=0RqD1q6sn6Y) | Build. Automate. Ship Smarter in the Cloud. | Historical project workflow walkthrough. |
-| [Building an Amazon CodeCatalyst CI/CD workflow for serverless ASP.NET Core \| Amazon Web Services](https://www.youtube.com/watch?v=inOWNrz8nkk) | Amazon Web Services | Inspect a historical .NET build and delivery workflow before planning migration. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon CodeCatalyst \| Amazon Web Services](https://www.youtube.com/watch?v=4_nQONMQ1ao) | Amazon Web Services | 2022-12 | Historical project and workspace model. |
+| [From Zero to CodeCatalyst Hero - becoming an expert in less than 15 minutes #codecatalyst #code](https://www.youtube.com/watch?v=0RqD1q6sn6Y) | Build. Automate. Ship Smarter in the Cloud. | 2024-01 | Historical project workflow walkthrough. |
+| [Building an Amazon CodeCatalyst CI/CD workflow for serverless ASP.NET Core \| Amazon Web Services](https://www.youtube.com/watch?v=inOWNrz8nkk) | Amazon Web Services | 2023-10 | Inspect a historical .NET build and delivery workflow before planning migration. |
 
 These recordings document earlier onboarding and workflow screens. Use the official migration guidance for the existing-customer exercise.
 
 ## DevOps and infrastructure as code
 
-Translate runtime, environment variables, reports and approvals into target automation. Preserve documented rollback and credential boundaries throughout. [Migration guidance](https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Translate runtime, environment variables, reports and approvals into target automation. Preserve documented rollback and credential boundaries throughout. | [Migration guidance](https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-project`. Compare service state and identifiers with those expected in the worked example. | [CLI get-project](https://docs.aws.amazon.com/cli/latest/reference/codecatalyst/get-project.html) · [Boto3 codecatalyst](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/codecatalyst.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Migration guidance](https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html) |
 
 ## Security and enterprise architecture
 
-Assign source, workflow and connection ownership and revoke obsolete access after the validated cutover. Use synthetic inputs for review. [CodeCatalyst documentation](https://docs.aws.amazon.com/codecatalyst/latest/userguide/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign source, workflow and connection ownership and revoke obsolete access after the validated cutover. Use synthetic inputs for review. [CodeCatalyst documentation](https://docs.aws.amazon.com/codecatalyst/latest/userguide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Inventory a fictional workspace and its dependencies. |
-| 2 | Map a trigger and approval to a target pipeline. |
-| 3 | Write a cutover and rollback condition. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Inventory a fictional workspace and its dependencies. |
+| 2 | Work through the example | Map a trigger and approval to a target pipeline. |
+| 3 | Check operational evidence | Write a cutover and rollback condition. |
 
 ## Start-here bookmarks
 

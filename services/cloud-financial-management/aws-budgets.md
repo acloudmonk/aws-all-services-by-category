@@ -42,31 +42,32 @@ For a fictional **$200 monthly cost budget**, an **80% actual** threshold corres
 
 ## Development and troubleshooting tools
 
-| Question | Where to look |
-| --- | --- |
-| Why hasn't the alert arrived? | Check the budget period, filters, threshold type, recent usage, and notification destination. Forecast alerts need usage history. For SNS, review topic permissions and subscription status. [Budget best practices](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html) |
-| Which account or service drove the increase? | Use Cost Explorer to break down spending by dimensions. Use AWS Cost Anomaly Detection alongside budgets to look for spending patterns that deviate from expected behavior. [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) · [AWS Cost Anomaly Detection](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/) |
-| What happened after a threshold was crossed? | Review action history for execution or approval details. AWS documents how to inspect action history through CloudTrail and the API. [Reviewing and approving budget actions](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-review.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Why hasn't the alert arrived? | Check the budget period, filters, threshold type, recent usage, and notification destination. Forecast alerts need usage history. For SNS, review topic permissions and subscription status. | [Budget best practices](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html) |
+| Which account or service drove the increase? | Use Cost Explorer to break down spending by dimensions. Use AWS Cost Anomaly Detection alongside budgets to look for spending patterns that deviate from expected behavior. | [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) · [AWS Cost Anomaly Detection](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/) |
+| What happened after a threshold was crossed? | Review action history for execution or approval details. AWS documents how to inspect action history through CloudTrail and the API. | [Reviewing and approving budget actions](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-review.html) |
 
 ## Videos and training
 
 The recordings are useful for following the workflow visually. Use current AWS documentation to confirm pricing, interface changes, and alert behavior.
 
-| Video | Creator | Focus |
-| --- | --- | --- |
-| [AWS Budgets tutorial](https://www.youtube.com/watch?v=O0sofGVT7uw) | Amazon Web Services | A service walkthrough covering budget alerts and reports. |
-| [How to set up AWS billing alerts](https://www.youtube.com/watch?v=FVwdlJ8lM0Q) | Be A Better Dev | An independent walkthrough of budget thresholds and email alerts. It uses an older console layout. |
-| [AWS billing alerts tutorial](https://www.youtube.com/watch?v=E_CqhkDM6c4) | AWS With Jaymit | An independent demo of monthly budget creation and notification settings. |
-| [Manage cloud costs with AWS Budgets](https://aws.amazon.com/video/watch/ec4e1c6660b/) | Amazon Web Services | A closer look at forecasting and budget actions. |
-| [Troubleshoot IAM permission issues for billing](https://www.youtube.com/watch?v=-CzTR7uG3cY) | Amazon Web Services | Helps diagnose access to the Billing and Cost Management console. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Budgets tutorial](https://www.youtube.com/watch?v=O0sofGVT7uw) | Amazon Web Services | 2023-01 | A service walkthrough covering budget alerts and reports. |
+| [How to set up AWS billing alerts](https://www.youtube.com/watch?v=FVwdlJ8lM0Q) | Be A Better Dev | 2020-06 | An independent walkthrough of budget thresholds and email alerts. It uses an older console layout. |
+| [AWS billing alerts tutorial](https://www.youtube.com/watch?v=E_CqhkDM6c4) | AWS with Jaymit | 2026-03 | An independent demo of monthly budget creation and notification settings. |
+| [Manage cloud costs with AWS Budgets](https://aws.amazon.com/video/watch/ec4e1c6660b/) | Amazon Web Services | 2024-11 | A closer look at forecasting and budget actions. |
+| [Troubleshoot IAM permission issues for billing](https://www.youtube.com/watch?v=-CzTR7uG3cY) | Amazon Web Services | 2025-06 | Helps diagnose access to the Billing and Cost Management console. |
 
 ## DevOps and infrastructure as code
 
-| Reference | What to review |
-| --- | --- |
-| [CloudFormation budget resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-budgets-budget.html) · [CloudFormation budget action resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-budgets-budgetsaction.html) | Review how the budget definition, notifications, and action execution role are represented. |
-| [Terraform AWS provider budget resource](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/budgets_budget) | Review how the budget period, filters, and alert thresholds appear in a declarative configuration. |
-| [Boto3 Budgets client](https://docs.aws.amazon.com/boto3/latest/reference/services/budgets.html) · [Budgets CLI](https://docs.aws.amazon.com/cli/latest/reference/budgets/) | Inspect read and write operations when designing budget reporting or configuration automation. |
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Implementation review | Review how the budget definition, notifications, and action execution role are represented. | [CloudFormation budget resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-budgets-budget.html) · [CloudFormation budget action resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-budgets-budgetsaction.html) |
+| Implementation review | Review how the budget period, filters, and alert thresholds appear in a declarative configuration. | [Terraform AWS provider budget resource](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/budgets_budget) |
+| Implementation review | Inspect read and write operations when designing budget reporting or configuration automation. | [Boto3 Budgets client](https://docs.aws.amazon.com/boto3/latest/reference/services/budgets.html) · [Budgets CLI](https://docs.aws.amazon.com/cli/latest/reference/budgets/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation budget resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-budgets-budget.html) |
 
 ## Security and enterprise architecture
 

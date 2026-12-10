@@ -35,38 +35,44 @@ A valid sample document is transformed and can enter business review. An unsuppo
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| An incoming document fails to transform | Check transaction set, envelope and version, mapped fields, trading capability and the destination access policy. Compare a known-good synthetic document and reject fixture. [AWS guidance](https://docs.aws.amazon.com/b2bi/latest/userguide/inbound-edi-tutorial.html) |
-| Partner got an acknowledgement but no order appears | Check the transformation result and downstream application message and validation independently. Review whether a repeat partner document was correctly deduplicated or routed to review. [AWS guidance](https://docs.aws.amazon.com/b2bi/latest/userguide/edi-ack.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| An incoming document fails to transform | Check transaction set, envelope and version, mapped fields, trading capability and the destination access policy. Compare a known-good synthetic document and reject fixture. | [AWS guidance](https://docs.aws.amazon.com/b2bi/latest/userguide/inbound-edi-tutorial.html) |
+| Partner got an acknowledgement but no order appears | Check the transformation result and downstream application message and validation independently. Review whether a repeat partner document was correctly deduplicated or routed to review. | [AWS guidance](https://docs.aws.amazon.com/b2bi/latest/userguide/edi-ack.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current AWS documentation for supported options and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS B2B Data Interchange Tech Talk \| Amazon Web Services](https://www.youtube.com/watch?v=Zo0Keev_oHA) | Amazon Web Services | Tech talk on EDI transformation and trade-partner configuration. |
-| [Transform and generate X12 EDI with AWS B2B Data Interchange generative AI \| Amazon Web Services](https://www.youtube.com/watch?v=KUhdqpXEvNg) | Amazon Web Services | Map X12 and structured fields. Review any generated mapping against the partner specification. |
-| [AWS re:Invent 2023 - AWS OnAir ft. AWS B2B Data Interchange: Accelerating EDI integrations](https://www.youtube.com/watch?v=31gh3KhUSDw) | AWS Events | EDI exchange architecture and integration context from AWS On Air. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS B2B Data Interchange Tech Talk \| Amazon Web Services](https://www.youtube.com/watch?v=Zo0Keev_oHA) | Amazon Web Services | 2023-12 | Tech talk on EDI transformation and trade-partner configuration. |
+| [Transform and generate X12 EDI with AWS B2B Data Interchange generative AI \| Amazon Web Services](https://www.youtube.com/watch?v=KUhdqpXEvNg) | Amazon Web Services | 2025-03 | Map X12 and structured fields. Review any generated mapping against the partner specification. |
+| [AWS re:Invent 2023 - AWS OnAir ft. AWS B2B Data Interchange: Accelerating EDI integrations](https://www.youtube.com/watch?v=31gh3KhUSDw) | AWS Events | 2024-01 | EDI exchange architecture and integration context from AWS On Air. |
 
 Use generated mapping suggestions as draft material. Validate against the partner's specification and synthetic test documents before adopting a transformer.
 
 ## DevOps and infrastructure as code
 
-Review transformer direction, transaction set, version, mapping and status. Version synthetic samples and confirm the partnership and trading capability route to approved S3 prefixes. [CloudFormation B2BI Transformer](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-b2bi-transformer.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review transformer direction, transaction set, version, mapping and status. Version synthetic samples and confirm the partnership and trading capability route to approved S3 prefixes. | [CloudFormation B2BI Transformer](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-b2bi-transformer.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-transformer`. Compare service state and identifiers with those expected in the worked example. | [CLI get-transformer](https://docs.aws.amazon.com/cli/latest/reference/b2bi/get-transformer.html) · [Boto3 b2bi](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/b2bi.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation B2BI Transformer](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-b2bi-transformer.html) |
 
 ## Security and enterprise architecture
 
-Restrict partner-specific inputs and outputs and protect document retention and logs. Assign separate owners for transfer, mapping, acknowledgements and business review. [B2B Data Interchange security](https://docs.aws.amazon.com/b2bi/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Restrict partner-specific inputs and outputs and protect document retention and logs. Assign separate owners for transfer, mapping, acknowledgements and business review. [B2B Data Interchange security](https://docs.aws.amazon.com/b2bi/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map three fields from a fictional 850 to the internal purchase order contract. |
-| 2 | Compare a structural reject, valid repeat, and business rejection. |
-| 3 | Specify the evidence needed to approve changes to a trading capability or transformer. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map three fields from a fictional 850 to the internal purchase order contract. |
+| 2 | Work through the example | Compare a structural reject, valid repeat, and business rejection. |
+| 3 | Check operational evidence | Specify the evidence needed to approve changes to a trading capability or transformer. |
 
 ## Start-here bookmarks
 

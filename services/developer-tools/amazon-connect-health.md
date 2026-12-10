@@ -33,36 +33,47 @@ The two synthetic cases take different paths and the worksheet shows who can see
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A synthetic event maps to the wrong task | Check interaction identity, source field mapping, target permissions and whether a retry produced a second record. Keep sample data fictional. [Reference](https://docs.aws.amazon.com/connecthealth/latest/userguide/setting-up.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A synthetic event maps to the wrong task | Check interaction identity, source field mapping, target permissions and whether a retry produced a second record. Keep sample data fictional. | [Reference](https://docs.aws.amazon.com/connecthealth/latest/userguide/setting-up.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Connect Health \| AWS Agentic AI Solution for Healthcare Explained 🚀](https://www.youtube.com/watch?v=07LnC5OjObs) | Samreen - Agentic AI Specialist | Independent Connect Health product and workflow overview. |
-| [Amazon Connect Health: Embedding Agentic AI at the Point of Care](https://www.youtube.com/watch?v=2xzv5Z2nRsM) | AWS Events | Product architecture and supported workflow context. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Connect Health \| AWS Agentic AI Solution for Healthcare Explained 🚀](https://www.youtube.com/watch?v=07LnC5OjObs) | Samreen - Agentic AI Specialist | 2026-03 | Independent Connect Health product and workflow overview. |
+| [Amazon Connect Health: Embedding Agentic AI at the Point of Care](https://www.youtube.com/watch?v=2xzv5Z2nRsM) | AWS Events | 2026-05 | Product architecture and supported workflow context. |
 
 Public video coverage for this workflow is limited. Use the [official setup and feature guide](https://docs.aws.amazon.com/connecthealth/latest/userguide/setting-up.html) for the workflow and authorization details missing from public walkthroughs.
 
+### Additional walkthroughs
+
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Connect Health AI: Eliminating Healthcare Admin Burden](https://www.youtube.com/watch?v=oDHY-RUStqs) | The Health AI Brief | Unknown | Review the product walkthrough for administrative workflow boundaries. Verify current integration scope and human review points in AWS documentation. |
+
 ## DevOps and infrastructure as code
 
-Keep workflow and integration changes reviewable. Verify expected routing, retention, and authorization with wholly fictional records. [Configuration reference](https://docs.aws.amazon.com/connecthealth/latest/userguide/setting-up.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep workflow and integration changes reviewable. Verify expected routing, retention, and authorization with wholly fictional records. | [Configuration reference](https://docs.aws.amazon.com/connecthealth/latest/userguide/setting-up.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Configuration reference](https://docs.aws.amazon.com/connecthealth/latest/userguide/setting-up.html) |
 
 ## Security and enterprise architecture
 
-Assign an owner for access, review and record retention. Minimize payloads, protect identities, and use no personal or clinical information in the lesson. [Connect Health user guide](https://docs.aws.amazon.com/connecthealth/latest/userguide/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign an owner for access, review and record retention. Minimize payloads, protect identities, and use no personal or clinical information in the lesson. [Connect Health user guide](https://docs.aws.amazon.com/connecthealth/latest/userguide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map an intake request to the responsible role. |
-| 2 | Explain the uncertain-match path. |
-| 3 | Write an acceptance check for duplicate routing. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map an intake request to the responsible role. |
+| 2 | Work through the example | Explain the uncertain-match path. |
+| 3 | Check operational evidence | Write an acceptance check for duplicate routing. |
 
 ## Start-here bookmarks
 

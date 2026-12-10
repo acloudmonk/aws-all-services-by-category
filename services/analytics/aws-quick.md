@@ -39,9 +39,9 @@ The Finance view shows two fulfilled USD orders totaling 3,750 cents. An otherwi
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Dashboard shows an unexpected total | Check the dataset refresh time, grain and double-counting joins, currency and status filters, and row-level permissions before changing a visual. [AWS guidance](https://docs.aws.amazon.com/quick/latest/userguide/joining-data.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Dashboard shows an unexpected total | Check the dataset refresh time, grain and double-counting joins, currency and status filters, and row-level permissions before changing a visual. | [AWS guidance](https://docs.aws.amazon.com/quick/latest/userguide/joining-data.html) |
 
 ## Videos and training
 
@@ -51,39 +51,44 @@ Keep older QuickSight and Quick Suite recordings for their design patterns. Use 
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Quick Sight \| Unlock AI-powered business intelligence \| Amazon Web Services](https://www.youtube.com/watch?v=dGWbzNfEhzk) | Amazon Web Services | Orient yourself to the Quick Sight BI experience. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Quick Sight \| Unlock AI-powered business intelligence \| Amazon Web Services](https://www.youtube.com/watch?v=dGWbzNfEhzk) | Amazon Web Services | 2026-04 | Orient yourself to the Quick Sight BI experience. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Quick Suite: Getting Started Guide \| AWS Show and Tell](https://www.youtube.com/watch?v=3TPVSsXQlDY) | AWS Events | Review the workspace using the former Quick Suite name. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Quick Suite: Getting Started Guide \| AWS Show and Tell](https://www.youtube.com/watch?v=3TPVSsXQlDY) | AWS Events | 2026-01 | Review the workspace using the former Quick Suite name. |
 
 ### Quick Sight datasets and security
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Deep Dive - Row Level and Column Level Security: 2024 Amazon QuickSight Learning Series](https://www.youtube.com/watch?v=xMatRWX58qc) | AWS Quick | Compare row-level and column-level dashboard access. |
-| [Deep Dive - Securing your Account for the Public Sector: 2024 Amazon QuickSight Learning Series](https://www.youtube.com/watch?v=53aWZiP_tPA) | AWS Quick | Review account security and governance in the older QuickSight interface. |
-| [2022 QuickSight Learning Series: Keep your data fresh with incremental SPICE refresh](https://www.youtube.com/watch?v=jl_91ahT-P8) | AWS Quick | Design an incremental refresh window for a SPICE dataset. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Deep Dive - Row Level and Column Level Security: 2024 Amazon QuickSight Learning Series](https://www.youtube.com/watch?v=xMatRWX58qc) | AWS Quick | 2024-09 | Compare row-level and column-level dashboard access. |
+| [Deep Dive - Securing your Account for the Public Sector: 2024 Amazon QuickSight Learning Series](https://www.youtube.com/watch?v=53aWZiP_tPA) | AWS Quick | 2024-09 | Review account security and governance in the older QuickSight interface. |
+| [2022 QuickSight Learning Series: Keep your data fresh with incremental SPICE refresh](https://www.youtube.com/watch?v=jl_91ahT-P8) | AWS Quick | Unknown | Design an incremental refresh window for a SPICE dataset. |
 
 ## DevOps and infrastructure as code
 
-Review data source, dataset, dashboard and sharing definitions together. Keep a canonical measure and approved fixture under version control. [Quick Sight API reference](https://docs.aws.amazon.com/quicksight/latest/APIReference/Welcome.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Review data source, dataset, dashboard and sharing definitions together. Keep a canonical measure and approved fixture under version control. | [Quick Sight API reference](https://docs.aws.amazon.com/quicksight/latest/APIReference/Welcome.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Quick Sight API reference](https://docs.aws.amazon.com/quicksight/latest/APIReference/Welcome.html) |
 
 ## Security and enterprise architecture
 
-Separate source and viewer permissions and assign measure, refresh and publication ownership. Check what data can be seen through dashboard shares and summaries. [AWS Quick row-level security](https://docs.aws.amazon.com/quick/latest/userguide/restrict-access-to-a-data-set-using-row-level-security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate source and viewer permissions and assign measure, refresh and publication ownership. Check what data can be seen through dashboard shares and summaries. [AWS Quick row-level security](https://docs.aws.amazon.com/quick/latest/userguide/restrict-access-to-a-data-set-using-row-level-security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare an approved and restricted viewer. |
-| 2 | Reconcile the dashboard count to the snapshot. |
-| 3 | Choose a refresh and validation policy. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare an approved and restricted viewer. |
+| 2 | Work through the example | Reconcile the dashboard count to the snapshot. |
+| 3 | Check operational evidence | Choose a refresh and validation policy. |
 
 ## Start-here bookmarks
 

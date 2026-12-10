@@ -38,9 +38,9 @@ The team chooses the path that matches its fictional request contract and record
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Mock client returns an unexpected API error | Verify which interface, account context and authentication scheme the client expects. Compare the intended request shape with its approved configuration before changing access. [AWS guidance](https://docs.aws.amazon.com/claude-platform/latest/userguide/making-requests.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Mock client returns an unexpected API error | Verify which interface, account context and authentication scheme the client expects. Compare the intended request shape with its approved configuration before changing access. | [AWS guidance](https://docs.aws.amazon.com/claude-platform/latest/userguide/making-requests.html) |
 
 ## Videos and training
 
@@ -48,37 +48,42 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Plataforma de Claude en AWS \| Anthropic ya está disponible en la nube!](https://www.youtube.com/watch?v=e2oFSNfOxZ4) | Joan Amengual | Review the Claude Platform launch and its distinction from a model-only integration in this Spanish-language overview. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Plataforma de Claude en AWS \| Anthropic ya está disponible en la nube!](https://www.youtube.com/watch?v=e2oFSNfOxZ4) | Joan Amengual | 2026-05 | Review the Claude Platform launch and its distinction from a model-only integration in this Spanish-language overview. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Claude Platform on AWS Just Went GA — Here's What's Different from Bedrock](https://www.youtube.com/watch?v=SR-9x5jyi2s) | Prism Labs | Compare the two AWS-facing options and verify the details against the official comparison. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Claude Platform on AWS Just Went GA — Here's What's Different from Bedrock](https://www.youtube.com/watch?v=SR-9x5jyi2s) | Prism Labs | 2026-05 | Compare the two AWS-facing options and verify the details against the official comparison. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AI with Claude on AWS: From code to orchestration](https://www.youtube.com/watch?v=5YHIrTYxM3w) | Claude | Use the related Anthropic talk to understand application orchestration on AWS. Use the platform guide for its specific billing and authentication. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AI with Claude on AWS: From code to orchestration](https://www.youtube.com/watch?v=5YHIrTYxM3w) | Claude | 2026-05 | Use the related Anthropic talk to understand application orchestration on AWS. Use the platform guide for its specific billing and authentication. |
 
 ## DevOps and infrastructure as code
 
-Version an adapter contract with sample request and response shapes. Separate environment configuration and secrets and review timeouts, version changes and billing ownership. [Claude Platform request guide](https://docs.aws.amazon.com/claude-platform/latest/userguide/making-requests.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version an adapter contract with sample request and response shapes. Separate environment configuration and secrets and review timeouts, version changes and billing ownership. | [Claude Platform request guide](https://docs.aws.amazon.com/claude-platform/latest/userguide/making-requests.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Claude Platform request guide](https://docs.aws.amazon.com/claude-platform/latest/userguide/making-requests.html) |
 
 ## Security and enterprise architecture
 
-Assign owners for identity, authorized usage, billing review and provider support. Limit what goes into prompts and shared diagnostic output. [Claude Platform authentication](https://docs.aws.amazon.com/claude-platform/latest/userguide/authentication.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign owners for identity, authorized usage, billing review and provider support. Limit what goes into prompts and shared diagnostic output. [Claude Platform authentication](https://docs.aws.amazon.com/claude-platform/latest/userguide/authentication.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare Claude Platform and Bedrock at the interface boundary. |
-| 2 | Trace a mock request and its expected owner. |
-| 3 | Audit one authentication and billing decision before rollout. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare Claude Platform and Bedrock at the interface boundary. |
+| 2 | Work through the example | Trace a mock request and its expected owner. |
+| 3 | Check operational evidence | Audit one authentication and billing decision before rollout. |
 
 ## Start-here bookmarks
 

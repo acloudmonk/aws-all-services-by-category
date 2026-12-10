@@ -32,35 +32,40 @@ The paper extraction keeps report formatting independent while preserving the sc
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Dependency graph misses a database call | Check runtime dependency injection, reflection and generated code against a known fixture path. Review the candidate boundary before treating the graph as complete. [Reference](https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-get-started.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Dependency graph misses a database call | Check runtime dependency injection, reflection and generated code against a known fixture path. Review the candidate boundary before treating the graph as complete. | [Reference](https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-get-started.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Microservice Extractor for .NET \| Amazon Web Services](https://www.youtube.com/watch?v=JAx8kRk6bjg) | Amazon Web Services | Tool overview and dependency discovery. |
-| [AWS Microservice Extractor for .NET: Demo \| Amazon Web Services](https://www.youtube.com/watch?v=p7PHUKPYiPc) | Amazon Web Services | Demonstration of the assessment and extraction workflow. |
-| [.NET Application Modernization on AWS \| AWS Events](https://www.youtube.com/watch?v=GBQqUdCR9Nw) | AWS Events | Related modernization steps and architecture boundaries. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Microservice Extractor for .NET \| Amazon Web Services](https://www.youtube.com/watch?v=JAx8kRk6bjg) | Amazon Web Services | 2022-03 | Tool overview and dependency discovery. |
+| [AWS Microservice Extractor for .NET: Demo \| Amazon Web Services](https://www.youtube.com/watch?v=p7PHUKPYiPc) | Amazon Web Services | 2022-03 | Demonstration of the assessment and extraction workflow. |
+| [.NET Application Modernization on AWS \| AWS Events](https://www.youtube.com/watch?v=GBQqUdCR9Nw) | AWS Events | 2022-04 | Related modernization steps and architecture boundaries. |
 
 ## DevOps and infrastructure as code
 
-Review generated code, interfaces and test artifacts separately. Use an explicit rollback across old and new code paths. [Extractor workflow](https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-get-started.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review generated code, interfaces and test artifacts separately. Use an explicit rollback across old and new code paths. | [Extractor workflow](https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-get-started.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Extractor workflow](https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-get-started.html) |
 
 ## Security and enterprise architecture
 
-Scope access to source and any diagnostic data. Keep service ownership, network reachability, identity and data retention clear after extraction. [Extractor guide](https://docs.aws.amazon.com/microservice-extractor/latest/userguide/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope access to source and any diagnostic data. Keep service ownership, network reachability, identity and data retention clear after extraction. [Extractor guide](https://docs.aws.amazon.com/microservice-extractor/latest/userguide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Mark one candidate service boundary. |
-| 2 | Identify a runtime-only dependency. |
-| 3 | Write a parity check for the old and new result. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Mark one candidate service boundary. |
+| 2 | Work through the example | Identify a runtime-only dependency. |
+| 3 | Check operational evidence | Write a parity check for the old and new result. |
 
 ## Start-here bookmarks
 

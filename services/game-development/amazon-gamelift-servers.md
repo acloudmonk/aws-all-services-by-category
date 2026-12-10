@@ -8,24 +8,28 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [Developer Guide](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-intro.html)
-- [Service FAQ](https://aws.amazon.com/gamelift/servers/faqs/)
-- [Pricing](https://aws.amazon.com/gamelift/servers/pricing/)
-- [Service API](https://docs.aws.amazon.com/gameliftservers/latest/apireference/Welcome.html)
-- [Endpoints, limits and quotas](https://docs.aws.amazon.com/general/latest/gr/gamelift.html)
-- [Getting started](https://aws.amazon.com/gamelift/servers/getting-started/)
-- [FlexMatch guide](https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/match-intro.html), [latency policies](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/queues-design-latency.html) and [pricing and cost planning](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-intro-pricing.html).
-- [Multiplayer session-based hosting architecture](https://docs.aws.amazon.com/solutions/multiplayer-session-based-game-hosting-on-aws/) for the client, backend, fleet and supporting services.
+| Resource | Use it for |
+| --- | --- |
+| [Developer Guide](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-intro.html) | Read the service model and prerequisites. |
+| [Service FAQ](https://aws.amazon.com/gamelift/servers/faqs/) | Review common use cases and operating constraints. |
+| [Pricing](https://aws.amazon.com/gamelift/servers/pricing/) | Check the cost model and billing dimensions. |
+| [Service API](https://docs.aws.amazon.com/gameliftservers/latest/apireference/Welcome.html) | Read the service model and prerequisites. |
+| [Endpoints, limits and quotas](https://docs.aws.amazon.com/general/latest/gr/gamelift.html) | Confirm limits, endpoint scope and Regional availability. |
+| [Getting started](https://aws.amazon.com/gamelift/servers/getting-started/) | Read the service model and prerequisites. |
+| [FlexMatch guide](https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/match-intro.html) · [latency policies](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/queues-design-latency.html) · [pricing and cost planning](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-intro-pricing.html) | ,  and |
+| [Multiplayer session-based hosting architecture](https://docs.aws.amazon.com/solutions/multiplayer-session-based-game-hosting-on-aws/) | For the client, backend, fleet and supporting services |
 
 ## Topic-wise references
 
-- **Hosting models and deployment units.** Decide who owns the underlying compute. Managed EC2 fleets run uploaded builds. Managed container fleets package server software and dependencies into container images. Anywhere fleets integrate player session management with compute you operate. Verify SDK, operating system, Regions, artifacts and instance support for the fleet type you select. [Hosting models and deployment units](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/fleets-intro.html)
-- **Server process and health.** Trace server SDK initialization, readiness, the start-session callback, session activation, and shutdown. A host can be provisioned before a game process is ready. Measure process startup and avoid advertising capacity until the build is initialized. [Server process and health](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-sdk-server-api.html)
-- **Ticket, game session, and player session.** A game session identifies the match running on a server process. A player session reserves a player slot and can supply a player-session identifier the server validates at join. Trace matchmaking tickets, placements and player sessions separately so a match that exists in the control plane does not obscure a failed join. [Ticket, game session, and player session](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-sdk-interactions.html)
-- **FlexMatch and rule sets.** A matchmaking configuration uses a rule set to group suitable players. Check skill, team size, player acceptance, ticket timeout, expansion and backfill as applicable. Decide whether FlexMatch delivers a result for a separate hosting system or uses a queue to request managed placement. [FlexMatch and rule sets](https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/gamelift-match.html)
-- **Queue priorities, latency and fallback.** A game session queue evaluates configured locations and destinations for capacity. If latency is the ranking criterion, GameLift Servers uses average player latency for location ranking. Evaluate each player's ceiling separately with the configured latency policies, and consider cost, destination ordering and placement timeout. Avoid assuming that the best network location always has space. [Queue priorities, latency and fallback](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/queues-design-priority.html)
-- **Scaling and rollout.** Compare CloudWatch `AvailableGameSessions`, pending request `QueueDepth` and process health ahead of a peak. If activations are capped, inspect `ConcurrentActivatableGameSessions` for slots that can start immediately. [Fleet and queue metrics](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/monitoring-cloudwatch.html) Compare a target-based spare-capacity policy with scheduled changes for a playtest. Roll a new build through a separate pilot destination, preserve active sessions during the transition and watch placement time and join success. [Scaling and rollout](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/fleets-autoscaling.html)
-- **Events and diagnostic identity.** Record a ticket identifier, placement identifier and game session ID in the backend. Time the route from ticket creation to placement and validated join. Use aggregate queue and fleet evidence for capacity decisions, and use individual events to find the failed stage. [Events and diagnostic identity](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/queues-placement-insights.html)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Hosting models and deployment units | Decide who owns the underlying compute. Managed EC2 fleets run uploaded builds. Managed container fleets package server software and dependencies into container images. Anywhere fleets integrate player session management with compute you operate. Verify SDK, operating system, Regions, artifacts and instance support for the fleet type you select. | [Hosting models and deployment units](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/fleets-intro.html) |
+| Server process and health | Trace server SDK initialization, readiness, the start-session callback, session activation, and shutdown. A host can be provisioned before a game process is ready. Measure process startup and avoid advertising capacity until the build is initialized. | [Server process and health](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-sdk-server-api.html) |
+| Ticket, game session, and player session | A game session identifies the match running on a server process. A player session reserves a player slot and can supply a player-session identifier the server validates at join. Trace matchmaking tickets, placements and player sessions separately so a match that exists in the control plane does not obscure a failed join. | [Ticket, game session, and player session](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-sdk-interactions.html) |
+| FlexMatch and rule sets | A matchmaking configuration uses a rule set to group suitable players. Check skill, team size, player acceptance, ticket timeout, expansion and backfill as applicable. Decide whether FlexMatch delivers a result for a separate hosting system or uses a queue to request managed placement. | [FlexMatch and rule sets](https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/gamelift-match.html) |
+| Queue priorities, latency and fallback | A game session queue evaluates configured locations and destinations for capacity. If latency is the ranking criterion, GameLift Servers uses average player latency for location ranking. Evaluate each player's ceiling separately with the configured latency policies, and consider cost, destination ordering and placement timeout. Avoid assuming that the best network location always has space. | [Queue priorities, latency and fallback](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/queues-design-priority.html) |
+| Scaling and rollout | Compare CloudWatch `AvailableGameSessions`, pending request `QueueDepth` and process health ahead of a peak. If activations are capped, inspect `ConcurrentActivatableGameSessions` for slots that can start immediately. [Fleet and queue metrics](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/monitoring-cloudwatch.html) Compare a target-based spare-capacity policy with scheduled changes for a playtest. Roll a new build through a separate pilot destination, preserve active sessions during the transition and watch placement time and join success. | [Scaling and rollout](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/fleets-autoscaling.html) |
+| Events and diagnostic identity | Record a ticket identifier, placement identifier and game session ID in the backend. Time the route from ticket creation to placement and validated join. Use aggregate queue and fleet evidence for capacity decisions, and use individual events to find the failed stage. | [Events and diagnostic identity](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/queues-placement-insights.html) |
 
 ### Simulate matchmaking and regional fallback for a playtest
 
@@ -134,39 +138,54 @@ The example stores free game sessions in memory. Its second placement attempt re
 
 ## Development and troubleshooting tools
 
-- **A ticket has no match before the playtest ends.** Compare team size, skill spread, available players, latency, acceptance and rule expansion settings. Check ticket status before changing fleet capacity. [Troubleshooting reference](https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/gamelift-match.html)
-- **A match exists but placement is delayed or times out.** Check queue destinations, latency policies, ready fleet processes and placement events. Compare the intended destination and actual fleet capacity before assuming a matchmaking problem. [Troubleshooting reference](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/queues-placement-insights.html)
-- **Placement succeeds and the player cannot join.** Verify the game process activated the session and look at the returned connection configuration, client reachability and server-side player-session validation. Correlate by the same session identifier. [Troubleshooting reference](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-sdk-interactions.html)
-- **A new fleet stays unhealthy.** Review build installation, launch configuration and process readiness before raising placement priority. Compare the new fleet with the approved build and retrieve the relevant provisioning evidence. [Troubleshooting reference](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/fleets-creating-debug.html)
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A ticket has no match before the playtest ends | Compare team size, skill spread, available players, latency, acceptance and rule expansion settings. Check ticket status before changing fleet capacity. | [Troubleshooting reference](https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/gamelift-match.html) |
+| A match exists but placement is delayed or times out | Check queue destinations, latency policies, ready fleet processes and placement events. Compare the intended destination and actual fleet capacity before assuming a matchmaking problem. | [Troubleshooting reference](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/queues-placement-insights.html) |
+| Placement succeeds and the player cannot join | Verify the game process activated the session and look at the returned connection configuration, client reachability and server-side player-session validation. Correlate by the same session identifier. | [Troubleshooting reference](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-sdk-interactions.html) |
+| A new fleet stays unhealthy | Review build installation, launch configuration and process readiness before raising placement priority. Compare the new fleet with the approved build and retrieve the relevant provisioning evidence. | [Troubleshooting reference](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/fleets-creating-debug.html) |
 
 ## Videos and training
 
 ### Foundations
 
-- [How Amazon GameLift increases operational flexibility](https://www.youtube.com/watch?v=O1A_IcKelGY) · AWS for Games. Identify why a dedicated hosting service separates fleet operations and game development. Use the current fleet guide for supported hosting modes.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How Amazon GameLift increases operational flexibility](https://www.youtube.com/watch?v=O1A_IcKelGY) | AWS for Games | 2022-12 | Identify why a dedicated hosting service separates fleet operations and game development. Use the current fleet guide for supported hosting modes. |
 
 ### Topic deep dives
 
-- [Deploying an Anywhere Fleet on Amazon GameLift (AWS for Games Tutorial Series)](https://www.youtube.com/watch?v=lzEnqemZV74) · AWS for Games. Review the Anywhere registration and lifecycle demonstration. Compare process and host ownership with managed EC2 and containers.
-- [Amazon GameLift FlexMatch【AWS Black Belt】](https://www.youtube.com/watch?v=8sFv3nz3KsA) · Amazon Web Services Japan 公式. Review team rules, matchmaking requirements and wait trade-offs in this Japanese-language AWS Black Belt session.
-- [How To Make A Multiplayer Game With Unreal Engine and Amazon GameLift (Part 3 - Hosting Resources)](https://www.youtube.com/watch?v=_A4JiDY24gM) · Flopperam. Trace build deployment and hosting resources in the independent Unreal example. Use current fleet and SDK guidance in place of prior setup steps.
-- [How To Make A Multiplayer Game With Unreal Engine and Amazon GameLift (Part 4 - FlexMatch)](https://www.youtube.com/watch?v=gbVohFwaeVU) · Flopperam. Walk through FlexMatch integration in Unreal and trace the client and backend changes. This older independent tutorial uses prior engine and SDK interfaces.
-- [Amazon GameLift Servers를 이용한 개발 및 비용 최적화](https://www.youtube.com/watch?v=I38rMulVvAo) · Amazon Web Services Korea. Study fleet cost and capacity trade-offs in this Korean-language session. Verify pricing, capacity and instance details in the current documentation.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Deploying an Anywhere Fleet on Amazon GameLift (AWS for Games Tutorial Series)](https://www.youtube.com/watch?v=lzEnqemZV74) | AWS for Games | 2022-12 | Review the Anywhere registration and lifecycle demonstration. Compare process and host ownership with managed EC2 and containers. |
+| [Amazon GameLift FlexMatch【AWS Black Belt】](https://www.youtube.com/watch?v=8sFv3nz3KsA) | Amazon Web Services Japan 公式 | 2023-07 | Review team rules, matchmaking requirements and wait trade-offs in this Japanese-language AWS Black Belt session. |
+| [How To Make A Multiplayer Game With Unreal Engine and Amazon GameLift (Part 3 - Hosting Resources)](https://www.youtube.com/watch?v=_A4JiDY24gM) | Flopperam | 2020-04 | Trace build deployment and hosting resources in the independent Unreal example. Use current fleet and SDK guidance in place of prior setup steps. |
+| [How To Make A Multiplayer Game With Unreal Engine and Amazon GameLift (Part 4 - FlexMatch)](https://www.youtube.com/watch?v=gbVohFwaeVU) | Flopperam | Unknown | Walk through FlexMatch integration in Unreal and trace the client and backend changes. This older independent tutorial uses prior engine and SDK interfaces. |
+| [Amazon GameLift Servers를 이용한 개발 및 비용 최적화](https://www.youtube.com/watch?v=I38rMulVvAo) | Amazon Web Services Korea | 2026-01 | Study fleet cost and capacity trade-offs in this Korean-language session. Verify pricing, capacity and instance details in the current documentation. |
 
 ### Architecture and project walkthroughs
 
-- [AWS re:Invent 2022: AWS On Air ft. Amazon GameLift Anywhere | AWS Events](https://www.youtube.com/watch?v=tCum8vhJE5g) · AWS Events. Use the Anywhere launch-era interview for hybrid hosting decisions and infrastructure ownership. Check current setup steps in the official guide.
-- [Odyssey Interactive Launches Debut Game with AWS and Unreal Engine](https://www.youtube.com/watch?v=z0zM_0HzTD0) · AWS for Games. Observe how a studio prepared a multiplayer launch and identify its integration and operational decisions.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2022: AWS On Air ft. Amazon GameLift Anywhere \| AWS Events](https://www.youtube.com/watch?v=tCum8vhJE5g) | AWS Events | 2023-01 | Use the Anywhere launch-era interview for hybrid hosting decisions and infrastructure ownership. Check current setup steps in the official guide. |
+| [Odyssey Interactive Launches Debut Game with AWS and Unreal Engine](https://www.youtube.com/watch?v=z0zM_0HzTD0) | AWS for Games | 2023-09 | Observe how a studio prepared a multiplayer launch and identify its integration and operational decisions. |
 
 For managed container deployments, use the current [managed container roadmap](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-roadmap-containers.html). The videos cover SDK and fleet choices, matchmaking, capacity, cost and lead-up to launch.
 
 ## DevOps and infrastructure as code
 
-- **CloudFormation GameLift GameSessionQueue.** Review Destinations, PriorityConfiguration, PlayerLatencyPolicies and TimeoutInSeconds as one rollout. Keep server build or container versions immutable and test that the backend follows the old and new placement result schemas during a rollout. [CloudFormation GameLift GameSessionQueue](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-gamelift-gamesessionqueue.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| CloudFormation GameLift GameSessionQueue | Review Destinations, PriorityConfiguration, PlayerLatencyPolicies and TimeoutInSeconds as one rollout. Keep server build or container versions immutable and test that the backend follows the old and new placement result schemas during a rollout. | [CloudFormation GameLift GameSessionQueue](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-gamelift-gamesessionqueue.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform gamelift_game_session_queue](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/gamelift_game_session_queue) |
+| AWS CLI and SDK | Inspect the request and response for `describe-game-session-queues`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-game-session-queues](https://docs.aws.amazon.com/cli/latest/reference/gamelift/describe-game-session-queues.html) · [Boto3 gamelift](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/gamelift.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. A+B uses east, C+D uses west after east fills, and E+F waits because west exceeds their ceiling. G and H remain unmatched. When one east slot returns, E+F uses it. | [CloudFormation GameLift GameSessionQueue](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-gamelift-gamesessionqueue.html) |
 
 ## Security and enterprise architecture
 
-- **Separation of host, player and operator permissions.** Only the authorized backend should make service calls on behalf of players. Limit operations by role, use server-side session validation, and expose the expected game port with controlled transport and network configuration. Define who watches queue, fleet and client health, and which destination has spare capacity during a surge. [Separation of host, player and operator permissions](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Separation of host, player and operator permissions | Only the authorized backend should make service calls on behalf of players. Limit operations by role, use server-side session validation, and expose the expected game port with controlled transport and network configuration. Define who watches queue, fleet and client health, and which destination has spare capacity during a surge. [Separation of host, player and operator permissions](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/security.html) |
 
 ## Study plan
 

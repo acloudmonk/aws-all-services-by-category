@@ -34,9 +34,9 @@ The first record produces an inspection request. The second produces a connectiv
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Several positions stop sending data together | Check gateway state and connectivity, time of last readings, and whether other devices at the site disappeared in the same window. [AWS guidance](https://docs.aws.amazon.com/Monitron/latest/user-guide/troubleshooting.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Several positions stop sending data together | Check gateway state and connectivity, time of last readings, and whether other devices at the site disappeared in the same window. | [AWS guidance](https://docs.aws.amazon.com/Monitron/latest/user-guide/troubleshooting.html) |
 
 ## Videos and training
 
@@ -46,37 +46,42 @@ The recordings describe the legacy hardware and workflow. Review AWS's transitio
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [What is Amazon Monitron? \| Amazon Web Services](https://www.youtube.com/watch?v=_cIiB-JEwVI) | Amazon Web Services | Map sensors, gateway, and condition reporting. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [What is Amazon Monitron? \| Amazon Web Services](https://www.youtube.com/watch?v=_cIiB-JEwVI) | Amazon Web Services | 2021-06 | Map sensors, gateway, and condition reporting. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Condition-based and predictive motor maintenance with Amazon Monitron](https://www.youtube.com/watch?v=-fR1tDwur9M) | AWS IoT | Compare condition alerts with a maintenance response. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Condition-based and predictive motor maintenance with Amazon Monitron](https://www.youtube.com/watch?v=-fR1tDwur9M) | AWS IoT | 2023-05 | Compare condition alerts with a maintenance response. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Quickly Enable Predictive Maintenance Using Amazon Monitron, an End-to-End System](https://www.youtube.com/watch?v=2O-UvaVKVlQ) | AWS Developers | Trace the historical end-to-end site deployment. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Quickly Enable Predictive Maintenance Using Amazon Monitron, an End-to-End System](https://www.youtube.com/watch?v=2O-UvaVKVlQ) | AWS Developers | 2021-05 | Trace the historical end-to-end site deployment. |
 
 ## DevOps and infrastructure as code
 
-Inventory project, device and position mappings. Preserve an owned export schema and review signal continuity before changing alert routes. [Monitron data export](https://docs.aws.amazon.com/Monitron/latest/user-guide/data-download-monitron.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Inventory project, device and position mappings. Preserve an owned export schema and review signal continuity before changing alert routes. | [Monitron data export](https://docs.aws.amazon.com/Monitron/latest/user-guide/data-download-monitron.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Monitron data export](https://docs.aws.amazon.com/Monitron/latest/user-guide/data-download-monitron.html) |
 
 ## Security and enterprise architecture
 
-Keep site roles and operations contacts up to date, restrict who may retrieve exported data and define which team verifies complete alert handoff. [Transition and access guidance](https://aws.amazon.com/blogs/machine-learning/maintain-access-and-consider-alternatives-for-amazon-monitron/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Keep site roles and operations contacts up to date, restrict who may retrieve exported data and define which team verifies complete alert handoff. [Transition and access guidance](https://aws.amazon.com/blogs/machine-learning/maintain-access-and-consider-alternatives-for-amazon-monitron/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map the sensor-to-gateway path. |
-| 2 | Classify the two fictional incident types. |
-| 3 | Write acceptance checks for exports and alerts during transition. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map the sensor-to-gateway path. |
+| 2 | Work through the example | Classify the two fictional incident types. |
+| 3 | Check operational evidence | Write acceptance checks for exports and alerts during transition. |
 
 ## Start-here bookmarks
 

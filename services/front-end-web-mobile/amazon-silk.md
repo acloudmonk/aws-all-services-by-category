@@ -37,37 +37,42 @@ A device-specific review can uncover focus and layout behavior that a desktop vi
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Update is visible but unreachable | Check focus order and native control semantics, then compare remote-style or keyboard input with touch. Record the browser version and device. [Browser build version](https://docs.aws.amazon.com/silk/latest/developerguide/version.html) |
-| Text clips at the reported resolution | Inspect viewport configuration, font and container sizes, and whether zoom or device mode changed. Compare the same fixture at representative layout widths. [Screen resolution](https://docs.aws.amazon.com/silk/latest/developerguide/screen-size.html) |
-| Browser shows a network or authorization error | Compare the timestamp, app environment, and a redacted observation with the API and hosting evidence. Use a local frontend fixture to isolate UI behavior. [Develop web content](https://docs.aws.amazon.com/silk/latest/developerguide/developing.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Update is visible but unreachable | Check focus order and native control semantics, then compare remote-style or keyboard input with touch. Record the browser version and device. | [Browser build version](https://docs.aws.amazon.com/silk/latest/developerguide/version.html) |
+| Text clips at the reported resolution | Inspect viewport configuration, font and container sizes, and whether zoom or device mode changed. Compare the same fixture at representative layout widths. | [Screen resolution](https://docs.aws.amazon.com/silk/latest/developerguide/screen-size.html) |
+| Browser shows a network or authorization error | Compare the timestamp, app environment, and a redacted observation with the API and hosting evidence. Use a local frontend fixture to isolate UI behavior. | [Develop web content](https://docs.aws.amazon.com/silk/latest/developerguide/developing.html) |
 
 ## Videos and training
 
 Use these recordings as viewing material. Consult the current documentation for supported versions, configuration and availability.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Browsing on the Amazon Fire TV](https://www.youtube.com/watch?v=ZfsT9voErVc) | TetraLogical | Accessibility-focused walkthrough of browsing on Fire TV. |
-| [Como Usar Navegador e Entrar em Sites no Fire Tv Stick (Amazon Silk)](https://www.youtube.com/watch?v=Mf71C9-5Snc) | Gustavo Alves | Independent Fire TV browser walkthrough for directional input and opening pages. |
-| [How to Clear Browser History on Amazon Kindle Fire](https://www.youtube.com/watch?v=2DN2KCnMX1M) | EvilComp | Historical browser history controls on a Fire tablet. Check the actual device for current settings and layout. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Browsing on the Amazon Fire TV](https://www.youtube.com/watch?v=ZfsT9voErVc) | TetraLogical | 2025-06 | Accessibility-focused walkthrough of browsing on Fire TV. |
+| [Como Usar Navegador e Entrar em Sites no Fire Tv Stick (Amazon Silk)](https://www.youtube.com/watch?v=Mf71C9-5Snc) | Gustavo Alves | 2024-10 | Independent Fire TV browser walkthrough for directional input and opening pages. |
+| [How to Clear Browser History on Amazon Kindle Fire](https://www.youtube.com/watch?v=2DN2KCnMX1M) | EvilComp | 2023-03 | Historical browser history controls on a Fire tablet. Check the actual device for current settings and layout. |
 
 ## DevOps and infrastructure as code
 
-Version the frontend and test fixture along with the documented support matrix. Use local checks for viewport layout, focus order, retry behavior, and connection recovery. Record supported device and browser observations separately when a team has an authorized device-testing environment. [Silk version guidance](https://docs.aws.amazon.com/silk/latest/developerguide/version.html) · [Keyboard accessibility](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version the frontend and test fixture along with the documented support matrix. Use local checks for viewport layout, focus order, retry behavior, and connection recovery. Record supported device and browser observations separately when a team has an authorized device-testing environment. | [Silk version guidance](https://docs.aws.amazon.com/silk/latest/developerguide/version.html) · [Keyboard accessibility](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Silk version guidance](https://docs.aws.amazon.com/silk/latest/developerguide/version.html) |
 
 ## Security and enterprise architecture
 
-Treat shared and personal viewing environments as separate access and retention contexts. If an app handles real order data, apply backend authorization, protected communication, and an explicit sign-out and cache policy. Use redacted or fictional screenshots when sharing browser evidence. [Amazon Silk documentation](https://docs.aws.amazon.com/silk/) · [Amplify Hosting security](https://docs.aws.amazon.com/amplify/hosting/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Treat shared and personal viewing environments as separate access and retention contexts. If an app handles real order data, apply backend authorization, protected communication, and an explicit sign-out and cache policy. Use redacted or fictional screenshots when sharing browser evidence. [Amazon Silk documentation](https://docs.aws.amazon.com/silk/) · [Amplify Hosting security](https://docs.aws.amazon.com/amplify/hosting/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Explain why layout viewport, device pixels, and browser version are different evidence. |
-| 2 | Trace keyboard or directional focus for the four synthetic UI states. |
-| 3 | Write a useful bug report for clipped text or an unreachable control. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Explain why layout viewport, device pixels, and browser version are different evidence. |
+| 2 | Work through the example | Trace keyboard or directional focus for the four synthetic UI states. |
+| 3 | Check operational evidence | Write a useful bug report for clipped text or an unreachable control. |
 
 ## Start-here bookmarks
 

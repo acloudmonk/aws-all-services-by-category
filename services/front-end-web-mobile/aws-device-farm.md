@@ -39,11 +39,11 @@ A small repeatable matrix helps isolate regressions on the chosen combinations. 
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Run fails before the first assertion | Check app and test upload status, compatible framework and versions, test package structure, and setup logs. Distinguish a test harness failure from behavior in the app. [Viewing test reports](https://docs.aws.amazon.com/devicefarm/latest/developerguide/how-to-use-reports.html) |
-| Only one device shows a reconnect failure | Compare revision, OS, network fixture, all session timestamps, and the test's wait condition. Inspect client errors and screenshots around the first behavioral divergence. [Device Farm artifacts](https://docs.aws.amazon.com/devicefarm/latest/developerguide/artifacts.html) |
-| Test results appear to refer to a different release | Verify the run's application and test upload references and compare them with the approved build revision. Use the same fixture inputs when repeating the run. [Device Farm runs](https://docs.aws.amazon.com/devicefarm/latest/developerguide/test-runs.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Run fails before the first assertion | Check app and test upload status, compatible framework and versions, test package structure, and setup logs. Distinguish a test harness failure from behavior in the app. | [Viewing test reports](https://docs.aws.amazon.com/devicefarm/latest/developerguide/how-to-use-reports.html) |
+| Only one device shows a reconnect failure | Compare revision, OS, network fixture, all session timestamps, and the test's wait condition. Inspect client errors and screenshots around the first behavioral divergence. | [Device Farm artifacts](https://docs.aws.amazon.com/devicefarm/latest/developerguide/artifacts.html) |
+| Test results appear to refer to a different release | Verify the run's application and test upload references and compare them with the approved build revision. Use the same fixture inputs when repeating the run. | [Device Farm runs](https://docs.aws.amazon.com/devicefarm/latest/developerguide/test-runs.html) |
 
 ## Videos and training
 
@@ -51,40 +51,48 @@ Use these recordings as viewing material. Consult the current documentation for 
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to AWS Device Farm \| Amazon Web Services](https://www.youtube.com/watch?v=UiJo_PEZkD4) | Amazon Web Services | Official test mode and mobile device orientation. |
-| [Getting Started with AWS Device Farm](https://www.youtube.com/watch?v=ZWAUAerFB6s) | Amazon Web Services | Inspect the project, device pool, and test workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to AWS Device Farm \| Amazon Web Services](https://www.youtube.com/watch?v=UiJo_PEZkD4) | Amazon Web Services | 2021-10 | Official test mode and mobile device orientation. |
+| [Getting Started with AWS Device Farm](https://www.youtube.com/watch?v=ZWAUAerFB6s) | Amazon Web Services | 2016-09 | Inspect the project, device pool, and test workflow. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Appium Comprehensive Walkthrough: Local Setup through AWS Device Farm Setup - Client Demo](https://www.youtube.com/watch?v=QNUa2V4aB3w) | Jeremy Callahan | Follow an Appium framework from local setup to a Device Farm test case. |
-| [How to use AWS Device Farm for testing a mobile application?](https://www.youtube.com/watch?v=iv6wwtOsT_M) | Cloud Guru | Independent mobile app test workflow and interpretation of the run outcome. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Appium Comprehensive Walkthrough: Local Setup through AWS Device Farm Setup - Client Demo](https://www.youtube.com/watch?v=QNUa2V4aB3w) | Jeremy Callahan | 2024-09 | Follow an Appium framework from local setup to a Device Farm test case. |
+| [How to use AWS Device Farm for testing a mobile application?](https://www.youtube.com/watch?v=iv6wwtOsT_M) | Cloud Guru | 2024-10 | Independent mobile app test workflow and interpretation of the run outcome. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2024 - Optimizing the world's top apps: How Meta tests using AWS Device Farm (FWM204)](https://www.youtube.com/watch?v=oOBKnkE8w0Y) | AWS Events | See how a larger team chooses tests, devices and evidence for releases. |
-| [AWS re:Invent 2023 - Running AWS Device Farm tests from Amazon CodeCatalyst (FWM208)](https://www.youtube.com/watch?v=BqlekBinWuA) | AWS Events | Historical CodeCatalyst integration and automated test gating. Review current pipeline and tool availability. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2024 - Optimizing the world's top apps: How Meta tests using AWS Device Farm (FWM204)](https://www.youtube.com/watch?v=oOBKnkE8w0Y) | AWS Events | 2024-12 | See how a larger team chooses tests, devices and evidence for releases. |
+| [AWS re:Invent 2023 - Running AWS Device Farm tests from Amazon CodeCatalyst (FWM208)](https://www.youtube.com/watch?v=BqlekBinWuA) | AWS Events | 2023-11 | Historical CodeCatalyst integration and automated test gating. Review current pipeline and tool availability. |
 
 ## DevOps and infrastructure as code
 
-Keep application and test package versions reproducible, review the target device pool or desktop capability selection, and record expected artifact names and test results. Use a release gate that identifies the application revision and fixture set. Keep remote test access and authorization separate from the package used for release. [Device Farm API operations](https://docs.aws.amazon.com/devicefarm/latest/APIReference/) · [Test specification](https://docs.aws.amazon.com/devicefarm/latest/developerguide/custom-test-environments.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Keep application and test package versions reproducible, review the target device pool or desktop capability selection, and record expected artifact names and test results. Use a release gate that identifies the application revision and fixture set. Keep remote test access and authorization separate from the package used for release. | [Device Farm API operations](https://docs.aws.amazon.com/devicefarm/latest/APIReference/) · [Test specification](https://docs.aws.amazon.com/devicefarm/latest/developerguide/custom-test-environments.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved device farm design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-devicefarm-project.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform devicefarm_project](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/devicefarm_project) |
+| AWS CLI and SDK | Inspect the request and response for `get-project`. Compare service state and identifiers with those expected in the worked example. | [CLI get-project](https://docs.aws.amazon.com/cli/latest/reference/devicefarm/get-project.html) · [Boto3 devicefarm](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/devicefarm.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Device Farm API operations](https://docs.aws.amazon.com/devicefarm/latest/APIReference/) |
 
 ## Security and enterprise architecture
 
-Assign owners for test data, device sessions, retries, artifact access, and release failure decisions. Use synthetic accounts and payloads for test design, scope access to logs and videos, and define retention and redaction before sharing result evidence. Review private connectivity prerequisites when an authorized environment uses them. [Device Farm security](https://docs.aws.amazon.com/devicefarm/latest/developerguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign owners for test data, device sessions, retries, artifact access, and release failure decisions. Use synthetic accounts and payloads for test design, scope access to logs and videos, and define retention and redaction before sharing result evidence. Review private connectivity prerequisites when an authorized environment uses them. [Device Farm security](https://docs.aws.amazon.com/devicefarm/latest/developerguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Choose a test mode for each of the four paths in the matrix. |
-| 2 | Trace the evidence expected for authentication failure and reconnect. |
-| 3 | Diagnose an incompatible test package and a device-specific assertion using sample observations. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Choose a test mode for each of the four paths in the matrix. |
+| 2 | Work through the example | Trace the evidence expected for authentication failure and reconnect. |
+| 3 | Check operational evidence | Diagnose an incompatible test package and a device-specific assertion using sample observations. |
 
 ## Start-here bookmarks
 

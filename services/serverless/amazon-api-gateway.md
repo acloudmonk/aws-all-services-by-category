@@ -56,12 +56,12 @@ A synchronous call can wait for a short definitive result, but it ties up the cl
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Client gets 401 or 403 before the function invocation | Check the deployed route and stage, issuer, audience and scope, then inspect resource and identity policies where used. Distinguish authorization failure from a browser preflight error. [JWT authorizer configuration](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) |
-| Browser blocks the response while a non-browser client works | Compare the configured origin, method and headers with the browser's preflight. Check whether authorization on a default route can affect OPTIONS. [HTTP API CORS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html) |
-| Gateway returns 502 or 504 | Compare request ID, integration status and latency with the Lambda logs. For 502, check invocation errors and the response envelope. For 504, review backend duration against the integration timeout and distinguish it from a completed order whose response was lost. [Lambda errors with API Gateway](https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-errors.html) · [API Gateway HTTP 504 troubleshooting](https://repost.aws/knowledge-center/api-gateway-504-errors) |
-| Clients receive 429 during a rush | Review stage or route throttling, applicable account and Region limits, and backend Lambda concurrency and database connections. Back off with jitter. Reuse the stable idempotency key when retrying an order. [HTTP API logging](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-logging.html) · [HTTP API throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Client gets 401 or 403 before the function invocation | Check the deployed route and stage, issuer, audience and scope, then inspect resource and identity policies where used. Distinguish authorization failure from a browser preflight error. | [JWT authorizer configuration](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) |
+| Browser blocks the response while a non-browser client works | Compare the configured origin, method and headers with the browser's preflight. Check whether authorization on a default route can affect OPTIONS. | [HTTP API CORS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html) |
+| Gateway returns 502 or 504 | Compare request ID, integration status and latency with the Lambda logs. For 502, check invocation errors and the response envelope. For 504, review backend duration against the integration timeout and distinguish it from a completed order whose response was lost. | [Lambda errors with API Gateway](https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-errors.html) · [API Gateway HTTP 504 troubleshooting](https://repost.aws/knowledge-center/api-gateway-504-errors) |
+| Clients receive 429 during a rush | Review stage or route throttling, applicable account and Region limits, and backend Lambda concurrency and database connections. Back off with jitter. Reuse the stable idempotency key when retrying an order. | [HTTP API logging](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-logging.html) · [HTTP API throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html) |
 
 ## Videos and training
 
@@ -69,49 +69,57 @@ Use public recordings as viewing material. Consult current AWS documentation for
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [REST vs HTTP APIs in API Gateway (1/2)](https://www.youtube.com/watch?v=5VikkwAxr-E) | Be A Better Dev | REST API and HTTP API selection from an independent practitioner. |
-| [AWS API Gateway to Lambda Tutorial in Python \| Build a HTTP API (2/2)](https://www.youtube.com/watch?v=M91vXdjve7A) | Be A Better Dev | Build an HTTP API backed by Lambda and inspect the integration response. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [REST vs HTTP APIs in API Gateway (1/2)](https://www.youtube.com/watch?v=5VikkwAxr-E) | Be A Better Dev | 2021-06 | REST API and HTTP API selection from an independent practitioner. |
+| [AWS API Gateway to Lambda Tutorial in Python \| Build a HTTP API (2/2)](https://www.youtube.com/watch?v=M91vXdjve7A) | Be A Better Dev | 2021-06 | Build an HTTP API backed by Lambda and inspect the integration response. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How To: Authorize AWS API With JWT & Cognito (4 Min) \| API Gateway with JWT Authorizer, User Pool](https://www.youtube.com/watch?v=uSwXzdGOubg) | Gokce DB | Configure a JWT authorizer with a Cognito user pool. Review scopes and token type in the current docs. |
-| [How do I troubleshoot CORS errors from my Amazon API Gateway API?](https://www.youtube.com/watch?v=6VYOvZynKXo) | Amazon Web Services | Diagnose browser CORS failures separately from API authorization. |
-| [How do I enable CloudWatch Logs while troubleshooting my API Gateway API?](https://www.youtube.com/watch?v=ayDevCKdyUw) | Amazon Web Services | Enable and interpret API Gateway logs for a support case. |
-| [How do I troubleshoot "429 Too Many Requests" or "Limit Exceeded" errors on my API Gateway REST API?](https://www.youtube.com/watch?v=uLSotaYR7Ng) | Amazon Web Services | Identify the cause of REST API throttling and 429 responses. |
-| [How do I troubleshoot HTTP 504 errors from my API Gateway REST API?](https://www.youtube.com/watch?v=9tpE9W-SCZM) | Amazon Web Services | Use integration timing and logs to investigate REST API 504 responses. |
-| [How can I set up a custom domain name for my API Gateway API?](https://www.youtube.com/watch?v=-YNXlAyMDOc) | Amazon Web Services | Associate an API with a custom domain and confirm the mapping. |
-| [AWS API Gateway Explained \| Throttling, API Keys, Usage Plans, Canary Deployments & Timeouts](https://www.youtube.com/watch?v=owkixuzKi6w) | DevOps4Solutions | Review usage plans, stage canaries, throttling, and timeouts. Check the current feature matrix and quotas. |
-| [New: Amazon API Gateway response streaming \| Serverless Office Hours](https://www.youtube.com/watch?v=OOyPRuIuA5w) | AWS Events | Understand response streaming for supported REST proxy integrations. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How To: Authorize AWS API With JWT & Cognito (4 Min) \| API Gateway with JWT Authorizer, User Pool](https://www.youtube.com/watch?v=uSwXzdGOubg) | Gokce DB | Unknown | Configure a JWT authorizer with a Cognito user pool. Review scopes and token type in the current docs. |
+| [How do I troubleshoot CORS errors from my Amazon API Gateway API?](https://www.youtube.com/watch?v=6VYOvZynKXo) | Amazon Web Services | 2024-08 | Diagnose browser CORS failures separately from API authorization. |
+| [How do I enable CloudWatch Logs while troubleshooting my API Gateway API?](https://www.youtube.com/watch?v=ayDevCKdyUw) | Amazon Web Services | 2021-09 | Enable and interpret API Gateway logs for a support case. |
+| [How do I troubleshoot "429 Too Many Requests" or "Limit Exceeded" errors on my API Gateway REST API?](https://www.youtube.com/watch?v=uLSotaYR7Ng) | Amazon Web Services | Unknown | Identify the cause of REST API throttling and 429 responses. |
+| [How do I troubleshoot HTTP 504 errors from my API Gateway REST API?](https://www.youtube.com/watch?v=9tpE9W-SCZM) | Amazon Web Services | 2022-08 | Use integration timing and logs to investigate REST API 504 responses. |
+| [How can I set up a custom domain name for my API Gateway API?](https://www.youtube.com/watch?v=-YNXlAyMDOc) | Amazon Web Services | 2024-04 | Associate an API with a custom domain and confirm the mapping. |
+| [AWS API Gateway Explained \| Throttling, API Keys, Usage Plans, Canary Deployments & Timeouts](https://www.youtube.com/watch?v=owkixuzKi6w) | DevOps4Solutions | 2026-01 | Review usage plans, stage canaries, throttling, and timeouts. Check the current feature matrix and quotas. |
+| [New: Amazon API Gateway response streaming \| Serverless Office Hours](https://www.youtube.com/watch?v=OOyPRuIuA5w) | AWS Events | 2026-01 | Understand response streaming for supported REST proxy integrations. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How do I create a private integration with an Application Load Balancer for an API Gateway HTTP API?](https://www.youtube.com/watch?v=KJqAM4ubC78) | Amazon Web Services | Connect an HTTP API to a private application load balancer through a private integration. |
-| [How do I use an interface VPC endpoint to access an API Gateway private REST API in another account?](https://www.youtube.com/watch?v=k4Nh0o2GdGw) | Amazon Web Services | Access a private REST endpoint across accounts through an interface VPC endpoint. |
-| [Back to Basics: Building Serverless Async Webapps Using API Gateway and Websockets](https://www.youtube.com/watch?v=4pG07Wgw2cE) | Amazon Web Services | Design asynchronous client updates with API Gateway WebSocket routes. |
-| [AWS API Gateway WebSocket Integration \| COMPLETELY SERVERLESS!](https://www.youtube.com/watch?v=s4j66hmSot0) | Cloud Guru | Independent WebSocket integration walkthrough and connection handling. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How do I create a private integration with an Application Load Balancer for an API Gateway HTTP API?](https://www.youtube.com/watch?v=KJqAM4ubC78) | Amazon Web Services | 2025-12 | Connect an HTTP API to a private application load balancer through a private integration. |
+| [How do I use an interface VPC endpoint to access an API Gateway private REST API in another account?](https://www.youtube.com/watch?v=k4Nh0o2GdGw) | Amazon Web Services | 2025-11 | Access a private REST endpoint across accounts through an interface VPC endpoint. |
+| [Back to Basics: Building Serverless Async Webapps Using API Gateway and Websockets](https://www.youtube.com/watch?v=4pG07Wgw2cE) | Amazon Web Services | 2023-06 | Design asynchronous client updates with API Gateway WebSocket routes. |
+| [AWS API Gateway WebSocket Integration \| COMPLETELY SERVERLESS!](https://www.youtube.com/watch?v=s4j66hmSot0) | Cloud Guru | 2022-01 | Independent WebSocket integration walkthrough and connection handling. |
 
 ## DevOps and infrastructure as code
 
-Review the HTTP API, authorizer, route, integration, and stage together. Specify the intended `RouteKey`, authorization and scopes, integration's `PayloadFormatVersion`, stage `AutoDeploy` behavior, and access logging. Scope the Lambda invoke permission to the intended API and routes where appropriate. Keep test fixtures for unauthenticated, valid, duplicate, conflict and slow-backend requests, and review deployed custom-domain mappings separately. [CloudFormation API Gateway v2 resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_ApiGatewayV2.html) · [Lambda permissions for API Gateway](https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the HTTP API, authorizer, route, integration, and stage together. Specify the intended `RouteKey`, authorization and scopes, integration's `PayloadFormatVersion`, stage `AutoDeploy` behavior, and access logging. Scope the Lambda invoke permission to the intended API and routes where appropriate. Keep test fixtures for unauthenticated, valid, duplicate, conflict and slow-backend requests, and review deployed custom-domain mappings separately. | [CloudFormation API Gateway v2 resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_ApiGatewayV2.html) · [Lambda permissions for API Gateway](https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved api gateway design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-apigatewayv2-api.html) |
+| Terraform AWS provider | Review whether the API uses the HTTP or WebSocket resource model. Check route, integration and authorization changes together. | [Terraform apigatewayv2_api](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/apigatewayv2_api) |
+| AWS CLI and SDK | Inspect the request and response for `get-api`. Compare service state and identifiers with those expected in the worked example. | [CLI get-api](https://docs.aws.amazon.com/cli/latest/reference/apigatewayv2/get-api.html) · [Boto3 apigatewayv2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/apigatewayv2.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation API Gateway v2 resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_ApiGatewayV2.html) |
 
 ## Security and enterprise architecture
 
-The API team owns the endpoint type, identity checks, limits, stage deployment and access logs. Application owners enforce object ownership, request validity, idempotency, and database capacity. Use narrowly scoped integration permissions, controlled network paths, TLS, and a request ID that can be correlated across services. Keep authorization headers, payment information, and entire request bodies out of routine logs. Define how the team restores access after deployment changes and how clients handle ambiguous outcomes. [API Gateway security](https://docs.aws.amazon.com/apigateway/latest/developerguide/security.html) · [API Gateway and Lambda metrics](https://docs.aws.amazon.com/apigateway/latest/developerguide/monitoring-cloudwatch.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | The API team owns the endpoint type, identity checks, limits, stage deployment and access logs. Application owners enforce object ownership, request validity, idempotency, and database capacity. Use narrowly scoped integration permissions, controlled network paths, TLS, and a request ID that can be correlated across services. Keep authorization headers, payment information, and entire request bodies out of routine logs. Define how the team restores access after deployment changes and how clients handle ambiguous outcomes. [API Gateway security](https://docs.aws.amazon.com/apigateway/latest/developerguide/security.html) · [API Gateway and Lambda metrics](https://docs.aws.amazon.com/apigateway/latest/developerguide/monitoring-cloudwatch.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Choose an API type for an authenticated order request, a private client endpoint, and a custom duplex client. |
-| 2 | Trace the authorized request through the route, integration, handler, durable write and 202 response. |
-| 3 | Explain what happens when a browser fails preflight or a client retries after losing the acceptance response. |
-| 4 | Use the diagnostic table to separate gateway access controls, throttling, integration failures, and backend latency. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Choose an API type for an authenticated order request, a private client endpoint, and a custom duplex client. |
+| 2 | Work through the example | Trace the authorized request through the route, integration, handler, durable write and 202 response. |
+| 3 | Check operational evidence | Explain what happens when a browser fails preflight or a client retries after losing the acceptance response. |
+| 4 | Compare trade-offs and recovery | Use the diagnostic table to separate gateway access controls, throttling, integration failures, and backend latency. |
 
 ## Start-here bookmarks
 

@@ -41,12 +41,12 @@ An ECS service places and replaces work while SQS buffers it. A rolling deployme
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Tasks stop with a pull or initialization failure | Read the stopped reason and service event. Verify configured image digest, task execution role, VPC egress or endpoints, and access to logs and secrets used during initialization. [ECS stopped tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html) |
-| Tasks run but fail to consume the queue | Check the application logs and credentials from the task role, then queue policy, Region and network path. Compare recent service changes before raising task count. [Task IAM role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) |
-| A deployment stalls or keeps replacing tasks | Compare desired, running and pending tasks, deployment events, container health, capacity, and alarm reasons. Identify whether a prior completed deployment is available for rollback. [ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages.html) |
-| Backlog grows despite scaling | Compare work completed per task, visible and in-flight messages, oldest-message age, and workflow throttles. Use service and task metrics to distinguish a slow dependency from lack of workers. [Container Insights for ECS](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Tasks stop with a pull or initialization failure | Read the stopped reason and service event. Verify configured image digest, task execution role, VPC egress or endpoints, and access to logs and secrets used during initialization. | [ECS stopped tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html) |
+| Tasks run but fail to consume the queue | Check the application logs and credentials from the task role, then queue policy, Region and network path. Compare recent service changes before raising task count. | [Task IAM role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) |
+| A deployment stalls or keeps replacing tasks | Compare desired, running and pending tasks, deployment events, container health, capacity, and alarm reasons. Identify whether a prior completed deployment is available for rollback. | [ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages.html) |
+| Backlog grows despite scaling | Compare work completed per task, visible and in-flight messages, oldest-message age, and workflow throttles. Use service and task metrics to distinguish a slow dependency from lack of workers. | [Container Insights for ECS](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS.html) |
 
 ## Videos and training
 
@@ -54,48 +54,55 @@ Use public recordings as viewing material. Review current AWS, Kubernetes or Red
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon ECS Fargate \| AWS ECS Tutorial \| Deploy Tasks & Services \| Hands-On Step-by-Step Guide \| #06](https://www.youtube.com/watch?v=4nvNxRjPCRM) | Learn It Right Way | Independent Fargate task and service walkthrough. |
-| [AWS ECS Task Definitions Explained \| Roles, Environment Variables & Versions](https://www.youtube.com/watch?v=Ru5Gfo2n-IM) | CloudWolf AWS | Task definition structure, revision selection, and roles. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon ECS Fargate \| AWS ECS Tutorial \| Deploy Tasks & Services \| Hands-On Step-by-Step Guide \| #06](https://www.youtube.com/watch?v=4nvNxRjPCRM) | Learn It Right Way | 2025-08 | Independent Fargate task and service walkthrough. |
+| [AWS ECS Task Definitions Explained \| Roles, Environment Variables & Versions](https://www.youtube.com/watch?v=Ru5Gfo2n-IM) | CloudWolf AWS | 2025-11 | Task definition structure, revision selection, and roles. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS ECS IAM: Task Role vs Execution Role & Secrets Manager Deep Dive \| Cloud & DevOps](https://www.youtube.com/watch?v=wpFJekMhYLk) | DheerajTechInsight | Differentiate task and execution permissions and review runtime secret handling. |
-| [How do I allow Amazon ECS tasks to pull images from an Amazon ECR image repository?](https://www.youtube.com/watch?v=mEo9VncIX8Q) | Amazon Web Services | Diagnose and configure ECS access to ECR image pulls. |
-| [How can I configure Amazon ECS Service Auto Scaling on Fargate?](https://www.youtube.com/watch?v=x_HIHycU08Q) | Amazon Web Services | Configure service Auto Scaling on Fargate and distinguish desired count from capacity. |
-| [Circuit Breakers for Amazon ECS](https://www.youtube.com/watch?v=Y2Ez9M7A95Y) | Containers from the Couch | Use deployment failure detection and trace a circuit-breaker rollback. |
-| [Amazon ECS: ECS Service Connect \| Amazon Web Services](https://www.youtube.com/watch?v=bcjqcv9zLwU) | Amazon Web Services | Follow service-to-service connectivity with ECS Service Connect. |
-| [Amazon CloudWatch Container Insights - Enhanced observability on ECS \| Amazon Web Services](https://www.youtube.com/watch?v=mH3m4XixjRg) | Amazon Web Services | Use enhanced Container Insights to examine ECS workload and task health. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS ECS IAM: Task Role vs Execution Role & Secrets Manager Deep Dive \| Cloud & DevOps](https://www.youtube.com/watch?v=wpFJekMhYLk) | DheerajTechInsight | 2026-05 | Differentiate task and execution permissions and review runtime secret handling. |
+| [How do I allow Amazon ECS tasks to pull images from an Amazon ECR image repository?](https://www.youtube.com/watch?v=mEo9VncIX8Q) | Amazon Web Services | 2025-08 | Diagnose and configure ECS access to ECR image pulls. |
+| [How can I configure Amazon ECS Service Auto Scaling on Fargate?](https://www.youtube.com/watch?v=x_HIHycU08Q) | Amazon Web Services | 2022-06 | Configure service Auto Scaling on Fargate and distinguish desired count from capacity. |
+| [Circuit Breakers for Amazon ECS](https://www.youtube.com/watch?v=Y2Ez9M7A95Y) | Containers from the Couch | 2020-11 | Use deployment failure detection and trace a circuit-breaker rollback. |
+| [Amazon ECS: ECS Service Connect \| Amazon Web Services](https://www.youtube.com/watch?v=bcjqcv9zLwU) | Amazon Web Services | 2023-12 | Follow service-to-service connectivity with ECS Service Connect. |
+| [Amazon CloudWatch Container Insights - Enhanced observability on ECS \| Amazon Web Services](https://www.youtube.com/watch?v=mH3m4XixjRg) | Amazon Web Services | 2025-03 | Use enhanced Container Insights to examine ECS workload and task health. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Back to Basics: Deploying Code to ECS](https://www.youtube.com/watch?v=lC_fxY9uBrw) | Amazon Web Services | Follow a release through a container deployment to ECS. |
-| [How can I perform Blue/Green deployments for services hosted on Amazon ECS?](https://www.youtube.com/watch?v=G8sLVIfZveY) | Amazon Web Services | Review an example blue/green rollout and check which deployment controller the example uses. |
-| [AWS re:Invent 2025 - Deep Dive: ECS Managed Instances & Blue/Green for Resilient Services (CNS416)](https://www.youtube.com/watch?v=88PFI55eKzs) | AWS Events | Explore ECS Managed Instances and blue/green strategies for resilient services. |
-| [How to Deploy a Docker App to AWS using Elastic Container Service (ECS)](https://www.youtube.com/watch?v=zs3tyVgiBQQ) | Be A Better Dev | Independent deployment project from Docker image to AWS ECS. |
-| [The Complete Guide to ECS Blue/Green Deployments on AWS](https://www.youtube.com/watch?v=xnHD_dCzE_E) | AWS Developers | Independent blue/green deployment walkthrough. Use the current ECS guide for eligible controller and target configuration. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Back to Basics: Deploying Code to ECS](https://www.youtube.com/watch?v=lC_fxY9uBrw) | Amazon Web Services | 2024-05 | Follow a release through a container deployment to ECS. |
+| [How can I perform Blue/Green deployments for services hosted on Amazon ECS?](https://www.youtube.com/watch?v=G8sLVIfZveY) | Amazon Web Services | 2021-02 | Review an example blue/green rollout and check which deployment controller the example uses. |
+| [AWS re:Invent 2025 - Deep Dive: ECS Managed Instances & Blue/Green for Resilient Services (CNS416)](https://www.youtube.com/watch?v=88PFI55eKzs) | AWS Events | 2025-12 | Explore ECS Managed Instances and blue/green strategies for resilient services. |
+| [How to Deploy a Docker App to AWS using Elastic Container Service (ECS)](https://www.youtube.com/watch?v=zs3tyVgiBQQ) | Be A Better Dev | 2020-09 | Independent deployment project from Docker image to AWS ECS. |
+| [The Complete Guide to ECS Blue/Green Deployments on AWS](https://www.youtube.com/watch?v=xnHD_dCzE_E) | AWS Developers | 2025-08 | Independent blue/green deployment walkthrough. Use the current ECS guide for eligible controller and target configuration. |
 
 ## DevOps and infrastructure as code
 
-Review the task definition image digest, `TaskRoleArn`, `ExecutionRoleArn`, network mode, CPU and memory, and logging. Review the service's capacity provider strategy, deployment settings, scaling target and network configuration together. Keep fixture inputs for duplicate messages, a failing image, and a failed rollout. Record the last approved task definition revision and its image before changing the service. [CloudFormation ECS TaskDefinition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ecs-taskdefinition.html) · [CloudFormation ECS Service](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ecs-service.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the task definition image digest, `TaskRoleArn`, `ExecutionRoleArn`, network mode, CPU and memory, and logging. Review the service's capacity provider strategy, deployment settings, scaling target and network configuration together. Keep fixture inputs for duplicate messages, a failing image, and a failed rollout. Record the last approved task definition revision and its image before changing the service. | [CloudFormation ECS TaskDefinition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ecs-taskdefinition.html) · [CloudFormation ECS Service](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ecs-service.html) |
+| Terraform AWS provider | Review deployment settings, task definition revision and health checks together. Identify the revision to restore after a failed release. | [Terraform ecs_service](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecs_service) |
+| AWS CLI and SDK | Read deployment status, desired count and task definition. Use service events and task stop evidence to diagnose a failed rollout. | [CLI describe-services](https://docs.aws.amazon.com/cli/latest/reference/ecs/describe-services.html) · [Boto3 ecs](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ecs.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation ECS TaskDefinition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ecs-taskdefinition.html) |
 
 ## Security and enterprise architecture
 
-The platform team owns task capacity, network boundaries, image access, deployment settings, and observability. The workload team owns queue access, acknowledgement, side-effect idempotency, and application health. Keep the runtime private where possible, scope task permissions to its resources, and map service scale to the capacity of Step Functions and other dependencies. Capture task failure and queue age alerts in the rollback plan. [ECS security](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | The platform team owns task capacity, network boundaries, image access, deployment settings, and observability. The workload team owns queue access, acknowledgement, side-effect idempotency, and application health. Keep the runtime private where possible, scope task permissions to its resources, and map service scale to the capacity of Step Functions and other dependencies. Capture task failure and queue age alerts in the rollback plan. [ECS security](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace an approved ECR digest to a task definition and a running Fargate task. |
-| 2 | Separate permissions for an image pull and log delivery from permissions to receive SQS messages and start a workflow. |
-| 3 | Estimate the task count for the burst, then name the dependency and health signals that could change it. |
-| 4 | Walk a failed D2 rollout and a repeated queue delivery to their independent recovery paths. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace an approved ECR digest to a task definition and a running Fargate task. |
+| 2 | Work through the example | Separate permissions for an image pull and log delivery from permissions to receive SQS messages and start a workflow. |
+| 3 | Check operational evidence | Estimate the task count for the burst, then name the dependency and health signals that could change it. |
+| 4 | Compare trade-offs and recovery | Walk a failed D2 rollout and a repeated queue delivery to their independent recovery paths. |
 
 ## Start-here bookmarks
 

@@ -8,11 +8,13 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [AWS Ground Station product overview](https://aws.amazon.com/ground-station/) · [User Guide](https://docs.aws.amazon.com/ground-station/latest/ug/) · [FAQ](https://aws.amazon.com/ground-station/faqs/)
-- [Getting started and onboarding](https://docs.aws.amazon.com/ground-station/latest/ug/getting-started.html) · [Ground Station antenna locations](https://docs.aws.amazon.com/ground-station/latest/ug/aws-ground-station-antenna-locations.html)
-- [Regional API endpoints and service quotas](https://docs.aws.amazon.com/general/latest/gr/gs.html) · [API reference](https://docs.aws.amazon.com/ground-station/latest/APIReference/Welcome.html) · [CLI reference](https://docs.aws.amazon.com/cli/latest/reference/groundstation/)
-- [Pricing and scheduling options](https://aws.amazon.com/ground-station/pricing/) · [Contact billing and cancellation rules](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.billing.html)
-- [AWS service lifecycle sources](../../README.md#aws-sources) for service availability updates.
+| Resource | Use it for |
+| --- | --- |
+| [AWS Ground Station product overview](https://aws.amazon.com/ground-station/) · [User Guide](https://docs.aws.amazon.com/ground-station/latest/ug/) · [FAQ](https://aws.amazon.com/ground-station/faqs/) | Review common use cases and operating constraints. |
+| [Getting started and onboarding](https://docs.aws.amazon.com/ground-station/latest/ug/getting-started.html) · [Ground Station antenna locations](https://docs.aws.amazon.com/ground-station/latest/ug/aws-ground-station-antenna-locations.html) | Read the service model and prerequisites. |
+| [Regional API endpoints and service quotas](https://docs.aws.amazon.com/general/latest/gr/gs.html) · [API reference](https://docs.aws.amazon.com/ground-station/latest/APIReference/Welcome.html) · [CLI reference](https://docs.aws.amazon.com/cli/latest/reference/groundstation/) | Confirm limits, endpoint scope and Regional availability. |
+| [Pricing and scheduling options](https://aws.amazon.com/ground-station/pricing/) · [Contact billing and cancellation rules](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.billing.html) | Check the cost model and billing dimensions. |
+| [AWS service lifecycle sources](../../README.md#aws-sources) | For service availability updates |
 
 ## Topic-wise references
 
@@ -118,44 +120,56 @@ Shortfall: demo-03 (COMPLETED, 5 MiB)
 
 ## Development and troubleshooting tools
 
-| Symptom | First evidence to inspect |
-| --- | --- |
-| The expected contact never reaches `SCHEDULED` | Capture the contact ID when available. Use `DescribeContact` to check status and reservation details. If an update failed, compare the requested and current contact versions. [Contact lifecycle](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html) · [Troubleshoot failed updates](https://docs.aws.amazon.com/ground-station/latest/ug/troubleshooting-failed-to-update-contacts.html) |
-| Contact completes and the archive has no objects | Compare the intended dataflow and destination with the mission profile. Check the bucket and prefix, the delivery role's permissions, signal metrics and the documented no-data symptoms. [S3 configuration](https://docs.aws.amazon.com/ground-station/latest/ug/dataflows.s3-configuration.html) · [No-data troubleshooting](https://docs.aws.amazon.com/ground-station/latest/ug/troubleshooting-no-data-received.html) |
-| Streaming starts and the receiver falls behind | Compare contact timing and data stream metrics with receiver health around the same window. Check whether the agent and destination path were ready before the pass. [Ground Station metrics](https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.metrics.html) · [Ground Station Agent](https://docs.aws.amazon.com/ground-station/latest/ug/how-it-works.gs-agent.html) |
-| A notification is missing or processed twice | Reconcile the persisted contact state with the service API and check the EventBridge rule, target and failure handling. Record a stable event or artifact identity so retrying a downstream action is safe. [Ground Station EventBridge events](https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-groundstation.html) · [EventBridge retry policy](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| The expected contact never reaches `SCHEDULED` | Capture the contact ID when available. Use `DescribeContact` to check status and reservation details. If an update failed, compare the requested and current contact versions. | [Contact lifecycle](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html) · [Troubleshoot failed updates](https://docs.aws.amazon.com/ground-station/latest/ug/troubleshooting-failed-to-update-contacts.html) |
+| Contact completes and the archive has no objects | Compare the intended dataflow and destination with the mission profile. Check the bucket and prefix, the delivery role's permissions, signal metrics and the documented no-data symptoms. | [S3 configuration](https://docs.aws.amazon.com/ground-station/latest/ug/dataflows.s3-configuration.html) · [No-data troubleshooting](https://docs.aws.amazon.com/ground-station/latest/ug/troubleshooting-no-data-received.html) |
+| Streaming starts and the receiver falls behind | Compare contact timing and data stream metrics with receiver health around the same window. Check whether the agent and destination path were ready before the pass. | [Ground Station metrics](https://docs.aws.amazon.com/ground-station/latest/ug/monitoring.metrics.html) · [Ground Station Agent](https://docs.aws.amazon.com/ground-station/latest/ug/how-it-works.gs-agent.html) |
+| A notification is missing or processed twice | Reconcile the persisted contact state with the service API and check the EventBridge rule, target and failure handling. Record a stable event or artifact identity so retrying a downstream action is safe. | [Ground Station EventBridge events](https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-groundstation.html) · [EventBridge retry policy](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html) |
 
 ## Videos and training
 
 ### Ground station and scheduling foundations
 
-- [Tracking satellites at the speed of light](https://www.youtube.com/watch?v=MCpGy2v0tIA) · European Space Agency, ESA. Learn why a ground station network is part of a mission's communications architecture.
-- [Half a century of European satellite tracking - Estrack](https://www.youtube.com/watch?v=oNJRRD4HoGY) · European Space Agency, ESA. Compare the role of the distributed tracking network with the mission operations centre. This is ground-segment context outside AWS.
-- [AWS Ground Station Overview](https://www.youtube.com/watch?v=YhZe6eOPoRQ) · Amazon Web Services. Trace onboarding, contact scheduling and the path from reception to cloud processing. Use the current guide for console and onboarding steps.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Tracking satellites at the speed of light](https://www.youtube.com/watch?v=MCpGy2v0tIA) | European Space Agency, ESA | 2025-10 | Learn why a ground station network is part of a mission's communications architecture. |
+| [Half a century of European satellite tracking - Estrack](https://www.youtube.com/watch?v=oNJRRD4HoGY) | European Space Agency, ESA | 2025-05 | Compare the role of the distributed tracking network with the mission operations centre. This is ground-segment context outside AWS. |
+| [AWS Ground Station Overview](https://www.youtube.com/watch?v=YhZe6eOPoRQ) | Amazon Web Services | 2019-06 | Trace onboarding, contact scheduling and the path from reception to cloud processing. Use the current guide for console and onboarding steps. |
 
 ### Architecture walkthroughs
 
-- [Connecting Satellites to the Cloud With AWS Ground Station](https://www.youtube.com/watch?v=ZCbL-m_RY1E) · Amazon re:MARS. Follow Capella's Earth observation example from downlink to processing, then compare its streaming path with asynchronous S3 delivery.
-- [D-Orbit uses AWS to Deploy Satellites](https://www.youtube.com/watch?v=qeXdIH0yU0c) · AWS Events. See how a mission-control platform integrates communications and processing across locations.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Connecting Satellites to the Cloud With AWS Ground Station](https://www.youtube.com/watch?v=ZCbL-m_RY1E) | Amazon re:MARS | 2019-06 | Follow Capella's Earth observation example from downlink to processing, then compare its streaming path with asynchronous S3 delivery. |
+| [D-Orbit uses AWS to Deploy Satellites](https://www.youtube.com/watch?v=qeXdIH0yU0c) | AWS Events | 2024-01 | See how a mission-control platform integrates communications and processing across locations. |
 
 The public videos above cover concepts and architecture. For step-by-step depth on current S3 dataflows and testing boundaries, use the [S3 setup guide](https://docs.aws.amazon.com/ground-station/latest/ug/dataflows.s3-configuration.html), the [digital twin guide](https://docs.aws.amazon.com/ground-station/latest/ug/digital-twin.html) and the [AWS Earth observation walkthrough](https://aws.amazon.com/blogs/publicsector/earth-observation-using-aws-ground-station/) as reading.
 
 ## DevOps and infrastructure as code
 
-- **Version configs and mission profiles together.** Review each `DataflowEdges` source and destination alongside the tracking config and pass timing. Use CloudFormation change sets to review profile and resource changes when planning a deployment. Keep environment-specific resource identifiers out of shared lesson examples. [CloudFormation MissionProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-groundstation-missionprofile.html) · [CloudFormation Config](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-groundstation-config.html)
-- **Reconcile the workflow.** Model availability, reservation, contact state and artifact receipt as separate records joined by the contact ID. Treat lifecycle events as useful signals and the API as a way to reconcile contact state. Version tests for duplicate reports, incomplete delivery and rescheduling. [Contact API operations](https://docs.aws.amazon.com/ground-station/latest/APIReference/Welcome.html) · [Ground Station EventBridge events](https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-groundstation.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Version configs and mission profiles together | Review each `DataflowEdges` source and destination alongside the tracking config and pass timing. Use CloudFormation change sets to review profile and resource changes when planning a deployment. Keep environment-specific resource identifiers out of shared lesson examples. | [CloudFormation MissionProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-groundstation-missionprofile.html) · [CloudFormation Config](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-groundstation-config.html) |
+| Reconcile the workflow | Model availability, reservation, contact state and artifact receipt as separate records joined by the contact ID. Treat lifecycle events as useful signals and the API as a way to reconcile contact state. Version tests for duplicate reports, incomplete delivery and rescheduling. | [Contact API operations](https://docs.aws.amazon.com/ground-station/latest/APIReference/Welcome.html) · [Ground Station EventBridge events](https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-groundstation.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-mission-profile`. Compare service state and identifiers with those expected in the worked example. | [CLI get-mission-profile](https://docs.aws.amazon.com/cli/latest/reference/groundstation/get-mission-profile.html) · [Boto3 groundstation](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/groundstation.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. Accept two windows and reject one overlap. Both accepted contacts are marked `COMPLETED`, but they account for 47 MiB against 52 MiB planned. A repeated report adds no volume. | [CloudFormation MissionProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-groundstation-missionprofile.html) |
 
 ## Security and enterprise architecture
 
-- **Separate scheduling and data access.** Give mission operators contact permissions and give application processors access to the appropriate delivery prefix. Inspect the recording role's trust and resource permissions. For Agent streaming, review the mission profile's KMS key and role settings alongside receiver access. [IAM actions and resource types](https://docs.aws.amazon.com/service-authorization/latest/reference/list_groundstation.html) · [S3 configuration](https://docs.aws.amazon.com/ground-station/latest/ug/dataflows.s3-configuration.html) · [Mission profile encryption settings](https://docs.aws.amazon.com/ground-station/latest/ug/how-it-works-mission-profile.html)
-- **Budget for missed windows.** Set an acceptable delivery delay and a procedure for reviewing the next supported window when a contact is cancelled or data is incomplete. Compare regional delivery constraints, receiver readiness and the cost of idle capacity. Preserve an audit record of the scheduled and actual outcomes, and retain original objects only as long as your replay and retention requirements call for. [Cross-Region delivery](https://docs.aws.amazon.com/ground-station/latest/ug/dataflows.cross-region-data-delivery.html) · [Contact lifecycle and retention](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html) · [Pricing](https://aws.amazon.com/ground-station/pricing/)
+| Design concern | What to review |
+| --- | --- |
+| Separate scheduling and data access | Give mission operators contact permissions and give application processors access to the appropriate delivery prefix. Inspect the recording role's trust and resource permissions. For Agent streaming, review the mission profile's KMS key and role settings alongside receiver access. [IAM actions and resource types](https://docs.aws.amazon.com/service-authorization/latest/reference/list_groundstation.html) · [S3 configuration](https://docs.aws.amazon.com/ground-station/latest/ug/dataflows.s3-configuration.html) · [Mission profile encryption settings](https://docs.aws.amazon.com/ground-station/latest/ug/how-it-works-mission-profile.html) |
+| Budget for missed windows | Set an acceptable delivery delay and a procedure for reviewing the next supported window when a contact is cancelled or data is incomplete. Compare regional delivery constraints, receiver readiness and the cost of idle capacity. Preserve an audit record of the scheduled and actual outcomes, and retain original objects only as long as your replay and retention requirements call for. [Cross-Region delivery](https://docs.aws.amazon.com/ground-station/latest/ug/dataflows.cross-region-data-delivery.html) · [Contact lifecycle and retention](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html) · [Pricing](https://aws.amazon.com/ground-station/pricing/) |
 
 ## Study plan
 
-1. Watch the [AWS Ground Station Overview](https://www.youtube.com/watch?v=YhZe6eOPoRQ) and read [Work with contacts](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.html). Draw how an available window becomes a scheduled contact.
-2. Read [Work with dataflows](https://docs.aws.amazon.com/ground-station/latest/ug/dataflows.html). Choose batch or streaming delivery for two fictional latency targets and name the evidence that would confirm each succeeded.
-3. Run the [local simulation](#reconcile-a-fictional-contact-schedule-and-delivery-reports). Explain how the duplicate and shortfall affect the total, then predict what happens if a window starts exactly when another ends.
-4. Use the [contact lifecycle](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html) to write a short triage note that distinguishes a failed reservation, a configuration failure and a successful contact with missing data.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Watch the [AWS Ground Station Overview](https://www.youtube.com/watch?v=YhZe6eOPoRQ) and read [Work with contacts](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.html). Draw how an available window becomes a scheduled contact. |
+| 2 | Read [Work with dataflows](https://docs.aws.amazon.com/ground-station/latest/ug/dataflows.html). Choose batch or streaming delivery for two fictional latency targets and name the evidence that would confirm each succeeded. |
+| 3 | Run the [local simulation](#reconcile-a-fictional-contact-schedule-and-delivery-reports). Explain how the duplicate and shortfall affect the total, then predict what happens if a window starts exactly when another ends. |
+| 4 | Use the [contact lifecycle](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html) to write a short triage note that distinguishes a failed reservation, a configuration failure and a successful contact with missing data. |
 
 ## Start-here bookmarks
 

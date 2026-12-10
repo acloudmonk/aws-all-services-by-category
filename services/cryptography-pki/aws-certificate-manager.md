@@ -49,11 +49,11 @@ A local verification fixture accepts the reviewed checkout name and chain. An un
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Issuance stays pending after creating the DNS record | Query the authoritative hosted zone and compare exact CNAME name and value with ACM. Check for a duplicate zone suffix and any domain authorization requirement before requesting another certificate. [AWS guidance](https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-DNS-validation.html) |
-| Endpoint still serves the old or wrong certificate | Inspect the endpoint and client hostname together. Check the CloudFront distribution or load balancer listener, the chosen certificate, and whether replacement actually reached the endpoint. [AWS guidance](https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html) |
-| ACM renewed but an external endpoint is nearing expiry | Confirm the deployment uses exported material and that the renewed certificate was re-exported and installed. Compare the endpoint's observed expiry against ACM rather than using status alone. [AWS guidance](https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Issuance stays pending after creating the DNS record | Query the authoritative hosted zone and compare exact CNAME name and value with ACM. Check for a duplicate zone suffix and any domain authorization requirement before requesting another certificate. | [AWS guidance](https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-DNS-validation.html) |
+| Endpoint still serves the old or wrong certificate | Inspect the endpoint and client hostname together. Check the CloudFront distribution or load balancer listener, the chosen certificate, and whether replacement actually reached the endpoint. | [AWS guidance](https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html) |
+| ACM renewed but an external endpoint is nearing expiry | Confirm the deployment uses exported material and that the renewed certificate was re-exported and installed. Compare the endpoint's observed expiry against ACM rather than using status alone. | [AWS guidance](https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html) |
 
 ## Videos and training
 
@@ -61,41 +61,48 @@ Older certificate and load balancer videos show the interface and offerings at p
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How do I use my ACM certificate?](https://www.youtube.com/watch?v=Y4c29dLTj1U) | Amazon Web Services | Identify the locations where ACM certificates are attached and the Region requirement. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How do I use my ACM certificate?](https://www.youtube.com/watch?v=Y4c29dLTj1U) | Amazon Web Services | 2024-12 | Identify the locations where ACM certificates are attached and the Region requirement. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Certificate Manager Introduces Exportable Public Certificates \| Amazon Web Services](https://www.youtube.com/watch?v=lMRuybJwoAo) | Amazon Web Services | Compare exportable public certificates with installation on an integrated service. |
-| [ACM Certificate DNS Validation Troubleshooting](https://aws.amazon.com/video/watch/d5faa7b3aa5/) | Amazon Web Services | Follow the authoritative DNS checks for a validation request that remains pending. |
-| [AWS ACM Certificate \| Troubleshooting ACM Certificate validation with Route 53 \| Route 53 DNS](https://www.youtube.com/watch?v=obXuxyrUdNc) | Cloud For Free | See a separate Route 53 DNS troubleshooting example and compare failure symptoms. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Certificate Manager Introduces Exportable Public Certificates \| Amazon Web Services](https://www.youtube.com/watch?v=lMRuybJwoAo) | Amazon Web Services | 2025-07 | Compare exportable public certificates with installation on an integrated service. |
+| [ACM Certificate DNS Validation Troubleshooting](https://aws.amazon.com/video/watch/d5faa7b3aa5/) | Amazon Web Services | 2025-08 | Follow the authoritative DNS checks for a validation request that remains pending. |
+| [AWS ACM Certificate \| Troubleshooting ACM Certificate validation with Route 53 \| Route 53 DNS](https://www.youtube.com/watch?v=obXuxyrUdNc) | Cloud For Free | 2023-08 | See a separate Route 53 DNS troubleshooting example and compare failure symptoms. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2025 - Automating Certificate Management with Exportable Public Certificates (SEC322)](https://www.youtube.com/watch?v=IMe7SjVwdm8) | AWS Events | Review a complete export and redeployment workflow for external endpoints. |
-| [How to associate an ACM SSL/TLS certificate with an Application, Network, or Classic Load Balancer?](https://www.youtube.com/watch?v=adABzUW5UR8) | Amazon Web Services | Compare certificate association across supported load balancer types. |
-| [How to add a Custom Domain to CloudFront with Free SSL \| Free SSL Using AWS ACM](https://www.youtube.com/watch?v=lkj_gRXetoo) | Saurabh Bhargav | Trace the viewer certificate and custom DNS name in a CloudFront setup. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2025 - Automating Certificate Management with Exportable Public Certificates (SEC322)](https://www.youtube.com/watch?v=IMe7SjVwdm8) | AWS Events | 2025-12 | Review a complete export and redeployment workflow for external endpoints. |
+| [How to associate an ACM SSL/TLS certificate with an Application, Network, or Classic Load Balancer?](https://www.youtube.com/watch?v=adABzUW5UR8) | Amazon Web Services | 2024-11 | Compare certificate association across supported load balancer types. |
+| [How to add a Custom Domain to CloudFront with Free SSL \| Free SSL Using AWS ACM](https://www.youtube.com/watch?v=lkj_gRXetoo) | Saurabh Bhargav | 2025-05 | Trace the viewer certificate and custom DNS name in a CloudFront setup. |
 
 ## DevOps and infrastructure as code
 
-Review the domain list, validation method and DNS ownership together with the endpoint. Preserve the existing healthy certificate until the replacement is issued and attached. Gate rollout on client-side hostname and trust checks. [CloudFormation ACM Certificate](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-certificatemanager-certificate.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the domain list, validation method and DNS ownership together with the endpoint. Preserve the existing healthy certificate until the replacement is issued and attached. Gate rollout on client-side hostname and trust checks. | [CloudFormation ACM Certificate](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-certificatemanager-certificate.html) |
+| Terraform AWS provider | Review DNS validation, replacement timing and which listeners or endpoints consume the certificate. | [Terraform acm_certificate](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/acm_certificate) |
+| AWS CLI and SDK | Inspect the request and response for `describe-certificate`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-certificate](https://docs.aws.amazon.com/cli/latest/reference/acm/describe-certificate.html) · [Boto3 acm](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/acm.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation ACM Certificate](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-certificatemanager-certificate.html) |
 
 ## Security and enterprise architecture
 
-Separate certificate request, validation, deployment and export permissions. Assign incident owners for expiration, wrong endpoint mappings and private-key rotation. Keep exported keys encrypted in transit and protected at rest and restrict backups. [Certificate Manager security](https://docs.aws.amazon.com/acm/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate certificate request, validation, deployment and export permissions. Assign incident owners for expiration, wrong endpoint mappings and private-key rotation. Keep exported keys encrypted in transit and protected at rest and restrict backups. [Certificate Manager security](https://docs.aws.amazon.com/acm/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map viewer and backend TLS as two independent hops. |
-| 2 | Compare certificate ownership, Region and renewal for a load balancer and for CloudFront. |
-| 3 | Use the local verification fixture to distinguish DNS validation, certificate name mismatch and an untrusted chain. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map viewer and backend TLS as two independent hops. |
+| 2 | Work through the example | Compare certificate ownership, Region and renewal for a load balancer and for CloudFront. |
+| 3 | Check operational evidence | Use the local verification fixture to distinguish DNS validation, certificate name mismatch and an untrusted chain. |
 
 ## Start-here bookmarks
 

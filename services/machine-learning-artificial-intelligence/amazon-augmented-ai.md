@@ -43,9 +43,9 @@ R1 proceeds under the sample rule. R2 starts one review even if a retry sees the
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A needed review never gets created | Check the application's routing condition, enabled workflow, expected task type and existing loop ID before changing confidence thresholds. [AWS guidance](https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-start-human-loop.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A needed review never gets created | Check the application's routing condition, enabled workflow, expected task type and existing loop ID before changing confidence thresholds. | [AWS guidance](https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-start-human-loop.html) |
 
 ## Videos and training
 
@@ -55,33 +55,44 @@ The recordings show existing-customer workflows and use older console views. Use
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Augmented AI Overview and Demo: Combine Machine Learning with Human Review \| AWS For Everyone](https://www.youtube.com/watch?v=tdQPMdkXul4) | Sahil Mahajan | See how the application connects a prediction to a human review task. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Augmented AI Overview and Demo: Combine Machine Learning with Human Review \| AWS For Everyone](https://www.youtube.com/watch?v=tdQPMdkXul4) | Sahil Mahajan | 2024-11 | See how the application connects a prediction to a human review task. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Human-in-the-Loop: Amazon Augmented AI (A2I)](https://www.youtube.com/watch?v=nX6xjptt4WI) | Cloud Explainers | Follow a historical A2I demo and compare the worker and application responsibilities. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Human-in-the-Loop: Amazon Augmented AI (A2I)](https://www.youtube.com/watch?v=nX6xjptt4WI) | Cloud Explainers | 2026-02 | Follow a historical A2I demo and compare the worker and application responsibilities. |
 
 The videos cover a historical service walkthrough and the human review loop. For custom routing and results, use the official [custom task guide](https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-task-types-custom.html) and [human loop results guide](https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-monitor-humanloop-results.html).
 
+### Additional walkthroughs
+
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [What is Amazon Augmented AI?](https://www.youtube.com/watch?v=nMvJzJlhqws) | Amazon Web Services | 2020-11 | Compare model output, confidence criteria and human review in the historical A2I design. Consult the current AWS guide for supported workflows. |
+
 ## DevOps and infrastructure as code
 
-Version task fields, activation conditions and result contracts. Use a stable application key for one review per source revision and explicitly track completed loops. [Flow definition API](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateFlowDefinition.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version task fields, activation conditions and result contracts. Use a stable application key for one review per source revision and explicitly track completed loops. | [Flow definition API](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateFlowDefinition.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Flow definition API](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateFlowDefinition.html) |
 
 ## Security and enterprise architecture
 
-Assign ownership for reviewer access, queue age, escalation and output retention. Review the scope of task data and private workforce access before presenting confidential documents. [Human review workforce](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-workforce-private.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign ownership for reviewer access, queue age, escalation and output retention. Review the scope of task data and private workforce access before presenting confidential documents. [Human review workforce](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-workforce-private.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Identify which part of the loop is automated. |
-| 2 | Walk the two receipts through routing and review. |
-| 3 | Review how the application finds and applies one result after retry. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Identify which part of the loop is automated. |
+| 2 | Work through the example | Walk the two receipts through routing and review. |
+| 3 | Check operational evidence | Review how the application finds and applies one result after retry. |
 
 ## Start-here bookmarks
 

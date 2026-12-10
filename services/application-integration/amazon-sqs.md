@@ -39,11 +39,11 @@ Set the visibility timeout long enough for the queue worker to do its job and sh
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A received order is seen twice | Compare the stable business event IDs and receive timestamps. Determine whether the producer sent twice, receipt visibility elapsed, or the worker failed after completing work. Check the recorded fulfillment reference. [At-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html) |
-| Queue age rises with few completions | Compare visible and in-flight counts, Lambda concurrency, failure rates, and working time. Check throttling and how many records are retried because a batch failed. [Lambda error handling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) |
-| A queue DLQ fills after a dependency failure | Check the source's receive limit, consumer logs, and representative rejected messages. Fix the failure and plan a bounded reprocessing rate. [SQS DLQ redrive](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A received order is seen twice | Compare the stable business event IDs and receive timestamps. Determine whether the producer sent twice, receipt visibility elapsed, or the worker failed after completing work. Check the recorded fulfillment reference. | [At-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html) |
+| Queue age rises with few completions | Compare visible and in-flight counts, Lambda concurrency, failure rates, and working time. Check throttling and how many records are retried because a batch failed. | [Lambda error handling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) |
+| A queue DLQ fills after a dependency failure | Check the source's receive limit, consumer logs, and representative rejected messages. Fix the failure and plan a bounded reprocessing rate. | [SQS DLQ redrive](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html) |
 
 ## Videos and training
 
@@ -51,44 +51,51 @@ Use public recordings as viewing material. Check the current AWS documentation f
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS SQS Overview For Beginners](https://www.youtube.com/watch?v=CyYZ3adwboc) | Be A Better Dev | Independent overview of queues, producers and consumers. |
-| [AWS SQS \| SQS Architecture \| Visibility Timeout \| Dead Letter Queue \| Long Polling](https://www.youtube.com/watch?v=8IQU9BzJqAg) | Java Express | Visibility, dead-letter queues and long-polling concepts. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS SQS Overview For Beginners](https://www.youtube.com/watch?v=CyYZ3adwboc) | Be A Better Dev | 2022-01 | Independent overview of queues, producers and consumers. |
+| [AWS SQS \| SQS Architecture \| Visibility Timeout \| Dead Letter Queue \| Long Polling](https://www.youtube.com/watch?v=8IQU9BzJqAg) | Java Express | 2020-08 | Visibility, dead-letter queues and long-polling concepts. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS SQS FIFO Queues Overview and Demonstration](https://www.youtube.com/watch?v=cl_5dGGeTmY) | Be A Better Dev | FIFO queues, message-group behavior and demonstration. |
-| [Why did my Amazon SQS messages get sent to a dead-letter queue?](https://www.youtube.com/watch?v=ilqSaeQ_Ebc) | Amazon Web Services | Diagnose why a message moved to a dead-letter queue. |
-| [AWS SQS + Lambda Failures, Retries & Visibility Timeout \| Live Demo](https://www.youtube.com/watch?v=0xO1xzmAESE) | Dev By Shashank | Trace Lambda failure, visibility expiry and queue retry. |
-| [SQS partial batch response failure feature tutorial](https://www.youtube.com/watch?v=fq1r6AMjLA0) | Srce Cde | Partial batch response for a Lambda consumer. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS SQS FIFO Queues Overview and Demonstration](https://www.youtube.com/watch?v=cl_5dGGeTmY) | Be A Better Dev | 2023-04 | FIFO queues, message-group behavior and demonstration. |
+| [Why did my Amazon SQS messages get sent to a dead-letter queue?](https://www.youtube.com/watch?v=ilqSaeQ_Ebc) | Amazon Web Services | 2025-06 | Diagnose why a message moved to a dead-letter queue. |
+| [AWS SQS + Lambda Failures, Retries & Visibility Timeout \| Live Demo](https://www.youtube.com/watch?v=0xO1xzmAESE) | Dev By Shashank | 2026-01 | Trace Lambda failure, visibility expiry and queue retry. |
+| [SQS partial batch response failure feature tutorial](https://www.youtube.com/watch?v=fq1r6AMjLA0) | Srce Cde | 2021-12 | Partial batch response for a Lambda consumer. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Messaging Masterclass: SQS Queues, DLQ, and Event Trigger Setup in Lambda](https://www.youtube.com/watch?v=a4B2Yj0LBM4) | codeonedigest | Set up a queue, DLQ and Lambda event source in a full walkthrough. |
-| [Dead-Letter Queues in .NET Explained with Amazon SQS](https://www.youtube.com/watch?v=ReW6V2DxQEI) | Milan Jovanović | Independent dead-letter handling example for a .NET application. |
-| [Event-Driven Architecture with AWS Services](https://aws.amazon.com/video/watch/39babe11395/) | Amazon Web Services | Compare queue buffering with routing and fan-out in a service architecture. |
-| [Back to Basics: Building Fan-Out Serverless Architectures Using SNS, SQS and Lambda](https://www.youtube.com/watch?v=CEj0yyubNgQ) | Amazon Web Services | Follow one fan-out branch into a separate SQS queue and worker. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Messaging Masterclass: SQS Queues, DLQ, and Event Trigger Setup in Lambda](https://www.youtube.com/watch?v=a4B2Yj0LBM4) | codeonedigest | 2025-12 | Set up a queue, DLQ and Lambda event source in a full walkthrough. |
+| [Dead-Letter Queues in .NET Explained with Amazon SQS](https://www.youtube.com/watch?v=ReW6V2DxQEI) | Milan Jovanović | 2025-09 | Independent dead-letter handling example for a .NET application. |
+| [Event-Driven Architecture with AWS Services](https://aws.amazon.com/video/watch/39babe11395/) | Amazon Web Services | 2024-11 | Compare queue buffering with routing and fan-out in a service architecture. |
+| [Back to Basics: Building Fan-Out Serverless Architectures Using SNS, SQS and Lambda](https://www.youtube.com/watch?v=CEj0yyubNgQ) | Amazon Web Services | 2024-08 | Follow one fan-out branch into a separate SQS queue and worker. |
 
 ## DevOps and infrastructure as code
 
-Review `VisibilityTimeout`, `ReceiveMessageWaitTimeSeconds`, `MessageRetentionPeriod`, and `RedrivePolicy` together. Keep the source queue and its processing DLQ clearly named. If using Lambda, confirm the event source mapping's batch configuration and that the consumer returns the documented partial batch response when enabled. [CloudFormation SQS Queue](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sqs-queue.html) · [Reporting batch item failures](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review `VisibilityTimeout`, `ReceiveMessageWaitTimeSeconds`, `MessageRetentionPeriod`, and `RedrivePolicy` together. Keep the source queue and its processing DLQ clearly named. If using Lambda, confirm the event source mapping's batch configuration and that the consumer returns the documented partial batch response when enabled. | [CloudFormation SQS Queue](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sqs-queue.html) · [Reporting batch item failures](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) |
+| Terraform AWS provider | Review retention, visibility timeout, encryption and the dead-letter redrive policy. Confirm the expected queue name and FIFO settings. | [Terraform sqs_queue](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sqs_queue) |
+| AWS CLI and SDK | Review queue attributes for visibility, retention and redrive. Keep application idempotency and retry history separate from queue metrics. | [CLI get-queue-attributes](https://docs.aws.amazon.com/cli/latest/reference/sqs/get-queue-attributes.html) · [Boto3 sqs](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/sqs.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation SQS Queue](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sqs-queue.html) |
 
 ## Security and enterprise architecture
 
-Grant producers permission to send only to intended queues and consumers permission to receive, change visibility, and delete only where needed. Restrict the DLQ and any redrive permissions. Define ownership for backlog alerts, concurrency limits, message recovery, and downstream capacity. Use a reference ID for an authorized lookup instead of putting sensitive checkout data in messages. [Security in SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Grant producers permission to send only to intended queues and consumers permission to receive, change visibility, and delete only where needed. Restrict the DLQ and any redrive permissions. Define ownership for backlog alerts, concurrency limits, message recovery, and downstream capacity. Use a reference ID for an authorized lookup instead of putting sensitive checkout data in messages. [Security in SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace one receipt from enqueue through receive, visibility expiry, redelivery, and delete. |
-| 2 | Explain when an ordering requirement would justify FIFO and how to choose a message group. |
-| 3 | Diagnose the lost start response and distinguish an EventBridge target DLQ from the SQS processing DLQ. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace one receipt from enqueue through receive, visibility expiry, redelivery, and delete. |
+| 2 | Work through the example | Explain when an ordering requirement would justify FIFO and how to choose a message group. |
+| 3 | Check operational evidence | Diagnose the lost start response and distinguish an EventBridge target DLQ from the SQS processing DLQ. |
 
 ## Start-here bookmarks
 

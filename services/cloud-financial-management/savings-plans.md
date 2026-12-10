@@ -8,14 +8,18 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [Savings Plans User Guide](https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html) · [Plan types](https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html) · [FAQ](https://aws.amazon.com/savingsplans/faqs/)
-- [Compute pricing](https://aws.amazon.com/savingsplans/compute-pricing/) · [Database pricing](https://aws.amazon.com/savingsplans/database-pricing/) · [Eligible services](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-services.html) · [API reference](https://docs.aws.amazon.com/savingsplans/latest/APIReference/) · [Savings Plans service endpoints and Cost Management quotas](https://docs.aws.amazon.com/general/latest/gr/billing.html)
+| Resource |
+| --- |
+| [Savings Plans User Guide](https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html) · [Plan types](https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html) · [FAQ](https://aws.amazon.com/savingsplans/faqs/) |
+| [Compute pricing](https://aws.amazon.com/savingsplans/compute-pricing/) · [Database pricing](https://aws.amazon.com/savingsplans/database-pricing/) · [Eligible services](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-services.html) · [API reference](https://docs.aws.amazon.com/savingsplans/latest/APIReference/) · [Savings Plans service endpoints and Cost Management quotas](https://docs.aws.amazon.com/general/latest/gr/billing.html) |
 
 ## Topic-wise references
 
-- **Match eligibility to workload flexibility.** Compare Compute, EC2 Instance, SageMaker and Database Savings Plans by eligible usage, term, payment options and restrictions. An eligible discount is a pricing mechanism. Plan separately for any required EC2 capacity reservations. [Plan types](https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html) · [Compute Savings Plans and RIs](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html)
-- **Model each hour.** Commitment is consumed at applicable Savings Plans rates. Unused hourly commitment does not carry forward. Eligible use after available benefits are consumed can still incur an On-Demand charge. Review applicable benefit ordering and discount sharing when modeling multiple accounts or existing reservations. [How plans apply](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html)
-- **Measure utilization and coverage together.** Utilization shows how much of the commitment was applied. Coverage shows the share of eligible spend covered under the report's dimensions and definition. A highly utilized small plan can still leave substantial On-Demand spend. Review expiry, anticipated migrations and demand variability before using a recommendation. [Utilization report](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html) · [Coverage metrics](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-cr-metrics.html)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Match eligibility to workload flexibility | Compare Compute, EC2 Instance, SageMaker and Database Savings Plans by eligible usage, term, payment options and restrictions. An eligible discount is a pricing mechanism. Plan separately for any required EC2 capacity reservations. | [Plan types](https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html) · [Compute Savings Plans and RIs](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html) |
+| Model each hour | Commitment is consumed at applicable Savings Plans rates. Unused hourly commitment does not carry forward. Eligible use after available benefits are consumed can still incur an On-Demand charge. Review applicable benefit ordering and discount sharing when modeling multiple accounts or existing reservations. | [How plans apply](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html) |
+| Measure utilization and coverage together | Utilization shows how much of the commitment was applied. Coverage shows the share of eligible spend covered under the report's dimensions and definition. A highly utilized small plan can still leave substantial On-Demand spend. Review expiry, anticipated migrations and demand variability before using a recommendation. | [Utilization report](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html) · [Coverage metrics](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-cr-metrics.html) |
 
 ### Model hourly commitment and uncovered usage
 
@@ -63,23 +67,29 @@ Coverage: 90.9%
 
 ## Development and troubleshooting tools
 
-| Symptom | First evidence to inspect |
-| --- | --- |
-| Utilization falls after a workload change | Check eligible hourly spend, matching plan types, existing reservations and any changes to account sharing. [How plans apply](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html) |
-| Utilization stays high while coverage drops | Compare uncovered eligible On-Demand costs and hourly peaks. Confirm the same account and service scope in both reports. [Coverage report](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingCR.html) |
-| A plan is absent from a forecast | Check purchase and start dates, term, expiry, filters and reporting lag. [Monitoring](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-monitoring.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Utilization falls after a workload change | Check eligible hourly spend, matching plan types, existing reservations and any changes to account sharing. | [How plans apply](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html) |
+| Utilization stays high while coverage drops | Compare uncovered eligible On-Demand costs and hourly peaks. Confirm the same account and service scope in both reports. | [Coverage report](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingCR.html) |
+| A plan is absent from a forecast | Check purchase and start dates, term, expiry, filters and reporting lag. | [Monitoring](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-monitoring.html) |
 
 ## Videos and training
 
-- [AWS Savings Plans Explained: Cost Optimization for EC2 and Compute Workloads](https://www.youtube.com/watch?v=9BZVvZcyc1k) · Harness. Learn the spend-commitment model and relate it to workload variability.
-- [AWS Savings Plans Explained](https://www.youtube.com/watch?v=DedTPkCwV1s) · ICloudXL. Use this independent introductory overview to review plan types. Check present-day eligibility and rates in official docs.
-- [AWS re:Invent FinOps Releases: Savings Plans Purchase Analyzer](https://www.youtube.com/watch?v=a_1RUfwIoR8) · FinOps Foundation. Identify the input assumptions that affect a purchase scenario.
-- [How to track Savings Plans allocation in AWS Cost Explorer](https://www.youtube.com/watch?v=ayEICqKa5wU) · Amazon Web Services. Trace allocation and reporting after a purchase.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Savings Plans Explained: Cost Optimization for EC2 and Compute Workloads](https://www.youtube.com/watch?v=9BZVvZcyc1k) | Harness | 2024-10 | Learn the spend-commitment model and relate it to workload variability. |
+| [AWS Savings Plans Explained](https://www.youtube.com/watch?v=DedTPkCwV1s) | ICloudXL | 2026-07 | Use this independent introductory overview to review plan types. Check present-day eligibility and rates in official docs. |
+| [AWS re:Invent FinOps Releases: Savings Plans Purchase Analyzer](https://www.youtube.com/watch?v=a_1RUfwIoR8) | FinOps Foundation | 2024-12 | Identify the input assumptions that affect a purchase scenario. |
+| [How to track Savings Plans allocation in AWS Cost Explorer](https://www.youtube.com/watch?v=ayEICqKa5wU) | Amazon Web Services | 2025-09 | Trace allocation and reporting after a purchase. |
 
 ## DevOps and infrastructure as code
 
-- Version the purchase analysis with lookback dates, planned usage changes, discounts, payment terms and sensitivity estimates. Use data and identifiers from the read APIs to reconcile active plans. [Purchase analysis calculations](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-purchase-analysis-calculations.html) · [Savings Plans API](https://docs.aws.amazon.com/savingsplans/latest/APIReference/)
-- Use utilization and coverage alerts with named owners and review windows. Route commitment purchases through a distinct approval step. [Savings Plans budgets](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-create-savingsplans-budget.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version the purchase analysis with lookback dates, planned usage changes, discounts, payment terms and sensitivity estimates. Use data and identifiers from the read APIs to reconcile active plans. | [Purchase analysis calculations](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-purchase-analysis-calculations.html) · [Savings Plans API](https://docs.aws.amazon.com/savingsplans/latest/APIReference/) |
+| Configuration and change review | Use utilization and coverage alerts with named owners and review windows. Route commitment purchases through a distinct approval step. | [Savings Plans budgets](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-create-savingsplans-budget.html) |
+| AWS CLI and SDK | Inspect the request and response for `describe-savings-plans`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-savings-plans](https://docs.aws.amazon.com/cli/latest/reference/savingsplans/describe-savings-plans.html) · [Boto3 savingsplans](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/savingsplans.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. Pay $80 versus $88 On-Demand. Use $60 of $72 committed, with 20 out of 22 uniform-price units covered. | [Purchase analysis calculations](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-purchase-analysis-calculations.html) |
 
 ## Security and enterprise architecture
 
@@ -88,9 +98,11 @@ Coverage: 90.9%
 
 ## Study plan
 
-1. Read the [plan type comparison](https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html) and choose plans to evaluate for two different workload patterns.
-2. Run the [hourly model](#model-hourly-commitment-and-uncovered-usage). Explain how an idle hour and a burst affect utilization and coverage separately.
-3. Define a report covering expiration, residual On-Demand spend and unused commitment for a finance review.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read the [plan type comparison](https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html) and choose plans to evaluate for two different workload patterns. |
+| 2 | Run the [hourly model](#model-hourly-commitment-and-uncovered-usage). Explain how an idle hour and a burst affect utilization and coverage separately. |
+| 3 | Define a report covering expiration, residual On-Demand spend and unused commitment for a finance review. |
 
 ## Start-here bookmarks
 

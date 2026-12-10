@@ -50,11 +50,11 @@ If the recognizer for product IDs incorrectly highlights the word “Return,” 
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Custom analysis completes with missing records | Check input file splitting and check errors against the expected ID list. Review job role and output access before rerunning. [AWS guidance](https://docs.aws.amazon.com/comprehend/latest/dg/running-classifiers.html) |
-| Aggregate score improves and a smaller queue gets worse | Compare per-class recall, sample counts and label confusion on the same holdout before promotion. [AWS guidance](https://docs.aws.amazon.com/comprehend/latest/dg/concepts-custom.html) |
-| Redaction misses some sensitive values | Inspect difficult text, supported language and offsets, then use human review for output where residual disclosure matters. [AWS guidance](https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Custom analysis completes with missing records | Check input file splitting and check errors against the expected ID list. Review job role and output access before rerunning. | [AWS guidance](https://docs.aws.amazon.com/comprehend/latest/dg/running-classifiers.html) |
+| Aggregate score improves and a smaller queue gets worse | Compare per-class recall, sample counts and label confusion on the same holdout before promotion. | [AWS guidance](https://docs.aws.amazon.com/comprehend/latest/dg/concepts-custom.html) |
+| Redaction misses some sensitive values | Inspect difficult text, supported language and offsets, then use human review for output where residual disclosure matters. | [AWS guidance](https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html) |
 
 ## Videos and training
 
@@ -62,39 +62,47 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Comprehend Tutorial for Beginners \| NLP, Sentiment Analysis, and Custom Classifier on AWS](https://www.youtube.com/watch?v=jR-ZQRglcfY) | KnoDAX | Compare general sentiment with a custom classification workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Comprehend Tutorial for Beginners \| NLP, Sentiment Analysis, and Custom Classifier on AWS](https://www.youtube.com/watch?v=jR-ZQRglcfY) | KnoDAX | 2025-04 | Compare general sentiment with a custom classification workflow. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Classify documents with Amazon Comprehend - Part 1 \| Amazon Web Services](https://www.youtube.com/watch?v=QsqHvDPRSSQ) | Amazon Web Services | Follow an AWS custom document classification walkthrough. |
-| [Extract entities with Amazon Comprehend - Part 2 \| Amazon Web Services](https://www.youtube.com/watch?v=oDk5aOd400c) | Amazon Web Services | Compare extraction of text entities with document-level labels. |
-| [Detect PII Entities using Amazon Comprehend - Dabble Lab 283](https://www.youtube.com/watch?v=yxJDCtjazPs) | Dabble Lab | Follow a PII detection example and inspect the returned offsets and categories. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Classify documents with Amazon Comprehend - Part 1 \| Amazon Web Services](https://www.youtube.com/watch?v=QsqHvDPRSSQ) | Amazon Web Services | 2022-12 | Follow an AWS custom document classification walkthrough. |
+| [Extract entities with Amazon Comprehend - Part 2 \| Amazon Web Services](https://www.youtube.com/watch?v=oDk5aOd400c) | Amazon Web Services | 2022-12 | Compare extraction of text entities with document-level labels. |
+| [Detect PII Entities using Amazon Comprehend - Dabble Lab 283](https://www.youtube.com/watch?v=yxJDCtjazPs) | Dabble Lab | 2021-04 | Follow a PII detection example and inspect the returned offsets and categories. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2020: Discovering insights from customer surveys at McDonald’s](https://www.youtube.com/watch?v=la2dHBYJPoI) | AWS Events | Review customer-survey analysis as an example of natural language processing connected to an operational workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2020: Discovering insights from customer surveys at McDonald’s](https://www.youtube.com/watch?v=la2dHBYJPoI) | AWS Events | 2021-02 | Review customer-survey analysis as an example of natural language processing connected to an operational workflow. |
 
 ## DevOps and infrastructure as code
 
-Version label definitions, evaluation data and job configuration. Tie job output to a reviewed input manifest and model version to control reprocessing. [Comprehend job API](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartDocumentClassificationJob.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version label definitions, evaluation data and job configuration. Tie job output to a reviewed input manifest and model version to control reprocessing. | [Comprehend job API](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartDocumentClassificationJob.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved comprehend design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-comprehend-documentclassifier.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform comprehend_document_classifier](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/comprehend_document_classifier) |
+| AWS CLI and SDK | Inspect the request and response for `describe-document-classifier`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-document-classifier](https://docs.aws.amazon.com/cli/latest/reference/comprehend/describe-document-classifier.html) · [Boto3 comprehend](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/comprehend.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Comprehend job API](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartDocumentClassificationJob.html) |
 
 ## Security and enterprise architecture
 
-Separate training, inference and review access. Set retention for input and output, and test language and quality limits before moving text to another service. [Comprehend security](https://docs.aws.amazon.com/comprehend/latest/dg/security-iam.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate training, inference and review access. Set retention for input and output, and test language and quality limits before moving text to another service. [Comprehend security](https://docs.aws.amazon.com/comprehend/latest/dg/security-iam.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Pick built-in or custom analysis for the messages. |
-| 2 | Define two ambiguous cases to review manually. |
-| 3 | Trace one failed classification job by input ID and model version. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Pick built-in or custom analysis for the messages. |
+| 2 | Work through the example | Define two ambiguous cases to review manually. |
+| 3 | Check operational evidence | Trace one failed classification job by input ID and model version. |
 
 ## Start-here bookmarks
 

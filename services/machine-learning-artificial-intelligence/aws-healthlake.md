@@ -38,9 +38,9 @@ The scoped query is expected to return the two correctly associated observations
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Scoped search returns fewer records than expected | Check the data store, resource type and supported search parameters, then use the import manifest and sample reference values to verify the expected relationship. [AWS guidance](https://docs.aws.amazon.com/healthlake/latest/devguide/searching-fhir-resources.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Scoped search returns fewer records than expected | Check the data store, resource type and supported search parameters, then use the import manifest and sample reference values to verify the expected relationship. | [AWS guidance](https://docs.aws.amazon.com/healthlake/latest/devguide/searching-fhir-resources.html) |
 
 ## Videos and training
 
@@ -48,37 +48,44 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to Amazon HealthLake](https://www.youtube.com/watch?v=HM-7YkMt9Y4) | Amazon Web Services | Learn the role of a managed FHIR data store. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon HealthLake](https://www.youtube.com/watch?v=HM-7YkMt9Y4) | Amazon Web Services | 2020-12 | Learn the role of a managed FHIR data store. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Set up FHIR Server on AWS HealthLake](https://www.youtube.com/watch?v=nIdmE72fqZI) | Sidharth Ramesh | Follow a datastore setup and check for changes in current documentation. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Set up FHIR Server on AWS HealthLake](https://www.youtube.com/watch?v=nIdmE72fqZI) | Sidharth Ramesh | 2026-01 | Follow a datastore setup and check for changes in current documentation. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Demo: Enhancing health data interoperability with AWS HealthLake FHIR APIs \| Amazon Web Services](https://www.youtube.com/watch?v=QgwI0sNTx5U) | Amazon Web Services | Review the use of FHIR APIs in an interoperability example. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Demo: Enhancing health data interoperability with AWS HealthLake FHIR APIs \| Amazon Web Services](https://www.youtube.com/watch?v=QgwI0sNTx5U) | Amazon Web Services | 2024-03 | Review the use of FHIR APIs in an interoperability example. |
 
 ## DevOps and infrastructure as code
 
-Version input manifest, validation assumptions, role, encryption and output status. Review schema and referential tests along with job settings. [HealthLake StartFHIRImportJob API](https://docs.aws.amazon.com/healthlake/latest/APIReference/API_StartFHIRImportJob.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version input manifest, validation assumptions, role, encryption and output status. Review schema and referential tests along with job settings. | [HealthLake StartFHIRImportJob API](https://docs.aws.amazon.com/healthlake/latest/APIReference/API_StartFHIRImportJob.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved healthlake design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-healthlake-fhirdatastore.html) |
+| AWS CLI and SDK | Inspect the request and response for `describe-fhir-datastore`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-fhir-datastore](https://docs.aws.amazon.com/cli/latest/reference/healthlake/describe-fhir-datastore.html) · [Boto3 healthlake](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/healthlake.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [HealthLake StartFHIRImportJob API](https://docs.aws.amazon.com/healthlake/latest/APIReference/API_StartFHIRImportJob.html) |
 
 ## Security and enterprise architecture
 
-Keep store and query identities scoped, review access and auditing, and separate input and derived data retention. Use synthetic health records for the lesson. [HealthLake security](https://docs.aws.amazon.com/healthlake/latest/devguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Keep store and query identities scoped, review access and auditing, and separate input and derived data retention. Use synthetic health records for the lesson. [HealthLake security](https://docs.aws.amazon.com/healthlake/latest/devguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map each fixture resource to its expected references. |
-| 2 | Compare a bulk import check with a filtered search check. |
-| 3 | Describe appropriate permissions for an importer and a reader. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map each fixture resource to its expected references. |
+| 2 | Work through the example | Compare a bulk import check with a filtered search check. |
+| 3 | Check operational evidence | Describe appropriate permissions for an importer and a reader. |
 
 ## Start-here bookmarks
 

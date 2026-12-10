@@ -33,36 +33,41 @@ The exercise produces the intended permission diff, shows the principal and acti
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A tool suggests a broader change than intended | Review the requested tool, arguments and identity before approving anything. Compare with the actual user task and official authorization reference. [Reference](https://docs.aws.amazon.com/aws-mcp/latest/userguide/understanding-mcp-server-tools.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A tool suggests a broader change than intended | Review the requested tool, arguments and identity before approving anything. Compare with the actual user task and official authorization reference. | [Reference](https://docs.aws.amazon.com/aws-mcp/latest/userguide/understanding-mcp-server-tools.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS MCP server \| Serverless Office Hours](https://www.youtube.com/watch?v=foYaB6_hd8w) | AWS Events | Official AWS MCP Server overview and tool access. |
-| [Introducing Agent Toolkit for AWS](https://www.youtube.com/watch?v=d1GHVtEFy2A) | AWS Developers | Related Agent Toolkit introduction and where tools fit. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS MCP server \| Serverless Office Hours](https://www.youtube.com/watch?v=foYaB6_hd8w) | AWS Events | 2026-03 | Official AWS MCP Server overview and tool access. |
+| [Introducing Agent Toolkit for AWS](https://www.youtube.com/watch?v=d1GHVtEFy2A) | AWS Developers | 2026-05 | Related Agent Toolkit introduction and where tools fit. |
 
 Public video coverage for this workflow is limited. Use the [AWS MCP tools reference](https://docs.aws.amazon.com/aws-mcp/latest/userguide/understanding-mcp-server-tools.html) for tool-specific behavior and permission boundaries.
 
 ## DevOps and infrastructure as code
 
-Review available tools and configuration permissions by client. Keep the scenario confined to synthetic inputs and separate review from execution. [AWS MCP setup](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review available tools and configuration permissions by client. Keep the scenario confined to synthetic inputs and separate review from execution. | [AWS MCP setup](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS MCP setup](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html) |
 
 ## Security and enterprise architecture
 
-Document which identities, data and operations the client may use. Keep authorization explicit and avoid putting secrets in requests, tool outputs or logs. [Agent Toolkit documentation](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Document which identities, data and operations the client may use. Keep authorization explicit and avoid putting secrets in requests, tool outputs or logs. [Agent Toolkit documentation](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Classify three possible tools by what they can access. |
-| 2 | Trace a hypothetical tool identity to its allowed action. |
-| 3 | Review a synthetic permission diff without any execution. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Classify three possible tools by what they can access. |
+| 2 | Work through the example | Trace a hypothetical tool identity to its allowed action. |
+| 3 | Check operational evidence | Review a synthetic permission diff without any execution. |
 
 ## Start-here bookmarks
 

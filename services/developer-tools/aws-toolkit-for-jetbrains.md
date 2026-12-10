@@ -33,35 +33,40 @@ The fixture reaches the failing branch locally and passes after a reviewed patch
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Toolkit view shows the wrong resources | Check selected Region, authenticated identity, active project and plugin state. [Reference](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/getting-started.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Toolkit view shows the wrong resources | Check selected Region, authenticated identity, active project and plugin state. | [Reference](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/getting-started.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Getting Started with the AWS toolkit for Jetbrains](https://www.youtube.com/watch?v=oHge7MytYv4) | Amazon Web Services | JetBrains setup and AWS Toolkit workflow. |
-| [AWS Toolkit for IntelliJ - Setup Demo and Deploy a Lambda Function to AWS](https://www.youtube.com/watch?v=31Wih42FqTM) | Be A Better Dev | IntelliJ integration walkthrough, with cloud actions for viewing. |
-| [AWS in IntelliJ IDEA (2022)](https://www.youtube.com/watch?v=KvBFFDYaqSM) | IntelliJ IDEA, a JetBrains IDE | Compare IDE configuration in an older IntelliJ walkthrough. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Getting Started with the AWS toolkit for Jetbrains](https://www.youtube.com/watch?v=oHge7MytYv4) | Amazon Web Services | 2018-11 | JetBrains setup and AWS Toolkit workflow. |
+| [AWS Toolkit for IntelliJ - Setup Demo and Deploy a Lambda Function to AWS](https://www.youtube.com/watch?v=31Wih42FqTM) | Be A Better Dev | 2022-02 | IntelliJ integration walkthrough, with cloud actions for viewing. |
+| [AWS in IntelliJ IDEA (2022)](https://www.youtube.com/watch?v=KvBFFDYaqSM) | IntelliJ IDEA, a JetBrains IDE | 2022-01 | Compare IDE configuration in an older IntelliJ walkthrough. |
 
 ## DevOps and infrastructure as code
 
-Keep runtime and tests in source control. Document optional editor settings and review deployments through the pipeline. [Toolkit user guide](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep runtime and tests in source control. Document optional editor settings and review deployments through the pipeline. | [Toolkit user guide](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Toolkit user guide](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
 
 ## Security and enterprise architecture
 
-Separate local debugging from AWS access, protect logs and set ownership for any IDE-enabled deployment permissions. [Toolkit documentation](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate local debugging from AWS access, protect logs and set ownership for any IDE-enabled deployment permissions. [Toolkit documentation](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Reproduce the fictional handler failure. |
-| 2 | Explain how to identify an IDE context mismatch. |
-| 3 | Map the local test to CI. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Reproduce the fictional handler failure. |
+| 2 | Work through the example | Explain how to identify an IDE context mismatch. |
+| 3 | Check operational evidence | Map the local test to CI. |
 
 ## Start-here bookmarks
 

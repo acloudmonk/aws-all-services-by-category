@@ -39,40 +39,45 @@ A generated package can speed discovery and artifact creation. Changes to storag
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Analysis inventory misses a dependency | Compare the supported application inventory with a known synthetic dependency list. Check whether the dependency belongs to a side process, scheduled job, remote endpoint, or conditionally loaded configuration. [Analyze command reference](https://docs.aws.amazon.com/app2container/latest/UserGuide/cmd-analyze.html) |
-| The generated container would run but reports disappear after restart | Inspect paths that were left in the container filesystem and the intended external storage. Check app error handling and whether the runtime identity can write to the chosen location. [Container configuration](https://docs.aws.amazon.com/app2container/latest/UserGuide/config-containers.html) |
-| Generated deployment does not fit the target design | Check resource sizing, port declarations, health probes, external dependencies, permissions and deployment target support before approving changes. [Deployment configuration](https://docs.aws.amazon.com/app2container/latest/UserGuide/config-deployment.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Analysis inventory misses a dependency | Compare the supported application inventory with a known synthetic dependency list. Check whether the dependency belongs to a side process, scheduled job, remote endpoint, or conditionally loaded configuration. | [Analyze command reference](https://docs.aws.amazon.com/app2container/latest/UserGuide/cmd-analyze.html) |
+| The generated container would run but reports disappear after restart | Inspect paths that were left in the container filesystem and the intended external storage. Check app error handling and whether the runtime identity can write to the chosen location. | [Container configuration](https://docs.aws.amazon.com/app2container/latest/UserGuide/config-containers.html) |
+| Generated deployment does not fit the target design | Check resource sizing, port declarations, health probes, external dependencies, permissions and deployment target support before approving changes. | [Deployment configuration](https://docs.aws.amazon.com/app2container/latest/UserGuide/config-deployment.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Review current AWS, Kubernetes or Red Hat documentation for current defaults, feature support and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS What’s Next ft AWS App2Container](https://www.youtube.com/watch?v=Wodiyv4HBFE) | Amazon Web Services | AWS overview of analysis and packaging from App2Container. |
-| [AWS Tutorials - Using AWS App2Container to modernize apps into containerized apps](https://www.youtube.com/watch?v=4eUtp54mGpI) | AWS Tutorials | Walk the analysis, containerization, and artifact generation stages. |
-| [How to containerize a .NET application into Amazon ECS using AWS App2Container (A2C)](https://www.youtube.com/watch?v=UH00bPngaVI) | Amazon Web Services | Review a .NET migration to ECS and identify target-specific assumptions. |
-| [AWS re:Invent 2021 - Learn how to modernize your Microsoft Windows workloads on AWS](https://www.youtube.com/watch?v=Zxs89pcDXLU) | AWS Events | Understand App2Container in a historical Windows modernization discussion. Check supported applications and version details in the guide. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS What’s Next ft AWS App2Container](https://www.youtube.com/watch?v=Wodiyv4HBFE) | Amazon Web Services | 2020-08 | AWS overview of analysis and packaging from App2Container. |
+| [AWS Tutorials - Using AWS App2Container to modernize apps into containerized apps](https://www.youtube.com/watch?v=4eUtp54mGpI) | AWS Tutorials | 2020-09 | Walk the analysis, containerization, and artifact generation stages. |
+| [How to containerize a .NET application into Amazon ECS using AWS App2Container (A2C)](https://www.youtube.com/watch?v=UH00bPngaVI) | Amazon Web Services | 2021-03 | Review a .NET migration to ECS and identify target-specific assumptions. |
+| [AWS re:Invent 2021 - Learn how to modernize your Microsoft Windows workloads on AWS](https://www.youtube.com/watch?v=Zxs89pcDXLU) | AWS Events | 2021-12 | Understand App2Container in a historical Windows modernization discussion. Check supported applications and version details in the guide. |
 
 Some recordings use earlier versions of the tool or walkthrough interfaces. Check the current supported application and target documentation before adapting an example.
 
 ## DevOps and infrastructure as code
 
-Review App2Container analysis, containerization and deployment output at separate checkpoints. Keep an approved artifact digest, a reviewed ECS or EKS manifest, and an external dependency list. Use fictional examples for source paths and settings. The pipeline for the target service owns repeatable deployment and rollback. [App2Container commands](https://docs.aws.amazon.com/app2container/latest/UserGuide/a2c-commands.html) · [Generate application deployment artifacts](https://docs.aws.amazon.com/app2container/latest/UserGuide/cmd-generate-appdeploy.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review App2Container analysis, containerization and deployment output at separate checkpoints. Keep an approved artifact digest, a reviewed ECS or EKS manifest, and an external dependency list. Use fictional examples for source paths and settings. The pipeline for the target service owns repeatable deployment and rollback. | [App2Container commands](https://docs.aws.amazon.com/app2container/latest/UserGuide/a2c-commands.html) · [Generate application deployment artifacts](https://docs.aws.amazon.com/app2container/latest/UserGuide/cmd-generate-appdeploy.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [App2Container commands](https://docs.aws.amazon.com/app2container/latest/UserGuide/a2c-commands.html) |
 
 ## Security and enterprise architecture
 
-Have the source owner approve inventory and access. Review artifacts for data, configuration and credentials before publishing. Separate migration tool permissions from the build and runtime roles, and confirm the target workload receives only necessary identities, network paths and storage access. Define responsibility for comparing application state during rollback. [App2Container security](https://docs.aws.amazon.com/app2container/latest/UserGuide/sec-a2c-chapter.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Have the source owner approve inventory and access. Review artifacts for data, configuration and credentials before publishing. Separate migration tool permissions from the build and runtime roles, and confirm the target workload receives only necessary identities, network paths and storage access. Define responsibility for comparing application state during rollback. [App2Container security](https://docs.aws.amazon.com/app2container/latest/UserGuide/sec-a2c-chapter.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare the fictional source runtime with the support matrix and list the application dependencies to verify. |
-| 2 | Classify which dependencies belong in the package, runtime configuration, external storage, and a scheduled workflow. |
-| 3 | Write a paper cutover and reversibility test matrix for the legacy reconciliation service. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare the fictional source runtime with the support matrix and list the application dependencies to verify. |
+| 2 | Work through the example | Classify which dependencies belong in the package, runtime configuration, external storage, and a scheduled workflow. |
+| 3 | Check operational evidence | Write a paper cutover and reversibility test matrix for the legacy reconciliation service. |
 
 ## Start-here bookmarks
 

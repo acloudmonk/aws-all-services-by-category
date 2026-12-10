@@ -38,9 +38,9 @@ The fixture uses the approved dated revision and flags a schema change before it
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Expected update is missing | Check subscription or entitlement status, revision publication and access settings, export job history and destination. Validate the product's expected schedule. [AWS guidance](https://docs.aws.amazon.com/data-exchange/latest/userguide/data-sets.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Expected update is missing | Check subscription or entitlement status, revision publication and access settings, export job history and destination. Validate the product's expected schedule. | [AWS guidance](https://docs.aws.amazon.com/data-exchange/latest/userguide/data-sets.html) |
 
 ## Videos and training
 
@@ -48,32 +48,38 @@ Use public recordings as viewing material. Consult the AWS documentation for cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Publish Products on AWS Data Exchange \| Amazon Web Services](https://www.youtube.com/watch?v=9D-w4oZ_jMY) | Amazon Web Services | See product publication from a data provider's perspective. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Publish Products on AWS Data Exchange \| Amazon Web Services](https://www.youtube.com/watch?v=9D-w4oZ_jMY) | Amazon Web Services | 2022-05 | See product publication from a data provider's perspective. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [One-Time Exports of Third-Party Data Sets from AWS Data Exchange \| Amazon Web Services](https://www.youtube.com/watch?v=VpIdwc3zLlo) | Amazon Web Services | Follow one-time export of a file-based dataset. |
-| [Set up Automatic Export of Data from Data Exchange \| Amazon Web Services](https://www.youtube.com/watch?v=3sHbO5T45cE) | Amazon Web Services | Compare automatic export with a manual revision export. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [One-Time Exports of Third-Party Data Sets from AWS Data Exchange \| Amazon Web Services](https://www.youtube.com/watch?v=VpIdwc3zLlo) | Amazon Web Services | 2022-04 | Follow one-time export of a file-based dataset. |
+| [Set up Automatic Export of Data from Data Exchange \| Amazon Web Services](https://www.youtube.com/watch?v=3sHbO5T45cE) | Amazon Web Services | 2021-11 | Compare automatic export with a manual revision export. |
 
 ## DevOps and infrastructure as code
 
-Review lifecycle identifiers and permitted export configuration. Keep imported data tagged with provenance and validation status. [Data Exchange API](https://docs.aws.amazon.com/data-exchange/latest/apireference/Welcome.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Review lifecycle identifiers and permitted export configuration. Keep imported data tagged with provenance and validation status. | [Data Exchange API](https://docs.aws.amazon.com/data-exchange/latest/apireference/Welcome.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-data-set`. Compare service state and identifiers with those expected in the worked example. | [CLI get-data-set](https://docs.aws.amazon.com/cli/latest/reference/dataexchange/get-data-set.html) · [Boto3 dataexchange](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dataexchange.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Data Exchange API](https://docs.aws.amazon.com/data-exchange/latest/apireference/Welcome.html) |
 
 ## Security and enterprise architecture
 
-Assign an owner for the product's approved use, renewal, access and data retention. Keep test content synthetic and protect downstream exports. [Data Exchange security](https://docs.aws.amazon.com/data-exchange/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign an owner for the product's approved use, renewal, access and data retention. Keep test content synthetic and protect downstream exports. [Data Exchange security](https://docs.aws.amazon.com/data-exchange/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Identify a product, data set and revision. |
-| 2 | Choose the validation required for a newly published revision. |
-| 3 | Explain why a checked-by-date dashboard should identify its source version. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Identify a product, data set and revision. |
+| 2 | Work through the example | Choose the validation required for a newly published revision. |
+| 3 | Check operational evidence | Explain why a checked-by-date dashboard should identify its source version. |
 
 ## Start-here bookmarks
 

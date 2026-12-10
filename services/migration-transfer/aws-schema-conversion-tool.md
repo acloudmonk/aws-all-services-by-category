@@ -45,10 +45,10 @@ An approved mapping preserves existing IDs and the fulfilled USD report returns 
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Schema conversion completes and application queries differ | Check actual type mapping, implicit conversions, identifier casing, timezone assumptions and the rewritten routine with fixtures. Compare query output before and after any manual fix. [AWS guidance](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Converting.Manual.html) |
-| Deployment misses a dependency or target permission | Review assessment action items, dependency order and extension-pack requirements. Confirm that schema deployment and the replication user's privileges are configured independently. [AWS guidance](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_AssessmentReport.ActionItems.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Schema conversion completes and application queries differ | Check actual type mapping, implicit conversions, identifier casing, timezone assumptions and the rewritten routine with fixtures. Compare query output before and after any manual fix. | [AWS guidance](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Converting.Manual.html) |
+| Deployment misses a dependency or target permission | Review assessment action items, dependency order and extension-pack requirements. Confirm that schema deployment and the replication user's privileges are configured independently. | [AWS guidance](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_AssessmentReport.ActionItems.html) |
 
 ## Videos and training
 
@@ -58,39 +58,44 @@ Most recordings show the desktop SCT workflow. Use the DMS Schema Conversion rec
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Migrating database workloads to the AWS Cloud with AWS SCT \| Amazon Web Services](https://www.youtube.com/watch?v=sXvHavpr7ZQ) | Amazon Web Services | Map assessment and conversion into the database migration workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Migrating database workloads to the AWS Cloud with AWS SCT \| Amazon Web Services](https://www.youtube.com/watch?v=sXvHavpr7ZQ) | Amazon Web Services | 2022-11 | Map assessment and conversion into the database migration workflow. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Using AWS Schema Conversion Tool in an offline mode \| Amazon Web Services](https://www.youtube.com/watch?v=Skw78o88XWs) | Amazon Web Services | Follow an offline SCT workflow and locate the project inputs that must be retained. |
-| [AWS DMS Schema Conversion Overview](https://aws.amazon.com/video/watch/81b4fefc406/) | Amazon Web Services | Compare the managed DMS Schema Conversion interface with the desktop SCT path. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Using AWS Schema Conversion Tool in an offline mode \| Amazon Web Services](https://www.youtube.com/watch?v=Skw78o88XWs) | Amazon Web Services | 2022-02 | Follow an offline SCT workflow and locate the project inputs that must be retained. |
+| [AWS DMS Schema Conversion Overview](https://aws.amazon.com/video/watch/81b4fefc406/) | Amazon Web Services | 2024-11 | Compare the managed DMS Schema Conversion interface with the desktop SCT path. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Database Migration to AWS Cloud \| Migrate Oracle & SQL Server to AWS using DMS & SCT](https://www.youtube.com/watch?v=09Kc1g2JKM0) | CloudExpert Solutions | Follow an independent or partner demonstration that hands an assessed schema to a separate DMS migration step. |
-| [Migrating an Oracle database to PostgreSQL \| Amazon Web Services](https://www.youtube.com/watch?v=ibtNkChGFkw) | Amazon Web Services | Review an Oracle-to-PostgreSQL example and identify where a conversion requires intervention. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Database Migration to AWS Cloud \| Migrate Oracle & SQL Server to AWS using DMS & SCT](https://www.youtube.com/watch?v=09Kc1g2JKM0) | CloudExpert Solutions | 2025-10 | Follow an independent or partner demonstration that hands an assessed schema to a separate DMS migration step. |
+| [Migrating an Oracle database to PostgreSQL \| Amazon Web Services](https://www.youtube.com/watch?v=ibtNkChGFkw) | Amazon Web Services | 2022-01 | Review an Oracle-to-PostgreSQL example and identify where a conversion requires intervention. |
 
 ## DevOps and infrastructure as code
 
-Review versioned SQL changes in source control, with an assessment-action owner and target regression checks. Record target schema version and mapping assumptions for replication. [AWS SCT project and workflow](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Installing.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review versioned SQL changes in source control, with an assessment-action owner and target regression checks. Record target schema version and mapping assumptions for replication. | [AWS SCT project and workflow](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Installing.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS SCT project and workflow](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Installing.html) |
 
 ## Security and enterprise architecture
 
-Minimize database access during assessment. Protect schema exports and logs because table names or comments can disclose sensitive details. Separate conversion review, database deployment, and data replication responsibilities. [AWS SCT assessment workflow](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_AssessmentReport.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Minimize database access during assessment. Protect schema exports and logs because table names or comments can disclose sensitive details. Separate conversion review, database deployment, and data replication responsibilities. [AWS SCT assessment workflow](https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_AssessmentReport.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the assessment report and identify the manual routine rewrite. |
-| 2 | Trace the approved column decisions and test the database report contract. |
-| 3 | Define the acceptance evidence that DMS and application owners need before load. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Read the assessment report and identify the manual routine rewrite. |
+| 2 | Work through the example | Trace the approved column decisions and test the database report contract. |
+| 3 | Check operational evidence | Define the acceptance evidence that DMS and application owners need before load. |
 
 ## Start-here bookmarks
 

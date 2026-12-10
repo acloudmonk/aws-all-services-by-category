@@ -43,9 +43,9 @@ The legacy forecast scores 7/45 or about 15.6% weighted absolute percentage erro
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A backtest looks unusually good | Check whether future related-series values were available at the planning cutoff and whether the split used the intended horizon. [AWS guidance](https://docs.aws.amazon.com/forecast/latest/dg/related-time-series-datasets.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A backtest looks unusually good | Check whether future related-series values were available at the planning cutoff and whether the split used the intended horizon. | [AWS guidance](https://docs.aws.amazon.com/forecast/latest/dg/related-time-series-datasets.html) |
 
 ## Videos and training
 
@@ -55,37 +55,43 @@ Historical console recordings use previous forecasts, predictors and pricing. Re
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Forecast Tutorial \| How to use Amazon Forecast Service \| AWS Forecast Demo using Retail Data](https://www.youtube.com/watch?v=LHn4-l2xWaQ) | Infinite Dreams | Walk through a historical retail forecasting dataset and prediction workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Forecast Tutorial \| How to use Amazon Forecast Service \| AWS Forecast Demo using Retail Data](https://www.youtube.com/watch?v=LHn4-l2xWaQ) | Infinite Dreams | 2023-10 | Walk through a historical retail forecasting dataset and prediction workflow. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Episode 3 - Improve Demand Forecasting to Reduce Excess Inventory \| Amazon Web Services](https://www.youtube.com/watch?v=g_Ix6ycyox8) | Amazon Web Services | Connect demand forecasting to an inventory decision. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Episode 3 - Improve Demand Forecasting to Reduce Excess Inventory \| Amazon Web Services](https://www.youtube.com/watch?v=g_Ix6ycyox8) | Amazon Web Services | 2024-08 | Connect demand forecasting to an inventory decision. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2020: Building a successful inventory planning solution with Amazon Forecast](https://www.youtube.com/watch?v=K7MaDbn8_l0) | AWS Events | Review an end-to-end inventory planning architecture and its evidence. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2020: Building a successful inventory planning solution with Amazon Forecast](https://www.youtube.com/watch?v=K7MaDbn8_l0) | AWS Events | 2021-02 | Review an end-to-end inventory planning architecture and its evidence. |
 
 ## DevOps and infrastructure as code
 
-Capture source versions, horizon, splits and output schema for migration. Compare with an independent baseline before changing the workload. [Creating a predictor](https://docs.aws.amazon.com/forecast/latest/dg/howitworks-predictor.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Capture source versions, horizon, splits and output schema for migration. Compare with an independent baseline before changing the workload. | [Creating a predictor](https://docs.aws.amazon.com/forecast/latest/dg/howitworks-predictor.html) |
+| AWS CLI and SDK | Inspect the request and response for `list-predictors`. Compare service state and identifiers with those expected in the worked example. | [CLI list-predictors](https://docs.aws.amazon.com/cli/latest/reference/forecast/list-predictors.html) · [Boto3 forecast](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/forecast.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Creating a predictor](https://docs.aws.amazon.com/forecast/latest/dg/howitworks-predictor.html) |
 
 ## Security and enterprise architecture
 
-Give owners responsibility for input retention, forecasts, late data and reprocessing. Limit access to assumptions such as marketing schedules and planned inventory. [Forecast security](https://docs.aws.amazon.com/forecast/latest/dg/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Give owners responsibility for input retention, forecasts, late data and reprocessing. Limit access to assumptions such as marketing schedules and planned inventory. [Forecast security](https://docs.aws.amazon.com/forecast/latest/dg/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Identify target and related series. |
-| 2 | Calculate the two errors by hand. |
-| 3 | Choose the replay and operating checks for a supported replacement. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Identify target and related series. |
+| 2 | Work through the example | Calculate the two errors by hand. |
+| 3 | Check operational evidence | Choose the replay and operating checks for a supported replacement. |
 
 ## Start-here bookmarks
 

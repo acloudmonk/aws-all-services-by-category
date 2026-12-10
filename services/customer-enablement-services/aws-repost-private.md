@@ -47,10 +47,10 @@ The team approves sanitized guidance and a restricted runbook copy, verifies the
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A migrated runbook opens for the wrong group | Compare destination membership and inherited access, then test with representative reader and administrator identities. Validate access before retiring the original reference. [AWS guidance](https://docs.aws.amazon.com/repostprivate/latest/adminguide/user-roles.html) |
-| Export arrives and the inventory does not reconcile | Compare the delivered metadata, record counts, and sample items against the approved inventory. Record gaps and coordinate with the Technical Account Manager before the service deadline. [AWS guidance](https://docs.aws.amazon.com/repostprivate/latest/userguide/repost-private-end-of-support.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A migrated runbook opens for the wrong group | Compare destination membership and inherited access, then test with representative reader and administrator identities. Validate access before retiring the original reference. | [AWS guidance](https://docs.aws.amazon.com/repostprivate/latest/adminguide/user-roles.html) |
+| Export arrives and the inventory does not reconcile | Compare the delivered metadata, record counts, and sample items against the approved inventory. Record gaps and coordinate with the Technical Account Manager before the service deadline. | [AWS guidance](https://docs.aws.amazon.com/repostprivate/latest/userguide/repost-private-end-of-support.html) |
 
 ## Videos and training
 
@@ -60,31 +60,36 @@ Two dedicated recordings cover the historical product and setup. For content pre
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Post Private \| Amazon Web Services](https://www.youtube.com/watch?v=7iZBU1PfTgs) | Amazon Web Services | Learn the historical private knowledge-space model and intended users. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Post Private \| Amazon Web Services](https://www.youtube.com/watch?v=7iZBU1PfTgs) | Amazon Web Services | 2023-12 | Learn the historical private knowledge-space model and intended users. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How do I create a new private re:Post in AWS re:Post Private?](https://www.youtube.com/watch?v=Ty33HCIorSA) | Amazon Web Services | Review the legacy setup and administration process. Use the lifecycle notice for current availability and export instructions. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How do I create a new private re:Post in AWS re:Post Private?](https://www.youtube.com/watch?v=Ty33HCIorSA) | Amazon Web Services | 2024-11 | Review the legacy setup and administration process. Use the lifecycle notice for current availability and export instructions. |
 
 ## DevOps and infrastructure as code
 
-Version the inventory and destination mappings. Keep acceptance checks for owner, approved view, canonical link, and retention. Confirm any transfer mechanism against the official lifecycle notice. [re:Post Private Administration Guide](https://docs.aws.amazon.com/repostprivate/latest/adminguide/manage-repost.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version the inventory and destination mappings. Keep acceptance checks for owner, approved view, canonical link, and retention. Confirm any transfer mechanism against the official lifecycle notice. | [re:Post Private Administration Guide](https://docs.aws.amazon.com/repostprivate/latest/adminguide/manage-repost.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [re:Post Private Administration Guide](https://docs.aws.amazon.com/repostprivate/latest/adminguide/manage-repost.html) |
 
 ## Security and enterprise architecture
 
-Separate knowledge publication and case access. Review audience and confidentiality before sharing attachments, copied case summaries or internal evidence. Assign an owner to archive or remove content after transition. [User roles in re:Post Private](https://docs.aws.amazon.com/repostprivate/latest/adminguide/user-roles.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate knowledge publication and case access. Review audience and confidentiality before sharing attachments, copied case summaries or internal evidence. Assign an owner to archive or remove content after transition. [User roles in re:Post Private](https://docs.aws.amazon.com/repostprivate/latest/adminguide/user-roles.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Inventory the three fictional knowledge items and their intended audience. |
-| 2 | Decide what can be retained and who approves each copy. |
-| 3 | Verify destination access, ownership and replacement links before the transition. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Inventory the three fictional knowledge items and their intended audience. |
+| 2 | Work through the example | Decide what can be retained and who approves each copy. |
+| 3 | Check operational evidence | Verify destination access, ownership and replacement links before the transition. |
 
 ## Start-here bookmarks
 

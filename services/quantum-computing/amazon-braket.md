@@ -8,12 +8,14 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [Amazon Braket Developer Guide](https://docs.aws.amazon.com/braket/latest/developerguide/)
-- [Amazon Braket FAQ](https://aws.amazon.com/braket/faqs/)
-- [Pricing and billing examples](https://aws.amazon.com/braket/pricing/)
-- [Braket API reference](https://docs.aws.amazon.com/braket/latest/APIReference/Welcome.html)
-- [Regional endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/braket.html) · [Device and Region availability](https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html) · [Service quotas](https://docs.aws.amazon.com/braket/latest/developerguide/braket-quotas.html)
-- [Build your first circuit](https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-run-circuit.html) · [Test with the local simulator](https://docs.aws.amazon.com/braket/latest/developerguide/braket-send-to-local-simulator.html)
+| Resource |
+| --- |
+| [Amazon Braket Developer Guide](https://docs.aws.amazon.com/braket/latest/developerguide/) |
+| [Amazon Braket FAQ](https://aws.amazon.com/braket/faqs/) |
+| [Pricing and billing examples](https://aws.amazon.com/braket/pricing/) |
+| [Braket API reference](https://docs.aws.amazon.com/braket/latest/APIReference/Welcome.html) |
+| [Regional endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/braket.html) · [Device and Region availability](https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html) · [Service quotas](https://docs.aws.amazon.com/braket/latest/developerguide/braket-quotas.html) |
+| [Build your first circuit](https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-run-circuit.html) · [Test with the local simulator](https://docs.aws.amazon.com/braket/latest/developerguide/braket-send-to-local-simulator.html) |
 
 ## Topic-wise references
 
@@ -101,37 +103,47 @@ A total of 4,096 shots are checked across the four runs. The counts for individu
 
 ## Development and troubleshooting tools
 
-| Symptom | Evidence to inspect |
-| --- | --- |
-| Unexpected bit strings in a local ideal circuit | Confirm gate order, CNOT control and target, and qubit ordering in the result. Compare the zero-shot exact probability result with the sampled circuit. [Local simulator test](https://docs.aws.amazon.com/braket/latest/developerguide/braket-send-to-local-simulator.html) |
-| A managed task waits longer than the circuit should run | Check the task state, target device status, operating window and queue information before resubmitting. Capture the original task ARN. [Device availability](https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html) |
-| A circuit is rejected when moving from the simulator to a device | Check allowed gates or program format, connectivity, valid result types and the permitted shot range for the target action. [Submitting quantum tasks](https://docs.aws.amazon.com/braket/latest/developerguide/braket-submit-tasks-simulators.html) |
-| A hybrid job stalls after starting | Compare its recorded progress and logs with the individual task states, checkpoint behavior and output location. [Hybrid Jobs concepts](https://docs.aws.amazon.com/braket/latest/developerguide/braket-jobs-concepts.html) · [Braket EventBridge events](https://docs.aws.amazon.com/braket/latest/developerguide/braket-monitor-eventbridge.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Unexpected bit strings in a local ideal circuit | Confirm gate order, CNOT control and target, and qubit ordering in the result. Compare the zero-shot exact probability result with the sampled circuit. | [Local simulator test](https://docs.aws.amazon.com/braket/latest/developerguide/braket-send-to-local-simulator.html) |
+| A managed task waits longer than the circuit should run | Check the task state, target device status, operating window and queue information before resubmitting. Capture the original task ARN. | [Device availability](https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html) |
+| A circuit is rejected when moving from the simulator to a device | Check allowed gates or program format, connectivity, valid result types and the permitted shot range for the target action. | [Submitting quantum tasks](https://docs.aws.amazon.com/braket/latest/developerguide/braket-submit-tasks-simulators.html) |
+| A hybrid job stalls after starting | Compare its recorded progress and logs with the individual task states, checkpoint behavior and output location. | [Hybrid Jobs concepts](https://docs.aws.amazon.com/braket/latest/developerguide/braket-jobs-concepts.html) · [Braket EventBridge events](https://docs.aws.amazon.com/braket/latest/developerguide/braket-monitor-eventbridge.html) |
 
 ## Videos and training
 
 ### Foundations
 
-- [Curious about Quantum Computing, with Werner Vogels | Amazon Web Services](https://www.youtube.com/watch?v=tcTF_ag_wWU) · Amazon Web Services. Build intuition about quantum states and current hardware. Use the developer guide for service capabilities.
-- [Introduction to Amazon Braket (for programming quantum computers)](https://www.youtube.com/watch?v=LvvxGPH7cwM) · Dr. Q. Follow an independent SDK walkthrough and use the current Braket docs for device names and setup.
-- [Amazon Braket Service Dashboard Walkthrough | Amazon Web Services](https://www.youtube.com/watch?v=D8uRXePPip0) · Amazon Web Services. Identify devices and task evidence in the dashboard. Console labels can change.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Curious about Quantum Computing, with Werner Vogels \| Amazon Web Services](https://www.youtube.com/watch?v=tcTF_ag_wWU) | Amazon Web Services | 2022-03 | Build intuition about quantum states and current hardware. Use the developer guide for service capabilities. |
+| [Introduction to Amazon Braket (for programming quantum computers)](https://www.youtube.com/watch?v=LvvxGPH7cwM) | Dr. Q | 2021-03 | Q. Follow an independent SDK walkthrough and use the current Braket docs for device names and setup. |
+| [Amazon Braket Service Dashboard Walkthrough \| Amazon Web Services](https://www.youtube.com/watch?v=D8uRXePPip0) | Amazon Web Services | 2022-08 | Identify devices and task evidence in the dashboard. Console labels can change. |
 
 ### Topic deep dives
 
-- [AWS on Air ft: Amazon Braket and Qiskit | AWS Events](https://www.youtube.com/watch?v=RFfbLiv14SA) · AWS Events. Distinguish circuit construction and backend selection when reviewing the Qiskit integration.
-- [Combining quantum and classical compute with Hybrid Jobs on Amazon Braket](https://www.youtube.com/watch?v=Rwl-ZSQzXXk) · HPC Tech Shorts. Trace where a classical optimizer repeatedly calls a quantum device and where task outputs feed the loop.
-- [サービスアップデート Quantum 編: Amazon Braket Hybrid Jobs](https://www.youtube.com/watch?v=ujYd2EFCBsk) · Amazon Web Services Japan 公式. Use the Japanese-language Hybrid Jobs launch-era overview to compare workflow stages with the current developer guide.
-- [Immersion Days: Amazon Braket Hybrid Jobs | Amazon Web Services](https://www.youtube.com/watch?v=2tbEU5do_xk) · Amazon Web Services. Follow hybrid-job configuration and runtime evidence. Read current docs for limits and job execution roles.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS on Air ft: Amazon Braket and Qiskit \| AWS Events](https://www.youtube.com/watch?v=RFfbLiv14SA) | AWS Events | 2022-06 | Distinguish circuit construction and backend selection when reviewing the Qiskit integration. |
+| [Combining quantum and classical compute with Hybrid Jobs on Amazon Braket](https://www.youtube.com/watch?v=Rwl-ZSQzXXk) | HPC Tech Shorts | 2023-09 | Trace where a classical optimizer repeatedly calls a quantum device and where task outputs feed the loop. |
+| [サービスアップデート Quantum 編: Amazon Braket Hybrid Jobs](https://www.youtube.com/watch?v=ujYd2EFCBsk) | Amazon Web Services Japan 公式 | 2022-02 | Use the Japanese-language Hybrid Jobs launch-era overview to compare workflow stages with the current developer guide. |
+| [Immersion Days: Amazon Braket Hybrid Jobs \| Amazon Web Services](https://www.youtube.com/watch?v=2tbEU5do_xk) | Amazon Web Services | 2022-12 | Follow hybrid-job configuration and runtime evidence. Read current docs for limits and job execution roles. |
 
 ### Research and deployment walkthroughs
 
-- [Quantum computing research in the cloud with Amazon Braket [QCT21/22, Seminar #5]](https://www.youtube.com/watch?v=AJ5hCZCTz1w) · UPM Quantum Computing Technology. Review how a research team frames a quantum experiment and compares execution approaches.
-- [AWS re:Invent 2025 - Quantum Computing with Amazon Braket: From Exploration to Enterprise (CMP411)](https://www.youtube.com/watch?v=xqb5i8RxmwE) · AWS Events. Compare proof-of-concept exploration, operating controls and validation in a larger research program.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Quantum computing research in the cloud with Amazon Braket [QCT21/22, Seminar #5]](https://www.youtube.com/watch?v=AJ5hCZCTz1w) | UPM Quantum Computing Technology | 2023-02 | Review how a research team frames a quantum experiment and compares execution approaches. |
+| [AWS re:Invent 2025 - Quantum Computing with Amazon Braket: From Exploration to Enterprise (CMP411)](https://www.youtube.com/watch?v=xqb5i8RxmwE) | AWS Events | 2025-12 | Compare proof-of-concept exploration, operating controls and validation in a larger research program. |
 
 ## DevOps and infrastructure as code
 
-- **Version the experiment.** Keep the circuit, SDK version, target configuration, result assertion, and shot count together. Run small ideal simulations in CI and compare exact probabilities, using a finite-shot test to check the outcome contract. [Braket SDK source and examples](https://github.com/amazon-braket/amazon-braket-sdk-python)
-- **Version cloud submission decisions.** Model the device ARN, idempotency token, action, shots, and S3 output path in the submitter. For a future cloud workload, use a scoped execution role and capture task state transitions. [CreateQuantumTask API](https://docs.aws.amazon.com/braket/latest/APIReference/API_CreateQuantumTask.html) · [Braket EventBridge events](https://docs.aws.amazon.com/braket/latest/developerguide/braket-monitor-eventbridge.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Version the experiment | Keep the circuit, SDK version, target configuration, result assertion, and shot count together. Run small ideal simulations in CI and compare exact probabilities, using a finite-shot test to check the outcome contract. | [Braket SDK source and examples](https://github.com/amazon-braket/amazon-braket-sdk-python) |
+| Version cloud submission decisions | Model the device ARN, idempotency token, action, shots, and S3 output path in the submitter. For a future cloud workload, use a scoped execution role and capture task state transitions. | [CreateQuantumTask API](https://docs.aws.amazon.com/braket/latest/APIReference/API_CreateQuantumTask.html) · [Braket EventBridge events](https://docs.aws.amazon.com/braket/latest/developerguide/braket-monitor-eventbridge.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-quantum-task`. Compare service state and identifiers with those expected in the worked example. | [CLI get-quantum-task](https://docs.aws.amazon.com/cli/latest/reference/braket/get-quantum-task.html) · [Boto3 braket](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/braket.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. Bell yields only `00` and `11` in both bases, each with probability 0.5. The product circuit produces `00` or `10` in Z and `00` or `01` in X, each with probability 0.5. | [Braket SDK source and examples](https://github.com/amazon-braket/amazon-braket-sdk-python) |
 
 ## Security and enterprise architecture
 
@@ -140,9 +152,11 @@ A total of 4,096 shots are checked across the four runs. The counts for individu
 
 ## Study plan
 
-1. Read [Build your first circuit](https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-run-circuit.html) and watch [Curious about Quantum Computing](https://www.youtube.com/watch?v=tcTF_ag_wWU). Predict what the bits mean in the Bell and product circuits.
-2. Run the [local Bell comparison](#compare-a-bell-state-with-a-product-state-baseline). Explain each change between circuit preparation, measurement basis, exact results and sampled outcomes.
-3. Read the [device comparison](https://docs.aws.amazon.com/braket/latest/developerguide/choose-a-simulator.html) and [Hybrid Jobs concepts](https://docs.aws.amazon.com/braket/latest/developerguide/braket-jobs-concepts.html). Describe a fictional workload that needs a managed simulator, one that needs hardware, and one that needs repeated classical feedback.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read [Build your first circuit](https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started-run-circuit.html) and watch [Curious about Quantum Computing](https://www.youtube.com/watch?v=tcTF_ag_wWU). Predict what the bits mean in the Bell and product circuits. |
+| 2 | Run the [local Bell comparison](#compare-a-bell-state-with-a-product-state-baseline). Explain each change between circuit preparation, measurement basis, exact results and sampled outcomes. |
+| 3 | Read the [device comparison](https://docs.aws.amazon.com/braket/latest/developerguide/choose-a-simulator.html) and [Hybrid Jobs concepts](https://docs.aws.amazon.com/braket/latest/developerguide/braket-jobs-concepts.html). Describe a fictional workload that needs a managed simulator, one that needs hardware, and one that needs repeated classical feedback. |
 
 ## Start-here bookmarks
 

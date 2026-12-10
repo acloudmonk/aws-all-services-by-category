@@ -34,35 +34,40 @@ The quick fixture updates status. The cancelled fixture leaves the view state un
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Requests keep running after a view is disposed | Check coroutine scope, exception flow and client lifetime. Compare fake and configured client cancellation behavior. [Reference](https://docs.aws.amazon.com/sdk-for-kotlin/latest/developer-guide/get-started.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Requests keep running after a view is disposed | Check coroutine scope, exception flow and client lifetime. Compare fake and configured client cancellation behavior. | [Reference](https://docs.aws.amazon.com/sdk-for-kotlin/latest/developer-guide/get-started.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS SDK for Kotlin](https://www.youtube.com/watch?v=1o1G3QIkipI) | Kotlin by JetBrains | Kotlin SDK orientation. |
-| [AWS SDK for Kotlin overview by Ian Botsford](https://www.youtube.com/watch?v=S2uToSRi4s4) | Kotlin by JetBrains | SDK overview and language-specific choices. |
-| [AWS re:Invent 2021 - Building with the new AWS SDKs for Rust, Kotlin, and Swift](https://www.youtube.com/watch?v=Nhk1K1AjYvg) | AWS Events | Historical Kotlin SDK design context, with current runtime docs for examples. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS SDK for Kotlin](https://www.youtube.com/watch?v=1o1G3QIkipI) | Kotlin by JetBrains | 2022-02 | Kotlin SDK orientation. |
+| [AWS SDK for Kotlin overview by Ian Botsford](https://www.youtube.com/watch?v=S2uToSRi4s4) | Kotlin by JetBrains | 2023-05 | SDK overview and language-specific choices. |
+| [AWS re:Invent 2021 - Building with the new AWS SDKs for Rust, Kotlin, and Swift](https://www.youtube.com/watch?v=Nhk1K1AjYvg) | AWS Events | 2021-12 | Historical Kotlin SDK design context, with current runtime docs for examples. |
 
 ## DevOps and infrastructure as code
 
-Pin versions, keep service calls behind a tested interface, and review dispatcher, timeout and cleanup choices with the host. [Kotlin SDK API reference](https://docs.aws.amazon.com/sdk-for-kotlin/api/latest/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Pin versions, keep service calls behind a tested interface, and review dispatcher, timeout and cleanup choices with the host. | [Kotlin SDK API reference](https://docs.aws.amazon.com/sdk-for-kotlin/api/latest/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Kotlin SDK API reference](https://docs.aws.amazon.com/sdk-for-kotlin/api/latest/) |
 
 ## Security and enterprise architecture
 
-Keep app clients free of embedded credentials and verify authorized access to order data separately from coroutine behavior. [Kotlin SDK developer guide](https://docs.aws.amazon.com/sdk-for-kotlin/latest/developer-guide/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Keep app clients free of embedded credentials and verify authorized access to order data separately from coroutine behavior. [Kotlin SDK developer guide](https://docs.aws.amazon.com/sdk-for-kotlin/latest/developer-guide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Model a successful and cancelled event. |
-| 2 | Explain resource ownership for a shared client. |
-| 3 | Choose a fake error response to review. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Model a successful and cancelled event. |
+| 2 | Work through the example | Explain resource ownership for a shared client. |
+| 3 | Check operational evidence | Choose a fake error response to review. |
 
 ## Start-here bookmarks
 

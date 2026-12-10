@@ -33,9 +33,9 @@ The reviewer discards the unsupported estimates and records which report dimensi
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Resource answer conflicts with the provided evidence | Compare the timeframe, Region, resource scope and permissions in the request. Open the authoritative source and verify whether it supports the specific claim. [AWS guidance](https://docs.aws.amazon.com/assistant/latest/userguide/using-assistant.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Resource answer conflicts with the provided evidence | Compare the timeframe, Region, resource scope and permissions in the request. Open the authoritative source and verify whether it supports the specific claim. | [AWS guidance](https://docs.aws.amazon.com/assistant/latest/userguide/using-assistant.html) |
 
 ## Videos and training
 
@@ -45,33 +45,38 @@ The recordings are historical console walkthroughs under the Amazon Q name. Refe
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Q: AI Assistant for AWS](https://aws.amazon.com/video/watch/19ae78412a5/) | Amazon Web Services | Study the historical console assistant overview under the Amazon Q name. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Q: AI Assistant for AWS](https://aws.amazon.com/video/watch/19ae78412a5/) | Amazon Web Services | 2024-11 | Study the historical console assistant overview under the Amazon Q name. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Q Developer operational investigations \| Amazon Web Services](https://www.youtube.com/watch?v=Yvv056_RVqs) | Amazon Web Services | Review operational investigation evidence in the older console walkthrough. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Q Developer operational investigations \| Amazon Web Services](https://www.youtube.com/watch?v=Yvv056_RVqs) | Amazon Web Services | 2025-03 | Review operational investigation evidence in the older console walkthrough. |
 
 The console videos use the previous service name. For current navigation and resource investigation, use the [AWS assistant user guide](https://docs.aws.amazon.com/assistant/latest/userguide/using-assistant.html).
 
 ## DevOps and infrastructure as code
 
-Record reviewed troubleshooting steps in a version-controlled runbook. Keep any console or resource changes in the relevant service workflow. [AWS assistant getting started](https://docs.aws.amazon.com/assistant/latest/userguide/getting-started.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Record reviewed troubleshooting steps in a version-controlled runbook. Keep any console or resource changes in the relevant service workflow. | [AWS assistant getting started](https://docs.aws.amazon.com/assistant/latest/userguide/getting-started.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS assistant getting started](https://docs.aws.amazon.com/assistant/latest/userguide/getting-started.html) |
 
 ## Security and enterprise architecture
 
-Set review ownership for resource access and suggested changes. Keep account identifiers and sensitive support details out of shared examples or screenshots. [AWS assistant user guide](https://docs.aws.amazon.com/assistant/latest/userguide/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Set review ownership for resource access and suggested changes. Keep account identifiers and sensitive support details out of shared examples or screenshots. [AWS assistant user guide](https://docs.aws.amazon.com/assistant/latest/userguide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Classify a documentation question versus an account investigation. |
-| 2 | Verify three sample claims from independent evidence. |
-| 3 | Identify the proper review path for a proposed change. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Classify a documentation question versus an account investigation. |
+| 2 | Work through the example | Verify three sample claims from independent evidence. |
+| 3 | Check operational evidence | Identify the proper review path for a proposed change. |
 
 ## Start-here bookmarks
 

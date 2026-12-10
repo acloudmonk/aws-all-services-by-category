@@ -10,22 +10,26 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [Service guide](https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html)
-- [Service FAQ](https://aws.amazon.com/greengrass/faqs/)
-- [Pricing](https://aws.amazon.com/greengrass/pricing/)
-- [API reference](https://docs.aws.amazon.com/greengrass/v2/APIReference/Welcome.html)
-- [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/greengrassv2.html)
-- [Getting started](https://docs.aws.amazon.com/greengrass/v2/developerguide/getting-started.html)
-- [Greengrass V1 migration guide](https://docs.aws.amazon.com/greengrass/v2/developerguide/migrate-from-v1.html) for interpreting an older architecture. Use the V2 developer guide for current deployments.
+| Resource | Use it for |
+| --- | --- |
+| [Service guide](https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html) | Read the service model and prerequisites. |
+| [Service FAQ](https://aws.amazon.com/greengrass/faqs/) | Review common use cases and operating constraints. |
+| [Pricing](https://aws.amazon.com/greengrass/pricing/) | Check the cost model and billing dimensions. |
+| [API reference](https://docs.aws.amazon.com/greengrass/v2/APIReference/Welcome.html) | Review the supported operations and the permissions they require. |
+| [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/greengrassv2.html) | Confirm limits, endpoint scope and Regional availability. |
+| [Getting started](https://docs.aws.amazon.com/greengrass/v2/developerguide/getting-started.html) | Read the service model and prerequisites. |
+| [Greengrass V1 migration guide](https://docs.aws.amazon.com/greengrass/v2/developerguide/migrate-from-v1.html) | For interpreting an older architecture. Use the V2 developer guide for current deployments |
 
 ## Topic-wise references
 
-- **Core runtime and components.** Identify the nucleus, component recipes, artifacts, dependencies and runtime platform. Inspect how the run user and system configuration affect what the component can use. [Core runtime and components](https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-components.html)
-- **Component recipes and versioning.** Pin artifacts and dependency versions, and review lifecycle and configuration changes. Use a small representative device cohort to verify compatibility before a wider deployment. [Component recipes and versioning](https://docs.aws.amazon.com/greengrass/v2/developerguide/component-recipe-reference.html)
-- **Local messaging and cloud exchange.** Choose an appropriate local IPC or approved cloud messaging operation. Scope the component's access and decide which messages should leave the site. Keep local state useful during a WAN outage. [Local messaging and cloud exchange](https://docs.aws.amazon.com/greengrass/v2/developerguide/interprocess-communication.html)
-- **Buffering and replay.** Assess the documented stream manager capabilities for a supported destination, or design explicit storage for an application spool. Set capacity and retention, define what happens when storage fills, and acknowledge durable acceptance before removing a buffered record. Estimate the lower bound as bytes per record × peak records per second × expected outage duration. Allow additional headroom for metadata, growth and the time it takes to clear the backlog after reconnect. [Buffering and replay](https://docs.aws.amazon.com/greengrass/v2/developerguide/manage-data-streams.html)
-- **Deployments and failure policy.** Choose the target device or group, component versions and failure-handling behavior. Confirm rollout state and component health on the actual device cohort before moving to more devices. [Deployments and failure policy](https://docs.aws.amazon.com/greengrass/v2/developerguide/create-deployments.html)
-- **Operations and version transitions.** Use the V2 docs for components, permissions and deployment state. Map prior dependencies and local messaging behavior when reviewing a V1 installation. [AWS lists V1 in full shutdown](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html). [Operations and version transitions](https://docs.aws.amazon.com/greengrass/v2/developerguide/migrate-from-v1.html)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Core runtime and components | Identify the nucleus, component recipes, artifacts, dependencies and runtime platform. Inspect how the run user and system configuration affect what the component can use. | [Core runtime and components](https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-components.html) |
+| Component recipes and versioning | Pin artifacts and dependency versions, and review lifecycle and configuration changes. Use a small representative device cohort to verify compatibility before a wider deployment. | [Component recipes and versioning](https://docs.aws.amazon.com/greengrass/v2/developerguide/component-recipe-reference.html) |
+| Local messaging and cloud exchange | Choose an appropriate local IPC or approved cloud messaging operation. Scope the component's access and decide which messages should leave the site. Keep local state useful during a WAN outage. | [Local messaging and cloud exchange](https://docs.aws.amazon.com/greengrass/v2/developerguide/interprocess-communication.html) |
+| Buffering and replay | Assess the documented stream manager capabilities for a supported destination, or design explicit storage for an application spool. Set capacity and retention, define what happens when storage fills, and acknowledge durable acceptance before removing a buffered record. Estimate the lower bound as bytes per record × peak records per second × expected outage duration. Allow additional headroom for metadata, growth and the time it takes to clear the backlog after reconnect. | [Buffering and replay](https://docs.aws.amazon.com/greengrass/v2/developerguide/manage-data-streams.html) |
+| Deployments and failure policy | Choose the target device or group, component versions and failure-handling behavior. Confirm rollout state and component health on the actual device cohort before moving to more devices. | [Deployments and failure policy](https://docs.aws.amazon.com/greengrass/v2/developerguide/create-deployments.html) |
+| Operations and version transitions | Use the V2 docs for components, permissions and deployment state. Map prior dependencies and local messaging behavior when reviewing a V1 installation. [AWS lists V1 in full shutdown](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html). | [Operations and version transitions](https://docs.aws.amazon.com/greengrass/v2/developerguide/migrate-from-v1.html) |
 
 ### Replay buffered readings from a fictional gateway
 
@@ -119,30 +123,40 @@ The local exercise uses an in-memory queue and ledger to model the application�
 
 ## Development and troubleshooting tools
 
-- **Deployment remains queued or fails on one site.** Compare the local nucleus and deployment logs, network path, versions, artifact permissions, recipe dependencies and device capacity. Compare with a device of the same platform in the pilot. [Reference](https://docs.aws.amazon.com/greengrass/v2/developerguide/check-deployment-status.html)
-- **Outage ends and buffered data does not catch up.** Check component health, spool capacity and acknowledgments, and compare them with destination acceptance and the selected stream retry or retention policy. [Reference](https://docs.aws.amazon.com/greengrass/v2/developerguide/troubleshooting.html)
-- **Cloud shows duplicate readings after reconnect.** Compare event keys and original source timestamps with retry logs. Verify idempotent handling and keep conflicts separate from identical retries. [Reference](https://docs.aws.amazon.com/greengrass/v2/developerguide/manage-data-streams.html)
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Deployment remains queued or fails on one site | Compare the local nucleus and deployment logs, network path, versions, artifact permissions, recipe dependencies and device capacity. Compare with a device of the same platform in the pilot. | [Reference](https://docs.aws.amazon.com/greengrass/v2/developerguide/check-deployment-status.html) |
+| Outage ends and buffered data does not catch up | Check component health, spool capacity and acknowledgments, and compare them with destination acceptance and the selected stream retry or retention policy. | [Reference](https://docs.aws.amazon.com/greengrass/v2/developerguide/troubleshooting.html) |
+| Cloud shows duplicate readings after reconnect | Compare event keys and original source timestamps with retry logs. Verify idempotent handling and keep conflicts separate from identical retries. | [Reference](https://docs.aws.amazon.com/greengrass/v2/developerguide/manage-data-streams.html) |
 
 ## Videos and training
 
 ### Foundations
 
-- [AWS IoT Greengrass V2 | Installation and First Deployment | Michael Dombrowski](https://www.youtube.com/watch?v=DcppAQ9ENvA) · Michael. Identify the initial Greengrass V2 installation and deployment steps.
-- [AWS IoT: Getting started with AWS IoT Greengrass nucleus lite](https://www.youtube.com/watch?v=5g5nSFciYk0) · AWS IoT. Review the nucleus lite deployment flow and compare its requirements with those of the standard nucleus.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS IoT Greengrass V2 \| Installation and First Deployment \| Michael Dombrowski](https://www.youtube.com/watch?v=DcppAQ9ENvA) | Michael | 2021-12 | Identify the initial Greengrass V2 installation and deployment steps. |
+| [AWS IoT: Getting started with AWS IoT Greengrass nucleus lite](https://www.youtube.com/watch?v=5g5nSFciYk0) | AWS IoT | 2025-04 | Review the nucleus lite deployment flow and compare its requirements with those of the standard nucleus. |
 
 ### Topic deep dives
 
-- [Greengrass V2 Component Development with Local Debug Console](https://www.youtube.com/watch?v=adx3zUGRoWw) · Michael. Watch a component debug cycle and pair it with current Greengrass logs.
-- [Debug AWS IoT Greengrass V2 Component - Python](https://www.youtube.com/watch?v=RNz7ZdBOEic) · AWS IoT. Follow a Python component debugging workflow and identify which errors surface outside the nucleus log.
-- [Connect MQTT Client Devices to AWS IoT Greengrass V2](https://www.youtube.com/watch?v=tN0DQlQy2kM) · Michael. Trace local client device connections and component setup.
-- [AWS IoT Greengrass V2 | MQTT Applications | Michael Dombrowski](https://www.youtube.com/watch?v=hAZ-nlAaSvw) · Michael. Follow a native component as it sends and receives cloud MQTT messages.
-- [AWS IoT Greengrass コンポーネント開発編【AWS Black Belt】](https://www.youtube.com/watch?v=kCcACt5JUZk) · Amazon Web Services Japan 公式. Study the component development walkthrough in this Japanese-language AWS Black Belt session.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Greengrass V2 Component Development with Local Debug Console](https://www.youtube.com/watch?v=adx3zUGRoWw) | Michael | 2023-08 | Watch a component debug cycle and pair it with current Greengrass logs. |
+| [Debug AWS IoT Greengrass V2 Component - Python](https://www.youtube.com/watch?v=RNz7ZdBOEic) | AWS IoT | 2023-09 | Follow a Python component debugging workflow and identify which errors surface outside the nucleus log. |
+| [Connect MQTT Client Devices to AWS IoT Greengrass V2](https://www.youtube.com/watch?v=tN0DQlQy2kM) | Michael | 2023-08 | Trace local client device connections and component setup. |
+| [AWS IoT Greengrass V2 \| MQTT Applications \| Michael Dombrowski](https://www.youtube.com/watch?v=hAZ-nlAaSvw) | Michael | 2021-12 | Follow a native component as it sends and receives cloud MQTT messages. |
+| [AWS IoT Greengrass コンポーネント開発編【AWS Black Belt】](https://www.youtube.com/watch?v=kCcACt5JUZk) | Amazon Web Services Japan 公式 | 2026-03 | Study the component development walkthrough in this Japanese-language AWS Black Belt session. |
 
 For retention, export and size limits, start with the [Stream manager guide](https://docs.aws.amazon.com/greengrass/v2/developerguide/configure-stream-manager.html).
 
 ## DevOps and infrastructure as code
 
-- **CloudFormation GreengrassV2 Deployment.** Version recipe, artifact, target cohort and rollout policy together. Rehearse deployment, rollback and a disconnect with a bounded backlog before approval. [CloudFormation GreengrassV2 Deployment](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-greengrassv2-deployment.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| CloudFormation GreengrassV2 Deployment | Version recipe, artifact, target cohort and rollout policy together. Rehearse deployment, rollback and a disconnect with a bounded backlog before approval. | [CloudFormation GreengrassV2 Deployment](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-greengrassv2-deployment.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-deployment`. Compare service state and identifiers with those expected in the worked example. | [CLI get-deployment](https://docs.aws.amazon.com/cli/latest/reference/greengrassv2/get-deployment.html) · [Boto3 greengrassv2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/greengrassv2.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. The local exercise delivers three unique events, records one retry as a duplicate, exposes a changed body under an existing ID, and preserves a 22.0 degree Celsius average. | [CloudFormation GreengrassV2 Deployment](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-greengrassv2-deployment.html) |
 
 ## Security and enterprise architecture
 
@@ -151,9 +165,11 @@ For retention, export and size limits, start with the [Stream manager guide](htt
 
 ## Study plan
 
-1. Read about [Greengrass components](https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-components.html) and watch the [first deployment walkthrough](https://www.youtube.com/watch?v=DcppAQ9ENvA). Map the core, component, local data source and cloud destination.
-2. Run the [offline replay](#replay-buffered-readings-from-a-fictional-gateway). Explain which state belongs to the edge application and which state belongs to the receiver.
-3. Use the [deployment guide](https://docs.aws.amazon.com/greengrass/v2/developerguide/create-deployments.html) to outline the evidence you need before expanding a rollout and after a failed deployment.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read about [Greengrass components](https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-components.html) and watch the [first deployment walkthrough](https://www.youtube.com/watch?v=DcppAQ9ENvA). Map the core, component, local data source and cloud destination. |
+| 2 | Run the [offline replay](#replay-buffered-readings-from-a-fictional-gateway). Explain which state belongs to the edge application and which state belongs to the receiver. |
+| 3 | Use the [deployment guide](https://docs.aws.amazon.com/greengrass/v2/developerguide/create-deployments.html) to outline the evidence you need before expanding a rollout and after a failed deployment. |
 
 ## Start-here bookmarks
 

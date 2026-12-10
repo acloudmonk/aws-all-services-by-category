@@ -33,35 +33,40 @@ The test can distinguish an early acknowledgement from the intended sequence. Th
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A test unexpectedly tries to use an AWS endpoint | Check explicit endpoint configuration, client creation and environment isolation. Fail the local test when the configured endpoint leaves the allowed local boundary. [Reference](https://docs.aws.amazon.com/emulator/latest/userguide/getting-started.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A test unexpectedly tries to use an AWS endpoint | Check explicit endpoint configuration, client creation and environment isolation. Fail the local test when the configured endpoint leaves the allowed local boundary. | [Reference](https://docs.aws.amazon.com/emulator/latest/userguide/getting-started.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introducing AWS Emulator: Local AWS for You, Your Agent, and CI](https://www.youtube.com/watch?v=2Xu0116u9X0) | AWS Developers | Official overview of local emulation and CI. |
-| [AWS lanza su emulador local, gratis y oficial](https://www.youtube.com/watch?v=7k9isBiDbJA) | Fazt Code | Independent Spanish-language overview of local emulation. |
-| [AWS Just Made AWS Free (No Account Needed) #aws #devtools #devops](https://www.youtube.com/watch?v=mpSbrqX_4n4) | Better Stack | Short orientation to the emulator, with service support checked against the written guide. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introducing AWS Emulator: Local AWS for You, Your Agent, and CI](https://www.youtube.com/watch?v=2Xu0116u9X0) | AWS Developers | 2026-11 | Official overview of local emulation and CI. |
+| [AWS lanza su emulador local, gratis y oficial](https://www.youtube.com/watch?v=7k9isBiDbJA) | Fazt Code | 2026-11 | Independent Spanish-language overview of local emulation. |
+| [AWS Just Made AWS Free (No Account Needed) #aws #devtools #devops](https://www.youtube.com/watch?v=mpSbrqX_4n4) | Better Stack | 2026-11 | Short orientation to the emulator, with service support checked against the written guide. |
 
 ## DevOps and infrastructure as code
 
-Pin the supported version, reset local state, and preserve logs and assertions for supported operations. Keep a separate review for cloud-specific permissions and capacity. [Emulator command documentation](https://docs.aws.amazon.com/emulator/latest/userguide/cli-reference.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Pin the supported version, reset local state, and preserve logs and assertions for supported operations. Keep a separate review for cloud-specific permissions and capacity. | [Emulator command documentation](https://docs.aws.amazon.com/emulator/latest/userguide/cli-reference.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Emulator command documentation](https://docs.aws.amazon.com/emulator/latest/userguide/cli-reference.html) |
 
 ## Security and enterprise architecture
 
-Use synthetic identities and local test endpoints. Keep the credentials and network access needed by production out of local fixtures. [Emulator setup](https://docs.aws.amazon.com/emulator/latest/userguide/setting-up.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use synthetic identities and local test endpoints. Keep the credentials and network access needed by production out of local fixtures. [Emulator setup](https://docs.aws.amazon.com/emulator/latest/userguide/setting-up.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | List what the local fixture exercises. |
-| 2 | Trace the failed-handoff observation. |
-| 3 | Write a check for an accidental endpoint override. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | List what the local fixture exercises. |
+| 2 | Work through the example | Trace the failed-handoff observation. |
+| 3 | Check operational evidence | Write a check for an accidental endpoint override. |
 
 ## Start-here bookmarks
 

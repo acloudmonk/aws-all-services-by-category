@@ -45,10 +45,10 @@ The pilot is accepted when the operating team can independently explain cutover 
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A milestone is marked complete without an evidence owner | Compare the acceptance checklist and deliverables with the working agreement. Ask who accepts the evidence, where it lives, and which operational gap must be resolved. [AWS guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-program-implementation/) |
-| The pilot works during the engagement but the operating team cannot repeat it | Have the accepting team rehearse from the supplied runbook using its own approved roles. Compare missing access, source artifacts, and decision authority against the handoff checklist. [AWS guidance](https://aws.amazon.com/migration-and-modernization/business-readiness/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A milestone is marked complete without an evidence owner | Compare the acceptance checklist and deliverables with the working agreement. Ask who accepts the evidence, where it lives, and which operational gap must be resolved. | [AWS guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-program-implementation/) |
+| The pilot works during the engagement but the operating team cannot repeat it | Have the accepting team rehearse from the supplied runbook using its own approved roles. Compare missing access, source artifacts, and decision authority against the handoff checklist. | [AWS guidance](https://aws.amazon.com/migration-and-modernization/business-readiness/) |
 
 ## Videos and training
 
@@ -58,39 +58,44 @@ Use the customer and architecture examples to identify outcome, scope, and hando
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Achieving Business Results with AWS Professional Services](https://www.youtube.com/watch?v=spHw2tGEbaU) | Amazon Web Services | Identify the expected business outcomes and the customer's role in an engagement. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Achieving Business Results with AWS Professional Services](https://www.youtube.com/watch?v=spHw2tGEbaU) | Amazon Web Services | 2018-03 | Identify the expected business outcomes and the customer's role in an engagement. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Professional Services: How Do I Start My Cloud Migration?](https://www.youtube.com/watch?v=eNzRagLYK2I) | Amazon Web Services | Review how a cloud migration initiative begins and which project questions require a clear owner. |
-| [The AWS Playbook for Cloud Readiness & Large Scale Migrations](https://www.youtube.com/watch?v=Xf0KANz8CKc) | Amazon Web Services | Compare a cloud readiness assessment with the scope and approvals needed before a migration wave. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Professional Services: How Do I Start My Cloud Migration?](https://www.youtube.com/watch?v=eNzRagLYK2I) | Amazon Web Services | 2018-10 | Review how a cloud migration initiative begins and which project questions require a clear owner. |
+| [The AWS Playbook for Cloud Readiness & Large Scale Migrations](https://www.youtube.com/watch?v=Xf0KANz8CKc) | Amazon Web Services | 2019-06 | Compare a cloud readiness assessment with the scope and approvals needed before a migration wave. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Professional Services helps accelerate value to market \| Amazon Web Services](https://www.youtube.com/watch?v=4AlSnBcImzo) | Amazon Web Services | Look for the business objective and evidence used to demonstrate value. |
-| [Establishing Modernization Cloud Center of Excellence](https://aws.amazon.com/video/watch/56de96b85bb/) | Amazon Web Services | Review a related operating-model example for the internal team's modernization ownership after a handoff. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Professional Services helps accelerate value to market \| Amazon Web Services](https://www.youtube.com/watch?v=4AlSnBcImzo) | Amazon Web Services | 2024-02 | Look for the business objective and evidence used to demonstrate value. |
+| [Establishing Modernization Cloud Center of Excellence](https://aws.amazon.com/video/watch/56de96b85bb/) | Amazon Web Services | 2024-11 | Review a related operating-model example for the internal team's modernization ownership after a handoff. |
 
 ## DevOps and infrastructure as code
 
-Keep handoff artifacts, account-free test plans, and versioned migration decisions in approved tooling. Require the operating team to review acceptance and change evidence. [Program delivery guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-program-implementation/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep handoff artifacts, account-free test plans, and versioned migration decisions in approved tooling. Require the operating team to review acceptance and change evidence. | [Program delivery guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-program-implementation/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Program delivery guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-program-implementation/) |
 
 ## Security and enterprise architecture
 
-Limit temporary project access, review data handling and IP or ownership terms, and agree when access ends. Leave internal owners responsible for production changes and ongoing support. [AWS security foundations](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/foundations.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit temporary project access, review data handling and IP or ownership terms, and agree when access ends. Leave internal owners responsible for production changes and ongoing support. [AWS security foundations](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/foundations.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Write one measurable engagement outcome and pilot boundary. |
-| 2 | Assign evidence and approval owners to each milestone. |
-| 3 | Rehearse how the operating team accepts the runbook and who approves scope changes. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Write one measurable engagement outcome and pilot boundary. |
+| 2 | Work through the example | Assign evidence and approval owners to each milestone. |
+| 3 | Check operational evidence | Rehearse how the operating team accepts the runbook and who approves scope changes. |
 
 ## Start-here bookmarks
 

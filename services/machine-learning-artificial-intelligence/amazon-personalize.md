@@ -48,11 +48,11 @@ Track that one of three ranked candidates was eligible, separately from whether 
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Recommendation list shrinks suddenly | Check candidate count, filter events, item attribute updates and whether the failure affects only cold users or a whole cohort. [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/filter.html) |
-| New interactions do not influence the list as expected | Review event ingestion, supported recipe behavior, user identifier and request context. Compare a new session with a user whose behavior is already represented. [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/recording-events.html) |
-| An offline ranking metric improves, but online conversion falls | Check that the exposure group saw the intended version and review coverage, fallback rate and sample mix before assigning the change to ranking. [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/working-with-training-metrics.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Recommendation list shrinks suddenly | Check candidate count, filter events, item attribute updates and whether the failure affects only cold users or a whole cohort. | [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/filter.html) |
+| New interactions do not influence the list as expected | Review event ingestion, supported recipe behavior, user identifier and request context. Compare a new session with a user whose behavior is already represented. | [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/recording-events.html) |
+| An offline ranking metric improves, but online conversion falls | Check that the exposure group saw the intended version and review coverage, fallback rate and sample mix before assigning the change to ranking. | [AWS guidance](https://docs.aws.amazon.com/personalize/latest/dg/working-with-training-metrics.html) |
 
 ## Videos and training
 
@@ -60,40 +60,46 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Personalize Overview and Demo: Build Custom Recommendations with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=qdpNYn110Bo) | Sahil Mahajan | Map interaction data to recommended items. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Personalize Overview and Demo: Build Custom Recommendations with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=qdpNYn110Bo) | Sahil Mahajan | 2025-01 | Map interaction data to recommended items. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Use Amazon Personalize Recommenders for Common Business Use Cases \| Amazon Web Services](https://www.youtube.com/watch?v=NN6sM0Dj_Cg) | Amazon Web Services | Compare recommender types across common use cases. |
-| [A/B Testing with Amazon Personalize](https://aws.amazon.com/video/watch/f6222dcb153/) | Amazon Web Services | Plan how to measure recommendation changes in an A/B comparison. |
-| [Amazon Personalize Best Practices Guide](https://aws.amazon.com/video/watch/119072824c7/) | Amazon Web Services | Identify checks for data preparation and serving changes. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Use Amazon Personalize Recommenders for Common Business Use Cases \| Amazon Web Services](https://www.youtube.com/watch?v=NN6sM0Dj_Cg) | Amazon Web Services | 2023-01 | Compare recommender types across common use cases. |
+| [A/B Testing with Amazon Personalize](https://aws.amazon.com/video/watch/f6222dcb153/) | Amazon Web Services | 2024-11 | Plan how to measure recommendation changes in an A/B comparison. |
+| [Amazon Personalize Best Practices Guide](https://aws.amazon.com/video/watch/119072824c7/) | Amazon Web Services | 2024-11 | Identify checks for data preparation and serving changes. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Personalize for E-commerce Recommendations](https://aws.amazon.com/video/watch/806a3c9e0e2/) | Amazon Web Services | Follow the data-to-product workflow for an ecommerce example. |
-| [AWS On Air ft. Real-time Personalized Recommendations with Amazon Personalize](https://www.youtube.com/watch?v=us9Imf51e3Q) | AWS Events | Connect a real-time recommendation experience to its event and feedback path. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Personalize for E-commerce Recommendations](https://aws.amazon.com/video/watch/806a3c9e0e2/) | Amazon Web Services | 2024-11 | Follow the data-to-product workflow for an ecommerce example. |
+| [AWS On Air ft. Real-time Personalized Recommendations with Amazon Personalize](https://www.youtube.com/watch?v=us9Imf51e3Q) | AWS Events | 2022-08 | Connect a real-time recommendation experience to its event and feedback path. |
 
 ## DevOps and infrastructure as code
 
-Version dataset schema, event mappings, recipe, filters and evaluation outcomes. Agree a holdout or A/B decision rule and a fallback model. [Personalize solution version workflow](https://docs.aws.amazon.com/personalize/latest/dg/create-solution.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version dataset schema, event mappings, recipe, filters and evaluation outcomes. Agree a holdout or A/B decision rule and a fallback model. | [Personalize solution version workflow](https://docs.aws.amazon.com/personalize/latest/dg/create-solution.html) |
+| AWS CLI and SDK | Inspect the request and response for `describe-campaign`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-campaign](https://docs.aws.amazon.com/cli/latest/reference/personalize/describe-campaign.html) · [Boto3 personalize](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/personalize.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Personalize solution version workflow](https://docs.aws.amazon.com/personalize/latest/dg/create-solution.html) |
 
 ## Security and enterprise architecture
 
-Pseudonymize interaction identities, scope ingestion and serving permissions, and assign owners for data freshness, ranking assessment and opt-out policies. [Personalize security](https://docs.aws.amazon.com/personalize/latest/dg/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Pseudonymize interaction identities, scope ingestion and serving permissions, and assign owners for data freshness, ranking assessment and opt-out policies. [Personalize security](https://docs.aws.amazon.com/personalize/latest/dg/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Match each data field to the right dataset. |
-| 2 | Filter one ranked list by current inventory. |
-| 3 | Explain how to measure ranking and fallback quality independently. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Match each data field to the right dataset. |
+| 2 | Work through the example | Filter one ranked list by current inventory. |
+| 3 | Check operational evidence | Explain how to measure ranking and fallback quality independently. |
 
 ## Start-here bookmarks
 

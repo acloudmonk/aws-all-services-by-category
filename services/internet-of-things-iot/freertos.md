@@ -8,20 +8,24 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [FreeRTOS kernel guide](https://docs.aws.amazon.com/freertos/latest/userguide/dev-guide-freertos-kernel.html)
-- [FreeRTOS FAQ](https://aws.amazon.com/freertos/faqs/)
-- [Related IoT Core usage pricing](https://aws.amazon.com/iot-core/pricing/)
-- [Kernel API example for task creation](https://www.freertos.org/Documentation/02-Kernel/04-API-references/01-Task-creation/01-xTaskCreate)
-- [Related IoT Core endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/iot-core.html)
-- [FreeRTOS Kernel Quick Start Guide](https://docs.freertos.org/Documentation/01-FreeRTOS-quick-start/01-Beginners-guide/02-Quick-start-guide)
-- [FreeRTOS kernel source and license](https://github.com/FreeRTOS/FreeRTOS-Kernel). The open-source kernel runs on the device. IoT Core pricing and quotas apply when that firmware uses IoT Core.
+| Resource | Use it for |
+| --- | --- |
+| [FreeRTOS kernel guide](https://docs.aws.amazon.com/freertos/latest/userguide/dev-guide-freertos-kernel.html) | Read the service model and prerequisites. |
+| [FreeRTOS FAQ](https://aws.amazon.com/freertos/faqs/) | Review common use cases and operating constraints. |
+| [Related IoT Core usage pricing](https://aws.amazon.com/iot-core/pricing/) | Check the cost model and billing dimensions. |
+| [Kernel API example for task creation](https://www.freertos.org/Documentation/02-Kernel/04-API-references/01-Task-creation/01-xTaskCreate) | Review the supported operations and the permissions they require. |
+| [Related IoT Core endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/iot-core.html) | Confirm limits, endpoint scope and Regional availability. |
+| [FreeRTOS Kernel Quick Start Guide](https://docs.freertos.org/Documentation/01-FreeRTOS-quick-start/01-Beginners-guide/02-Quick-start-guide) | Read the service model and prerequisites. |
+| [FreeRTOS kernel source and license](https://github.com/FreeRTOS/FreeRTOS-Kernel) | The open-source kernel runs on the device. IoT Core pricing and quotas apply when that firmware uses IoT Core |
 
 ## Topic-wise references
 
-- **Tasks, scheduling and timing.** Separate time-sensitive sampling from potentially slow I/O. Define priority, blocking behavior, sample period and the expected worst-case time before measuring on the target board. [Tasks, scheduling and timing](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-kernel-scheduler.html)
-- **Queues, ownership and backpressure.** Use a bounded queue to transfer work between tasks. Define item size and the full-queue policy upfront. If messages hold pointers, document who owns the pointed-to buffer and when it may be reused. [Queues, ownership and backpressure](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/02-Queues-mutexes-and-semaphores/01-Queues)
-- **Stack budgets and failure evidence.** Inspect stack high-water marks under realistic workloads and check the target port and configuration. Review error handling for task or queue creation, and preserve boot and reset reason evidence. [Stack budgets and failure evidence](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/02-Stack-usage-and-stack-overflow-checking)
-- **Networking libraries and lifecycle.** Choose optional libraries based on protocol and board requirements. Track the kernel, dependencies, toolchain and board support package together. [FreeRTOS LTS release information](https://aws.amazon.com/about-aws/whats-new/2026/04/freertos-lts/) [Networking libraries and lifecycle](https://docs.aws.amazon.com/freertos/latest/userguide/dev-guide-freertos-libraries.html)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Tasks, scheduling and timing | Separate time-sensitive sampling from potentially slow I/O. Define priority, blocking behavior, sample period and the expected worst-case time before measuring on the target board. | [Tasks, scheduling and timing](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-kernel-scheduler.html) |
+| Queues, ownership and backpressure | Use a bounded queue to transfer work between tasks. Define item size and the full-queue policy upfront. If messages hold pointers, document who owns the pointed-to buffer and when it may be reused. | [Queues, ownership and backpressure](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/02-Queues-mutexes-and-semaphores/01-Queues) |
+| Stack budgets and failure evidence | Inspect stack high-water marks under realistic workloads and check the target port and configuration. Review error handling for task or queue creation, and preserve boot and reset reason evidence. | [Stack budgets and failure evidence](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/02-Stack-usage-and-stack-overflow-checking) |
+| Networking libraries and lifecycle | Choose optional libraries based on protocol and board requirements. Track the kernel, dependencies, toolchain and board support package together. | [FreeRTOS LTS release information](https://aws.amazon.com/about-aws/whats-new/2026/04/freertos-lts/) · [Networking libraries and lifecycle](https://docs.aws.amazon.com/freertos/latest/userguide/dev-guide-freertos-libraries.html) |
 
 ### Budget a fictional microcontroller's telemetry queue
 
@@ -41,30 +45,41 @@ References reviewed December 9, 2026.
 
 ## Development and troubleshooting tools
 
-- **Sampling slows during reconnect.** Compare the sampling task's scheduled time, queue send return value and network task timing. Check for an unintended blocking send or a shared lock around I/O before changing priorities. [Reference](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/02-Queues-mutexes-and-semaphores/01-Queues)
-- **A firmware image resets only under sustained activity.** Collect the reset reason, stack high-water marks and heap or task creation results under the failing workload. Retain the board, build and kernel configuration to reproduce the failure. [Reference](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/02-Stack-usage-and-stack-overflow-checking)
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Sampling slows during reconnect | Compare the sampling task's scheduled time, queue send return value and network task timing. Check for an unintended blocking send or a shared lock around I/O before changing priorities. | [Reference](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/02-Queues-mutexes-and-semaphores/01-Queues) |
+| A firmware image resets only under sustained activity | Collect the reset reason, stack high-water marks and heap or task creation results under the failing workload. Retain the board, build and kernel configuration to reproduce the failure. | [Reference](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/02-Stack-usage-and-stack-overflow-checking) |
 
 ## Videos and training
 
 ### Foundations
 
-- [Introduction to RTOS Part 1 - What is a Real-Time Operating System (RTOS)? | Digi-Key Electronics](https://www.youtube.com/watch?v=F321087yYy4) · DigiKey. Review the timing and scheduling problem that an RTOS solves.
-- [FreeRTOS Fundamentals Explained in 10 Minutes!](https://www.youtube.com/watch?v=SWbw4mrdPKo) · Embedded Programmer. Review an independent overview of FreeRTOS primitives.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to RTOS Part 1 - What is a Real-Time Operating System (RTOS)? \| Digi-Key Electronics](https://www.youtube.com/watch?v=F321087yYy4) | DigiKey | 2021-01 | Review the timing and scheduling problem that an RTOS solves. |
+| [FreeRTOS Fundamentals Explained in 10 Minutes!](https://www.youtube.com/watch?v=SWbw4mrdPKo) | Embedded Programmer | 2026-07 | Review an independent overview of FreeRTOS primitives. |
 
 ### Topic deep dives
 
-- [Introduction to RTOS Part 4 - Memory Management | Digi-Key Electronics](https://www.youtube.com/watch?v=Qske3yZRW5I) · DigiKey. Identify memory failure modes and what to measure on the target board.
-- [Introduction to RTOS Part 5 - Queue | Digi-Key Electronics](https://www.youtube.com/watch?v=pHJ3lxOoWeI) · DigiKey. Follow bounded communication between FreeRTOS tasks and compare it with the sampling exercise.
-- [Introduction to RTOS Part 6 - Mutex | Digi-Key Electronics](https://www.youtube.com/watch?v=I55auRpbiTs) · DigiKey. Identify when tasks need mutually exclusive access to a resource.
-- [FreeRTOS Kernel 編【AWS Black Belt】](https://www.youtube.com/watch?v=teYSM3WMStY) · Amazon Web Services Japan 公式. Review the kernel and its primitives in this Japanese-language AWS Black Belt session.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to RTOS Part 4 - Memory Management \| Digi-Key Electronics](https://www.youtube.com/watch?v=Qske3yZRW5I) | DigiKey | 2021-01 | Identify memory failure modes and what to measure on the target board. |
+| [Introduction to RTOS Part 5 - Queue \| Digi-Key Electronics](https://www.youtube.com/watch?v=pHJ3lxOoWeI) | DigiKey | Unknown | Follow bounded communication between FreeRTOS tasks and compare it with the sampling exercise. |
+| [Introduction to RTOS Part 6 - Mutex \| Digi-Key Electronics](https://www.youtube.com/watch?v=I55auRpbiTs) | DigiKey | 2021-02 | Identify when tasks need mutually exclusive access to a resource. |
+| [FreeRTOS Kernel 編【AWS Black Belt】](https://www.youtube.com/watch?v=teYSM3WMStY) | Amazon Web Services Japan 公式 | Unknown | Review the kernel and its primitives in this Japanese-language AWS Black Belt session. |
 
 ### Architecture and project walkthroughs
 
-- [What is Amazon FreeRTOS?](https://www.youtube.com/watch?v=aeP0A67eNEg) · Amazon Web Services. Place optional AWS connectivity libraries in context. This uses the older Amazon FreeRTOS branding.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [What is Amazon FreeRTOS?](https://www.youtube.com/watch?v=aeP0A67eNEg) | Amazon Web Services | 2017-11 | Place optional AWS connectivity libraries in context. This uses the older Amazon FreeRTOS branding. |
 
 ## DevOps and infrastructure as code
 
-- **FreeRTOS reference integrations.** Record the target board and toolchain, the kernel and library versions, and the assumptions in FreeRTOSConfig.h. Validate task timing and memory use on each supported hardware revision. [FreeRTOS reference integrations](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-prereqs.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| FreeRTOS reference integrations | Record the target board and toolchain, the kernel and library versions, and the assumptions in FreeRTOSConfig.h. Validate task timing and memory use on each supported hardware revision. | [FreeRTOS reference integrations](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-prereqs.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. The first two samples wait in order, the third increments the drop counter, and the sensor timing remains independent of reconnect. Compare that outcome with a latest-value mailbox design. | [FreeRTOS reference integrations](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-prereqs.html) |
 
 ## Security and enterprise architecture
 
@@ -73,9 +88,11 @@ References reviewed December 9, 2026.
 
 ## Study plan
 
-1. Read the [scheduler guide](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-kernel-scheduler.html) and watch the [RTOS introduction](https://www.youtube.com/watch?v=F321087yYy4). Draw the sampler and network task and define who owns each sample buffer.
-2. Watch the [queue walkthrough](https://www.youtube.com/watch?v=pHJ3lxOoWeI), then predict the [two-slot queue](#budget-a-fictional-microcontrollers-telemetry-queue) contents and drop count at each tick.
-3. Use the [stack usage guide](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/02-Stack-usage-and-stack-overflow-checking) to plan how you would measure timing, stack use and reset evidence on the intended board.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read the [scheduler guide](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-kernel-scheduler.html) and watch the [RTOS introduction](https://www.youtube.com/watch?v=F321087yYy4). Draw the sampler and network task and define who owns each sample buffer. |
+| 2 | Watch the [queue walkthrough](https://www.youtube.com/watch?v=pHJ3lxOoWeI), then predict the [two-slot queue](#budget-a-fictional-microcontrollers-telemetry-queue) contents and drop count at each tick. |
+| 3 | Use the [stack usage guide](https://docs.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/02-Stack-usage-and-stack-overflow-checking) to plan how you would measure timing, stack use and reset evidence on the intended board. |
 
 ## Start-here bookmarks
 

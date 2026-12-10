@@ -33,9 +33,9 @@ A complete sample yields a neutral acknowledgment. The empty sample asks for the
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Output changes when changing another widget | Review references between widgets and run the two smallest test inputs. Compare old and new prompt text and confirm which widget supplied each input. [AWS guidance](https://catalog.workshops.aws/building-gen-ai-apps/en-US/partyrock) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Output changes when changing another widget | Review references between widgets and run the two smallest test inputs. Compare old and new prompt text and confirm which widget supplied each input. | [AWS guidance](https://catalog.workshops.aws/building-gen-ai-apps/en-US/partyrock) |
 
 ## Videos and training
 
@@ -43,37 +43,42 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [PartyRock, an Amazon Bedrock Playground \| Everyone can build AI apps](https://www.youtube.com/watch?v=UQq1N1YaS9M) | Amazon Web Services | Orient yourself to the no-code playground and its widget model. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [PartyRock, an Amazon Bedrock Playground \| Everyone can build AI apps](https://www.youtube.com/watch?v=UQq1N1YaS9M) | Amazon Web Services | 2024-02 | Orient yourself to the no-code playground and its widget model. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Create AI Apps with PartyRock](https://aws.amazon.com/video/watch/85eae61bcb7/) | Amazon Web Services | Review one AWS example of wiring prompt inputs to generated output. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Create AI Apps with PartyRock](https://aws.amazon.com/video/watch/85eae61bcb7/) | Amazon Web Services | 2024-11 | Review one AWS example of wiring prompt inputs to generated output. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Part7 Build your own Gen AI app in minutes \| No Code \| AWS PartyRock App Demo](https://www.youtube.com/watch?v=l4qoF3umrAM) | Neeraj Garg | Follow an independent step-by-step no-code app demo. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Part7 Build your own Gen AI app in minutes \| No Code \| AWS PartyRock App Demo](https://www.youtube.com/watch?v=l4qoF3umrAM) | Neeraj Garg | 2024-03 | Follow an independent step-by-step no-code app demo. |
 
 ## DevOps and infrastructure as code
 
-Record widget relationships, prompt versions and acceptance cases in shared design notes. A production version can evaluate a managed Bedrock workflow separately. [PartyRock workshop](https://catalog.workshops.aws/building-gen-ai-apps/en-US/partyrock)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Record widget relationships, prompt versions and acceptance cases in shared design notes. A production version can evaluate a managed Bedrock workflow separately. | [PartyRock workshop](https://catalog.workshops.aws/building-gen-ai-apps/en-US/partyrock) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [PartyRock workshop](https://catalog.workshops.aws/building-gen-ai-apps/en-US/partyrock) |
 
 ## Security and enterprise architecture
 
-Treat shared demos as public-facing artifacts. Keep credentials, private data, and proprietary prompts out of them and assign an owner to review what is shared. [PartyRock launch guide](https://aws.amazon.com/about-aws/whats-new/2023/11/partyrock-amazon-bedrock-playground/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Treat shared demos as public-facing artifacts. Keep credentials, private data, and proprietary prompts out of them and assign an owner to review what is shared. [PartyRock launch guide](https://aws.amazon.com/about-aws/whats-new/2023/11/partyrock-amazon-bedrock-playground/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Draw the widget dependency graph on paper. |
-| 2 | Write a complete and empty example input. |
-| 3 | Evaluate the draft output against wording and factual criteria. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Draw the widget dependency graph on paper. |
+| 2 | Work through the example | Write a complete and empty example input. |
+| 3 | Check operational evidence | Evaluate the draft output against wording and factual criteria. |
 
 ## Start-here bookmarks
 

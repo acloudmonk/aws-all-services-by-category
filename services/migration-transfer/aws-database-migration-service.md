@@ -116,11 +116,11 @@ The validated target contains orders 104, 106 and 107. Orders 104 and 106 are fu
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| CDC source latency grows | Check source log availability, permissions, long transactions and source capacity. Compare with the target-latency metric before changing target resources. [AWS guidance](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Monitoring.html) |
-| Target latency rises while source latency stays low | Check target write throughput, locks, long apply operations and task resource usage. Inspect table and task status to find whether a particular mapping or replica bottleneck is involved. [AWS guidance](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Monitoring.html) |
-| Counts match and validation fails | Compare normalized keys and row values at the same cutoff. Inspect DMS validation status, unsupported tables, and target-side updates separately. [AWS guidance](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| CDC source latency grows | Check source log availability, permissions, long transactions and source capacity. Compare with the target-latency metric before changing target resources. | [AWS guidance](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Monitoring.html) |
+| Target latency rises while source latency stays low | Check target write throughput, locks, long apply operations and task resource usage. Inspect table and task status to find whether a particular mapping or replica bottleneck is involved. | [AWS guidance](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Monitoring.html) |
+| Counts match and validation fails | Compare normalized keys and row values at the same cutoff. Inspect DMS validation status, unsupported tables, and target-side updates separately. | [AWS guidance](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html) |
 
 ## Videos and training
 
@@ -130,49 +130,56 @@ Use the recordings for their specific workflow or tuning decisions. Check curren
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Database Migration Strategies on AWS](https://aws.amazon.com/video/watch/b5d7bbc2104/) | Amazon Web Services | Compare migration patterns and how source and target engines influence the selection. |
-| [AWS DMS Migration Options Deep Dive](https://aws.amazon.com/video/watch/e6bce0f993a/) | Amazon Web Services | Review DMS migration modes and when a different path may be appropriate. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Database Migration Strategies on AWS](https://aws.amazon.com/video/watch/b5d7bbc2104/) | Amazon Web Services | 2024-11 | Compare migration patterns and how source and target engines influence the selection. |
+| [AWS DMS Migration Options Deep Dive](https://aws.amazon.com/video/watch/e6bce0f993a/) | Amazon Web Services | 2024-11 | Review DMS migration modes and when a different path may be appropriate. |
 
 ### Schema conversion
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS DMS Schema Conversion Overview](https://aws.amazon.com/video/watch/81b4fefc406/) | Amazon Web Services | Treat schema conversion as a separate workflow with assessment and review evidence. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS DMS Schema Conversion Overview](https://aws.amazon.com/video/watch/81b4fefc406/) | Amazon Web Services | 2024-11 | Treat schema conversion as a separate workflow with assessment and review evidence. |
 
 ### Replication and performance
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Database Migration Service (DMS) Tutorial \| Hands-On Demo with Full Load & CDC](https://www.youtube.com/watch?v=vY_wcqbKn-Q) | SimplyDanTech | Trace an independent full-load and CDC example from source to target. |
-| [CDC Replication with AWS DMS](https://aws.amazon.com/video/watch/ea4618992d6/) | Amazon Web Services | Review the relationship between source logs, DMS replication and target changes. |
-| [How can I improve the speed of an AWS DMS task that has LOB data?](https://www.youtube.com/watch?v=jTPXd4VKQCQ) | Amazon Web Services | Inspect the settings and workload properties that affect LOB migration throughput. |
-| [Ep 3: AWS Database Migration Service Best Practices & Performance Tuning \| Amazon Web Services](https://www.youtube.com/watch?v=cq1y8Mwxw08) | Amazon Web Services | Study resource sizing, configuration, and operational signals when a task falls behind. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Database Migration Service (DMS) Tutorial \| Hands-On Demo with Full Load & CDC](https://www.youtube.com/watch?v=vY_wcqbKn-Q) | SimplyDanTech | 2026-06 | Trace an independent full-load and CDC example from source to target. |
+| [CDC Replication with AWS DMS](https://aws.amazon.com/video/watch/ea4618992d6/) | Amazon Web Services | 2024-11 | Review the relationship between source logs, DMS replication and target changes. |
+| [How can I improve the speed of an AWS DMS task that has LOB data?](https://www.youtube.com/watch?v=jTPXd4VKQCQ) | Amazon Web Services | 2025-07 | Inspect the settings and workload properties that affect LOB migration throughput. |
+| [Ep 3: AWS Database Migration Service Best Practices & Performance Tuning \| Amazon Web Services](https://www.youtube.com/watch?v=cq1y8Mwxw08) | Amazon Web Services | 2021-11 | Study resource sizing, configuration, and operational signals when a task falls behind. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Building Near Real-Time Data Pipelines with AWS DMS Full Load + CDC \| AWS Summit Bengaluru 2026](https://www.youtube.com/watch?v=YDKte_7OkqE) | Nirmal Chhodvadiya | Follow a full-load-plus-CDC pipeline design and consider latency at the consumption boundary. |
-| [Migrate MySQL from Google Cloud to Amazon Aurora using DMS Serverless \| Amazon Web Services](https://www.youtube.com/watch?v=L7FAK5HDziA) | Amazon Web Services | Trace a serverless migration from an external MySQL source to Amazon Aurora. |
-| [Migrating your PostgreSQL database to Amazon RDS for PostgreSQL with AWS Database Migration Service](https://www.youtube.com/watch?v=HOJfrR6lcuU) | Amazon Web Services | Review a PostgreSQL-to-RDS migration and verify which steps and privileges the example needs. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Building Near Real-Time Data Pipelines with AWS DMS Full Load + CDC \| AWS Summit Bengaluru 2026](https://www.youtube.com/watch?v=YDKte_7OkqE) | Nirmal Chhodvadiya | 2026-05 | Follow a full-load-plus-CDC pipeline design and consider latency at the consumption boundary. |
+| [Migrate MySQL from Google Cloud to Amazon Aurora using DMS Serverless \| Amazon Web Services](https://www.youtube.com/watch?v=L7FAK5HDziA) | Amazon Web Services | 2025-08 | Trace a serverless migration from an external MySQL source to Amazon Aurora. |
+| [Migrating your PostgreSQL database to Amazon RDS for PostgreSQL with AWS Database Migration Service](https://www.youtube.com/watch?v=HOJfrR6lcuU) | Amazon Web Services | 2023-06 | Review a PostgreSQL-to-RDS migration and verify which steps and privileges the example needs. |
 
 ## DevOps and infrastructure as code
 
-Review endpoint identifiers, migration type, target preparation settings, table mappings, and changes to resume behavior. Version the validation and cutover runbook. Manage database secrets outside the template. [CloudFormation DMS ReplicationTask](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dms-replicationtask.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review endpoint identifiers, migration type, target preparation settings, table mappings, and changes to resume behavior. Version the validation and cutover runbook. Manage database secrets outside the template. | [CloudFormation DMS ReplicationTask](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dms-replicationtask.html) |
+| Terraform AWS provider | Review migration type, mappings and task restart behavior. Require source and target reconciliation before cutover. | [Terraform dms_replication_task](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dms_replication_task) |
+| AWS CLI and SDK | Read task status, mappings and migration type. Compare replication lag, validation and cutover evidence independently. | [CLI describe-replication-tasks](https://docs.aws.amazon.com/cli/latest/reference/dms/describe-replication-tasks.html) · [Boto3 dms](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dms.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation DMS ReplicationTask](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dms-replicationtask.html) |
 
 ## Security and enterprise architecture
 
-Use scoped connection identities and private network paths where appropriate. Review encryption, data access, CloudWatch log exposure, and ownership of freeze, cutover, and rollback. Preserve a recovery point before allowing target writes. [AWS DMS security](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use scoped connection identities and private network paths where appropriate. Review encryption, data access, CloudWatch log exposure, and ownership of freeze, cutover, and rollback. Preserve a recovery point before allowing target writes. [AWS DMS security](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Choose a task mode and list what the selected engines and source logs must support. |
-| 2 | Run the fixture and describe why count-only or pre-CDC validation fails. |
-| 3 | Outline go, hold, and rollback criteria at the write-freeze boundary. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Choose a task mode and list what the selected engines and source logs must support. |
+| 2 | Work through the example | Run the fixture and describe why count-only or pre-CDC validation fails. |
+| 3 | Check operational evidence | Outline go, hold, and rollback criteria at the write-freeze boundary. |
 
 ## Start-here bookmarks
 

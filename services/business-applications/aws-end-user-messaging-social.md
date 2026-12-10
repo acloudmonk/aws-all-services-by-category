@@ -8,20 +8,24 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [Service guide](https://docs.aws.amazon.com/social-messaging/latest/userguide/what-is-service.html)
-- [Service FAQ](https://aws.amazon.com/end-user-messaging/faqs/)
-- [Pricing](https://aws.amazon.com/end-user-messaging/pricing/)
-- [API reference](https://docs.aws.amazon.com/social-messaging/latest/APIReference/Welcome.html)
-- [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/end-user-messaging.html)
-- [Getting started](https://docs.aws.amazon.com/social-messaging/latest/userguide/getting-started-whatsapp.html)
-- [Event destinations](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-event-destinations.html) and [managing message templates](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-templates.html).
+| Resource | Use it for |
+| --- | --- |
+| [Service guide](https://docs.aws.amazon.com/social-messaging/latest/userguide/what-is-service.html) | Read the service model and prerequisites. |
+| [Service FAQ](https://aws.amazon.com/end-user-messaging/faqs/) | Review common use cases and operating constraints. |
+| [Pricing](https://aws.amazon.com/end-user-messaging/pricing/) | Check the cost model and billing dimensions. |
+| [API reference](https://docs.aws.amazon.com/social-messaging/latest/APIReference/Welcome.html) | Review the supported operations and the permissions they require. |
+| [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/end-user-messaging.html) | Confirm limits, endpoint scope and Regional availability. |
+| [Getting started](https://docs.aws.amazon.com/social-messaging/latest/userguide/getting-started-whatsapp.html) | Read the service model and prerequisites. |
+| [Event destinations](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-event-destinations.html) · [managing message templates](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-templates.html) | And |
 
 ## Topic-wise references
 
-- **Business account and sender onboarding.** Distinguish the WhatsApp Business Account, approved sender and IAM permissions used by the processing application. Review responsibilities in AWS and at the provider before selecting an account or sender. [Business account and sender onboarding](https://docs.aws.amazon.com/social-messaging/latest/userguide/getting-started-whatsapp.html)
-- **Template and conversation context.** Check template status, approved purpose and locale. Treat inbound replies and business-initiated notifications as separate workflows and evaluate provider restrictions before creating a request. [Template and conversation context](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-templates.html)
-- **Outbound result and inbound events.** Use event destinations to process inbound messages and delivery status. Correlate the provider status with an application intent and treat repeat events as expected in downstream processing. [Outbound result and inbound events](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-event-destinations.html)
-- **Consent and human escalation.** Decide how the app records recipient preferences and routes inquiries to approved staff. Keep a graceful path for provider failures and unapproved template or language combinations. [Consent and human escalation](https://docs.aws.amazon.com/social-messaging/latest/userguide/whatsapp-send-message.html)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Business account and sender onboarding | Distinguish the WhatsApp Business Account, approved sender and IAM permissions used by the processing application. Review responsibilities in AWS and at the provider before selecting an account or sender. | [Business account and sender onboarding](https://docs.aws.amazon.com/social-messaging/latest/userguide/getting-started-whatsapp.html) |
+| Template and conversation context | Check template status, approved purpose and locale. Treat inbound replies and business-initiated notifications as separate workflows and evaluate provider restrictions before creating a request. | [Template and conversation context](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-templates.html) |
+| Outbound result and inbound events | Use event destinations to process inbound messages and delivery status. Correlate the provider status with an application intent and treat repeat events as expected in downstream processing. | [Outbound result and inbound events](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-event-destinations.html) |
+| Consent and human escalation | Decide how the app records recipient preferences and routes inquiries to approved staff. Keep a graceful path for provider failures and unapproved template or language combinations. | [Consent and human escalation](https://docs.aws.amazon.com/social-messaging/latest/userguide/whatsapp-send-message.html) |
 
 ### Review a synthetic delivery update template
 
@@ -42,35 +46,51 @@ Use the [contact routing and follow-up fixture](amazon-connect-customer.md#simul
 
 ## Development and troubleshooting tools
 
-- **A message fails while inbound replies continue.** Verify sender, account, template status and locale, then compare the request outcome with the expected event. The inbound route can stay healthy during an approved-content problem. [Troubleshooting reference](https://docs.aws.amazon.com/social-messaging/latest/userguide/whatsapp-send-message.html)
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A message fails while inbound replies continue | Verify sender, account, template status and locale, then compare the request outcome with the expected event. The inbound route can stay healthy during an approved-content problem. | [Troubleshooting reference](https://docs.aws.amazon.com/social-messaging/latest/userguide/whatsapp-send-message.html) |
 
 ## Videos and training
 
 ### Foundations
 
-- [Bring your conversations to WhatsApp with AWS End User Messaging Social](https://www.youtube.com/watch?v=iJJ8lbYJeE8) · shivam patel. Identify the AWS and WhatsApp roles in the messaging flow and compare setup with the current official requirements.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Bring your conversations to WhatsApp with AWS End User Messaging Social](https://www.youtube.com/watch?v=iJJ8lbYJeE8) | shivam patel | 2024-10 | Identify the AWS and WhatsApp roles in the messaging flow and compare setup with the current official requirements. |
 
 ### Topic deep dives
 
-- [CTO Coffee Hour - AWS End User Messaging Social](https://www.youtube.com/watch?v=kR5tdFfqqWQ) · Schematical. Review the provider integration and compare the demo with the current event and template docs.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [CTO Coffee Hour - AWS End User Messaging Social](https://www.youtube.com/watch?v=kR5tdFfqqWQ) | Schematical | 2026-06 | Review the provider integration and compare the demo with the current event and template docs. |
 
 ### Architecture and project walkthroughs
 
-- [AWS re:Invent 2025 - Scale Customer Engagement with WhatsApp Business on AWS (SEC101)](https://www.youtube.com/watch?v=oqbrV-4lISs) · AWS Events. Follow a deployment and customer engagement case. Identify the business account, approved templates and delivery evidence.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2025 - Scale Customer Engagement with WhatsApp Business on AWS (SEC101)](https://www.youtube.com/watch?v=oqbrV-4lISs) | AWS Events | 2025-12 | Follow a deployment and customer engagement case. Identify the business account, approved templates and delivery evidence. |
 
 ## DevOps and infrastructure as code
 
-- **Social Messaging API and event destinations.** Version the template identifier and locale contract, status mapping and deduplication behavior with the application. Protect provider and cross-account credentials outside the repo. [Social Messaging API and event destinations](https://docs.aws.amazon.com/social-messaging/latest/APIReference/Welcome.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Social Messaging API and event destinations | Version the template identifier and locale contract, status mapping and deduplication behavior with the application. Protect provider and cross-account credentials outside the repo. | [Social Messaging API and event destinations](https://docs.aws.amazon.com/social-messaging/latest/APIReference/Welcome.html) |
+| AWS CLI and SDK | Inspect the request and response for `list-linked-whatsapp-business-accounts`. Compare service state and identifiers with those expected in the worked example. | [CLI list-linked-whatsapp-business-accounts](https://docs.aws.amazon.com/cli/latest/reference/socialmessaging/list-linked-whatsapp-business-accounts.html) · [Boto3 socialmessaging](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/socialmessaging.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. One allowed template intent is staged. The unapproved and preference-denied cases produce no send intent. A repeat delivery status updates the existing record. | [Social Messaging API and event destinations](https://docs.aws.amazon.com/social-messaging/latest/APIReference/Welcome.html) |
 
 ## Security and enterprise architecture
 
-- **WhatsApp business account management.** Keep account onboarding and sending roles scoped independently. Record approvers for content and data retention, and keep raw customer messages out of broad operational dashboards. [WhatsApp business account management](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-waba_steps.html)
+| Design concern | What to review |
+| --- | --- |
+| WhatsApp business account management | Keep account onboarding and sending roles scoped independently. Record approvers for content and data retention, and keep raw customer messages out of broad operational dashboards. [WhatsApp business account management](https://docs.aws.amazon.com/social-messaging/latest/userguide/managing-waba_steps.html) |
 
 ## Study plan
 
-1. Read about [Business account and sender onboarding](https://docs.aws.amazon.com/social-messaging/latest/userguide/getting-started-whatsapp.html) and watch [Bring your conversations to WhatsApp with AWS End User Messaging Social](https://www.youtube.com/watch?v=iJJ8lbYJeE8). Draw the business account, approved sender, template and event destination.
-2. Work through [Review a synthetic delivery update template](#review-a-synthetic-delivery-update-template). Review the approved locale, preference and template outcomes for the three fixture inputs.
-3. Choose evidence to distinguish an invalid template request from a delivery problem after provider acceptance.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read about [Business account and sender onboarding](https://docs.aws.amazon.com/social-messaging/latest/userguide/getting-started-whatsapp.html) and watch [Bring your conversations to WhatsApp with AWS End User Messaging Social](https://www.youtube.com/watch?v=iJJ8lbYJeE8). Draw the business account, approved sender, template and event destination. |
+| 2 | Work through [Review a synthetic delivery update template](#review-a-synthetic-delivery-update-template). Review the approved locale, preference and template outcomes for the three fixture inputs. |
+| 3 | Choose evidence to distinguish an invalid template request from a delivery problem after provider acceptance. |
 
 ## Start-here bookmarks
 

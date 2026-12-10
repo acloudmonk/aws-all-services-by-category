@@ -44,10 +44,10 @@ A synthetic failing hook leaves the healthy task set serving traffic. In the suc
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| ECS deployment waits at the traffic step | Check the deployment event, target health, listener and target-group mapping, container port, hook results and CodeDeploy service role. Verify which deployment controller owns the service. [Reference](https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-ecs.html) |
-| Rollback still returns data errors | Compare old task and schema assumptions, backing data state, and routing. Identify application recovery actions separate from traffic reversal. [Reference](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| ECS deployment waits at the traffic step | Check the deployment event, target health, listener and target-group mapping, container port, hook results and CodeDeploy service role. Verify which deployment controller owns the service. | [Reference](https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-ecs.html) |
+| Rollback still returns data errors | Compare old task and schema assumptions, backing data state, and routing. Identify application recovery actions separate from traffic reversal. | [Reference](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html) |
 
 ## Videos and training
 
@@ -55,44 +55,51 @@ Use public recordings as viewing material. Check the current official documentat
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [What is AWS CodeDeploy?](https://www.youtube.com/watch?v=lbBg9FMnnPM) | Digital Cloud Training | Deployment model introduction. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [What is AWS CodeDeploy?](https://www.youtube.com/watch?v=lbBg9FMnnPM) | Digital Cloud Training | Unknown | Deployment model introduction. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Devops CodeDeploy Deep Dive \| In-Place, Blue/Green Deployments, appspec.yml & EC2 Demo](https://www.youtube.com/watch?v=nvs5-0GTutw) | DheerajTechInsight | EC2 AppSpec and deployment strategies. |
-| [The Complete Guide to ECS Blue/Green Deployments on AWS](https://www.youtube.com/watch?v=xnHD_dCzE_E) | AWS Developers | ECS blue/green deployment walkthrough. |
-| [#31 - AWS CodeDeploy Linear vs Canary deployment & Auto Rollback with CloudWatch Alarm](https://www.youtube.com/watch?v=GPc6owvOMOs) | Viet Tran | Canary, linear traffic shifts, and rollback alarms. |
-| [Stop Your Bad Lambda Deployments Before They Hit Production](https://www.youtube.com/watch?v=gsLkVmkkOxc) | James Eastham | Pre-traffic testing for Lambda. |
-| [Validate or Roll Back Your Deployment with Amazon CloudWatch Synthetics](https://www.youtube.com/watch?v=DUIdbs_8AZA) | Amazon Web Services | Related validation and rollback evidence using Synthetics. |
-| [AWS Lambda Versions & Aliases - Stop Deploying Lambda Functions Directly](https://www.youtube.com/watch?v=4ydMNj833nU) | System Design Lab | Related Lambda versions and alias prerequisites. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Devops CodeDeploy Deep Dive \| In-Place, Blue/Green Deployments, appspec.yml & EC2 Demo](https://www.youtube.com/watch?v=nvs5-0GTutw) | DheerajTechInsight | Unknown | EC2 AppSpec and deployment strategies. |
+| [The Complete Guide to ECS Blue/Green Deployments on AWS](https://www.youtube.com/watch?v=xnHD_dCzE_E) | AWS Developers | 2025-08 | ECS blue/green deployment walkthrough. |
+| [#31 - AWS CodeDeploy Linear vs Canary deployment & Auto Rollback with CloudWatch Alarm](https://www.youtube.com/watch?v=GPc6owvOMOs) | Viet Tran | 2023-10 | Canary, linear traffic shifts, and rollback alarms. |
+| [Stop Your Bad Lambda Deployments Before They Hit Production](https://www.youtube.com/watch?v=gsLkVmkkOxc) | James Eastham | 2026-04 | Pre-traffic testing for Lambda. |
+| [Validate or Roll Back Your Deployment with Amazon CloudWatch Synthetics](https://www.youtube.com/watch?v=DUIdbs_8AZA) | Amazon Web Services | 2021-03 | Related validation and rollback evidence using Synthetics. |
+| [AWS Lambda Versions & Aliases - Stop Deploying Lambda Functions Directly](https://www.youtube.com/watch?v=4ydMNj833nU) | System Design Lab | 2026-04 | Related Lambda versions and alias prerequisites. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Project 18 of 100: Build a Prod CI/CD Pipeline on AWS \| ECS Blue/Green Deployment with CodePipeline](https://www.youtube.com/watch?v=gifdzDwpL6E) | CloudGuard Portfolio | Worked ECS blue/green pipeline. |
-| [#32 Blue/Green Deployment Amazon ECS Cluster with AWS CodePipline, CodeCommit, CodeBuild, CodeDeploy](https://www.youtube.com/watch?v=BFk_BwkEDHw) | Viet Tran | Trace CodeDeploy, CodeBuild and ECS in a blue/green project. |
-| [AWS CodeDeploy Setup Step-by-Step 🚀 EC2 + IAM + GitHub Complete Guide](https://www.youtube.com/watch?v=fuxZm0WY8_o) | Cloud Guru | Independent EC2 setup with the deployment agent, IAM roles, and source integration. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Project 18 of 100: Build a Prod CI/CD Pipeline on AWS \| ECS Blue/Green Deployment with CodePipeline](https://www.youtube.com/watch?v=gifdzDwpL6E) | CloudGuard Portfolio | 2026-05 | Worked ECS blue/green pipeline. |
+| [#32 Blue/Green Deployment Amazon ECS Cluster with AWS CodePipline, CodeCommit, CodeBuild, CodeDeploy](https://www.youtube.com/watch?v=BFk_BwkEDHw) | Viet Tran | 2023-10 | Trace CodeDeploy, CodeBuild and ECS in a blue/green project. |
+| [AWS CodeDeploy Setup Step-by-Step 🚀 EC2 + IAM + GitHub Complete Guide](https://www.youtube.com/watch?v=fuxZm0WY8_o) | Cloud Guru | 2026-02 | Independent EC2 setup with the deployment agent, IAM roles, and source integration. |
 
 ## DevOps and infrastructure as code
 
-Review DeploymentStyle, LoadBalancerInfo, AlarmConfiguration, AutoRollbackConfiguration and the service role. Pair the template with reviewed AppSpec and hook evidence. [CloudFormation CodeDeploy DeploymentGroup](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codedeploy-deploymentgroup.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review DeploymentStyle, LoadBalancerInfo, AlarmConfiguration, AutoRollbackConfiguration and the service role. Pair the template with reviewed AppSpec and hook evidence. | [CloudFormation CodeDeploy DeploymentGroup](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codedeploy-deploymentgroup.html) |
+| Terraform AWS provider | Review deployment group target scope, traffic behavior, alarms and rollback settings. | [Terraform codedeploy_deployment_group](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codedeploy_deployment_group) |
+| AWS CLI | Review the deployment group’s approved targets and rollback settings separately from the individual deployment and its lifecycle results. | [CLI get-deployment-group](https://docs.aws.amazon.com/cli/latest/reference/deploy/get-deployment-group.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation CodeDeploy DeploymentGroup](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codedeploy-deploymentgroup.html) |
 
 ## Security and enterprise architecture
 
-Scope initiation, deployment, and lifecycle hook identities. Agree who can stop, approve or roll back a change, and review compatibility and loss of secondary capacity. [CodeDeploy security](https://docs.aws.amazon.com/codedeploy/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope initiation, deployment, and lifecycle hook identities. Agree who can stop, approve or roll back a change, and review compatibility and loss of secondary capacity. [CodeDeploy security](https://docs.aws.amazon.com/codedeploy/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Explain which test result permits a traffic shift. |
-| 2 | Compare an ECS AppSpec lifecycle with a Lambda alias rollout. |
-| 3 | Trace a failed alarm and decide what application state needs separate reconciliation. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Explain which test result permits a traffic shift. |
+| 2 | Work through the example | Compare an ECS AppSpec lifecycle with a Lambda alias rollout. |
+| 3 | Check operational evidence | Trace a failed alarm and decide what application state needs separate reconciliation. |
 
 ## Start-here bookmarks
 

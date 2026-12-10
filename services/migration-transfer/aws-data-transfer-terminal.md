@@ -47,9 +47,9 @@ The plan budgets about 133 minutes, identifies a destination manifest owner, and
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Observed transfer falls below rehearsal speed | Check local disk read rate, link negotiation, transfer concurrency and destination permissions. Compare completed bytes with the remaining window before deciding whether to continue or split the upload. [AWS guidance](https://docs.aws.amazon.com/datatransferterminal/latest/userguide/tech-requirements.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Observed transfer falls below rehearsal speed | Check local disk read rate, link negotiation, transfer concurrency and destination permissions. Compare completed bytes with the remaining window before deciding whether to continue or split the upload. | [AWS guidance](https://docs.aws.amazon.com/datatransferterminal/latest/userguide/tech-requirements.html) |
 
 ## Videos and training
 
@@ -59,37 +59,42 @@ The facility workflow is useful across the recordings. Confirm the current locat
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How to Use AWS Data Transfer Terminal \| Amazon Web Services](https://www.youtube.com/watch?v=2TArYW1C3WU) | Amazon Web Services | Follow reservation, arrival, equipment setup, and a transfer at a facility. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How to Use AWS Data Transfer Terminal \| Amazon Web Services](https://www.youtube.com/watch?v=2TArYW1C3WU) | Amazon Web Services | 2025-07 | Follow reservation, arrival, equipment setup, and a transfer at a facility. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2024-Accelerate data transfer to the cloud with AWS Data Transfer Terminal(NET217-NEW)](https://www.youtube.com/watch?v=rAAJSs2mgyI) | AWS Events | Use the launch session to learn the operating model and review current locations and rules separately. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2024-Accelerate data transfer to the cloud with AWS Data Transfer Terminal(NET217-NEW)](https://www.youtube.com/watch?v=rAAJSs2mgyI) | AWS Events | 2024-12 | Use the launch session to learn the operating model and review current locations and rules separately. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2025 - 3x faster data migration with AWS Data Transfer Terminal (MAM224)](https://www.youtube.com/watch?v=EZKgN72E-ys) | AWS Events | Review an example of comparing facility throughput with another transfer path. Calculate the appropriate window for your own measured rate. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2025 - 3x faster data migration with AWS Data Transfer Terminal (MAM224)](https://www.youtube.com/watch?v=EZKgN72E-ys) | AWS Events | 2025-12 | Review an example of comparing facility throughput with another transfer path. Calculate the appropriate window for your own measured rate. |
 
 ## DevOps and infrastructure as code
 
-Keep equipment checks, data manifests and acceptance evidence in a reviewed runbook. Version the upload admission and retry plan separately from the reservation. [Reservation and team workflow](https://docs.aws.amazon.com/datatransferterminal/latest/userguide/reservationdetails.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep equipment checks, data manifests and acceptance evidence in a reviewed runbook. Version the upload admission and retry plan separately from the reservation. | [Reservation and team workflow](https://docs.aws.amazon.com/datatransferterminal/latest/userguide/reservationdetails.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Reservation and team workflow](https://docs.aws.amazon.com/datatransferterminal/latest/userguide/reservationdetails.html) |
 
 ## Security and enterprise architecture
 
-Assign responsibility for physical media, authorized staff, the destination account's access, and upload evidence. Use scoped credentials for any real transfer and keep all curriculum examples fictional. [Data Transfer Terminal data protection](https://docs.aws.amazon.com/datatransferterminal/latest/userguide/data-protection.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign responsibility for physical media, authorized staff, the destination account's access, and upload evidence. Use scoped credentials for any real transfer and keep all curriculum examples fictional. [Data Transfer Terminal data protection](https://docs.aws.amazon.com/datatransferterminal/latest/userguide/data-protection.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Estimate the window from the supplied throughput and buffer. |
-| 2 | Trace how the team proves what arrived before the handoff. |
-| 3 | Define a decision for remaining files if the reservation ends. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Estimate the window from the supplied throughput and buffer. |
+| 2 | Work through the example | Trace how the team proves what arrived before the handoff. |
+| 3 | Check operational evidence | Define a decision for remaining files if the reservation ends. |
 
 ## Start-here bookmarks
 

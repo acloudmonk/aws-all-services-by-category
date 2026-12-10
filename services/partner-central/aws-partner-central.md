@@ -8,11 +8,13 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [Partner Central overview](https://aws.amazon.com/partners/partner-central/) · [Getting Started Guide](https://docs.aws.amazon.com/partner-central/latest/getting-started/what-is-partner-central.html) · [Registration guide](https://docs.aws.amazon.com/partner-central/latest/getting-started/registering.html)
-- [Registration FAQ](https://docs.aws.amazon.com/partner-central/latest/getting-started/registration-faq.html) · [Migration FAQ](https://docs.aws.amazon.com/partner-central/latest/getting-started/migration-faq.html) · [CRM connector FAQ](https://docs.aws.amazon.com/partner-central/latest/crm/crm-connector-faq.html)
-- [Sales Guide](https://docs.aws.amazon.com/partner-central/latest/sales-guide/getting-started.html) · [Selling API reference](https://docs.aws.amazon.com/partner-central/latest/APIReference/API_Operations_Partner_Central_Selling_API.html) · [Account API guide](https://docs.aws.amazon.com/partner-central/latest/developer-guide/using-the-account-api.html) · [Selling API CLI example](https://docs.aws.amazon.com/cli/latest/reference/partnercentral-selling/get-opportunity.html)
-- [Supported Regions](https://docs.aws.amazon.com/partner-central/latest/developer-guide/supported-regions.html) · [Selling API Regions](https://docs.aws.amazon.com/partner-central/latest/developer-guide/selling-regions.html) · [Selling API quotas](https://docs.aws.amazon.com/partner-central/latest/developer-guide/quotas.html) · [Account API quotas](https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html)
-- [APN Services tier requirements and annual fees](https://aws.amazon.com/partners/services-tiers/) · [Partner program terms](https://aws.amazon.com/partners/terms-and-conditions/) · [Funding benefits and eligibility](https://aws.amazon.com/partners/funding/). Distinguish program fees and benefits from the cost of operating a CRM connector or custom integration.
+| Resource | Use it for |
+| --- | --- |
+| [Partner Central overview](https://aws.amazon.com/partners/partner-central/) · [Getting Started Guide](https://docs.aws.amazon.com/partner-central/latest/getting-started/what-is-partner-central.html) · [Registration guide](https://docs.aws.amazon.com/partner-central/latest/getting-started/registering.html) | Read the service model and prerequisites. |
+| [Registration FAQ](https://docs.aws.amazon.com/partner-central/latest/getting-started/registration-faq.html) · [Migration FAQ](https://docs.aws.amazon.com/partner-central/latest/getting-started/migration-faq.html) · [CRM connector FAQ](https://docs.aws.amazon.com/partner-central/latest/crm/crm-connector-faq.html) | Review common use cases and operating constraints. |
+| [Sales Guide](https://docs.aws.amazon.com/partner-central/latest/sales-guide/getting-started.html) · [Selling API reference](https://docs.aws.amazon.com/partner-central/latest/APIReference/API_Operations_Partner_Central_Selling_API.html) · [Account API guide](https://docs.aws.amazon.com/partner-central/latest/developer-guide/using-the-account-api.html) · [Selling API CLI example](https://docs.aws.amazon.com/cli/latest/reference/partnercentral-selling/get-opportunity.html) | Review the supported operations and the permissions they require. |
+| [Supported Regions](https://docs.aws.amazon.com/partner-central/latest/developer-guide/supported-regions.html) · [Selling API Regions](https://docs.aws.amazon.com/partner-central/latest/developer-guide/selling-regions.html) · [Selling API quotas](https://docs.aws.amazon.com/partner-central/latest/developer-guide/quotas.html) · [Account API quotas](https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html) | Confirm limits, endpoint scope and Regional availability. |
+| [APN Services tier requirements and annual fees](https://aws.amazon.com/partners/services-tiers/) · [Partner program terms](https://aws.amazon.com/partners/terms-and-conditions/) · [Funding benefits and eligibility](https://aws.amazon.com/partners/funding/) | Distinguish program fees and benefits from the cost of operating a CRM connector or custom integration |
 
 ## Topic-wise references
 
@@ -107,34 +109,41 @@ req-03: demo-west held for review
 
 ## Development and troubleshooting tools
 
-| Symptom | First evidence to inspect |
-| --- | --- |
-| A team member cannot access an opportunity after migration | Verify migration and the account used to enter Partner Central. Compare their IAM permissions and job responsibility with the documented access model. [Migration FAQ](https://docs.aws.amazon.com/partner-central/latest/getting-started/migration-faq.html) · [Controlling access](https://docs.aws.amazon.com/partner-central/latest/getting-started/controlling-access-in-aws-partner-central.html) |
-| An opportunity appears in the CRM but requires action in Partner Central | Inspect the opportunity's review status and any request for additional information. Compare review fields before changing a sales-stage mapping. [Opportunity review](https://docs.aws.amazon.com/partner-central/latest/sales-guide/opportunity-review-process.html) |
-| An update fails after two systems edit the same opportunity | Retrieve the current opportunity, compare its modification timestamp and inspect the differing fields. Route ownership conflicts for review and retry only a reconciled update. [GetOpportunity](https://docs.aws.amazon.com/partner-central/latest/APIReference/API_GetOpportunity.html) · [UpdateOpportunity](https://docs.aws.amazon.com/partner-central/latest/APIReference/API_UpdateOpportunity.html) |
-| Event-driven sync misses changes or hits throttling | Compare documented event types, EventBridge delivery and worker logs with current records from the API. Check regional operation quotas and use bounded retries and a periodic reconciliation pass. [Selling events](https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-partnercentral-selling.html) · [Selling API quotas](https://docs.aws.amazon.com/partner-central/latest/developer-guide/quotas.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A team member cannot access an opportunity after migration | Verify migration and the account used to enter Partner Central. Compare their IAM permissions and job responsibility with the documented access model. | [Migration FAQ](https://docs.aws.amazon.com/partner-central/latest/getting-started/migration-faq.html) · [Controlling access](https://docs.aws.amazon.com/partner-central/latest/getting-started/controlling-access-in-aws-partner-central.html) |
+| An opportunity appears in the CRM but requires action in Partner Central | Inspect the opportunity's review status and any request for additional information. Compare review fields before changing a sales-stage mapping. | [Opportunity review](https://docs.aws.amazon.com/partner-central/latest/sales-guide/opportunity-review-process.html) |
+| An update fails after two systems edit the same opportunity | Retrieve the current opportunity, compare its modification timestamp and inspect the differing fields. Route ownership conflicts for review and retry only a reconciled update. | [GetOpportunity](https://docs.aws.amazon.com/partner-central/latest/APIReference/API_GetOpportunity.html) · [UpdateOpportunity](https://docs.aws.amazon.com/partner-central/latest/APIReference/API_UpdateOpportunity.html) |
+| Event-driven sync misses changes or hits throttling | Compare documented event types, EventBridge delivery and worker logs with current records from the API. Check regional operation quotas and use bounded retries and a periodic reconciliation pass. | [Selling events](https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-partnercentral-selling.html) · [Selling API quotas](https://docs.aws.amazon.com/partner-central/latest/developer-guide/quotas.html) |
 
 ## Videos and training
 
 ### Partner Network and opportunity fundamentals
 
-- [Introduction to Amazon Web Services Partner Network](https://www.youtube.com/watch?v=TqbpT9DHBfQ) · Amazon Web Services. Use this overview to distinguish APN participation from operating cloud workloads. Read current program requirements alongside it.
-- [Accelerate the AWS Partner journey with self-guided experience](https://www.youtube.com/watch?v=W7_J_WrpByA) · AWS Events, re:Invent 2023. Follow the progression from onboarding to partner activities. Portal navigation in this recording is historical.
-- [Grow Your Business with the AWS Customer Engagement Program (ACE)](https://www.youtube.com/watch?v=IztX-XKVCC4) · AWS Partner Network. Identify where co-selling starts and what information AWS and the partner exchange.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon Web Services Partner Network](https://www.youtube.com/watch?v=TqbpT9DHBfQ) | Amazon Web Services | 2015-04 | Use this overview to distinguish APN participation from operating cloud workloads. Read current program requirements alongside it. |
+| [Accelerate the AWS Partner journey with self-guided experience](https://www.youtube.com/watch?v=W7_J_WrpByA) | AWS Events | 2023-12 | Follow the progression from onboarding to partner activities. Portal navigation in this recording is historical. |
+| [Grow Your Business with the AWS Customer Engagement Program (ACE)](https://www.youtube.com/watch?v=IztX-XKVCC4) | AWS Partner Network | 2023-07 | Identify where co-selling starts and what information AWS and the partner exchange. |
 
 ### Co-selling workflows and CRM projects
 
-- [Launch and progress your AWS offering: 5 tips from APN Sales](https://www.youtube.com/watch?v=jtqBwepLwCY) · AWS Events, re:Invent 2023. Listen for how the partner prepares its offering and works with a sales team. Consult the current Sales Guide for workflow labels.
-- [AI-powered co-sell: Unlock partner success with AWS Partner Central](https://www.youtube.com/watch?v=Vj29vehr6wc) · AWS Events, re:Invent 2025. Compare the co-selling workflow and recommended next actions shown in the session with the current Sales Guide.
-- [Automating sales cycles](https://www.youtube.com/watch?v=92g5w2a2C60) · AWS Events, re:Invent 2024. Follow the automated CRM workflow and identify where a retry or review decision belongs.
-- [How Vectra scaled AWS co-sell with Clazar ACE and Salesforce integration ft. Eric Renner](https://www.youtube.com/watch?v=zaN_lTHt1cA) · Clazar. Use this third-party case study to compare Salesforce workflow and handoff decisions with the AWS connector guide.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Launch and progress your AWS offering: 5 tips from APN Sales](https://www.youtube.com/watch?v=jtqBwepLwCY) | AWS Events | 2023-12 | Listen for how the partner prepares its offering and works with a sales team. Consult the current Sales Guide for workflow labels. |
+| [AI-powered co-sell: Unlock partner success with AWS Partner Central](https://www.youtube.com/watch?v=Vj29vehr6wc) | AWS Events | 2025-12 | Compare the co-selling workflow and recommended next actions shown in the session with the current Sales Guide. |
+| [Automating sales cycles](https://www.youtube.com/watch?v=92g5w2a2C60) | AWS Events | 2024-12 | Follow the automated CRM workflow and identify where a retry or review decision belongs. |
+| [How Vectra scaled AWS co-sell with Clazar ACE and Salesforce integration ft. Eric Renner](https://www.youtube.com/watch?v=zaN_lTHt1cA) | Clazar | 2025-11 | Use this third-party case study to compare Salesforce workflow and handoff decisions with the AWS connector guide. |
 
 Use the [current migration guide](https://docs.aws.amazon.com/partner-central/latest/getting-started/migrating-to-partner-central.html) for console migration and the [opportunity update guide](https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-opportunity-updates.html) for request-level concurrency details. The public videos focus on workflow and architecture.
 
 ## DevOps and infrastructure as code
 
-- **Version the integration contract.** Keep field mappings, review-state rules, normalized synthetic fixtures and schema assumptions in source control. Record the CRM ID, Partner Central ID, creation token and observed modification timestamp in durable state. Use an outbox or equivalent state tracking so workers can retry safely and recover after partial failures. [API best practices](https://docs.aws.amazon.com/partner-central/latest/developer-guide/best-practices.html) · [AWS CRM integration samples](https://github.com/aws-samples/partner-crm-integration-samples)
-- **Define the worker and observability in infrastructure as code.** Version its event rules, IAM role, diagnostics and failure routing. The Selling API notification guide specifies the default event bus in `us-east-1`. Treat event notifications as prompts to read the latest state. Review retries, quotas and notification permissions, and separate test configuration from production. AWS also documents a Selling API sandbox that requires AWS access for actual calls. This repository's exercise uses a local simulation. [Selling API notifications](https://docs.aws.amazon.com/partner-central/latest/developer-guide/selling-api-events.html) · [AWS Selling API sandbox](https://docs.aws.amazon.com/partner-central/latest/developer-guide/testing.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Version the integration contract | Keep field mappings, review-state rules, normalized synthetic fixtures and schema assumptions in source control. Record the CRM ID, Partner Central ID, creation token and observed modification timestamp in durable state. Use an outbox or equivalent state tracking so workers can retry safely and recover after partial failures. | [API best practices](https://docs.aws.amazon.com/partner-central/latest/developer-guide/best-practices.html) · [AWS CRM integration samples](https://github.com/aws-samples/partner-crm-integration-samples) |
+| Define the worker and observability in infrastructure as code | Version its event rules, IAM role, diagnostics and failure routing. The Selling API notification guide specifies the default event bus in `us-east-1`. Treat event notifications as prompts to read the latest state. Review retries, quotas and notification permissions, and separate test configuration from production. AWS also documents a Selling API sandbox that requires AWS access for actual calls. This repository's exercise uses a local simulation. | [Selling API notifications](https://docs.aws.amazon.com/partner-central/latest/developer-guide/selling-api-events.html) · [AWS Selling API sandbox](https://docs.aws.amazon.com/partner-central/latest/developer-guide/testing.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. Apply one update, ignore one replay, flag one conflict and hold one opportunity for review. The conflicting edit and the held update leave the local copies unchanged. | [API best practices](https://docs.aws.amazon.com/partner-central/latest/developer-guide/best-practices.html) |
 
 ## Security and enterprise architecture
 
@@ -144,10 +153,12 @@ Use the [current migration guide](https://docs.aws.amazon.com/partner-central/la
 
 ## Study plan
 
-1. Read the [Partner Central overview](https://aws.amazon.com/partners/partner-central/) and [registration and migration guidance](https://docs.aws.amazon.com/partner-central/latest/getting-started/registering.html). Explain who owns onboarding and how that decision differs for an existing APN organization.
-2. Watch the [ACE overview](https://www.youtube.com/watch?v=IztX-XKVCC4) and read the [opportunity review process](https://docs.aws.amazon.com/partner-central/latest/sales-guide/opportunity-review-process.html). Draft a fictional opportunity with an owner, a sales stage and a separate review state.
-3. Run the [local opportunity reconciliation](#reconcile-fictional-crm-opportunity-updates). Explain why the newer edit survives and what should happen if a request ID is reused with different content.
-4. Compare the [CRM connector](https://docs.aws.amazon.com/partner-central/latest/crm/connector-overview.html) with the [Selling API guide](https://docs.aws.amazon.com/partner-central/latest/developer-guide/aws-partner-central-api-reference-guide.html). Propose which fields each system owns and how you would recover from a missed notification.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read the [Partner Central overview](https://aws.amazon.com/partners/partner-central/) and [registration and migration guidance](https://docs.aws.amazon.com/partner-central/latest/getting-started/registering.html). Explain who owns onboarding and how that decision differs for an existing APN organization. |
+| 2 | Watch the [ACE overview](https://www.youtube.com/watch?v=IztX-XKVCC4) and read the [opportunity review process](https://docs.aws.amazon.com/partner-central/latest/sales-guide/opportunity-review-process.html). Draft a fictional opportunity with an owner, a sales stage and a separate review state. |
+| 3 | Run the [local opportunity reconciliation](#reconcile-fictional-crm-opportunity-updates). Explain why the newer edit survives and what should happen if a request ID is reused with different content. |
+| 4 | Compare the [CRM connector](https://docs.aws.amazon.com/partner-central/latest/crm/connector-overview.html) with the [Selling API guide](https://docs.aws.amazon.com/partner-central/latest/developer-guide/aws-partner-central-api-reference-guide.html). Propose which fields each system owns and how you would recover from a missed notification. |
 
 ## Start-here bookmarks
 

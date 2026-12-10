@@ -79,11 +79,11 @@ A local signature verifies for the approved bytes with the approved public key. 
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Signed package is rejected during deploy | Confirm the artifact identity, signing profile version, signature validity and enforcement policy. Compare actual deployment receipt with the package that passed review. [AWS guidance](https://docs.aws.amazon.com/lambda/latest/dg/configuration-codesigning.html) |
-| Expected image digest does not verify | Check the manifest digest, registry path, available signature and trusted identity. Verify whether a tag moved to another digest during promotion. [AWS guidance](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-signing-verification.html) |
-| Old release remains in use after revocation | Identify which artifacts and profile versions are affected. Inspect where enforcement runs and use the incident workflow to inventory or replace already running deployments. [AWS guidance](https://docs.aws.amazon.com/signer/latest/developerguide/revocation.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Signed package is rejected during deploy | Confirm the artifact identity, signing profile version, signature validity and enforcement policy. Compare actual deployment receipt with the package that passed review. | [AWS guidance](https://docs.aws.amazon.com/lambda/latest/dg/configuration-codesigning.html) |
+| Expected image digest does not verify | Check the manifest digest, registry path, available signature and trusted identity. Verify whether a tag moved to another digest during promotion. | [AWS guidance](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-signing-verification.html) |
+| Old release remains in use after revocation | Identify which artifacts and profile versions are affected. Inspect where enforcement runs and use the incident workflow to inventory or replace already running deployments. | [AWS guidance](https://docs.aws.amazon.com/signer/latest/developerguide/revocation.html) |
 
 ## Videos and training
 
@@ -91,39 +91,46 @@ The container recordings cover AWS Signer and external verification integrations
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Code Signing with AWS Signer - SCS-C03](https://www.youtube.com/watch?v=8ky1JvDY52g) | Cybr | Identify a signing profile, signature and enforcement point in an overview. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Code Signing with AWS Signer - SCS-C03](https://www.youtube.com/watch?v=8ky1JvDY52g) | Cybr | 2026-05 | Identify a signing profile, signature and enforcement point in an overview. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How To: Lambda Code Signing In AWS (2 Min) \| AWS Signer \| Signing Configuration](https://www.youtube.com/watch?v=uJsIA3wwPj0) | Gokce DB | Locate code signing configuration and its Lambda attachment. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How To: Lambda Code Signing In AWS (2 Min) \| AWS Signer \| Signing Configuration](https://www.youtube.com/watch?v=uJsIA3wwPj0) | Gokce DB | 2023-01 | Locate code signing configuration and its Lambda attachment. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Validate AWS Lambda code using AWS SIGNER 🚀](https://www.youtube.com/watch?v=rYFtC2XLLlw) | AWS cloud demos | Trace a Lambda code signing setup and compare the accepted and rejected deployment paths. |
-| [AWS re:Invent 2024 - Securing Amazon ECS workloads with AWS Signer and Amazon GuardDuty (SVS342)](https://www.youtube.com/watch?v=1fh7FennOOc) | AWS Events | Review the relationship between signing and separate runtime controls in an ECS deployment. |
-| [Signature Approved: Securing Kubernetes Workloads with Kyverno and AWS Signer](https://www.youtube.com/watch?v=ZGyccivF4OQ) | Cloud Türkiye | See AWS Signer and Kyverno used for container signature verification at admission. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Validate AWS Lambda code using AWS SIGNER 🚀](https://www.youtube.com/watch?v=rYFtC2XLLlw) | AWS cloud demos | 2025-04 | Trace a Lambda code signing setup and compare the accepted and rejected deployment paths. |
+| [AWS re:Invent 2024 - Securing Amazon ECS workloads with AWS Signer and Amazon GuardDuty (SVS342)](https://www.youtube.com/watch?v=1fh7FennOOc) | AWS Events | 2024-12 | Review the relationship between signing and separate runtime controls in an ECS deployment. |
+| [Signature Approved: Securing Kubernetes Workloads with Kyverno and AWS Signer](https://www.youtube.com/watch?v=ZGyccivF4OQ) | Cloud Türkiye | 2025-04 | See AWS Signer and Kyverno used for container signature verification at admission. |
 
 ## DevOps and infrastructure as code
 
-Version the signing profile configuration alongside the deployment trust policy. Keep the workflow's artifact digest, successful signature verification and release approval linked. Tests should cover an artifact altered after signing. [CloudFormation Signer SigningProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-signer-signingprofile.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Version the signing profile configuration alongside the deployment trust policy. Keep the workflow's artifact digest, successful signature verification and release approval linked. Tests should cover an artifact altered after signing. | [CloudFormation Signer SigningProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-signer-signingprofile.html) |
+| Terraform AWS provider | Review the signing platform and profile lifecycle. Confirm who can sign release artifacts and who can verify them. | [Terraform signer_signing_profile](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/signer_signing_profile) |
+| AWS CLI and SDK | Inspect the request and response for `get-signing-profile`. Compare service state and identifiers with those expected in the worked example. | [CLI get-signing-profile](https://docs.aws.amazon.com/cli/latest/reference/signer/get-signing-profile.html) · [Boto3 signer](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/signer.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation Signer SigningProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-signer-signingprofile.html) |
 
 ## Security and enterprise architecture
 
-Separate build, signing approval, signing execution, deployment and revocation. Give verification an independent policy owner and audit signer changes and artifact promotions. [AWS Signer security](https://docs.aws.amazon.com/signer/latest/developerguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate build, signing approval, signing execution, deployment and revocation. Give verification an independent policy owner and audit signer changes and artifact promotions. [AWS Signer security](https://docs.aws.amazon.com/signer/latest/developerguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare the verification choices for a Lambda package and a container digest. |
-| 2 | Verify the three local signature outcomes using synthetic bytes and trusted or untrusted public keys. |
-| 3 | Explain how to recover and roll forward after a revoked signing identity. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare the verification choices for a Lambda package and a container digest. |
+| 2 | Work through the example | Verify the three local signature outcomes using synthetic bytes and trusted or untrusted public keys. |
+| 3 | Check operational evidence | Explain how to recover and roll forward after a revoked signing identity. |
 
 ## Start-here bookmarks
 

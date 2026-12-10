@@ -90,11 +90,11 @@ The local verifier flags one file with equal size but a different hash and one e
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Task cannot connect or authorization fails | Check agent health where required, name resolution and approved routes. Then review source and destination credentials, storage policies and service role rights. [AWS guidance](https://docs.aws.amazon.com/datasync/latest/userguide/troubleshooting-tasks.html) |
-| Successful transfer has missing files | Compare included paths, transfer mode, task counters and available task report entries against the approved manifest. Confirm whether a file was changed during transfer. [AWS guidance](https://docs.aws.amazon.com/datasync/latest/userguide/task-reports.html) |
-| Verification mismatch after copy | Compare the destination key, file byte count and checksum results with the verified source boundary. Review the selected verification mode and whether metadata or content failed. [AWS guidance](https://docs.aws.amazon.com/datasync/latest/userguide/troubleshooting-task-verification.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Task cannot connect or authorization fails | Check agent health where required, name resolution and approved routes. Then review source and destination credentials, storage policies and service role rights. | [AWS guidance](https://docs.aws.amazon.com/datasync/latest/userguide/troubleshooting-tasks.html) |
+| Successful transfer has missing files | Compare included paths, transfer mode, task counters and available task report entries against the approved manifest. Confirm whether a file was changed during transfer. | [AWS guidance](https://docs.aws.amazon.com/datasync/latest/userguide/task-reports.html) |
+| Verification mismatch after copy | Compare the destination key, file byte count and checksum results with the verified source boundary. Review the selected verification mode and whether metadata or content failed. | [AWS guidance](https://docs.aws.amazon.com/datasync/latest/userguide/troubleshooting-task-verification.html) |
 
 ## Videos and training
 
@@ -104,42 +104,49 @@ Review supported task modes and verification options in the current AWS guide be
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS DataSync: Simplify Cloud Data Transfers](https://aws.amazon.com/video/watch/22c0aee3248/) | Amazon Web Services | Connect agents, locations, tasks, and transfer outcomes. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS DataSync: Simplify Cloud Data Transfers](https://aws.amazon.com/video/watch/22c0aee3248/) | Amazon Web Services | 2024-11 | Connect agents, locations, tasks, and transfer outcomes. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Cross partition data movement with AWS DataSync Enhanced mode \| Amazon Web Services](https://www.youtube.com/watch?v=BBcSHCUHjNk) | Amazon Web Services | Review an Enhanced mode example across partitions and confirm present-day supported locations. |
-| [AWS DataSyncScale out architectures and best practices \| Amazon Web Services](https://www.youtube.com/watch?v=9S8NFIvPPYo) | Amazon Web Services | Compare scale-out transfer choices, throughput and scheduling. |
-| [How to transfer data between Amazon S3 Buckets across AWS accounts with AWS DataSync](https://www.youtube.com/watch?v=iuJNm1J0AEI) | Amazon Web Services | Identify both account permissions and the transfer locations in a cross-account S3 workflow. |
-| [AWS re:Invent 2024 - Accelerate & automate secure data transfers at scale with AWS DataSync (STG204)](https://www.youtube.com/watch?v=XpiAezf3mPs) | AWS Events | Review how automated transfer architecture and security choices change with scale. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Cross partition data movement with AWS DataSync Enhanced mode \| Amazon Web Services](https://www.youtube.com/watch?v=BBcSHCUHjNk) | Amazon Web Services | 2026-09 | Review an Enhanced mode example across partitions and confirm present-day supported locations. |
+| [AWS DataSyncScale out architectures and best practices \| Amazon Web Services](https://www.youtube.com/watch?v=9S8NFIvPPYo) | Amazon Web Services | 2025-10 | Compare scale-out transfer choices, throughput and scheduling. |
+| [How to transfer data between Amazon S3 Buckets across AWS accounts with AWS DataSync](https://www.youtube.com/watch?v=iuJNm1J0AEI) | Amazon Web Services | 2025-02 | Identify both account permissions and the transfer locations in a cross-account S3 workflow. |
+| [AWS re:Invent 2024 - Accelerate & automate secure data transfers at scale with AWS DataSync (STG204)](https://www.youtube.com/watch?v=XpiAezf3mPs) | AWS Events | 2024-12 | Review how automated transfer architecture and security choices change with scale. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Demo Walkthrough of "Migrating Data using AWS Datasync" - Part I \| Amazon Web Services](https://www.youtube.com/watch?v=1rfnciicxEQ) | Amazon Web Services | Follow a transfer setup and execution walkthrough. |
-| [AWS DataSync Agents – SMB to S3 Migration with Terraform](https://www.youtube.com/watch?v=k2k5fNkow8I) | Mike's Cloud Solutions | Follow an independent SMB-to-S3 deployment example and review agent placement and IaC. |
-| [How can I use DataSync to transfer data from an Amazon EFS file system to an S3 bucket?](https://www.youtube.com/watch?v=JuSBUiWqBDY) | Amazon Web Services | Trace EFS as a source and S3 as a destination, including the role and target configuration. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Demo Walkthrough of "Migrating Data using AWS Datasync" - Part I \| Amazon Web Services](https://www.youtube.com/watch?v=1rfnciicxEQ) | Amazon Web Services | 2025-04 | Follow a transfer setup and execution walkthrough. |
+| [AWS DataSync Agents – SMB to S3 Migration with Terraform](https://www.youtube.com/watch?v=k2k5fNkow8I) | Mike's Cloud Solutions | 2026-03 | Follow an independent SMB-to-S3 deployment example and review agent placement and IaC. |
+| [How can I use DataSync to transfer data from an Amazon EFS file system to an S3 bucket?](https://www.youtube.com/watch?v=JuSBUiWqBDY) | Amazon Web Services | 2022-02 | Trace EFS as a source and S3 as a destination, including the role and target configuration. |
 
 ## DevOps and infrastructure as code
 
-Version locations, execution schedule, manifest scope, and verification and overwrite settings. Use a separate approval for destination deletion and keep report retention aligned with the migration window. [CloudFormation DataSync Task](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datasync-task.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Version locations, execution schedule, manifest scope, and verification and overwrite settings. Use a separate approval for destination deletion and keep report retention aligned with the migration window. | [CloudFormation DataSync Task](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datasync-task.html) |
+| Terraform AWS provider | Review task mode, filters, verification settings and logs. Compare the resulting manifest with source and destination requirements. | [Terraform datasync_task](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/datasync_task) |
+| AWS CLI and SDK | Inspect task source, destination and verification options, then check task execution counts and exceptions before approving cutover. | [CLI describe-task](https://docs.aws.amazon.com/cli/latest/reference/datasync/describe-task.html) · [Boto3 datasync](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/datasync.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation DataSync Task](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datasync-task.html) |
 
 ## Security and enterprise architecture
 
-Scope roles to the approved source and target paths. Limit permission changes and log access, and assign ownership for manifest changes, quarantine, exception handling, and acceptance evidence. [AWS DataSync security](https://docs.aws.amazon.com/datasync/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope roles to the approved source and target paths. Limit permission changes and log access, and assign ownership for manifest changes, quarantine, exception handling, and acceptance evidence. [AWS DataSync security](https://docs.aws.amazon.com/datasync/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map the locations, agent requirements, and transfer mode for the example. |
-| 2 | Run the local manifest fixture and explain the two initial differences. |
-| 3 | Plan the final incremental pass and what must be verified before promotion. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map the locations, agent requirements, and transfer mode for the example. |
+| 2 | Work through the example | Run the local manifest fixture and explain the two initial differences. |
+| 3 | Check operational evidence | Plan the final incremental pass and what must be verified before promotion. |
 
 ## Start-here bookmarks
 

@@ -47,11 +47,11 @@ The isolated test instance boots but never consumes live messages. The cutover c
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Replication remains unhealthy | Check source-side reachability, staging connectivity, replication status and disk or server prerequisites. Confirm that the state refers to the expected source system. [AWS guidance](https://docs.aws.amazon.com/mgn/latest/ug/migration-dashboard.html) |
-| Test instance launches and service is unhealthy | Compare launch template settings, VPC routes, security groups, startup configuration and dependency access. Keep the test environment isolated while investigating. [AWS guidance](https://docs.aws.amazon.com/mgn/latest/ug/launch-settings.html) |
-| Cutover arrives with an unverified launch | Hold the traffic switch. Check the migration lifecycle, target boot, application health and the current source-side recovery decision before marking complete. [AWS guidance](https://docs.aws.amazon.com/mgn/latest/ug/launch-cutover.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Replication remains unhealthy | Check source-side reachability, staging connectivity, replication status and disk or server prerequisites. Confirm that the state refers to the expected source system. | [AWS guidance](https://docs.aws.amazon.com/mgn/latest/ug/migration-dashboard.html) |
+| Test instance launches and service is unhealthy | Compare launch template settings, VPC routes, security groups, startup configuration and dependency access. Keep the test environment isolated while investigating. | [AWS guidance](https://docs.aws.amazon.com/mgn/latest/ug/launch-settings.html) |
+| Cutover arrives with an unverified launch | Hold the traffic switch. Check the migration lifecycle, target boot, application health and the current source-side recovery decision before marking complete. | [AWS guidance](https://docs.aws.amazon.com/mgn/latest/ug/launch-cutover.html) |
 
 ## Videos and training
 
@@ -61,40 +61,46 @@ Older recordings use AWS Application Migration Service, the previous name for Tr
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Application Migration Service (MGN) Explained \| Migrate to the Cloud Seamlessly!](https://www.youtube.com/watch?v=tABIUDj0VYk) | SuccPinn Cloud & DevOps + AI | Orient yourself to the server rehost workflow under its previous service name. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Application Migration Service (MGN) Explained \| Migrate to the Cloud Seamlessly!](https://www.youtube.com/watch?v=tABIUDj0VYk) | SuccPinn Cloud & DevOps + AI | Unknown | Orient yourself to the server rehost workflow under its previous service name. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Manage Large-Scale Migrations with AWS Application Migration Service \| Amazon Web Services](https://www.youtube.com/watch?v=QtprAMqsdN0) | Amazon Web Services | Review how a larger migration is grouped into applications and coordinated waves. |
-| [Add Custom Post-Launch Actions in AWS Application Migration Service \| Amazon Web Services](https://www.youtube.com/watch?v=sex_rlQQCd4) | Amazon Web Services | Find where to configure reviewed postlaunch actions and reason about change scope. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Manage Large-Scale Migrations with AWS Application Migration Service \| Amazon Web Services](https://www.youtube.com/watch?v=QtprAMqsdN0) | Amazon Web Services | 2023-08 | Review how a larger migration is grouped into applications and coordinated waves. |
+| [Add Custom Post-Launch Actions in AWS Application Migration Service \| Amazon Web Services](https://www.youtube.com/watch?v=sex_rlQQCd4) | Amazon Web Services | 2022-12 | Find where to configure reviewed postlaunch actions and reason about change scope. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Application Migration Service (MGN) – End-to-End Migration Example](https://www.youtube.com/watch?v=aHauslEhFrw) | Mike's Cloud Solutions | Trace a complete migration from source registration through test and cutover. |
-| [Migrate a Virtual Machine from GCP to AWS using AWS Application Migration Service (MGN)](https://www.youtube.com/watch?v=oZOH9luR5rI) | Amazon Web Services | Review an external VM source including network and test launch assumptions. |
-| [AWS Application Migration Service - Technical session and demo](https://www.youtube.com/watch?v=lSBwvBlZ864) | My experiences on the IT "Battlefield" | Use a technical demo to review replication health and the rehost execution path. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Application Migration Service (MGN) – End-to-End Migration Example](https://www.youtube.com/watch?v=aHauslEhFrw) | Mike's Cloud Solutions | 2026-03 | Trace a complete migration from source registration through test and cutover. |
+| [Migrate a Virtual Machine from GCP to AWS using AWS Application Migration Service (MGN)](https://www.youtube.com/watch?v=oZOH9luR5rI) | Amazon Web Services | 2024-08 | Review an external VM source including network and test launch assumptions. |
+| [AWS Application Migration Service - Technical session and demo](https://www.youtube.com/watch?v=lSBwvBlZ864) | My experiences on the IT "Battlefield" | 2021-07 | Use a technical demo to review replication health and the rehost execution path. |
 
 ## DevOps and infrastructure as code
 
-Track launch template version, postlaunch actions and required tests per wave. Keep the source stop, target start, and fallback instructions in the same reviewed change. [Transform MGN launch settings](https://docs.aws.amazon.com/mgn/latest/ug/launch-settings.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Track launch template version, postlaunch actions and required tests per wave. Keep the source stop, target start, and fallback instructions in the same reviewed change. | [Transform MGN launch settings](https://docs.aws.amazon.com/mgn/latest/ug/launch-settings.html) |
+| AWS CLI and SDK | Inspect the request and response for `describe-source-servers`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-source-servers](https://docs.aws.amazon.com/cli/latest/reference/mgn/describe-source-servers.html) · [Boto3 mgn](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/mgn.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Transform MGN launch settings](https://docs.aws.amazon.com/mgn/latest/ug/launch-settings.html) |
 
 ## Security and enterprise architecture
 
-Separate staging, test and production launch permissions. Review source network, service-linked roles, encrypted storage, and evidence retention. Assign one owner for when cutover is complete and when source retirement is authorized. [AWS Transform MGN security](https://docs.aws.amazon.com/mgn/latest/ug/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate staging, test and production launch permissions. Review source network, service-linked roles, encrypted storage, and evidence retention. Assign one owner for when cutover is complete and when source retirement is authorized. [AWS Transform MGN security](https://docs.aws.amazon.com/mgn/latest/ug/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace the source, replication staging and target launch paths. |
-| 2 | Decide how an isolated test proves readiness without consuming production work. |
-| 3 | Write go, hold, and finalize conditions for the worker wave. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace the source, replication staging and target launch paths. |
+| 2 | Work through the example | Decide how an isolated test proves readiness without consuming production work. |
+| 3 | Check operational evidence | Write go, hold, and finalize conditions for the worker wave. |
 
 ## Start-here bookmarks
 

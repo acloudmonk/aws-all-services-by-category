@@ -38,9 +38,9 @@ The metrics and archive groups can progress at different rates. Replaying metric
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A topic works for publishers but the consumer lags | Check bootstrap string, auth and permitted network paths, then compare assignment, partition skew, rebalance, offsets and downstream throughput. [AWS guidance](https://docs.aws.amazon.com/msk/latest/developerguide/consumer-lag.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A topic works for publishers but the consumer lags | Check bootstrap string, auth and permitted network paths, then compare assignment, partition skew, rebalance, offsets and downstream throughput. | [AWS guidance](https://docs.aws.amazon.com/msk/latest/developerguide/consumer-lag.html) |
 
 ## Videos and training
 
@@ -48,41 +48,49 @@ Use public recordings as viewing material. Consult the AWS documentation for cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Get Started with Amazon Managed Streaming for Apache Kafka (MSK) \| Amazon Web Services](https://www.youtube.com/watch?v=5WaIgJwYpS8) | Amazon Web Services | Review Kafka fundamentals in Amazon MSK. |
-| [Get Started with MSK Serverless \| Amazon Web Services](https://www.youtube.com/watch?v=Ask0ajHnDgc) | Amazon Web Services | Compare managed Kafka deployment choices in MSK. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Get Started with Amazon Managed Streaming for Apache Kafka (MSK) \| Amazon Web Services](https://www.youtube.com/watch?v=5WaIgJwYpS8) | Amazon Web Services | 2022-11 | Review Kafka fundamentals in Amazon MSK. |
+| [Get Started with MSK Serverless \| Amazon Web Services](https://www.youtube.com/watch?v=Ask0ajHnDgc) | Amazon Web Services | 2022-12 | Compare managed Kafka deployment choices in MSK. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to Amazon MSK Connect \| Amazon Web Services](https://www.youtube.com/watch?v=KtECJViknCM) | Amazon Web Services | Learn when a managed connector fits an integration. |
-| [Build your first connector for Amazon MSK Connect \| Amazon Web Services](https://www.youtube.com/watch?v=9H86aJixPmw) | Amazon Web Services | See a connector-based integration path. |
-| [Apache Kafka in 20 Minutes – Architecture, AWS MSK & Consumer Lag - DevWise SRE Tips](https://www.youtube.com/watch?v=AHJSA68Anx0) | DevWise | Investigate consumer lag and the metrics behind it. |
-| [Perform Common Operations on an Amazon MSK Cluster \| Amazon Web Services](https://www.youtube.com/watch?v=AUx5x_jrX6I) | Amazon Web Services | Study day-to-day operations for managed Kafka. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon MSK Connect \| Amazon Web Services](https://www.youtube.com/watch?v=KtECJViknCM) | Amazon Web Services | 2022-11 | Learn when a managed connector fits an integration. |
+| [Build your first connector for Amazon MSK Connect \| Amazon Web Services](https://www.youtube.com/watch?v=9H86aJixPmw) | Amazon Web Services | 2023-05 | See a connector-based integration path. |
+| [Apache Kafka in 20 Minutes – Architecture, AWS MSK & Consumer Lag - DevWise SRE Tips](https://www.youtube.com/watch?v=AHJSA68Anx0) | DevWise | 2026-06 | Investigate consumer lag and the metrics behind it. |
+| [Perform Common Operations on an Amazon MSK Cluster \| Amazon Web Services](https://www.youtube.com/watch?v=AUx5x_jrX6I) | Amazon Web Services | 2023-02 | Study day-to-day operations for managed Kafka. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon MSK Tutorial: Kafka Cluster Setup](https://aws.amazon.com/video/watch/e92add481e5/) | Amazon Web Services | Identify the steps and configuration in an MSK cluster setup. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon MSK Tutorial: Kafka Cluster Setup](https://aws.amazon.com/video/watch/e92add481e5/) | Amazon Web Services | 2024-11 | Identify the steps and configuration in an MSK cluster setup. |
 
 ## DevOps and infrastructure as code
 
-Review connector version, task limits, IAM and connection properties where used. Keep producer schema and consumer checkpoints outside cluster creation. [CloudFormation MSK Connect Connector](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kafkaconnect-connector.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review connector version, task limits, IAM and connection properties where used. Keep producer schema and consumer checkpoints outside cluster creation. | [CloudFormation MSK Connect Connector](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kafkaconnect-connector.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved msk design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-msk-cluster.html) |
+| Terraform AWS provider | Review broker topology, authentication and networking. Confirm how producer and consumer connections behave during a change. | [Terraform msk_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/msk_cluster) |
+| AWS CLI and SDK | Inspect the request and response for `describe-cluster-v2`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-cluster-v2](https://docs.aws.amazon.com/cli/latest/reference/kafka/describe-cluster-v2.html) · [Boto3 kafka](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/kafka.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation MSK Connect Connector](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kafkaconnect-connector.html) |
 
 ## Security and enterprise architecture
 
-Use scoped auth, access control and private connectivity where appropriate. Define who can modify topics, replay, and change retention. [Amazon MSK security](https://docs.aws.amazon.com/msk/latest/developerguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use scoped auth, access control and private connectivity where appropriate. Define who can modify topics, replay, and change retention. [Amazon MSK security](https://docs.aws.amazon.com/msk/latest/developerguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace two groups' positions in a topic. |
-| 2 | Decide what partitions can preserve for an order. |
-| 3 | Separate an authentication failure from sink-driven lag. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace two groups' positions in a topic. |
+| 2 | Work through the example | Decide what partitions can preserve for an order. |
+| 3 | Check operational evidence | Separate an authentication failure from sink-driven lag. |
 
 ## Start-here bookmarks
 

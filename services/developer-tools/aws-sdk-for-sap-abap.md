@@ -33,35 +33,40 @@ The fixture maps both an accepted response and a lost response to a single logic
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A document retries after an apparent success | Check exception mapping, persistence and stable reference, and verify which system owns the current delivery status. [Reference](https://docs.aws.amazon.com/sdk-for-sapabap/latest/developer-guide/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A document retries after an apparent success | Check exception mapping, persistence and stable reference, and verify which system owns the current delivery status. | [Reference](https://docs.aws.amazon.com/sdk-for-sapabap/latest/developer-guide/) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Accelerate business process innovation with the AWS SDK for SAP ABAP](https://www.youtube.com/watch?v=CHilVmOw81M) | ABAPConf | SDK and SAP business process integration. |
-| [Build Document Management solutions for SAP with AWS SDK for SAP ABAP and CxLink Documents](https://www.youtube.com/watch?v=6xEbdsVJLVM) | Amazon Web Services | Document workflow and SDK integration example. |
-| [🟢 Revolutionize SAP BTP Extensions with AWS SDK for ABAP to implement a Clean Core Strategy](https://www.youtube.com/watch?v=SNgrpU1Srf8) | SAP Developers | SAP extension architecture and clean-core strategy. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Accelerate business process innovation with the AWS SDK for SAP ABAP](https://www.youtube.com/watch?v=CHilVmOw81M) | ABAPConf | 2024-01 | SDK and SAP business process integration. |
+| [Build Document Management solutions for SAP with AWS SDK for SAP ABAP and CxLink Documents](https://www.youtube.com/watch?v=6xEbdsVJLVM) | Amazon Web Services | 2023-06 | Document workflow and SDK integration example. |
+| [🟢 Revolutionize SAP BTP Extensions with AWS SDK for ABAP to implement a Clean Core Strategy](https://www.youtube.com/watch?v=SNgrpU1Srf8) | SAP Developers | 2024-10 | SAP extension architecture and clean-core strategy. |
 
 ## DevOps and infrastructure as code
 
-Keep the adapter in a reviewed transport, map client settings separately and use synthetic request fixtures for retry and failure. [SAP ABAP SDK guide](https://docs.aws.amazon.com/sdk-for-sapabap/latest/developer-guide/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep the adapter in a reviewed transport, map client settings separately and use synthetic request fixtures for retry and failure. | [SAP ABAP SDK guide](https://docs.aws.amazon.com/sdk-for-sapabap/latest/developer-guide/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [SAP ABAP SDK guide](https://docs.aws.amazon.com/sdk-for-sapabap/latest/developer-guide/) |
 
 ## Security and enterprise architecture
 
-Limit the SDK runtime identity and protect SAP business data from logs and examples. Confirm support responsibilities and connection ownership. [SAP ABAP SDK documentation](https://docs.aws.amazon.com/sdk-for-sapabap/latest/developer-guide/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit the SDK runtime identity and protect SAP business data from logs and examples. Confirm support responsibilities and connection ownership. [SAP ABAP SDK documentation](https://docs.aws.amazon.com/sdk-for-sapabap/latest/developer-guide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace a lost-response case. |
-| 2 | Identify the SAP and AWS ownership boundary. |
-| 3 | Choose the synthetic exception to drive reconciliation. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace a lost-response case. |
+| 2 | Work through the example | Identify the SAP and AWS ownership boundary. |
+| 3 | Check operational evidence | Choose the synthetic exception to drive reconciliation. |
 
 ## Start-here bookmarks
 

@@ -35,37 +35,44 @@ If customer C-17 appears in two runs with different timestamps, the dataset keep
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Flow succeeds with fewer records than expected | Compare the source query window, filters, timestamp used for incremental transfer, mapped records and run results. Check whether the connector user could see the expected source objects. [AWS guidance](https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html) |
-| Destination receives no data after a connection change | Check connector profile health and permissions, destination prefix, bucket and key policy, and run errors. Distinguish a denied delivery from an empty source result. [AWS guidance](https://docs.aws.amazon.com/appflow/latest/userguide/flows-manage.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Flow succeeds with fewer records than expected | Compare the source query window, filters, timestamp used for incremental transfer, mapped records and run results. Check whether the connector user could see the expected source objects. | [AWS guidance](https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html) |
+| Destination receives no data after a connection change | Check connector profile health and permissions, destination prefix, bucket and key policy, and run errors. Distinguish a denied delivery from an empty source result. | [AWS guidance](https://docs.aws.amazon.com/appflow/latest/userguide/flows-manage.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current AWS documentation for supported options and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [What is Amazon AppFlow? \| Amazon Web Services](https://www.youtube.com/watch?v=6NSxo5syl40) | Amazon Web Services | AWS overview of connectors, triggers, and managed data transfer. |
-| [Copy Salesforce Data to S3 with AppFlow](https://aws.amazon.com/video/watch/0c7a6aa900c/) | Amazon Web Services | Trace a Salesforce-to-S3 transfer and compare the mappings with the fictional reporting flow. |
-| [How to Insert new Salesforce Records with Data in Amazon S3 Using Amazon AppFlow](https://www.youtube.com/watch?v=s6_Nczvb4Mc) | Amazon Web Services | Review the reverse direction from S3 to Salesforce and how record creation differs from a reporting extract. |
-| [How to Use Machine Learning to Enrich Salesforce Data Using Amazon AppFlow With Amazon Sagemaker](https://www.youtube.com/watch?v=A5lPDRkWONI) | Amazon Web Services | Follow an AppFlow data path used by an enrichment application. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [What is Amazon AppFlow? \| Amazon Web Services](https://www.youtube.com/watch?v=6NSxo5syl40) | Amazon Web Services | 2022-11 | AWS overview of connectors, triggers, and managed data transfer. |
+| [Copy Salesforce Data to S3 with AppFlow](https://aws.amazon.com/video/watch/0c7a6aa900c/) | Amazon Web Services | 2024-11 | Trace a Salesforce-to-S3 transfer and compare the mappings with the fictional reporting flow. |
+| [How to Insert new Salesforce Records with Data in Amazon S3 Using Amazon AppFlow](https://www.youtube.com/watch?v=s6_Nczvb4Mc) | Amazon Web Services | 2020-09 | Review the reverse direction from S3 to Salesforce and how record creation differs from a reporting extract. |
+| [How to Use Machine Learning to Enrich Salesforce Data Using Amazon AppFlow With Amazon Sagemaker](https://www.youtube.com/watch?v=A5lPDRkWONI) | Amazon Web Services | 2020-11 | Follow an AppFlow data path used by an enrichment application. |
 
 ## DevOps and infrastructure as code
 
-Review the trigger, source and destination configs and mapping tasks together. Keep connector authorizations outside template values and verify required platform permissions without exposing tokens. [CloudFormation AppFlow Flow](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appflow-flow.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the trigger, source and destination configs and mapping tasks together. Keep connector authorizations outside template values and verify required platform permissions without exposing tokens. | [CloudFormation AppFlow Flow](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appflow-flow.html) |
+| Terraform AWS provider | Review source, connector permissions, trigger and field mappings against sample input. | [Terraform appflow_flow](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/appflow_flow) |
+| AWS CLI and SDK | Inspect the request and response for `describe-flow`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-flow](https://docs.aws.amazon.com/cli/latest/reference/appflow/describe-flow.html) · [Boto3 appflow](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/appflow.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation AppFlow Flow](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appflow-flow.html) |
 
 ## Security and enterprise architecture
 
-Assign the SaaS team ownership of connector authorization and the data team ownership of mapping, retention, and reconciliation. Restrict the landing prefix and check which connectors support private paths. [AppFlow security](https://docs.aws.amazon.com/appflow/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign the SaaS team ownership of connector authorization and the data team ownership of mapping, retention, and reconciliation. Restrict the landing prefix and check which connectors support private paths. [AppFlow security](https://docs.aws.amazon.com/appflow/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Choose a transfer frequency and a checkpoint field for the fictional CRM extract. |
-| 2 | Compare full and incremental transfer after a late update with the same customer key. |
-| 3 | Use the sample symptom table to separate a filter mismatch from a destination permission failure. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Choose a transfer frequency and a checkpoint field for the fictional CRM extract. |
+| 2 | Work through the example | Compare full and incremental transfer after a late update with the same customer key. |
+| 3 | Check operational evidence | Use the sample symptom table to separate a filter mismatch from a destination permission failure. |
 
 ## Start-here bookmarks
 

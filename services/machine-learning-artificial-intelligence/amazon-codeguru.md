@@ -36,9 +36,9 @@ The benchmark identifies repeated serialization in the slower build as the hypot
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Profiling view is sparse | Confirm agent setup, profiling group, permissions and comparison window, then verify the worker served comparable load. [AWS guidance](https://docs.aws.amazon.com/codeguru/latest/profiler-ug/troubleshooting.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Profiling view is sparse | Confirm agent setup, profiling group, permissions and comparison window, then verify the worker served comparable load. | [AWS guidance](https://docs.aws.amazon.com/codeguru/latest/profiler-ug/troubleshooting.html) |
 
 ## Videos and training
 
@@ -48,32 +48,39 @@ Legacy Reviewer examples are useful for existing repositories. Check the publish
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to Amazon CodeGuru](https://www.youtube.com/watch?v=oUeSW1STqKY) | Amazon Web Services | Learn the historical division between review and profiling. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon CodeGuru](https://www.youtube.com/watch?v=oUeSW1STqKY) | Amazon Web Services | 2020-10 | Learn the historical division between review and profiling. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Improve the Quality of Your Java Code Using Amazon CodeGuru Reviewer](https://www.youtube.com/watch?v=m2w5UdBqZ7E) | Amazon Web Services | Review a historical static review example for Java code. |
-| [Improve your application efficiency using CodeGuru Profiler \| Amazon Web Services](https://www.youtube.com/watch?v=XKhkVwKDFcQ) | Amazon Web Services | Interpret how Profiler identifies a slow or expensive code path. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Improve the Quality of Your Java Code Using Amazon CodeGuru Reviewer](https://www.youtube.com/watch?v=m2w5UdBqZ7E) | Amazon Web Services | 2020-10 | Review a historical static review example for Java code. |
+| [Improve your application efficiency using CodeGuru Profiler \| Amazon Web Services](https://www.youtube.com/watch?v=XKhkVwKDFcQ) | Amazon Web Services | 2021-08 | Interpret how Profiler identifies a slow or expensive code path. |
 
 ## DevOps and infrastructure as code
 
-Keep the profiling group and reporting permissions under review, and record the release identity and scenario used for each benchmark. [CodeGuru Profiler profiling group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codeguruprofiler-profilinggroup.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Keep the profiling group and reporting permissions under review, and record the release identity and scenario used for each benchmark. | [CodeGuru Profiler profiling group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codeguruprofiler-profilinggroup.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform codeguruprofiler_profiling_group](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codeguruprofiler_profiling_group) |
+| AWS CLI and SDK | Inspect the request and response for `describe-profiling-group`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-profiling-group](https://docs.aws.amazon.com/cli/latest/reference/codeguruprofiler/describe-profiling-group.html) · [Boto3 codeguruprofiler](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/codeguruprofiler.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CodeGuru Profiler profiling group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codeguruprofiler-profilinggroup.html) |
 
 ## Security and enterprise architecture
 
-Restrict profile access to engineering roles and avoid sensitive identifiers in observed code paths and reports. Assign an owner for alert follow-up and service lifecycle review. [Profiler FAQ](https://aws.amazon.com/codeguru/profiler/faqs/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Restrict profile access to engineering roles and avoid sensitive identifiers in observed code paths and reports. Assign an owner for alert follow-up and service lifecycle review. [Profiler FAQ](https://aws.amazon.com/codeguru/profiler/faqs/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Tell static findings and runtime evidence apart. |
-| 2 | Compare two equivalent capture windows. |
-| 3 | Write one controlled benchmark before recommending a code change. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Tell static findings and runtime evidence apart. |
+| 2 | Work through the example | Compare two equivalent capture windows. |
+| 3 | Check operational evidence | Write one controlled benchmark before recommending a code change. |
 
 ## Start-here bookmarks
 

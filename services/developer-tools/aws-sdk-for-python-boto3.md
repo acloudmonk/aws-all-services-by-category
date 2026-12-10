@@ -33,35 +33,40 @@ The test records one expected delete after success and no delete during the fail
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A fixture has an unexpected call order | Compare the stub queue, request parameters and application retry path. Check whether a missing region or credential fixture triggered client discovery. [Reference](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/stubber.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A fixture has an unexpected call order | Compare the stub queue, request parameters and application retry path. Check whether a missing region or credential fixture triggered client discovery. | [Reference](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/stubber.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How to use Python with the AWS Boto3 SDK - Hands-On Introduction](https://www.youtube.com/watch?v=QSDIKakB8qs) | Digital Cloud Training | Client setup and request and response basics. |
-| [Boto3 Tutorial for Beginners \| Introduction \| Installation and Configuration \| Hands-On Examples](https://www.youtube.com/watch?v=qYeujAx1wBI) | AWS Made Easy | Independent Boto3 workflow walkthrough. |
-| [How to Test Your Cloud Code Confidently \[PyOhio 2023\]](https://www.youtube.com/watch?v=DyzAb4ra4DM) | PyOhio | Independent cloud code testing and fixture design. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How to use Python with the AWS Boto3 SDK - Hands-On Introduction](https://www.youtube.com/watch?v=QSDIKakB8qs) | Digital Cloud Training | 2023-08 | Client setup and request and response basics. |
+| [Boto3 Tutorial for Beginners \| Introduction \| Installation and Configuration \| Hands-On Examples](https://www.youtube.com/watch?v=qYeujAx1wBI) | AWS Made Easy | 2024-07 | Independent Boto3 workflow walkthrough. |
+| [How to Test Your Cloud Code Confidently \[PyOhio 2023\]](https://www.youtube.com/watch?v=DyzAb4ra4DM) | PyOhio | 2023-12 | Independent cloud code testing and fixture design. |
 
 ## DevOps and infrastructure as code
 
-Review client configuration, exception handling and service adapters in code review. Add deterministic stub responses for boundary cases. [Boto3 client reference](https://docs.aws.amazon.com/boto3/latest/reference/services/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review client configuration, exception handling and service adapters in code review. Add deterministic stub responses for boundary cases. | [Boto3 client reference](https://docs.aws.amazon.com/boto3/latest/reference/services/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Boto3 client reference](https://docs.aws.amazon.com/boto3/latest/reference/services/) |
 
 ## Security and enterprise architecture
 
-Use runtime identity for real applications and explicit synthetic inputs offline. Keep IDs and logging details scoped to the task. [Boto3 credential configuration](https://docs.aws.amazon.com/boto3/latest/guide/credentials.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use runtime identity for real applications and explicit synthetic inputs offline. Keep IDs and logging details scoped to the task. [Boto3 credential configuration](https://docs.aws.amazon.com/boto3/latest/guide/credentials.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace receive, durable handoff and delete. |
-| 2 | Predict a stub mismatch for an extra call. |
-| 3 | Map one retryable result to application behavior. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace receive, durable handoff and delete. |
+| 2 | Work through the example | Predict a stub mismatch for an extra call. |
+| 3 | Check operational evidence | Map one retryable result to application behavior. |
 
 ## Start-here bookmarks
 

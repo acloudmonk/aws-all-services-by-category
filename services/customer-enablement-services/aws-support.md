@@ -52,11 +52,11 @@ The draft case shows a 6% failure rate, separates observations from suspected ca
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Cannot choose the intended severity or service | Check the account's support plan, the available case type and severity mapping, and the caller's permissions. Review the impact description before opening a duplicate. [AWS guidance](https://docs.aws.amazon.com/awssupport/latest/user/case-management.html) |
-| Case update reaches the wrong group | Check case contacts, Slack channel configuration where used, permissions and the incident team's own communications roster. [AWS guidance](https://docs.aws.amazon.com/awssupport/latest/user/create-case-in-slack.html) |
-| Workload symptoms persist after an AWS Health event clears | Compare the event scope with live symptoms, changed releases, and downstream dependency metrics. Send a new timeline update with the remaining impact. [AWS guidance](https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Cannot choose the intended severity or service | Check the account's support plan, the available case type and severity mapping, and the caller's permissions. Review the impact description before opening a duplicate. | [AWS guidance](https://docs.aws.amazon.com/awssupport/latest/user/case-management.html) |
+| Case update reaches the wrong group | Check case contacts, Slack channel configuration where used, permissions and the incident team's own communications roster. | [AWS guidance](https://docs.aws.amazon.com/awssupport/latest/user/create-case-in-slack.html) |
+| Workload symptoms persist after an AWS Health event clears | Compare the event scope with live symptoms, changed releases, and downstream dependency metrics. Send a new timeline update with the remaining impact. | [AWS guidance](https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html) |
 
 ## Videos and training
 
@@ -66,41 +66,47 @@ Older recordings use legacy plan names and console workflows. Check the current 
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Support Overview \| Amazon Web Services](https://www.youtube.com/watch?v=Fqvxafn91Y0) | Amazon Web Services | Orient yourself to the role of AWS Support. Check current plan names and eligibility in the guide. |
-| [AWS Unified Operations \| Amazon Web Services](https://www.youtube.com/watch?v=NFPJ7tWJGJE) | Amazon Web Services | Compare the Unified Operations offering with the current plan comparison. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Support Overview \| Amazon Web Services](https://www.youtube.com/watch?v=Fqvxafn91Y0) | Amazon Web Services | 2025-12 | Orient yourself to the role of AWS Support. Check current plan names and eligibility in the guide. |
+| [AWS Unified Operations \| Amazon Web Services](https://www.youtube.com/watch?v=NFPJ7tWJGJE) | Amazon Web Services | 2025-12 | Compare the Unified Operations offering with the current plan comparison. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How to Open Support Case with AWS?](https://www.youtube.com/watch?v=UiJnlLh__3s) | Linux Wale Guruji | See a sample case workflow and compare the proposed urgency with your incident evidence. |
-| [AWS Knowledge Center Live: Getting the most from AWS Support](https://www.youtube.com/watch?v=2VPH2IgjNkw) | Amazon Web Services | Follow practical recommendations for presenting case impact and supporting evidence. |
-| [AWS Supports You \| Managing Support Cases in Slack with the AWS Support App](https://www.youtube.com/watch?v=z1Up4NlN6iA) | Amazon Web Services | Locate Slack access and case management controls before choosing a collaboration workflow. |
-| [AWS Supports You - Using Support Automation Workflows](https://www.youtube.com/watch?v=_iuEwRe9Q24) | Amazon Web Services | Review a related support automation workflow and decide which actions require review. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How to Open Support Case with AWS?](https://www.youtube.com/watch?v=UiJnlLh__3s) | Linux Wale Guruji | 2025-09 | See a sample case workflow and compare the proposed urgency with your incident evidence. |
+| [AWS Knowledge Center Live: Getting the most from AWS Support](https://www.youtube.com/watch?v=2VPH2IgjNkw) | Amazon Web Services | 2020-08 | Follow practical recommendations for presenting case impact and supporting evidence. |
+| [AWS Supports You \| Managing Support Cases in Slack with the AWS Support App](https://www.youtube.com/watch?v=z1Up4NlN6iA) | Amazon Web Services | 2022-11 | Locate Slack access and case management controls before choosing a collaboration workflow. |
+| [AWS Supports You - Using Support Automation Workflows](https://www.youtube.com/watch?v=_iuEwRe9Q24) | Amazon Web Services | 2021-05 | Review a related support automation workflow and decide which actions require review. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Knowledge Center Live - Getting the most out of AWS Enterprise Support](https://www.youtube.com/watch?v=QvCs2a_uNzk) | Amazon Web Services | Learn how teams work with Enterprise Support during investigations. Confirm current entitlements separately. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Knowledge Center Live - Getting the most out of AWS Enterprise Support](https://www.youtube.com/watch?v=QvCs2a_uNzk) | Amazon Web Services | 2021-03 | Learn how teams work with Enterprise Support during investigations. Confirm current entitlements separately. |
 
 ## DevOps and infrastructure as code
 
-Keep the case-packet template, incident identifier and review steps in the team's runbook. If case handling is automated, validate plan eligibility, destination, allowed fields and duplicate suppression before sending. [Support API CreateCase](https://docs.aws.amazon.com/awssupport/latest/APIReference/API_CreateCase.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Keep the case-packet template, incident identifier and review steps in the team's runbook. If case handling is automated, validate plan eligibility, destination, allowed fields and duplicate suppression before sending. | [Support API CreateCase](https://docs.aws.amazon.com/awssupport/latest/APIReference/API_CreateCase.html) |
+| AWS CLI and SDK | Inspect the request and response for `describe-cases`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-cases](https://docs.aws.amazon.com/cli/latest/reference/support/describe-cases.html) · [Boto3 support](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/support.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Support API CreateCase](https://docs.aws.amazon.com/awssupport/latest/APIReference/API_CreateCase.html) |
 
 ## Security and enterprise architecture
 
-Grant case access to approved roles. Keep private details, raw application payloads and credentials out of case examples or broadly shared channels. Establish separate owners for support liaison, communications and mitigation approvals. [Controlling access to AWS Support](https://docs.aws.amazon.com/awssupport/latest/user/accessing-support.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Grant case access to approved roles. Keep private details, raw application payloads and credentials out of case examples or broadly shared channels. Establish separate owners for support liaison, communications and mitigation approvals. [Controlling access to AWS Support](https://docs.aws.amazon.com/awssupport/latest/user/accessing-support.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare current plan options using one proposed workload and support requirement. |
-| 2 | Draft the sample incident case and justify its severity from impact and workaround. |
-| 3 | Walk through updates, handoff and closure as the workload recovers. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare current plan options using one proposed workload and support requirement. |
+| 2 | Work through the example | Draft the sample incident case and justify its severity from impact and workaround. |
+| 3 | Check operational evidence | Walk through updates, handoff and closure as the workload recovers. |
 
 ## Start-here bookmarks
 

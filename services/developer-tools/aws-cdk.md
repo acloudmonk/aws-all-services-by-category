@@ -41,10 +41,10 @@ The review rejects a queue whose logical ID changed without a preservation plan,
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A synth comparison shows a new queue and deletion of the original | Check construct ID and path, resource type, and logical ID. Reconcile deployment dependencies and removal policy before treating the change as a refactor. [Reference](https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html) |
-| An offline synth attempts a lookup | Review environment-bound constructs and missing context. For the design exercise, replace the lookup with an explicitly defined fixture or inspect previously synthesized templates. [Reference](https://docs.aws.amazon.com/cdk/v2/guide/context.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A synth comparison shows a new queue and deletion of the original | Check construct ID and path, resource type, and logical ID. Reconcile deployment dependencies and removal policy before treating the change as a refactor. | [Reference](https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html) |
+| An offline synth attempts a lookup | Review environment-bound constructs and missing context. For the design exercise, replace the lookup with an explicitly defined fixture or inspect previously synthesized templates. | [Reference](https://docs.aws.amazon.com/cdk/v2/guide/context.html) |
 
 ## Videos and training
 
@@ -52,44 +52,49 @@ Use public recordings as viewing material. Check the current official documentat
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Infrastructure as Code for Beginners (AWS CDK)](https://www.youtube.com/watch?v=TXQpWbH56q8) | AWS Developers | Infrastructure as code foundations. |
-| [AWS CDK Crash Course for Beginners](https://www.youtube.com/watch?v=D4Asp5g4fp8) | Be A Better Dev | Stack composition and a worked example. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Infrastructure as Code for Beginners (AWS CDK)](https://www.youtube.com/watch?v=TXQpWbH56q8) | AWS Developers | 2026-05 | Infrastructure as code foundations. |
+| [AWS CDK Crash Course for Beginners](https://www.youtube.com/watch?v=D4Asp5g4fp8) | Be A Better Dev | 2024-03 | Stack composition and a worked example. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS CDK L1, L2 and L3 constructs explained](https://www.youtube.com/watch?v=-bNco76qdvA) | Master AWS with Yan | Construct levels and their properties. |
-| [Advanced AWS CDK Best Practices](https://aws.amazon.com/video/watch/5cdb2fc28df/) | Amazon Web Services | Advanced CDK design practices. |
-| [TypeScript CDK Workshop - Updated Feb 2024!](https://www.youtube.com/watch?v=mUUrOgwOCEw) | Complete Coding - Master AWS Serverless | TypeScript workshop and synthesis workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS CDK L1, L2 and L3 constructs explained](https://www.youtube.com/watch?v=-bNco76qdvA) | Master AWS with Yan | 2023-12 | Construct levels and their properties. |
+| [Advanced AWS CDK Best Practices](https://aws.amazon.com/video/watch/5cdb2fc28df/) | Amazon Web Services | 2024-11 | Advanced CDK design practices. |
+| [TypeScript CDK Workshop - Updated Feb 2024!](https://www.youtube.com/watch?v=mUUrOgwOCEw) | Complete Coding - Master AWS Serverless  | 2024-02 | TypeScript workshop and synthesis workflow. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How to Develop CDK Applications in Python \| Crash Course](https://www.youtube.com/watch?v=rEw8ZNF2gc8) | Print and Make | Build CDK applications with Python. |
-| [AWS CodePipeline (CI / CD) Tutorial with CDK](https://www.youtube.com/watch?v=EVDw0sdxaec) | Be A Better Dev | Model a release pipeline in CDK. |
-| [AWS CDK CICD with GitHub actions - full course - Python/TypeScript](https://www.youtube.com/watch?v=VvfeL9tqobs) | Concise Developer | GitHub Actions integration and infrastructure review. |
-| [Simplifying Cross Account Deployments with the AWS CDK](https://www.youtube.com/watch?v=V9oPcUneWbc) | CDK Live! | Cross-account deployment boundaries. |
-| [AWS re:Invent 2021 - Automating cross-account CI/CD pipelines \[REPEAT\]](https://www.youtube.com/watch?v=AF-pSRSGNks) | AWS Events | Cross-account CI/CD architecture and approvals. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How to Develop CDK Applications in Python \| Crash Course](https://www.youtube.com/watch?v=rEw8ZNF2gc8) | Print and Make | 2024-01 | Build CDK applications with Python. |
+| [AWS CodePipeline (CI / CD) Tutorial with CDK](https://www.youtube.com/watch?v=EVDw0sdxaec) | Be A Better Dev | 2022-02 | Model a release pipeline in CDK. |
+| [AWS CDK CICD with GitHub actions - full course - Python/TypeScript](https://www.youtube.com/watch?v=VvfeL9tqobs) | Concise Developer | 2023-10 | GitHub Actions integration and infrastructure review. |
+| [Simplifying Cross Account Deployments with the AWS CDK](https://www.youtube.com/watch?v=V9oPcUneWbc) | CDK Live! | 2024-01 | Cross-account deployment boundaries. |
+| [AWS re:Invent 2021 - Automating cross-account CI/CD pipelines \[REPEAT\]](https://www.youtube.com/watch?v=AF-pSRSGNks) | AWS Events | 2021-12 | Cross-account CI/CD architecture and approvals. |
 
 ## DevOps and infrastructure as code
 
-Review generated Queue and ECS properties. Assert encryption, the intended redrive target, and task-role separation. Treat bootstrap and asset publication as separately reviewed operations. [CDK assertions](https://docs.aws.amazon.com/cdk/v2/guide/testing.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review generated Queue and ECS properties. Assert encryption, the intended redrive target, and task-role separation. Treat bootstrap and asset publication as separately reviewed operations. | [CDK assertions](https://docs.aws.amazon.com/cdk/v2/guide/testing.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CDK assertions](https://docs.aws.amazon.com/cdk/v2/guide/testing.html) |
 
 ## Security and enterprise architecture
 
-Restrict bootstrap trust and deployment privileges. Review dependencies and generated IAM, and assign owners for asset retention, resource replacement, and rollback. [CDK security](https://docs.aws.amazon.com/cdk/v2/guide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Restrict bootstrap trust and deployment privileges. Review dependencies and generated IAM, and assign owners for asset retention, resource replacement, and rollback. [CDK security](https://docs.aws.amazon.com/cdk/v2/guide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare the two fictional queue templates and identify the resource change that could cause replacement. |
-| 2 | Explain which inputs make synthesis repeatable and which constructs require AWS context. |
-| 3 | Name the assertions and manual approvals for the worker stack. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare the two fictional queue templates and identify the resource change that could cause replacement. |
+| 2 | Work through the example | Explain which inputs make synthesis repeatable and which constructs require AWS context. |
+| 3 | Check operational evidence | Name the assertions and manual approvals for the worker stack. |
 
 ## Start-here bookmarks
 

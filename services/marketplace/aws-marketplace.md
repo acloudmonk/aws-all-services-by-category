@@ -8,10 +8,12 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [AWS Marketplace overview](https://aws.amazon.com/marketplace/) · [FAQ](https://aws.amazon.com/marketplace/resources/faqs) · [Buyer Guide](https://docs.aws.amazon.com/marketplace/latest/buyerguide/) · [Seller Guide](https://docs.aws.amazon.com/marketplace/latest/userguide/)
-- [Buyer getting started](https://aws.amazon.com/marketplace/getting-started) · [Seller listing overview](https://docs.aws.amazon.com/marketplace/latest/userguide/saas-create-product.html)
-- [Product pricing models](https://docs.aws.amazon.com/marketplace/latest/userguide/pricing-overview.html) · [Seller listing fees](https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html) · [Refunds and cancellations](https://docs.aws.amazon.com/marketplace/latest/userguide/refunds.html)
-- [API reference](https://docs.aws.amazon.com/marketplace/latest/APIReference/Welcome.html) · [Developer Guide](https://docs.aws.amazon.com/marketplace/latest/developerguide/) · [Agreement CLI reference](https://docs.aws.amazon.com/cli/latest/reference/marketplace-agreement/search-agreements.html) · [Regional endpoints and quotas by Marketplace API](https://docs.aws.amazon.com/general/latest/gr/aws-marketplace.html)
+| Resource |
+| --- |
+| [AWS Marketplace overview](https://aws.amazon.com/marketplace/) · [FAQ](https://aws.amazon.com/marketplace/resources/faqs) · [Buyer Guide](https://docs.aws.amazon.com/marketplace/latest/buyerguide/) · [Seller Guide](https://docs.aws.amazon.com/marketplace/latest/userguide/) |
+| [Buyer getting started](https://aws.amazon.com/marketplace/getting-started) · [Seller listing overview](https://docs.aws.amazon.com/marketplace/latest/userguide/saas-create-product.html) |
+| [Product pricing models](https://docs.aws.amazon.com/marketplace/latest/userguide/pricing-overview.html) · [Seller listing fees](https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html) · [Refunds and cancellations](https://docs.aws.amazon.com/marketplace/latest/userguide/refunds.html) |
+| [API reference](https://docs.aws.amazon.com/marketplace/latest/APIReference/Welcome.html) · [Developer Guide](https://docs.aws.amazon.com/marketplace/latest/developerguide/) · [Agreement CLI reference](https://docs.aws.amazon.com/cli/latest/reference/marketplace-agreement/search-agreements.html) · [Regional endpoints and quotas by Marketplace API](https://docs.aws.amazon.com/general/latest/gr/aws-marketplace.html) |
 
 ## Topic-wise references
 
@@ -125,55 +127,68 @@ Held for review: event-5
 
 ## Development and troubleshooting tools
 
-| Symptom | First evidence to inspect |
-| --- | --- |
-| A buyer cannot see a private offer | Check the signed-in account against the targeted account, the offer's expiration, and the buyer's permissions. Capture the offer ID and compare the buyer and seller views. [Buyer private offers](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html) |
-| An offer is visible but the subscription is blocked | Check the applicable Private Marketplace experience for product approval, then check the purchaser's IAM permissions. Inventory other controls on the account if both checks pass. [Configuring Private Marketplace](https://docs.aws.amazon.com/marketplace/latest/buyerguide/configure-private-marketplace.html) · [Marketplace IAM actions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsmarketplace.html) |
-| A customer purchased a contract but the expected feature is absent | Compare the returned buyer and license identifiers with the tenant binding. Check the purchased dimension, quantity and expiration before changing the application feature flag. [Entitlement checks](https://docs.aws.amazon.com/marketplace/latest/userguide/checking-entitlements.html) |
-| An hourly batch is partially processed or a record is marked duplicate | Record the per-record results and inspect `UnprocessedRecords`. Retry eligible unprocessed records with the same payload within the documented limits. Compare the first submission with the seller's ledger before trying to correct an accepted record. [BatchMeterUsage](https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-metering_BatchMeterUsage.html) · [Metering guidance](https://docs.aws.amazon.com/marketplace/latest/userguide/metering-for-usage.html) |
-| Charges persist after an application is decommissioned | Reconcile the subscription or agreement and its cancellation terms with the actual deployed workloads and other billable resources. Assign someone to confirm both contract closure and resource cleanup. [Manage subscriptions](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-managing-subscriptions.html) · [Refunds and cancellations](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-refunds.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A buyer cannot see a private offer | Check the signed-in account against the targeted account, the offer's expiration, and the buyer's permissions. Capture the offer ID and compare the buyer and seller views. | [Buyer private offers](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html) |
+| An offer is visible but the subscription is blocked | Check the applicable Private Marketplace experience for product approval, then check the purchaser's IAM permissions. Inventory other controls on the account if both checks pass. | [Configuring Private Marketplace](https://docs.aws.amazon.com/marketplace/latest/buyerguide/configure-private-marketplace.html) · [Marketplace IAM actions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsmarketplace.html) |
+| A customer purchased a contract but the expected feature is absent | Compare the returned buyer and license identifiers with the tenant binding. Check the purchased dimension, quantity and expiration before changing the application feature flag. | [Entitlement checks](https://docs.aws.amazon.com/marketplace/latest/userguide/checking-entitlements.html) |
+| An hourly batch is partially processed or a record is marked duplicate | Record the per-record results and inspect `UnprocessedRecords`. Retry eligible unprocessed records with the same payload within the documented limits. Compare the first submission with the seller's ledger before trying to correct an accepted record. | [BatchMeterUsage](https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-metering_BatchMeterUsage.html) · [Metering guidance](https://docs.aws.amazon.com/marketplace/latest/userguide/metering-for-usage.html) |
+| Charges persist after an application is decommissioned | Reconcile the subscription or agreement and its cancellation terms with the actual deployed workloads and other billable resources. Assign someone to confirm both contract closure and resource cleanup. | [Manage subscriptions](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-managing-subscriptions.html) · [Refunds and cancellations](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-refunds.html) |
 
 ## Videos and training
 
 ### Foundations and buyer controls
 
-- [Introduction to AWS Marketplace](https://www.youtube.com/watch?v=HU_SJTFHcGU) · Amazon Web Services. Trace discovery, purchasing and deployment and identify who owns each decision.
-- [Consolidated View for AWS Marketplace Private Offers](https://www.youtube.com/watch?v=85JYiEwwZBQ) · Amazon Web Services. Find the buyer's offer inventory and review which terms to compare before accepting.
-- [How do I resolve private marketplace eligibility errors when accessing Amazon Bedrock models?](https://www.youtube.com/watch?v=kHAclp2YUSY) · Amazon Web Services. Use this Bedrock-specific example to distinguish eligibility and curated product approval from other access failures.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to AWS Marketplace](https://www.youtube.com/watch?v=HU_SJTFHcGU) | Amazon Web Services | 2023-06 | Trace discovery, purchasing and deployment and identify who owns each decision. |
+| [Consolidated View for AWS Marketplace Private Offers](https://www.youtube.com/watch?v=85JYiEwwZBQ) | Amazon Web Services | 2023-01 | Find the buyer's offer inventory and review which terms to compare before accepting. |
+| [How do I resolve private marketplace eligibility errors when accessing Amazon Bedrock models?](https://www.youtube.com/watch?v=kHAclp2YUSY) | Amazon Web Services | 2026-05 | Use this Bedrock-specific example to distinguish eligibility and curated product approval from other access failures. |
 
 ### Private offer and procurement walkthroughs
 
-- [How Private Offers work on AWS Marketplace explained step by step](https://www.youtube.com/watch?v=h7liwzzA_-I) · Clazar. Follow a third-party Marketplace vendor's walkthrough of the offer workflow. Use AWS documentation for requirements.
-- [Set up permissions for creating private offers on Marketplace](https://www.youtube.com/watch?v=At06ZtJlg1M) · Amazon Web Services. Identify the permissions the seller needs to create and manage offers.
-- [Create an AWS Marketplace Future Dated Private Offer](https://www.youtube.com/watch?v=xLqQjXa2edo) · Amazon Web Services. Watch the seller choose the start date and commercial terms.
-- [Accept an AWS Marketplace Future Dated Private Offer](https://www.youtube.com/watch?v=ERxqjYfFwj0) · Amazon Web Services. Watch the buyer verify dates and terms before acceptance.
-- [Create Resale Authorizations Using the AWS Marketplace Catalog API](https://www.youtube.com/watch?v=vLIbvFYI974) · Amazon Web Services. Trace the seller authorization that a reseller needs before preparing a channel partner offer.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How Private Offers work on AWS Marketplace explained step by step](https://www.youtube.com/watch?v=h7liwzzA_-I) | Clazar | 2025-11 | Follow a third-party Marketplace vendor's walkthrough of the offer workflow. Use AWS documentation for requirements. |
+| [Set up permissions for creating private offers on Marketplace](https://www.youtube.com/watch?v=At06ZtJlg1M) | Amazon Web Services | 2024-06 | Identify the permissions the seller needs to create and manage offers. |
+| [Create an AWS Marketplace Future Dated Private Offer](https://www.youtube.com/watch?v=xLqQjXa2edo) | Amazon Web Services | 2024-01 | Watch the seller choose the start date and commercial terms. |
+| [Accept an AWS Marketplace Future Dated Private Offer](https://www.youtube.com/watch?v=ERxqjYfFwj0) | Amazon Web Services | 2024-01 | Watch the buyer verify dates and terms before acceptance. |
+| [Create Resale Authorizations Using the AWS Marketplace Catalog API](https://www.youtube.com/watch?v=vLIbvFYI974) | Amazon Web Services | 2023-12 | Trace the seller authorization that a reseller needs before preparing a channel partner offer. |
 
 ### Seller integration and project walkthroughs
 
-- [Create a SaaS Product Listing in AWS Marketplace](https://www.youtube.com/watch?v=Qk7O7IxeBmI) · Amazon Web Services. Identify which catalog details and pricing dimensions the seller defines before integration testing.
-- [AWS Quick Start for AWS Marketplace Serverless SaaS Integration](https://www.youtube.com/watch?v=bfZHb8CMvnU) · Amazon Web Services. Trace registration and asynchronous fulfillment in this older architecture walkthrough. Use the current concurrent-agreement guide for identifiers and API behavior.
-- [Create a Private Offer Using the AWS Marketplace Catalog API](https://www.youtube.com/watch?v=Gg9JR0tB330) · Amazon Web Services. Follow the API-based offer workflow and pair it with the current change-set guide.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Create a SaaS Product Listing in AWS Marketplace](https://www.youtube.com/watch?v=Qk7O7IxeBmI) | Amazon Web Services | 2023-12 | Identify which catalog details and pricing dimensions the seller defines before integration testing. |
+| [AWS Quick Start for AWS Marketplace Serverless SaaS Integration](https://www.youtube.com/watch?v=bfZHb8CMvnU) | Amazon Web Services | 2022-03 | Trace registration and asynchronous fulfillment in this older architecture walkthrough. Use the current concurrent-agreement guide for identifiers and API behavior. |
+| [Create a Private Offer Using the AWS Marketplace Catalog API](https://www.youtube.com/watch?v=Gg9JR0tB330) | Amazon Web Services | 2023-12 | Follow the API-based offer workflow and pair it with the current change-set guide. |
 
 Use the current guides alongside the console videos. Read the [Concurrent Agreements workshop module](https://catalog.workshops.aws/mpseller/en-US/saas/integration-for-concurrent-agreements) for deeper agreement, entitlement and metering coverage without running its cloud steps.
 
 ## DevOps and infrastructure as code
 
-- **Review catalog changes as releases.** Version product dimensions, test fixtures, and any infrastructure used by registration and usage workers. Use the Catalog API change-set model to plan product or offer changes. Track the change-set ID through completion and review failures before preparing a new change. [Catalog API](https://docs.aws.amazon.com/marketplace/latest/developerguide/catalog-apis.html) · [Automate private offers](https://docs.aws.amazon.com/marketplace/latest/developerguide/work-with-private-offers.html)
-- **Inspect a seller reference project.** Read the serverless SaaS sample to locate registration, usage processing and fulfillment responsibilities. Compare its interfaces against the current seller integration checklist, then sketch where to add a durable event ledger and failure handling. [AWS serverless SaaS integration sample](https://github.com/aws-samples/aws-marketplace-serverless-saas-integration) · [Integration checklist](https://docs.aws.amazon.com/marketplace/latest/userguide/aws-marketplace-integration-checklist.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Review catalog changes as releases | Version product dimensions, test fixtures, and any infrastructure used by registration and usage workers. Use the Catalog API change-set model to plan product or offer changes. Track the change-set ID through completion and review failures before preparing a new change. | [Catalog API](https://docs.aws.amazon.com/marketplace/latest/developerguide/catalog-apis.html) · [Automate private offers](https://docs.aws.amazon.com/marketplace/latest/developerguide/work-with-private-offers.html) |
+| Inspect a seller reference project | Read the serverless SaaS sample to locate registration, usage processing and fulfillment responsibilities. Compare its interfaces against the current seller integration checklist, then sketch where to add a durable event ledger and failure handling. | [AWS serverless SaaS integration sample](https://github.com/aws-samples/aws-marketplace-serverless-saas-integration) · [Integration checklist](https://docs.aws.amazon.com/marketplace/latest/userguide/aws-marketplace-integration-checklist.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. Two agreements produce three hourly records totaling 105 usage units. One repeated event adds zero units. One event at the end of an agreement is held for review. | [Catalog API](https://docs.aws.amazon.com/marketplace/latest/developerguide/catalog-apis.html) |
 
 ## Security and enterprise architecture
 
-- **Separate approval, acceptance and operation.** Procurement reviews terms and budget, a designated purchaser accepts in the intended account, and application operators deploy or integrate the purchased product. Scope Marketplace permissions per role and review the accounts affected by centrally managed Private Marketplace policies. [Marketplace IAM actions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsmarketplace.html) · [AWS Organizations integration](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-private-marketplace.html)
-- **Limit data exposure.** Restrict fulfillment and metering roles to required actions. Bind each seller tenant to its verified buyer and agreement identifiers. Exclude registration tokens and raw customer payloads from logs. Record catalog writes through CloudTrail and retain agreement references and sanitized metering receipts for reconciliation. [Metering and entitlement API permissions](https://docs.aws.amazon.com/marketplace/latest/userguide/iam-user-policy-for-aws-marketplace-actions.html) · [Catalog API auditing with CloudTrail](https://docs.aws.amazon.com/marketplace/latest/developerguide/logging-catalog-api-calls-with-cloudtrail.html)
-- **Assign a renewal and exit owner.** Track agreement end dates, usage commitments and vendor support terms. Plan data export and workload cleanup before service access ends. Review product costs and supporting infrastructure costs together. [Manage subscriptions](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-managing-subscriptions.html) · [Modifying or unsubscribing from a private offer](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers-modifying.html)
+| Design concern | What to review |
+| --- | --- |
+| Separate approval, acceptance and operation | Procurement reviews terms and budget, a designated purchaser accepts in the intended account, and application operators deploy or integrate the purchased product. Scope Marketplace permissions per role and review the accounts affected by centrally managed Private Marketplace policies. [Marketplace IAM actions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsmarketplace.html) · [AWS Organizations integration](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-private-marketplace.html) |
+| Limit data exposure | Restrict fulfillment and metering roles to required actions. Bind each seller tenant to its verified buyer and agreement identifiers. Exclude registration tokens and raw customer payloads from logs. Record catalog writes through CloudTrail and retain agreement references and sanitized metering receipts for reconciliation. [Metering and entitlement API permissions](https://docs.aws.amazon.com/marketplace/latest/userguide/iam-user-policy-for-aws-marketplace-actions.html) · [Catalog API auditing with CloudTrail](https://docs.aws.amazon.com/marketplace/latest/developerguide/logging-catalog-api-calls-with-cloudtrail.html) |
+| Assign a renewal and exit owner | Track agreement end dates, usage commitments and vendor support terms. Plan data export and workload cleanup before service access ends. Review product costs and supporting infrastructure costs together. [Manage subscriptions](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-managing-subscriptions.html) · [Modifying or unsubscribing from a private offer](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers-modifying.html) |
 
 ## Study plan
 
-1. Watch the [Marketplace introduction](https://www.youtube.com/watch?v=HU_SJTFHcGU) and read the [Buyer Guide](https://docs.aws.amazon.com/marketplace/latest/buyerguide/). Explain how a listing, offer and accepted agreement relate.
-2. Review the [private offer guide](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html) and [Private Marketplace concepts](https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-concepts.html). Write an approval checklist for a fictional buyer with separate procurement and workload accounts.
-3. Read [metering guidance](https://docs.aws.amazon.com/marketplace/latest/userguide/metering-for-usage.html), then run the [local reconciliation](#reconcile-fictional-saas-usage-by-agreement). Explain why the two agreements stay distinct and what a conflicting event replay would do.
-4. Trace the [seller integration sample](https://github.com/aws-samples/aws-marketplace-serverless-saas-integration). Decide where to validate buyer identity, resolve entitlement state and recover a partial metering batch.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Watch the [Marketplace introduction](https://www.youtube.com/watch?v=HU_SJTFHcGU) and read the [Buyer Guide](https://docs.aws.amazon.com/marketplace/latest/buyerguide/). Explain how a listing, offer and accepted agreement relate. |
+| 2 | Review the [private offer guide](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html) and [Private Marketplace concepts](https://docs.aws.amazon.com/marketplace/latest/buyerguide/private-marketplace-concepts.html). Write an approval checklist for a fictional buyer with separate procurement and workload accounts. |
+| 3 | Read [metering guidance](https://docs.aws.amazon.com/marketplace/latest/userguide/metering-for-usage.html), then run the [local reconciliation](#reconcile-fictional-saas-usage-by-agreement). Explain why the two agreements stay distinct and what a conflicting event replay would do. |
+| 4 | Trace the [seller integration sample](https://github.com/aws-samples/aws-marketplace-serverless-saas-integration). Decide where to validate buyer identity, resolve entitlement state and recover a partial metering batch. |
 
 ## Start-here bookmarks
 

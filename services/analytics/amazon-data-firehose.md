@@ -38,9 +38,9 @@ Two events for the same day land in the same conceptual prefix. A malformed date
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Expected records are absent from a partition | Check delivery delay, extracted key or transformation result, destination permissions, service metrics and the error prefix. Separate accepted input from successful delivery. [AWS guidance](https://docs.aws.amazon.com/firehose/latest/dev/monitoring-with-cloudwatch-metrics.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Expected records are absent from a partition | Check delivery delay, extracted key or transformation result, destination permissions, service metrics and the error prefix. Separate accepted input from successful delivery. | [AWS guidance](https://docs.aws.amazon.com/firehose/latest/dev/monitoring-with-cloudwatch-metrics.html) |
 
 ## Videos and training
 
@@ -50,38 +50,45 @@ Older videos use the former Kinesis Data Firehose name. Confirm current delivery
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to Amazon Kinesis Firehose](https://www.youtube.com/watch?v=8L3lLSPPxpY) | Amazon Web Services | Identify the delivery model in this older overview. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon Kinesis Firehose](https://www.youtube.com/watch?v=8L3lLSPPxpY) | Amazon Web Services | 2016-09 | Identify the delivery model in this older overview. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Feature Demo Video: Dynamic Partitioning with Amazon Kinesis Data Firehose \| Amazon Web Services](https://www.youtube.com/watch?v=HcOVAFn-KhM) | Amazon Web Services | Plan dynamic partitioning when delivering to S3. |
-| [Kinesis Data Firehose with AWS CDK - Lambda transformations](https://www.youtube.com/watch?v=CNe_zUQs3Lo) | FooBar Serverless | Trace Lambda record transformations through a CDK deployment example. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Feature Demo Video: Dynamic Partitioning with Amazon Kinesis Data Firehose \| Amazon Web Services](https://www.youtube.com/watch?v=HcOVAFn-KhM) | Amazon Web Services | 2021-10 | Plan dynamic partitioning when delivering to S3. |
+| [Kinesis Data Firehose with AWS CDK - Lambda transformations](https://www.youtube.com/watch?v=CNe_zUQs3Lo) | FooBar Serverless | 2023-09 | Trace Lambda record transformations through a CDK deployment example. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Analyze Apache Parquet optimized data using Amazon Kinesis Data Firehose, Amazon Athena](https://www.youtube.com/watch?v=z4lv-PKlLvg) | Knowledge Amplifier | Follow a Parquet delivery project with Athena queries. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Analyze Apache Parquet optimized data using Amazon Kinesis Data Firehose, Amazon Athena](https://www.youtube.com/watch?v=z4lv-PKlLvg) | Knowledge Amplifier | 2022-12 | Follow a Parquet delivery project with Athena queries. |
 
 ## DevOps and infrastructure as code
 
-Review source, destination, processor and buffering settings. Version the input contract, error mapping and data privacy requirements with the stream configuration. [CloudFormation Firehose DeliveryStream](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kinesisfirehose-deliverystream.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review source, destination, processor and buffering settings. Version the input contract, error mapping and data privacy requirements with the stream configuration. | [CloudFormation Firehose DeliveryStream](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kinesisfirehose-deliverystream.html) |
+| Terraform AWS provider | Trace buffering, destination, error output and their IAM or key dependencies before updating a stream. | [Terraform kinesis_firehose_delivery_stream](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kinesis_firehose_delivery_stream) |
+| AWS CLI and SDK | Read destination configuration and stream status, then verify successful delivery and the error prefix using fixture records. | [CLI describe-delivery-stream](https://docs.aws.amazon.com/cli/latest/reference/firehose/describe-delivery-stream.html) · [Boto3 firehose](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/firehose.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation Firehose DeliveryStream](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kinesisfirehose-deliverystream.html) |
 
 ## Security and enterprise architecture
 
-Scope delivery roles to destination and buffer resources. Assign ownership for delivery lag, rejected data, raw retention and replay reconciliation. [Firehose security](https://docs.aws.amazon.com/firehose/latest/dev/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope delivery roles to destination and buffer resources. Assign ownership for delivery lag, rejected data, raw retention and replay reconciliation. [Firehose security](https://docs.aws.amazon.com/firehose/latest/dev/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map valid and invalid events to prefixes. |
-| 2 | Explain how buffering affects freshness. |
-| 3 | Compare data accepted, delivered and reconciled downstream. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map valid and invalid events to prefixes. |
+| 2 | Work through the example | Explain how buffering affects freshness. |
+| 3 | Check operational evidence | Compare data accepted, delivered and reconciled downstream. |
 
 ## Start-here bookmarks
 

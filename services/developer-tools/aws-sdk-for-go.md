@@ -34,35 +34,40 @@ The successful fixture collects both pages. A deadline fixture avoids processing
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A scan stops after its first page | Check the documented paginator, continuation markers and return path for context errors. Compare fixture page counts before changing filters. [Reference](https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/using.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A scan stops after its first page | Check the documented paginator, continuation markers and return path for context errors. Compare fixture page counts before changing filters. | [Reference](https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/using.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How To Install and Use The AWS Go Sdk V2 (2026)](https://www.youtube.com/watch?v=bga0eM62I38) | How To Go | V2 setup and service module basics. |
-| [AWS re:Invent 2020: Upgrading your service’s performance with AWS SDK for Go v2](https://www.youtube.com/watch?v=CINbjg7woGc) | AWS Events | V2 client design and performance considerations. |
-| [#76 Golang - Upload Files to S3 & Serve with Presigned URLs](https://www.youtube.com/watch?v=1p86t2RSHuU) | codeHeim | Example storage adapter and request shapes. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How To Install and Use The AWS Go Sdk V2 (2026)](https://www.youtube.com/watch?v=bga0eM62I38) | How To Go | 2026-01 | V2 setup and service module basics. |
+| [AWS re:Invent 2020: Upgrading your service’s performance with AWS SDK for Go v2](https://www.youtube.com/watch?v=CINbjg7woGc) | AWS Events | 2021-02 | V2 client design and performance considerations. |
+| [#76 Golang - Upload Files to S3 & Serve with Presigned URLs](https://www.youtube.com/watch?v=1p86t2RSHuU) | codeHeim | 2025-02 | Example storage adapter and request shapes. |
 
 ## DevOps and infrastructure as code
 
-Pin used modules and review the adapter's request context, timeout, and paginator behavior in repeatable tests. [SDK for Go module reference](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Pin used modules and review the adapter's request context, timeout, and paginator behavior in repeatable tests. | [SDK for Go module reference](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [SDK for Go module reference](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2) |
 
 ## Security and enterprise architecture
 
-Use runtime roles and bounded client calls. Protect IDs and payloads in logs and assign clear ownership of resumability. [Go SDK configuration](https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/configure-gosdk.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use runtime roles and bounded client calls. Protect IDs and payloads in logs and assign clear ownership of resumability. [Go SDK configuration](https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/configure-gosdk.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace a two-page fixture. |
-| 2 | Explain cancellation propagation. |
-| 3 | Decide how to report partial results. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace a two-page fixture. |
+| 2 | Work through the example | Explain cancellation propagation. |
+| 3 | Check operational evidence | Decide how to report partial results. |
 
 ## Start-here bookmarks
 

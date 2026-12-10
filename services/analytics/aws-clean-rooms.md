@@ -38,9 +38,9 @@ Only the cohort of 12 is included for the example policy. Participants can expla
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Query fails or a group is absent | Check membership and configured tables, analysis rule limits, join filters and the intended aggregation threshold. Compare returned groups with a synthetic count before changing rules. [AWS guidance](https://docs.aws.amazon.com/clean-rooms/latest/userguide/analysis-rules.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Query fails or a group is absent | Check membership and configured tables, analysis rule limits, join filters and the intended aggregation threshold. Compare returned groups with a synthetic count before changing rules. | [AWS guidance](https://docs.aws.amazon.com/clean-rooms/latest/userguide/analysis-rules.html) |
 
 ## Videos and training
 
@@ -48,39 +48,46 @@ Use public recordings as viewing material. Consult the AWS documentation for cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Back to Basics: Collaborating on Datasets with AWS Clean Rooms](https://www.youtube.com/watch?v=g-W5iOGDVbs) | Amazon Web Services | Orient yourself to the Clean Rooms collaboration model. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Back to Basics: Collaborating on Datasets with AWS Clean Rooms](https://www.youtube.com/watch?v=g-W5iOGDVbs) | Amazon Web Services | 2024-05 | Orient yourself to the Clean Rooms collaboration model. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Clean Rooms Differential Privacy: Protect user privacy with mathematically-backed controls \| S05](https://www.youtube.com/watch?v=vXGGSB4Y6n8) | AWS Events | Understand differential privacy as a separate design choice and compare its effect on repeat queries. |
-| [Collaborate across multiple data sources and clouds in AWS Clean Rooms \| AWS OnAir 2025 E02](https://www.youtube.com/watch?v=b2Hk4fTiN6o) | AWS Events | Review collaboration when partners use different sources or clouds. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Clean Rooms Differential Privacy: Protect user privacy with mathematically-backed controls \| S05](https://www.youtube.com/watch?v=vXGGSB4Y6n8) | AWS Events | 2024-04 | Understand differential privacy as a separate design choice and compare its effect on repeat queries. |
+| [Collaborate across multiple data sources and clouds in AWS Clean Rooms \| AWS OnAir 2025 E02](https://www.youtube.com/watch?v=b2Hk4fTiN6o) | AWS Events | 2025-01 | Review collaboration when partners use different sources or clouds. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Getting Started with AWS Clean Rooms \| Amazon Web Services](https://www.youtube.com/watch?v=Eugxv1ioZy0) | Amazon Web Services | Follow a Clean Rooms collaboration example. |
-| [Nielsen enhances cross-platform advertising measurement using AWS Clean Rooms & Entity Resolution](https://www.youtube.com/watch?v=rKVqhIeQsaM) | Amazon Web Services | Review a measurement case that brings Entity Resolution and Clean Rooms together. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Getting Started with AWS Clean Rooms \| Amazon Web Services](https://www.youtube.com/watch?v=Eugxv1ioZy0) | Amazon Web Services | 2023-09 | Follow a Clean Rooms collaboration example. |
+| [Nielsen enhances cross-platform advertising measurement using AWS Clean Rooms & Entity Resolution](https://www.youtube.com/watch?v=rKVqhIeQsaM) | Amazon Web Services | 2024-09 | Review a measurement case that brings Entity Resolution and Clean Rooms together. |
 
 ## DevOps and infrastructure as code
 
-Review columns and analysis rules alongside association and role settings. Keep approval records and sample outcomes versioned. [CloudFormation CleanRooms ConfiguredTable](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cleanrooms-configuredtable.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review columns and analysis rules alongside association and role settings. Keep approval records and sample outcomes versioned. | [CloudFormation CleanRooms ConfiguredTable](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cleanrooms-configuredtable.html) |
+| Terraform AWS provider | Review the collaboration, member roles and allowed query path before granting access to a configured table. | [Terraform cleanrooms_collaboration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cleanrooms_collaboration) |
+| AWS CLI and SDK | Inspect the request and response for `get-collaboration`. Compare service state and identifiers with those expected in the worked example. | [CLI get-collaboration](https://docs.aws.amazon.com/cli/latest/reference/cleanrooms/get-collaboration.html) · [Boto3 cleanrooms](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/cleanrooms.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation CleanRooms ConfiguredTable](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cleanrooms-configuredtable.html) |
 
 ## Security and enterprise architecture
 
-Scope member and result access and document intended use and output retention. Review how derived outputs may be combined with other information. [AWS Clean Rooms security](https://docs.aws.amazon.com/clean-rooms/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope member and result access and document intended use and output retention. Review how derived outputs may be combined with other information. [AWS Clean Rooms security](https://docs.aws.amazon.com/clean-rooms/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Assign a role to each collaborator. |
-| 2 | Evaluate the fictional threshold and source grain. |
-| 3 | Choose evidence needed before changing an analysis rule. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Assign a role to each collaborator. |
+| 2 | Work through the example | Evaluate the fictional threshold and source grain. |
+| 3 | Check operational evidence | Choose evidence needed before changing an analysis rule. |
 
 ## Start-here bookmarks
 

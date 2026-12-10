@@ -37,9 +37,9 @@ The expected summary lists two unique sample IDs and one duplicate. The duplicat
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Run stops before the first processing stage | Check workflow requirements, required parameters, input access and initial task logs. Compare the run with the last known good configuration. [AWS guidance](https://docs.aws.amazon.com/omics/latest/dev/monitoring-runs.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Run stops before the first processing stage | Check workflow requirements, required parameters, input access and initial task logs. Compare the run with the last known good configuration. | [AWS guidance](https://docs.aws.amazon.com/omics/latest/dev/monitoring-runs.html) |
 
 ## Videos and training
 
@@ -47,33 +47,38 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Demo: Multi-modal data analysis with AWS HealthOmics \| Amazon Web Services](https://www.youtube.com/watch?v=GqUgMvYOlzU) | Amazon Web Services | Review where managed analysis fits in a larger research data architecture. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Demo: Multi-modal data analysis with AWS HealthOmics \| Amazon Web Services](https://www.youtube.com/watch?v=GqUgMvYOlzU) | Amazon Web Services | 2024-03 | Review where managed analysis fits in a larger research data architecture. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [NYU Langone Health Accelerates Genomics Research with AWS HealthOmics \| Amazon Web Services](https://www.youtube.com/watch?v=hu20R2wC64c) | Amazon Web Services | Examine how a healthcare research organization uses the service as an architecture case study. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [NYU Langone Health Accelerates Genomics Research with AWS HealthOmics \| Amazon Web Services](https://www.youtube.com/watch?v=hu20R2wC64c) | Amazon Web Services | 2026-09 | Examine how a healthcare research organization uses the service as an architecture case study. |
 
 For a deeper workflow walkthrough, use the official [workflow definition requirements](https://docs.aws.amazon.com/omics/latest/dev/workflow-defn-requirements.html) and [run monitoring guide](https://docs.aws.amazon.com/omics/latest/dev/monitoring-runs.html). They cover evidence and failure diagnostics beyond the available overview and case study.
 
 ## DevOps and infrastructure as code
 
-Version the workflow definition, dependency digests, input manifest and expected outputs. Distinguish task retries from publishing a new approved result. [StartRun and run lifecycle](https://docs.aws.amazon.com/omics/latest/dev/starting-a-run.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version the workflow definition, dependency digests, input manifest and expected outputs. Distinguish task retries from publishing a new approved result. | [StartRun and run lifecycle](https://docs.aws.amazon.com/omics/latest/dev/starting-a-run.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [StartRun and run lifecycle](https://docs.aws.amazon.com/omics/latest/dev/starting-a-run.html) |
 
 ## Security and enterprise architecture
 
-Use least-privilege workflow and storage identities, protect sensitive data, and review workflow and artifact retention. Assign owners for cost limits and repeated-run review. [HealthOmics security](https://docs.aws.amazon.com/omics/latest/dev/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use least-privilege workflow and storage identities, protect sensitive data, and review workflow and artifact retention. Assign owners for cost limits and repeated-run review. [HealthOmics security](https://docs.aws.amazon.com/omics/latest/dev/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Identify what belongs in the workflow and what belongs in the manifest. |
-| 2 | Explain why the duplicate fails validation. |
-| 3 | Review enough evidence to distinguish identical and changed reruns. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Identify what belongs in the workflow and what belongs in the manifest. |
+| 2 | Work through the example | Explain why the duplicate fails validation. |
+| 3 | Check operational evidence | Review enough evidence to distinguish identical and changed reruns. |
 
 ## Start-here bookmarks
 

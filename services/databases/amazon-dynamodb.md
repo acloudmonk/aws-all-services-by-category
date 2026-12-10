@@ -2,7 +2,7 @@
 
 [Databases](README.md) · [Serverless](../serverless/README.md) · [Amazon RDS](amazon-rds.md) · [AWS Lambda](../compute/aws-lambda.md) · [AWS IAM](../security-identity-compliance/aws-iam.md)
 
-Amazon DynamoDB provides managed key-value and document tables. Model a shopping cart from its access patterns, then choose capacity, consistency, and a safe update strategy for concurrent edits. References reviewed December 8, 2026.
+Amazon DynamoDB provides managed key-value and document tables. Model a shopping cart from its access patterns, then choose capacity, consistency, and a safe update strategy for concurrent edits. References reviewed December 10, 2026.
 
 ## Official documentation and service essentials
 
@@ -46,11 +46,12 @@ Check why an order by shopper and time would need a different key design or a se
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Requests throttle with low aggregate utilization | Inspect the returned throttling reason and target ARN. Identify the affected table or index and check whether a small number of keys dominate traffic before changing table capacity. [Throttling diagnosis](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling.html) |
-| An update fails a condition | Compare the version or attribute in the request with the stored record. Reload and reconcile expected conflicts before retrying any side effect. [Condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
-| An index misses a fresh update | Check the partition key and index projection, and account for eventual consistency. Route a correctness-critical read to an appropriate table key when stronger consistency is needed. [DynamoDB read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Requests throttle with low aggregate utilization | Inspect the returned throttling reason and target ARN. Identify the affected table or index and check whether a small number of keys dominate traffic before changing table capacity. | [Throttling diagnosis](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling.html) |
+| An update fails a condition | Compare the version or attribute in the request with the stored record. Reload and reconcile expected conflicts before retrying any side effect. | [Condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
+| An index misses a fresh update | Check the partition key and index projection, and account for eventual consistency. Route a correctness-critical read to an appropriate table key when stronger consistency is needed. | [DynamoDB read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) |
+| A point-in-time restore succeeded but the application still writes to the original table | Point-in-time recovery creates a new table. Compare the application target, IAM grants and expected downstream integrations before authorizing a write cutover. | [DynamoDB point-in-time recovery](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.html) |
 
 ## Videos and training
 
@@ -58,47 +59,56 @@ Use console and CLI recordings as viewing material. Check current AWS documentat
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon/AWS DynamoDB Tutorial for Beginners \| Create Your First DynamoDB Table and Items](https://www.youtube.com/watch?v=FQrN5aJWa_U) | Tiny Technical Tutorials | Independent hands-on orientation to tables, items, and keys. |
-| [DynamoDB Data Modeling for Beginners](https://aws.amazon.com/video/watch/991246caba7/) | Amazon Web Services | How to derive a key schema from access patterns. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon/AWS DynamoDB Tutorial for Beginners \| Create Your First DynamoDB Table and Items](https://www.youtube.com/watch?v=FQrN5aJWa_U) | Tiny Technical Tutorials | 2022-12 | Independent hands-on orientation to tables, items, and keys. |
+| [DynamoDB Data Modeling for Beginners](https://aws.amazon.com/video/watch/991246caba7/) | Amazon Web Services | 2024-11 | How to derive a key schema from access patterns. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Fundamentals of Amazon DynamoDB Single Table Design with Rick Houlihan](https://www.youtube.com/watch?v=KYy8X8t4MB8) | Serverless Land | Single-table design trade-offs and entity access patterns. |
-| [Advanced DynamoDB Data Modeling Techniques](https://aws.amazon.com/video/watch/6eb88e0e11d/) | Amazon Web Services | Advanced data modeling alternatives for additional access patterns. |
-| [DynamoDB Design Puzzlers: Optimizing Performance](https://aws.amazon.com/video/watch/357534ecb50/) | Amazon Web Services | Performance decisions and their effects on workloads. |
-| [What is a DynamoDB Transaction?](https://www.youtube.com/watch?v=Mm1XmTc63hg) | Be A Better Dev | Transactions and why item-level atomicity alone can be insufficient. |
-| [Amazon DynamoDB global tables with multi-Region strong consistency \| Amazon Web Services](https://www.youtube.com/watch?v=DwkvNG4nFSw) | Amazon Web Services | Multi-Region strong consistency and global table design. |
-| [AWS re:Invent 2024 - Dive deep into Amazon DynamoDB (DAT406)](https://www.youtube.com/watch?v=Qzs8mU5dgx4) | AWS Events | Service internals, scaling, and capacity considerations. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Fundamentals of Amazon DynamoDB Single Table Design with Rick Houlihan](https://www.youtube.com/watch?v=KYy8X8t4MB8) | Serverless Land | 2020-09 | Single-table design trade-offs and entity access patterns. |
+| [Advanced DynamoDB Data Modeling Techniques](https://aws.amazon.com/video/watch/6eb88e0e11d/) | Amazon Web Services | 2024-11 | Advanced data modeling alternatives for additional access patterns. |
+| [DynamoDB Design Puzzlers: Optimizing Performance](https://aws.amazon.com/video/watch/357534ecb50/) | Amazon Web Services | 2024-11 | Performance decisions and their effects on workloads. |
+| [What is a DynamoDB Transaction?](https://www.youtube.com/watch?v=Mm1XmTc63hg) | Be A Better Dev | 2020-07 | Transactions and why item-level atomicity alone can be insufficient. |
+| [Amazon DynamoDB global tables with multi-Region strong consistency \| Amazon Web Services](https://www.youtube.com/watch?v=DwkvNG4nFSw) | Amazon Web Services | 2025-06 | Multi-Region strong consistency and global table design. |
+| [AWS re:Invent 2024 - Dive deep into Amazon DynamoDB (DAT406)](https://www.youtube.com/watch?v=Qzs8mU5dgx4) | AWS Events | 2024-12 | Service internals, scaling, and capacity considerations. |
+| [Single-Table Design with DynamoDB - Alex DeBrie, AWS Data Hero](https://www.youtube.com/watch?v=BnDKD_Zv0og) | AWS Portsmouth User Group | 2020-08 | Follow Alex DeBrie’s single-table walkthrough and compare access patterns with the fictional cart design. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS DynamoDB Streams to Lambda Tutorial in Python \| Step by Step Guide](https://www.youtube.com/watch?v=RhLUyJxS8Tk) | Be A Better Dev | Trace a DynamoDB Streams record into an independent Lambda walkthrough. |
-| [NoSQL Workbench for DynamoDB Data Modeling](https://aws.amazon.com/video/watch/7147e4531a3/) | Amazon Web Services | Build a visual model of access patterns with NoSQL Workbench. |
-| [Amazon DynamoDB Global Tables \| Serverless Office Hours](https://www.youtube.com/watch?v=eKN5TgxA4R8) | AWS Events | Global tables workloads, multi-Region routing, and service considerations. Verify current modes in the docs. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS DynamoDB Streams to Lambda Tutorial in Python \| Step by Step Guide](https://www.youtube.com/watch?v=RhLUyJxS8Tk) | Be A Better Dev | 2019-08 | Trace a DynamoDB Streams record into an independent Lambda walkthrough. |
+| [NoSQL Workbench for DynamoDB Data Modeling](https://aws.amazon.com/video/watch/7147e4531a3/) | Amazon Web Services | 2024-11 | Build a visual model of access patterns with NoSQL Workbench. |
+| [Amazon DynamoDB Global Tables \| Serverless Office Hours](https://www.youtube.com/watch?v=eKN5TgxA4R8) | AWS Events | 2025-10 | Global tables workloads, multi-Region routing, and service considerations. Verify current modes in the docs. |
+| [AWS Idempotency explained: prevent duplicate charges with DynamoDB and Lambda](https://www.youtube.com/watch?v=MdYIGlVaOXc) | CloudMeatAndBones | 2026-04 | Trace an idempotency key through a Lambda and DynamoDB workflow. Identify which step prevents repeated application effects. |
 
 ## DevOps and infrastructure as code
 
-Inspect `KeySchema`, `BillingMode`, `GlobalSecondaryIndexes`, `PointInTimeRecoverySpecification`, and `TimeToLiveSpecification`. Work through how the app would move to a replacement table before changing the primary key design. Keep the cart’s writer role separate from any stream consumer, and give the consumer its own idempotency strategy. [CloudFormation DynamoDB Table](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dynamodb-table.html) · [Lambda event processing with DynamoDB](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Inspect `KeySchema`, `BillingMode`, `GlobalSecondaryIndexes`, `PointInTimeRecoverySpecification`, and `TimeToLiveSpecification`. Work through how the app would move to a replacement table before changing the primary key design. Keep the cart’s writer role separate from any stream consumer, and give the consumer its own idempotency strategy. | [CloudFormation DynamoDB Table](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dynamodb-table.html) |
+| Terraform AWS provider | Review the key schema, indexes, capacity mode and recovery configuration. A replacement table needs a plan for data backfill, validation and cutover. | [Terraform dynamodb_table](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dynamodb_table) |
+| AWS CLI and SDK | Compare key schema, index state and stream configuration. Check item-level conditional failures, throttles and eventual index consistency separately. | [CLI describe-table](https://docs.aws.amazon.com/cli/latest/reference/dynamodb/describe-table.html) · [Boto3 dynamodb](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb.html) |
+| CI/CD or operational review | Use fictional cart updates and duplicate events to check that one writer advances the version. Verify conflicting writes and replayed stream records preserve the intended result. | [DynamoDB condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [Lambda event processing with DynamoDB](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html) |
 
 ## Security and enterprise architecture
 
-- Scope the cart role to the necessary API actions and table or index resources. Validate user ownership before accepting a cart ID. Keep payment details out of cart items and query logs. [DynamoDB identity-based policies](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security_iam_id-based-policy-examples.html)
-- Plan point-in-time recovery and rehearse how to route the app to a restored table. For global tables, explicitly weigh the supported consistency mode, latency, and recovery objectives. [DynamoDB point-in-time recovery](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html) · [Global tables core concepts](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.html)
+| Design concern | What to review |
+| --- | --- |
+| Access and table design | Scope the cart role to the necessary API actions and table or index resources. Validate user ownership before accepting a cart ID. Keep payment details out of cart items and query logs. [DynamoDB identity-based policies](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security_iam_id-based-policy-examples.html) |
+| Recovery and multi-Region behavior | Plan point-in-time recovery and rehearse how to route the app to a restored table. For global tables, explicitly weigh the supported consistency mode, latency, and recovery objectives. [DynamoDB point-in-time recovery](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html) · [Global tables core concepts](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Derive a Query from the sample cart keys and explain where pagination would appear. |
-| 2 | Trace concurrent version-5 edits and state which one must be reconciled. |
-| 3 | Explain when an additional index is worth the write cost and why its reads may lag. |
-| 4 | Choose a response to a simulated hot partition, then distinguish TTL expiry from recovery. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Derive the cart query | Derive a Query from the sample cart keys and explain where pagination would appear. |
+| 2 | Review competing updates | Trace concurrent version-5 edits and state which one must be reconciled. |
+| 3 | Justify the index | Explain when an additional index is worth the write cost and why its reads may lag. |
+| 4 | Triage capacity and retention | Choose a response to a simulated hot partition, then distinguish TTL expiry from recovery. |
 
 ## Start-here bookmarks
 

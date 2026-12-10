@@ -2,7 +2,7 @@
 
 [Databases](README.md) · [Amazon DynamoDB](amazon-dynamodb.md) · [Amazon Timestream for InfluxDB](amazon-timestream-for-influxdb.md)
 
-Amazon Keyspaces provides managed wide-column tables with an Apache Cassandra-compatible interface. Model Cassandra-style tables from access patterns and review scale, consistency, and schema choices for a wide-column workload. References reviewed December 8, 2026.
+Amazon Keyspaces provides managed wide-column tables with an Apache Cassandra-compatible interface. Model Cassandra-style tables from access patterns and review scale, consistency, and schema choices for a wide-column workload. References reviewed December 10, 2026.
 
 ## Official documentation and service essentials
 
@@ -38,37 +38,44 @@ Two fixture events in one day return in order. The previous day requires its own
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| One device causes repeated throttles | Check the estimated bytes and operations per hot partition, consistency and capacity settings, and table-level metrics. Compare that device’s key with a quieter one. [AWS guidance](https://docs.aws.amazon.com/keyspaces/latest/devguide/bp-partition-key-design.html) |
-| A supported-looking CQL statement is rejected | Check compatibility and schema constraints, then distinguish a query shape error from driver configuration, TLS trust or auth issues. [AWS guidance](https://docs.aws.amazon.com/keyspaces/latest/devguide/cassandra-apis.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| One device causes repeated throttles | Check the estimated bytes and operations per hot partition, consistency and capacity settings, and table-level metrics. Compare that device’s key with a quieter one. | [AWS guidance](https://docs.aws.amazon.com/keyspaces/latest/devguide/bp-partition-key-design.html) |
+| A supported-looking CQL statement is rejected | Check compatibility and schema constraints, then distinguish a query shape error from driver configuration, TLS trust or auth issues. | [AWS guidance](https://docs.aws.amazon.com/keyspaces/latest/devguide/cassandra-apis.html) |
 
 ## Videos and training
 
 Use console and CLI recordings as viewing material. Check current AWS documentation for supported features and interface differences.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Keyspaces Getting Started Video \| Amazon Web Services](https://www.youtube.com/watch?v=ldutTZqj6SQ) | Amazon Web Services | Official Keyspaces getting-started walkthrough. |
-| [Overview of Amazon Keyspaces (for Apache Cassandra)](https://www.youtube.com/watch?v=PYdLIvBHe2E) | Amazon Web Services | Keyspaces capabilities and Cassandra compatibility. |
-| [Apache Cassandra Database for Beginners - Learn NoSQL (Full Course)](https://www.youtube.com/watch?v=9jigJQ5y8qg) | Caleb Curry | Independent Cassandra and CQL data-modeling course. Check Keyspaces-specific compatibility independently. |
-| [Amazon Keyspaces Overview and Demo: Managed Apache Cassandra on AWS \| AWS For Everyone](https://www.youtube.com/watch?v=p--gD436uL8) | Sahil Mahajan | Managed Cassandra walkthrough and client configuration. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Keyspaces Getting Started Video \| Amazon Web Services](https://www.youtube.com/watch?v=ldutTZqj6SQ) | Amazon Web Services | 2023-10 | Official Keyspaces getting-started walkthrough. |
+| [Overview of Amazon Keyspaces (for Apache Cassandra)](https://www.youtube.com/watch?v=PYdLIvBHe2E) | Amazon Web Services | 2020-11 | Keyspaces capabilities and Cassandra compatibility. |
+| [Apache Cassandra Database for Beginners - Learn NoSQL (Full Course)](https://www.youtube.com/watch?v=9jigJQ5y8qg) | Caleb Curry | 2026-12 | Independent Cassandra and CQL data-modeling course. Check Keyspaces-specific compatibility independently. |
+| [Amazon Keyspaces Overview and Demo: Managed Apache Cassandra on AWS \| AWS For Everyone](https://www.youtube.com/watch?v=p--gD436uL8) | Sahil Mahajan | 2024-09 | Managed Cassandra walkthrough and client configuration. |
 
 ## DevOps and infrastructure as code
 
-Review PartitionKeyColumns, ClusteringKeyColumns, BillingMode, and PointInTimeRecoveryEnabled. Plan a new table and migration when a key model changes. [CloudFormation Cassandra Table](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cassandra-table.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review PartitionKeyColumns, ClusteringKeyColumns, BillingMode, and PointInTimeRecoveryEnabled. Plan a new table and migration when a key model changes. | [CloudFormation Cassandra Table](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cassandra-table.html) |
+| Terraform AWS provider | Review key columns, capacity mode and recovery. Plan a separate table and controlled data migration when access patterns require different keys. | [Terraform keyspaces_table](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/keyspaces_table) |
+| AWS CLI and SDK | Read table schema and status. Verify prepared CQL compatibility, IAM or driver authentication and a representative cross-bucket read separately. | [CLI get-table](https://docs.aws.amazon.com/cli/latest/reference/keyspaces/get-table.html) · [Boto3 keyspaces](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/keyspaces.html) |
+| CI/CD or operational review | Evaluate a synthetic day-boundary query and a hot device. Compare query fan-out and write spread before accepting a different bucket size. | [Keyspaces functional differences](https://docs.aws.amazon.com/keyspaces/latest/devguide/functional-differences.html) |
 
 ## Security and enterprise architecture
 
-Document application permissions, network access and TLS configuration. Define retention and recovery and verify whether multi-Region replication is appropriate for the workload. [Keyspaces security](https://docs.aws.amazon.com/keyspaces/latest/devguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| CQL access, capacity and recovery | Document application permissions, network access and TLS configuration. Define retention and recovery and verify whether multi-Region replication is appropriate for the workload. [Keyspaces security](https://docs.aws.amazon.com/keyspaces/latest/devguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Write the partition and clustering key for two fictional device records. |
-| 2 | Trace a one-hour read that crosses UTC midnight. |
-| 3 | Compare shorter time buckets with higher query fan-out for a very busy device. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Design the device key | Write the partition and clustering key for two fictional device records. |
+| 2 | Trace a read across dates | Trace a one-hour read that crosses UTC midnight. |
+| 3 | Compare time bucket sizes | Compare shorter time buckets with higher query fan-out for a very busy device. |
 
 ## Start-here bookmarks
 

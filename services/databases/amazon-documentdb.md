@@ -2,7 +2,7 @@
 
 [Databases](README.md) · [Amazon DynamoDB](amazon-dynamodb.md) · [Amazon VPC](../networking-content-delivery/amazon-vpc.md)
 
-Amazon DocumentDB stores documents and supports compatible MongoDB clients and APIs. Model a document catalog around a real query shape and evaluate compatibility before migrating a MongoDB client. References reviewed December 8, 2026.
+Amazon DocumentDB stores documents and supports compatible MongoDB clients and APIs. Model a document catalog around a real query shape and evaluate compatibility before migrating a MongoDB client. References reviewed December 10, 2026.
 
 ## Official documentation and service essentials
 
@@ -38,38 +38,47 @@ The fictional query plan can restrict results by category and sort order. The mi
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Catalog query suddenly scans | Compare the exact filter and sort with index key order and use the documented explain output. Check data skew, selectivity and whether the application has changed its query shape. [AWS guidance](https://docs.aws.amazon.com/documentdb/latest/devguide/querying.html) |
-| Client stops connecting after a version change | Distinguish DNS and security-group reachability from TLS trust and driver compatibility. Review the connection string, certificate path, and supported retryable write setting. [AWS guidance](https://docs.aws.amazon.com/documentdb/latest/devguide/connect_programmatically.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Catalog query suddenly scans | Compare the exact filter and sort with index key order and use the documented explain output. Check data skew, selectivity and whether the application has changed its query shape. | [AWS guidance](https://docs.aws.amazon.com/documentdb/latest/devguide/querying.html) |
+| Client stops connecting after a version change | Distinguish DNS and security-group reachability from TLS trust and driver compatibility. Review the connection string, certificate path, and supported retryable write setting. | [AWS guidance](https://docs.aws.amazon.com/documentdb/latest/devguide/connect_programmatically.html) |
+| An added index does not improve the catalog query | Compare the query plan and matching predicates with the index keys. Check whether a sort or scan remains and verify the selected plan with representative data. | [DocumentDB query plan analysis](https://docs.aws.amazon.com/documentdb/latest/devguide/performance-query-plan-analysis.html) |
 
 ## Videos and training
 
 Use console and CLI recordings as viewing material. Check current AWS documentation for supported features and interface differences.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Getting Started with Amazon DocumentDB](https://www.youtube.com/watch?v=qk98rR08szU) | Amazon Web Services | Getting started with cluster and client concepts. |
-| [Amazon DocumentDB: Scalable MongoDB-Compatible Database](https://aws.amazon.com/video/watch/6e76a10da46/) | Amazon Web Services | Engine compatibility and scaling considerations. |
-| [Vector Search with Amazon DocumentDB](https://aws.amazon.com/video/watch/cbbcbe6f761/) | Amazon Web Services | An example of vector search using DocumentDB. |
-| [AWS re:Invent 2021 - Amazon DocumentDB deep dive](https://www.youtube.com/watch?v=qKi3MHFNYIM) | AWS Events | Historical engine design and application trade-offs. Confirm current feature support in the docs. |
-| [Best practices for migrating to Amazon DocumentDB- AWS Virtual Workshop](https://www.youtube.com/watch?v=LC35TxWv5fw) | AWS Developers | Migration compatibility, target query checks, and cutover planning. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Getting Started with Amazon DocumentDB](https://www.youtube.com/watch?v=qk98rR08szU) | Amazon Web Services | 2019-03 | Getting started with cluster and client concepts. |
+| [Amazon DocumentDB: Scalable MongoDB-Compatible Database](https://aws.amazon.com/video/watch/6e76a10da46/) | Amazon Web Services | 2024-11 | Engine compatibility and scaling considerations. |
+| [Vector Search with Amazon DocumentDB](https://aws.amazon.com/video/watch/cbbcbe6f761/) | Amazon Web Services | 2024-11 | An example of vector search using DocumentDB. |
+| [AWS re:Invent 2021 - Amazon DocumentDB deep dive](https://www.youtube.com/watch?v=qKi3MHFNYIM) | AWS Events | 2021-12 | Historical engine design and application trade-offs. Confirm current feature support in the docs. |
+| [Best practices for migrating to Amazon DocumentDB- AWS Virtual Workshop](https://www.youtube.com/watch?v=LC35TxWv5fw) | AWS Developers | 2023-08 | Migration compatibility, target query checks, and cutover planning. |
+| [Introduction to Amazon DocumentDB (with MongoDB compatibility) with hands on labs](https://www.youtube.com/watch?v=atN4n55iXkE) | AWS Developers | 2022-03 | Use the lab walkthrough to trace cluster setup and connectivity. Compare the demonstrated driver and query behavior with current compatibility guidance. |
 
 ## DevOps and infrastructure as code
 
-Inspect subnet group, backup retention, encryption and deletion protection. Review supported migration techniques with test query fixtures, result counts, and a rollback decision. [CloudFormation DocDB DBCluster](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-docdb-dbcluster.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Inspect subnet group, backup retention, encryption and deletion protection. Review supported migration techniques with test query fixtures, result counts, and a rollback decision. | [CloudFormation DocDB DBCluster](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-docdb-dbcluster.html) |
+| Terraform AWS provider | Compare engine family, subnet group, backup retention and deletion protection. Review new indexes and compatibility separately from infrastructure updates. | [Terraform docdb_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/docdb_cluster) |
+| AWS CLI and SDK | Compare the engine and parameter groups with driver and TLS prerequisites. Check query execution plans from the database client when investigating scans. | [CLI describe-db-clusters](https://docs.aws.amazon.com/cli/latest/reference/docdb/describe-db-clusters.html) · [Boto3 docdb](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/docdb.html) |
+| CI/CD or operational review | Replay fixture queries against a proposed index or engine change. Compare matching IDs, ordering and plans, and require a rollback point before switching writes. | [DocumentDB query troubleshooting](https://docs.aws.amazon.com/documentdb/latest/developerguide/querying.html) |
 
 ## Security and enterprise architecture
 
-Keep writer network access restricted, use TLS and appropriate database roles, and decide how client read preference affects user-facing correctness after failover. [DocumentDB security](https://docs.aws.amazon.com/documentdb/latest/devguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Client trust, backups and access | Keep writer network access restricted, use TLS and appropriate database roles, and decide how client read preference affects user-facing correctness after failover. [DocumentDB security](https://docs.aws.amazon.com/documentdb/latest/devguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Choose document boundaries and an index for the sample catalog browse. |
-| 2 | Check one requested operator and driver option against the official compatibility guidance. |
-| 3 | Separate likely causes of a failed connection from evidence of a slow query. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Model a catalog collection | Choose document boundaries and an index for the sample catalog browse. |
+| 2 | Check client compatibility | Check one requested operator and driver option against the official compatibility guidance. |
+| 3 | Triage driver and query failures | Separate likely causes of a failed connection from evidence of a slow query. |
 
 ## Start-here bookmarks
 

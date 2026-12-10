@@ -2,7 +2,7 @@
 
 [Databases](README.md) · [Amazon Relational Database Service (RDS)](amazon-rds.md) · [Amazon VPC](../networking-content-delivery/amazon-vpc.md)
 
-Oracle Database@AWS makes supported OCI-managed Oracle database offerings available in AWS data centers. Identify when an OCI-managed Oracle workload in an AWS data center fits and map network, operational and licensing ownership. References reviewed December 8, 2026.
+Oracle Database@AWS makes supported OCI-managed Oracle database offerings available in AWS data centers. Identify when an OCI-managed Oracle workload in an AWS data center fits and map network, operational and licensing ownership. References reviewed December 10, 2026.
 
 ## Official documentation and service essentials
 
@@ -38,39 +38,46 @@ The paper design specifies the peering and DNS path, source/target availability,
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| The app resolves a name but cannot connect | Check peering state, both ends of the route, permitted CIDRs, network controls and listener configuration. Separate reachability from authentication and wallet or TLS handling. [AWS guidance](https://docs.aws.amazon.com/odb/latest/UserGuide/configuring.html) |
-| An offering is missing in the intended Region | Compare AWS and Oracle regional prerequisites, onboarding status and offering availability before changing the VPC plan. [AWS guidance](https://docs.oracle.com/en-us/iaas/Content/database-at-aws/oaaws-regions.htm) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| The app resolves a name but cannot connect | Check peering state, both ends of the route, permitted CIDRs, network controls and listener configuration. Separate reachability from authentication and wallet or TLS handling. | [AWS guidance](https://docs.aws.amazon.com/odb/latest/UserGuide/configuring.html) |
+| An offering is missing in the intended Region | Compare AWS and Oracle regional prerequisites, onboarding status and offering availability before changing the VPC plan. | [AWS guidance](https://docs.oracle.com/en-us/iaas/Content/database-at-aws/oaaws-regions.htm) |
 
 ## Videos and training
 
 Use console and CLI recordings as viewing material. Check current AWS documentation for supported features and interface differences.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Oracle Database@AWS Overview](https://www.youtube.com/watch?v=Sp8urQa1HyU) | Oracle | Product overview and division of responsibilities. |
-| [Getting Started with Oracle Database@AWS - Architecture and Key Components \| Let's Talk About Data](https://www.youtube.com/watch?v=tAGPtg3OfVI) | AWS Events | Architecture and network components. Verify current supported Regions and offerings. |
-| [ThatFinnishGuy - Firing up Exadata VM Cluster on Oracle Database@AWS](https://www.youtube.com/watch?v=f8z84_env6k) | ThatFinnishGuy | Independent Exadata VM cluster walkthrough. |
-| [AWS re:Invent 2024-Transform your data with Oracle Database@AWS, featuring State Street (DAT246-NEW)](https://www.youtube.com/watch?v=Q7fAAcGgO-c) | AWS Events | Historical launch-period enterprise case study. Use current product documentation for availability. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Oracle Database@AWS Overview](https://www.youtube.com/watch?v=Sp8urQa1HyU) | Oracle | 2025-01 | Product overview and division of responsibilities. |
+| [Getting Started with Oracle Database@AWS - Architecture and Key Components \| Let's Talk About Data](https://www.youtube.com/watch?v=tAGPtg3OfVI) | AWS Events | 2025-09 | Architecture and network components. Verify current supported Regions and offerings. |
+| [ThatFinnishGuy - Firing up Exadata VM Cluster on Oracle Database@AWS](https://www.youtube.com/watch?v=f8z84_env6k) | ThatFinnishGuy | 2025-12 | Independent Exadata VM cluster walkthrough. |
+| [AWS re:Invent 2024-Transform your data with Oracle Database@AWS, featuring State Street (DAT246-NEW)](https://www.youtube.com/watch?v=Q7fAAcGgO-c) | AWS Events | 2024-12 | Historical launch-period enterprise case study. Use current product documentation for availability. |
 
 Video terminology and availability reflect the recording date. Review the current AWS user guide and [Oracle regional availability](https://docs.oracle.com/en-us/iaas/Content/database-at-aws/oaaws-regions.htm) for the selected offering.
 
 ## DevOps and infrastructure as code
 
-Review the ODB network, peering and service resources available for the selected offering. Plan integration boundaries and approvals alongside existing AWS network IaC. [Oracle Database@AWS API](https://docs.aws.amazon.com/odb/latest/APIReference/Welcome.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the ODB network, peering and service resources available for the selected offering. Plan integration boundaries and approvals alongside existing AWS network IaC. | [CloudFormation OdbNetwork](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-odb-odbnetwork.html) |
+| Terraform AWS provider | Review the ODB network, address space, and integration before provisioning the selected Oracle offering. Track AWS and Oracle delivery ownership separately. | [Terraform odb_network](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/odb_network) |
+| AWS CLI and SDK | Read ODB network status and address ranges. Compare DNS, route reachability and listener evidence before changing either platform's configuration. | [CLI get-odb-network](https://docs.aws.amazon.com/cli/latest/reference/odb/get-odb-network.html) · [Boto3 odb](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/odb.html) · [Oracle Database@AWS API](https://docs.aws.amazon.com/odb/latest/APIReference/Welcome.html) |
+| CI/CD or operational review | Compare fictional application-to-database routes and identity dependencies, then rehearse a held cutover and rollback. Assign a named support owner for each hop. | [Oracle Database@AWS documentation](https://docs.aws.amazon.com/odb/latest/UserGuide/what-is-odb.html) |
 
 ## Security and enterprise architecture
 
-Document responsibilities across Oracle, AWS and the workload team. Verify the entitlement and support process, TLS and backup ownership, and RTO/RPO expectations across both environments. [Getting started with Oracle Database@AWS](https://docs.aws.amazon.com/odb/latest/UserGuide/getting-started.html)
+| Design concern | What to review |
+| --- | --- |
+| Network boundaries and cross-platform ownership | Document responsibilities across Oracle, AWS and the workload team. Verify the entitlement and support process, TLS and backup ownership, and RTO/RPO expectations across both environments. [Getting started with Oracle Database@AWS](https://docs.aws.amazon.com/odb/latest/UserGuide/getting-started.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Build a compatibility matrix for the fictional ledger, including feature licensing and regional availability. |
-| 2 | Draw an app-to-ODB connection path and identify which team owns each hop. |
-| 3 | Write a cutover checklist that covers both support paths and an explicit rollback decision. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Compare features and availability | Build a compatibility matrix for the fictional ledger, including feature licensing and regional availability. |
+| 2 | Map the connection path | Draw an app-to-ODB connection path and identify which team owns each hop. |
+| 3 | Rehearse the cutover checklist | Write a cutover checklist that covers both support paths and an explicit rollback decision. |
 
 ## Start-here bookmarks
 

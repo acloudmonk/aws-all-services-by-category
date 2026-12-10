@@ -2,7 +2,7 @@
 
 [Management & Governance](README.md) · [Amazon CloudWatch](amazon-cloudwatch.md) · [AWS CloudTrail](aws-cloudtrail.md)
 
-AWS Ops Agent (formerly AWS DevOps Agent) investigates incidents and recommends reliability or operational improvements using workload context. Define an incident investigation scope and review the evidence that supports an agent’s proposed explanation. References reviewed December 8, 2026.
+AWS Ops Agent (formerly AWS DevOps Agent) investigates incidents and recommends reliability or operational improvements using workload context. Define an incident investigation scope and review the evidence that supports an agent’s proposed explanation. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -34,37 +34,43 @@ The analysis records candidate causes and unknowns, with independent evidence re
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Relevant alert is absent from the summary | Review the connected data source, time window, access grants, and source coverage. Check the original event timeline. [AWS guidance](https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Relevant alert is absent from the summary | Review the connected data source, time window, access grants, and source coverage. Check the original event timeline. | [AWS guidance](https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Consult the linked AWS documentation for current service behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introducing AWS DevOps Agent \| Amazon Web Services](https://www.youtube.com/watch?v=fMQfzwS0prQ) | Amazon Web Services | Product introduction under the former AWS DevOps Agent name. |
-| [How to Set Up AWS DevOps Agent: Complete Agent Space Configuration Tutorial](https://www.youtube.com/watch?v=uB77qXrM3jk) | CloudDeepDive | Historical Agent Space setup walkthrough. |
-| [Diving Deep on AWS DevOps Agent \| AWS Tech Tales](https://www.youtube.com/watch?v=uFgGARWSCWk) | AWS Events | Detailed investigation workflow shown under the former AWS DevOps Agent name. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introducing AWS DevOps Agent \| Amazon Web Services](https://www.youtube.com/watch?v=fMQfzwS0prQ) | Amazon Web Services | 2025-12 | Product introduction under the former AWS DevOps Agent name. |
+| [How to Set Up AWS DevOps Agent: Complete Agent Space Configuration Tutorial](https://www.youtube.com/watch?v=uB77qXrM3jk) | CloudDeepDive | 2026-01 | Historical Agent Space setup walkthrough. |
+| [Diving Deep on AWS DevOps Agent \| AWS Tech Tales](https://www.youtube.com/watch?v=uFgGARWSCWk) | AWS Events | 2026-04 | Detailed investigation workflow shown under the former AWS DevOps Agent name. |
 
 Use the [current AWS Ops Agent resources](https://aws.amazon.com/ops-agent/resources/) for the renamed product and current integration coverage.
 
 ## DevOps and infrastructure as code
 
-Document Agent Space ownership, integration scope, and the approval path from a proposed action to an operational change. [Implementation reference](https://aws.amazon.com/ops-agent/resources/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and scope review | Document Agent Space ownership, integration scope, and the approval path from a proposed action to an operational change. | [Implementation reference](https://aws.amazon.com/ops-agent/resources/) |
+| AWS CLI and SDK | Read the Agent Space identity and configuration. Compare the associated telemetry sources and approved access before accepting evidence from an investigation. | [CLI get-agent-space](https://docs.aws.amazon.com/cli/latest/reference/devops-agent/get-agent-space.html) · [GetAgentSpace API](https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_GetAgentSpace.html) |
+| CI/CD or operational review | For a synthetic incident, review approved telemetry scope and reproduce one supporting observation from a separate source. Assign a human owner to accept, revise or close the proposed diagnosis. | [AWS Ops Agent resources](https://aws.amazon.com/ops-agent/resources/) |
 
 ## Security and enterprise architecture
 
-Limit telemetry access and separate incident investigation from approval to apply fixes. [AWS architecture or security guidance](https://docs.aws.amazon.com/devopsagent/latest/userguide/)
+| Design concern | What to review |
+| --- | --- |
+| Integration access and review authority | Limit telemetry access and separate incident investigation from approval to apply fixes. [AWS architecture or security guidance](https://docs.aws.amazon.com/devopsagent/latest/userguide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the user guide and explain the difference between agent space and context and product history in this service. |
-| 2 | Evaluate a fictional investigation summary and ask for evidence that could falsify its leading hypothesis. |
-| 3 | Use the sample symptom, “Relevant alert is absent from the summary”, to choose the first check and explain how its result would change the next check. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read the service guide and compare the components in the topic table. | Read the user guide and explain the difference between agent space and context and product history in this service. |
+| 2 | Work through [Competing release hypotheses](#competing-release-hypotheses). | Evaluate a fictional investigation summary and ask for evidence that could falsify its leading hypothesis. |
+| 3 | Review the troubleshooting evidence and the change decision. | Use the sample symptom, “Relevant alert is absent from the summary”, to choose the first check and explain how its result would change the next check. |
 
 ## Start-here bookmarks
 

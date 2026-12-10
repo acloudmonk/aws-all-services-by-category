@@ -2,7 +2,7 @@
 
 [Management & Governance](README.md) · [AWS Management Console](aws-management-console.md) · [Amazon CloudWatch](amazon-cloudwatch.md)
 
-AWS Console Mobile Application lets operators view supported AWS resources and respond to issues from a mobile device. Decide when mobile monitoring is appropriate and what must be handed off to the team’s normal change process. References reviewed December 8, 2026.
+AWS Console Mobile Application lets operators view supported AWS resources and respond to issues from a mobile device. Decide when mobile monitoring is appropriate and what must be handed off to the team’s normal change process. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -33,35 +33,40 @@ The incident receives the correct severity and owner, with timestamps and accoun
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Expected resource is absent | Check whether the resource and Region are available in the mobile view and whether the role has read permission. Compare the same context in desktop documentation. [AWS guidance](https://aws.amazon.com/console/mobile/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Expected resource is absent | Check whether the resource and Region are available in the mobile view and whether the role has read permission. Compare the same context in desktop documentation. | [AWS guidance](https://aws.amazon.com/console/mobile/) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Consult the linked AWS documentation for current service behavior and interface details. The written reference below covers topics with limited public video coverage.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How to use AWS Console Mobile app on your Android/IOS device?](https://www.youtube.com/watch?v=pdFdwEemKDI) | Simplitech Academy | Mobile app walkthrough. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How to use AWS Console Mobile app on your Android/IOS device?](https://www.youtube.com/watch?v=pdFdwEemKDI) | Simplitech Academy | 2020-10 | Mobile app walkthrough. |
 
 Use the [AWS mobile access guide](https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-device.html) to review supported sign-in paths and workflows.
 
 ## DevOps and infrastructure as code
 
-Document device enrollment, sign-in flow, and emergency access separately from workload IaC. Review what the team can verify from a sample alert. [Implementation reference](https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-device.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and scope review | Document device enrollment, sign-in flow, and emergency access separately from workload IaC. Review what the team can verify from a sample alert. | [Implementation reference](https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-device.html) |
+| CI/CD or operational review | Use mock alerts to review a team's sign-in, read-only checks, escalation and emergency access. Record approval through the same process used by browser-based operators. | [AWS Console Mobile Application](https://docs.aws.amazon.com/consolemobileapp/latest/userguide/getting-started.html) |
 
 ## Security and enterprise architecture
 
-Use managed identities, MFA, and protected device access. Avoid displaying account details in incident screenshots. [AWS architecture or security guidance](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
+| Design concern | What to review |
+| --- | --- |
+| Device identity and response ownership | Use managed identities, MFA, and protected device access. Avoid displaying account details in incident screenshots. [AWS architecture or security guidance](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the user guide and explain the difference between authentication and device context and supported workflows in this service. |
-| 2 | Classify an alert and choose what can be checked immediately versus handed off. |
-| 3 | Use the sample symptom, “Expected resource is absent”, to choose the first check and explain how its result would change the next check. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read the service guide and compare the components in the topic table. | Read the user guide and explain the difference between authentication and device context and supported workflows in this service. |
+| 2 | Work through [Triage a mobile notification](#triage-a-mobile-notification). | Classify an alert and choose what can be checked immediately versus handed off. |
+| 3 | Review the troubleshooting evidence and the change decision. | Use the sample symptom, “Expected resource is absent”, to choose the first check and explain how its result would change the next check. |
 
 ## Start-here bookmarks
 

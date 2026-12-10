@@ -2,7 +2,7 @@
 
 [Management & Governance](README.md) · [Amazon Managed Service for Prometheus](amazon-managed-service-for-prometheus.md) · [Amazon CloudWatch](amazon-cloudwatch.md)
 
-Amazon Managed Grafana hosts Grafana workspaces for visualizing operational data from connected sources. Choose workspace access, data-source permissions, and dashboard conventions for multiple teams. References reviewed December 8, 2026.
+Amazon Managed Grafana hosts Grafana workspaces for visualizing operational data from connected sources. Choose workspace access, data-source permissions, and dashboard conventions for multiple teams. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -35,35 +35,42 @@ A viewer sees the approved dashboard values but cannot edit the panels. Audit th
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Panel shows no data | Check the selected source, time range, query or label filters, and data-source permissions. Compare one known series returned by the backend. [AWS guidance](https://docs.aws.amazon.com/grafana/latest/userguide/AMG-data-sources.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Panel shows no data | Check the selected source, time range, query or label filters, and data-source permissions. Compare one known series returned by the backend. | [AWS guidance](https://docs.aws.amazon.com/grafana/latest/userguide/AMG-data-sources.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Consult the linked AWS documentation for current service behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to Amazon Managed Grafana \| Amazon Web Services](https://www.youtube.com/watch?v=ZdWm5CqOcm4) | Amazon Web Services | Managed workspace overview. |
-| [📊 Office Hours: Grafana Setup on AWS \| Amazon Managed Grafana 🚀](https://www.youtube.com/watch?v=3lGMahpDYmA) | egain | Workspace configuration walkthrough. |
-| [Integrating Amazon Managed Service for Prometheus with Amazon Managed Grafana \| Amazon Web Services](https://www.youtube.com/watch?v=mRVEu8wwfnY) | Amazon Web Services | Connect a Prometheus workspace as a data source. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon Managed Grafana \| Amazon Web Services](https://www.youtube.com/watch?v=ZdWm5CqOcm4) | Amazon Web Services | 2021-09 | Managed workspace overview. |
+| [📊 Office Hours: Grafana Setup on AWS \| Amazon Managed Grafana 🚀](https://www.youtube.com/watch?v=3lGMahpDYmA) | egain | 2024-06 | Workspace configuration walkthrough. |
+| [Integrating Amazon Managed Service for Prometheus with Amazon Managed Grafana \| Amazon Web Services](https://www.youtube.com/watch?v=mRVEu8wwfnY) | Amazon Web Services | 2021-11 | Connect a Prometheus workspace as a data source. |
 
 ## DevOps and infrastructure as code
 
-Review AuthenticationProviders, PermissionType, RoleArn, and allowable data sources. [Implementation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-grafana-workspace.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review AuthenticationProviders, PermissionType, RoleArn, and allowable data sources. | [Implementation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-grafana-workspace.html) |
+| Terraform AWS provider | Review authentication, data source permissions and the workspace role alongside dashboard and folder ownership. | [Terraform grafana_workspace](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/grafana_workspace) |
+| AWS CLI and SDK | Verify workspace state, authentication and role configuration. Compare Grafana user access with how the workspace reaches each data source. | [CLI describe-workspace](https://docs.aws.amazon.com/cli/latest/reference/grafana/describe-workspace.html) · [Boto3 grafana](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/grafana.html) |
+| CI/CD or operational review | Review a synthetic workspace change with one authorized and one unauthorized audience. Exercise an example source query and check permission to view the dashboard separately. | [Managed Grafana documentation](https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html) |
 
 ## Security and enterprise architecture
 
-Treat dashboards as shared operational configuration. Limit editors and avoid displaying customer identifiers in broadly shared panels. [AWS architecture or security guidance](https://docs.aws.amazon.com/grafana/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Workspace and data-source access | Treat dashboards as shared operational configuration. Limit editors and avoid displaying customer identifiers in broadly shared panels. [AWS architecture or security guidance](https://docs.aws.amazon.com/grafana/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the user guide and explain the difference between authentication and authorization and data sources in this service. |
-| 2 | Draw the user-to-workspace and workspace-to-data-source permission paths. |
-| 3 | Use the sample symptom, “Panel shows no data”, to choose the first check and explain how its result would change the next check. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read the service guide and compare the components in the topic table. | Read the user guide and explain the difference between authentication and authorization and data sources in this service. |
+| 2 | Work through [Shared operations workspace](#shared-operations-workspace). | Draw the user-to-workspace and workspace-to-data-source permission paths. |
+| 3 | Review the troubleshooting evidence and the change decision. | Use the sample symptom, “Panel shows no data”, to choose the first check and explain how its result would change the next check. |
 
 ## Start-here bookmarks
 

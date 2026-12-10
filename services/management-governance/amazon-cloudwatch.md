@@ -2,7 +2,7 @@
 
 [Management & Governance](README.md) · [AWS CloudTrail](aws-cloudtrail.md) · [AWS Lambda](../compute/aws-lambda.md) · [Amazon EC2](../compute/amazon-ec2.md)
 
-Amazon CloudWatch collects metrics and logs, displays dashboards, and triggers alarms for AWS workloads. Choose a metric and alarm that represent user impact, then trace an alert to the logs that can explain it. References reviewed December 8, 2026.
+Amazon CloudWatch collects metrics and logs, displays dashboards, and triggers alarms for AWS workloads. Choose a metric and alarm that represent user impact, then trace an alert to the logs that can explain it. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -55,11 +55,12 @@ These three lines give two inventory timeouts and one payment decline. Check the
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Alarm stuck in INSUFFICIENT_DATA | Check the exact metric dimensions, Region, period, producer cadence, and missing-data configuration before changing the threshold. [AWS guidance](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html) |
-| Logs query returns too many records | Verify the log group and time range, then filter to the release and endpoint. Inspect a few records for consistent structured fields before aggregating. [AWS guidance](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html) |
-| Telemetry spend rises | Compare log ingestion, retained bytes, query scan volume, and the number of custom time series. Check whether a per-request identifier was added as a metric dimension. [AWS guidance](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_billing.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Alarm stuck in INSUFFICIENT_DATA | Check the exact metric dimensions, Region, period, producer cadence, and missing-data configuration before changing the threshold. | [AWS guidance](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html) |
+| Logs query returns too many records | Verify the log group and time range, then filter to the release and endpoint. Inspect a few records for consistent structured fields before aggregating. | [AWS guidance](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html) |
+| Telemetry spend rises | Compare log ingestion, retained bytes, query scan volume, and the number of custom time series. Check whether a per-request identifier was added as a metric dimension. | [AWS guidance](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_billing.html) |
+| Composite alarm stays OK during a failing canary | Check each child alarm state, the alarm rule and any suppression period. Confirm a real breach reaches the child alarm before changing the composite rule. | [Composite alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html) |
 
 ## Videos and training
 
@@ -67,44 +68,52 @@ Use public recordings as viewing material. Consult the linked AWS documentation 
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS CloudWatch Tutorial for Beginners \| Metrics, Alarms, Dashboards & Logs Explained](https://www.youtube.com/watch?v=dQPXBohP0hw) | DheerajTechInsight | Foundations and the connection between metrics, alarms, dashboards, and logs. |
-| [Basics of Amazon CloudWatch and CloudWatch Metrics \| AWS Tutorials for Beginners](https://www.youtube.com/watch?v=Yxl7e88cTAQ) | Tiny Technical Tutorials | Metric namespace and dimension basics. |
-| [AWS Cloudwatch Alarm Setup Tutorial \| Step by Step](https://www.youtube.com/watch?v=lHWrAAzoxJA) | Be A Better Dev | Threshold and evaluation settings in a step-by-step alarm walkthrough. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS CloudWatch Tutorial for Beginners \| Metrics, Alarms, Dashboards & Logs Explained](https://www.youtube.com/watch?v=dQPXBohP0hw) | DheerajTechInsight | Unknown | Foundations and the connection between metrics, alarms, dashboards, and logs. |
+| [Basics of Amazon CloudWatch and CloudWatch Metrics \| AWS Tutorials for Beginners](https://www.youtube.com/watch?v=Yxl7e88cTAQ) | Tiny Technical Tutorials | 2023-12 | Metric namespace and dimension basics. |
+| [AWS Cloudwatch Alarm Setup Tutorial \| Step by Step](https://www.youtube.com/watch?v=lHWrAAzoxJA) | Be A Better Dev | 2021-10 | Threshold and evaluation settings in a step-by-step alarm walkthrough. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [CloudWatch Logs Insights and Analytics](https://aws.amazon.com/video/watch/e1ea85e9be3/) | Amazon Web Services | Logs Insights query and analysis workflow. |
-| [Analyze Log Data with CloudWatch Logs Insights](https://www.youtube.com/watch?v=2s2xcwm8QrM) | Amazon Web Services | Hands-on log investigation with Logs Insights. |
-| [CloudWatch Log Analysis with Machine Learning](https://aws.amazon.com/video/watch/d8f00ee6772/) | Amazon Web Services | Log analysis and machine learning features. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [CloudWatch Logs Insights and Analytics](https://aws.amazon.com/video/watch/e1ea85e9be3/) | Amazon Web Services | 2024-11 | Logs Insights query and analysis workflow. |
+| [Analyze Log Data with CloudWatch Logs Insights](https://www.youtube.com/watch?v=2s2xcwm8QrM) | Amazon Web Services | 2019-10 | Hands-on log investigation with Logs Insights. |
+| [CloudWatch Log Analysis with Machine Learning](https://aws.amazon.com/video/watch/d8f00ee6772/) | Amazon Web Services | 2024-11 | Log analysis and machine learning features. |
+| [Why is my CloudWatch alarm in INSUFFICIENT_DATA state?](https://www.youtube.com/watch?v=brVXFYbl9Lc) | Amazon Web Services | 2022-10 | Troubleshoot an INSUFFICIENT_DATA alarm by checking the metric, period and reported datapoints. Compare missing telemetry with a genuinely healthy metric. |
 
 ### Architecture walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Implementing Application Observability with CloudWatch](https://aws.amazon.com/video/watch/c145d75ed20/) | Amazon Web Services | Application observability design and telemetry choices. |
-| [AWS Application Monitoring with CloudWatch](https://aws.amazon.com/video/watch/0bb7b33cc9e/) | Amazon Web Services | Application monitoring workflow. |
-| [Enable Cross-Account Observability in Amazon CloudWatch \| Amazon Web Services](https://www.youtube.com/watch?v=lUaDO9dqISc) | Amazon Web Services | Cross-account source and monitoring account setup. |
-| [Cross Account Observability with AWS \| AWS Events](https://www.youtube.com/watch?v=IFRPo4qqpcY) | AWS Events | Cross-account operations architecture and trade-offs. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Implementing Application Observability with CloudWatch](https://aws.amazon.com/video/watch/c145d75ed20/) | Amazon Web Services | 2024-11 | Application observability design and telemetry choices. |
+| [AWS Application Monitoring with CloudWatch](https://aws.amazon.com/video/watch/0bb7b33cc9e/) | Amazon Web Services | 2024-11 | Application monitoring workflow. |
+| [Enable Cross-Account Observability in Amazon CloudWatch \| Amazon Web Services](https://www.youtube.com/watch?v=lUaDO9dqISc) | Amazon Web Services | 2023-01 | Cross-account source and monitoring account setup. |
+| [Cross Account Observability with AWS \| AWS Events](https://www.youtube.com/watch?v=IFRPo4qqpcY) | AWS Events | 2024-06 | Cross-account operations architecture and trade-offs. |
 
 ## DevOps and infrastructure as code
 
-Review Metrics, EvaluationPeriods, DatapointsToAlarm, TreatMissingData, and the notification target together. Pair log group retention with the application's data classification. [CloudFormation metric alarm](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudwatch-alarm.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review Metrics, EvaluationPeriods, DatapointsToAlarm, TreatMissingData, and the notification target together. Pair log group retention with the application's data classification. | [CloudFormation metric alarm](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudwatch-alarm.html) |
+| Terraform AWS provider | Compare threshold, evaluation periods, datapoints to alarm and missing-data treatment. Review log retention as a separate setting. | [Terraform cloudwatch_metric_alarm](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) |
+| AWS CLI and SDK | Read metric dimensions, evaluation criteria and alarm state. Compare the selected statistic and period with the dashboard metric before interpreting an alarm. | [CLI describe-alarms](https://docs.aws.amazon.com/cli/latest/reference/cloudwatch/describe-alarms.html) · [Boto3 cloudwatch](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/cloudwatch.html) |
+| CI/CD or operational review | Replay fictional metric periods with healthy, breaching and missing datapoints. Verify the expected alarm state and notification owner before promoting the change. | [Alarm configuration and missing data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html) |
 
 ## Security and enterprise architecture
 
-Keep request identifiers in logs when they are needed for correlation. Use bounded metric dimensions, mask sensitive fields where appropriate, and give incident responders read access to approved groups. The application team owns signal quality and the operations team owns the escalation route. [AWS architecture or security guidance](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html)
+| Design concern | What to review |
+| --- | --- |
+| Telemetry access, retention and alert ownership | Keep request identifiers in logs when they are needed for correlation. Use bounded metric dimensions, mask sensitive fields where appropriate, and give incident responders read access to approved groups. The application team owns signal quality and the operations team owns the escalation route. [AWS architecture or security guidance](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Calculate the two fictional error rates and decide how to handle an empty period. |
-| 2 | Write a query outline that isolates one failing release and dependency. |
-| 3 | Explain when to page, when to investigate the telemetry pipeline, and which event to look up in CloudTrail. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read the service guide and compare the components in the topic table. | Calculate the two fictional error rates and decide how to handle an empty period. |
+| 2 | Work through [Investigate the fictional checkout release](#investigate-the-fictional-checkout-release). | Write a query outline that isolates one failing release and dependency. |
+| 3 | Review the troubleshooting evidence and the change decision. | Explain when to page, when to investigate the telemetry pipeline, and which event to look up in CloudTrail. |
 
 ## Start-here bookmarks
 

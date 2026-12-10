@@ -2,7 +2,7 @@
 
 [Management & Governance](README.md) · [Amazon CloudWatch](amazon-cloudwatch.md) · [AWS Systems Manager](aws-systems-manager.md)
 
-AWS Systems Manager Incident Manager coordinates incident response plans, responder contacts, and incident events. **Availability** existing customers only. This lesson applies to existing customers and covers transition planning. Review a legacy response plan and specify how the same escalation and evidence would work in another tool. References reviewed December 8, 2026.
+AWS Systems Manager Incident Manager coordinates incident response plans, responder contacts, and incident events. **Availability** existing customers only. This lesson applies to existing customers and covers transition planning. Review a legacy response plan and specify how the same escalation and evidence would work in another tool. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -34,35 +34,42 @@ A synthetic incident triggers the intended escalation in the paper design. Evide
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Escalation skips a responder | Review the plan’s contact order, schedule, target permissions, and whether the incident or notification reached an earlier acknowledgement state. [AWS guidance](https://docs.aws.amazon.com/incident-manager/latest/userguide/contacts.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Escalation skips a responder | Review the plan’s contact order, schedule, target permissions, and whether the incident or notification reached an earlier acknowledgement state. | [AWS guidance](https://docs.aws.amazon.com/incident-manager/latest/userguide/contacts.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Consult the linked AWS documentation for current service behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introducing Incident Manager from AWS Systems Manager \| Amazon Web Services](https://www.youtube.com/watch?v=I6lScgh4qds) | Amazon Web Services | Historical Incident Manager introduction. |
-| [AWS Systems Manager Incident Manager \| Overview and Hands-on Demo](https://www.youtube.com/watch?v=iM06FdxPJDc) | ImTechnos | Historical response plan walkthrough. |
-| [AWS Systems Manager Incident Manager - AWS Virtual Workshops](https://www.youtube.com/watch?v=KNOc0DxuBSY) | AWS Developers | Historical workshop demonstration. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introducing Incident Manager from AWS Systems Manager \| Amazon Web Services](https://www.youtube.com/watch?v=I6lScgh4qds) | Amazon Web Services | 2021-09 | Historical Incident Manager introduction. |
+| [AWS Systems Manager Incident Manager \| Overview and Hands-on Demo](https://www.youtube.com/watch?v=iM06FdxPJDc) | ImTechnos | 2025-09 | Historical response plan walkthrough. |
+| [AWS Systems Manager Incident Manager - AWS Virtual Workshops](https://www.youtube.com/watch?v=KNOc0DxuBSY) | AWS Developers | 2021-08 | Historical workshop demonstration. |
 
 ## DevOps and infrastructure as code
 
-Translate engagements and runbook parameters into the replacement’s reviewed definitions. [Implementation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ssmincidents-responseplan.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Translate engagements and runbook parameters into the replacement’s reviewed definitions. | [Implementation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ssmincidents-responseplan.html) |
+| Terraform AWS provider | Inventory the legacy response plan, engagements and runbook parameters. Compare each setting with the approved replacement separately. | [Terraform ssmincidents_response_plan](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ssmincidents_response_plan) |
+| AWS CLI and SDK | Inspect the existing engagement plan, related runbooks and attachments. Use synthetic contact and timing records when verifying the replacement on paper. | [CLI get-response-plan](https://docs.aws.amazon.com/cli/latest/reference/ssm-incidents/get-response-plan.html) · [Boto3 ssm-incidents](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ssm-incidents.html) |
+| CI/CD or operational review | Use synthetic incident timestamps and contacts to rehearse an escalation, fallback and handoff. Confirm who approves a parallel run and final transition. | [Incident Manager availability and migration guidance](https://docs.aws.amazon.com/incident-manager/latest/userguide/incident-manager-availability-change.html) |
 
 ## Security and enterprise architecture
 
-Keep escalation contacts private and make runbook permissions independent of the right to acknowledge a page. [AWS architecture or security guidance](https://docs.aws.amazon.com/incident-manager/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Responder access and transition ownership | Keep escalation contacts private and make runbook permissions independent of the right to acknowledge a page. [AWS architecture or security guidance](https://docs.aws.amazon.com/incident-manager/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the user guide and explain the difference between response plans and contacts and onboarding constraints in this service. |
-| 2 | Trace a fictional incident from trigger through escalation to handoff using sample timestamps. |
-| 3 | Use the sample symptom, “Escalation skips a responder”, to choose the first check and explain how its result would change the next check. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read the service guide and compare the components in the topic table. | Read the user guide and explain the difference between response plans and contacts and onboarding constraints in this service. |
+| 2 | Work through [Escalation transfer](#escalation-transfer). | Trace a fictional incident from trigger through escalation to handoff using sample timestamps. |
+| 3 | Review the troubleshooting evidence and the change decision. | Use the sample symptom, “Escalation skips a responder”, to choose the first check and explain how its result would change the next check. |
 
 ## Start-here bookmarks
 

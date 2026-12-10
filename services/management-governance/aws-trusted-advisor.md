@@ -2,7 +2,7 @@
 
 [Management & Governance](README.md) · [AWS Compute Optimizer](aws-compute-optimizer.md) · [AWS Well-Architected Tool](aws-well-architected-tool.md)
 
-AWS Trusted Advisor inspects AWS environments and recommends improvements in areas such as cost and security. Triage a recommendation by applicability, impact, access plan, and owner. References reviewed December 8, 2026.
+AWS Trusted Advisor inspects AWS environments and recommends improvements in areas such as cost and security. Triage a recommendation by applicability, impact, access plan, and owner. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -35,35 +35,41 @@ The backlog contains decisions and evidence, including the documented reason for
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A check is missing or stale | Verify the support plan and access, check refresh timestamp and criteria, and confirm organization or account scope. [AWS guidance](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A check is missing or stale | Verify the support plan and access, check refresh timestamp and criteria, and confirm organization or account scope. | [AWS guidance](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Consult the linked AWS documentation for current service behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Trusted Advisor \| Amazon Web Services](https://www.youtube.com/watch?v=uEIrFbesvP8) | Amazon Web Services | Trusted Advisor check overview. |
-| [AWS Trusted Advisor - AWS SCS-C03](https://www.youtube.com/watch?v=6S7gfI9JnhQ) | Cybr | Exam-oriented explanation of check types. |
-| [AWS re:Invent 2023 - Optimizing with AWS Trusted Advisor and AWS Well-Architected Framework (SUP311)](https://www.youtube.com/watch?v=oq8eppXs880) | AWS Events | Architecture improvement using Trusted Advisor and Well-Architected. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Trusted Advisor \| Amazon Web Services](https://www.youtube.com/watch?v=uEIrFbesvP8) | Amazon Web Services | 2025-03 | Trusted Advisor check overview. |
+| [AWS Trusted Advisor - AWS SCS-C03](https://www.youtube.com/watch?v=6S7gfI9JnhQ) | Cybr | 2026-02 | Exam-oriented explanation of check types. |
+| [AWS re:Invent 2023 - Optimizing with AWS Trusted Advisor and AWS Well-Architected Framework (SUP311)](https://www.youtube.com/watch?v=oq8eppXs880) | AWS Events | 2023-12 | Architecture improvement using Trusted Advisor and Well-Architected. |
 
 ## DevOps and infrastructure as code
 
-Review available listing operations and prerequisite access. Map recommendation identifiers to your change backlog. [Implementation reference](https://docs.aws.amazon.com/trustedadvisor/latest/APIReference/Welcome.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and scope review | Review available listing operations and prerequisite access. Map recommendation identifiers to your change backlog. | [Implementation reference](https://docs.aws.amazon.com/trustedadvisor/latest/APIReference/Welcome.html) |
+| AWS CLI and SDK | Read recommendation identity, status, timestamps and pagination. Map an applicable finding to a resource and responsible owner before closing it. | [CLI list-recommendations](https://docs.aws.amazon.com/cli/latest/reference/trustedadvisor/list-recommendations.html) · [Boto3 trustedadvisor](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/trustedadvisor.html) |
+| CI/CD or operational review | Triage fictional recommendations by resource owner, environment and potential impact. Keep an approved exception and observed application outcome in the change record. | [Trusted Advisor API](https://docs.aws.amazon.com/trustedadvisor/latest/APIReference/Welcome.html) |
 
 ## Security and enterprise architecture
 
-Limit access to sensitive account metadata. Route approved changes to the workload owner and preserve evidence of closure. [AWS architecture or security guidance](https://docs.aws.amazon.com/awssupport/latest/user/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Recommendation access and change ownership | Limit access to sensitive account metadata. Route approved changes to the workload owner and preserve evidence of closure. [AWS architecture or security guidance](https://docs.aws.amazon.com/awssupport/latest/user/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the user guide and explain the difference between checks and recommendations and access and organization view in this service. |
-| 2 | Rank three fictional findings and explain what data is required before closing each one. |
-| 3 | Use the sample symptom, “A check is missing or stale”, to choose the first check and explain how its result would change the next check. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read the service guide and compare the components in the topic table. | Read the user guide and explain the difference between checks and recommendations and access and organization view in this service. |
+| 2 | Work through [Triage three fictional findings](#triage-three-fictional-findings). | Rank three fictional findings and explain what data is required before closing each one. |
+| 3 | Review the troubleshooting evidence and the change decision. | Use the sample symptom, “A check is missing or stale”, to choose the first check and explain how its result would change the next check. |
 
 ## Start-here bookmarks
 

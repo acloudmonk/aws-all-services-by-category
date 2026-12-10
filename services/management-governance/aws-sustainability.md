@@ -2,7 +2,7 @@
 
 [Management & Governance](README.md) · [AWS Well-Architected Tool](aws-well-architected-tool.md) · [AWS Compute Optimizer](aws-compute-optimizer.md)
 
-AWS Sustainability shows estimated environmental impacts associated with AWS usage, including carbon emissions. Interpret reported environmental estimates and compare workloads using an explicit boundary and consistent units. References reviewed December 8, 2026.
+AWS Sustainability shows estimated environmental impacts associated with AWS usage, including carbon emissions. Interpret reported environmental estimates and compare workloads using an explicit boundary and consistent units. References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
@@ -33,36 +33,42 @@ The report states the observed change, normalization assumptions, and what would
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A dashboard total differs from a report | Check units, period boundaries, scope, and data availability. Review whether a methodology or aggregation difference explains the discrepancy. [AWS guidance](https://docs.aws.amazon.com/sustainability/latest/userguide/methodology.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A dashboard total differs from a report | Check units, period boundaries, scope, and data availability. Review whether a methodology or aggregation difference explains the discrepancy. | [AWS guidance](https://docs.aws.amazon.com/sustainability/latest/userguide/methodology.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Consult the linked AWS documentation for current service behavior and interface details. The written reference below covers topics with limited public video coverage.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Sustainability Console Overview \| Amazon Web Services](https://www.youtube.com/watch?v=ljYi5STIDbw) | Amazon Web Services | Sustainability console and reporting views. |
-| [AWS Customer Carbon Footprint Tool Overview \| Amazon Web Services](https://www.youtube.com/watch?v=ogNvS5iDqkg) | Amazon Web Services | Historical Customer Carbon Footprint Tool, with older reporting details. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Sustainability Console Overview \| Amazon Web Services](https://www.youtube.com/watch?v=ljYi5STIDbw) | Amazon Web Services | 2026-10 | Sustainability console and reporting views. |
+| [AWS Customer Carbon Footprint Tool Overview \| Amazon Web Services](https://www.youtube.com/watch?v=ogNvS5iDqkg) | Amazon Web Services | 2025-04 | Historical Customer Carbon Footprint Tool, with older reporting details. |
 
 Use the [current calculation methodology](https://docs.aws.amazon.com/sustainability/latest/userguide/methodology.html) for coverage, scope, and interpretation questions.
 
 ## DevOps and infrastructure as code
 
-Map the documented reporting fields and units into a fictional governance data pipeline with versioned definitions. [Implementation reference](https://docs.aws.amazon.com/sustainability/latest/APIReference/Welcome.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and scope review | Map the documented reporting fields and units into a fictional governance data pipeline with versioned definitions. | [Implementation reference](https://docs.aws.amazon.com/sustainability/latest/APIReference/Welcome.html) |
+| AWS CLI and SDK | Read account and date boundaries and aggregate units in the response. Keep data extraction time and methodology with the report. | [CLI get-carbon-footprint-summary](https://docs.aws.amazon.com/cli/latest/reference/sustainability/get-carbon-footprint-summary.html) · [Boto3 sustainability](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/sustainability.html) |
+| CI/CD or operational review | Review fictional reports only after aligning account scope, dates, units and methodology. Keep total emissions and intensity as separate measures and document excluded usage. | [Sustainability methodology](https://docs.aws.amazon.com/sustainability/latest/userguide/methodology.html) |
 
 ## Security and enterprise architecture
 
-Assign a reporting owner and pair sustainability measures with performance and operational requirements. [AWS architecture or security guidance](https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/welcome.html)
+| Design concern | What to review |
+| --- | --- |
+| Reporting boundaries, units and visibility | Assign a reporting owner and pair sustainability measures with performance and operational requirements. [AWS architecture or security guidance](https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/welcome.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the user guide and explain the difference between methodology and coverage and visualization in this service. |
-| 2 | Calculate two fictional intensity measures and identify what limits their comparability. |
-| 3 | Use the sample symptom, “A dashboard total differs from a report”, to choose the first check and explain how its result would change the next check. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read the service guide and compare the components in the topic table. | Read the user guide and explain the difference between methodology and coverage and visualization in this service. |
+| 2 | Work through [Compare two report pipelines](#compare-two-report-pipelines). | Calculate two fictional intensity measures and identify what limits their comparability. |
+| 3 | Review the troubleshooting evidence and the change decision. | Use the sample symptom, “A dashboard total differs from a report”, to choose the first check and explain how its result would change the next check. |
 
 ## Start-here bookmarks
 

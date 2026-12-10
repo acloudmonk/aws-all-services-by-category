@@ -8,16 +8,20 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [Billing User Guide](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/) · [Cost Management User Guide](https://docs.aws.amazon.com/cost-management/latest/userguide/) · [Billing and Cost Management FAQs](https://aws.amazon.com/aws-cost-management/aws-billing/faqs/)
-- [Understanding your bill](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html) · [Consolidated billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html) · [Cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)
-- [API reference](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/) · [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/billing.html) · [Cost Explorer feature pricing](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/) · [Calculator feature pricing](https://aws.amazon.com/aws-cost-management/aws-pricing-calculator/pricing/)
+| Resource |
+| --- |
+| [Billing User Guide](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/) · [Cost Management User Guide](https://docs.aws.amazon.com/cost-management/latest/userguide/) · [Billing and Cost Management FAQs](https://aws.amazon.com/aws-cost-management/aws-billing/faqs/) |
+| [Understanding your bill](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html) · [Consolidated billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html) · [Cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) |
+| [API reference](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/) · [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/billing.html) · [Cost Explorer feature pricing](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/) · [Calculator feature pricing](https://aws.amazon.com/aws-cost-management/aws-pricing-calculator/pricing/) |
 
 ## Topic-wise references
 
-- **Billing close.** Compare the billing period, payer, service, invoice entity and currency before comparing totals. Open-month costs can change as more data arrives. Use matching finalized-period detail and retain signed credits and tax lines when reconciling payable charges. [Understanding your bill](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html)
-- **Consolidated billing.** The management account pays member account charges in an organization using consolidated billing. Usage accounts identify where usage occurred. Carry both identifiers in an allocation model and retain the invoice scope. [Consolidated billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html)
-- **Business allocation.** Use accounts, activated cost allocation tags and Cost Categories to map charges to business owners. Decide how to treat untagged charges, shared services, credits and tax. Report unallocated amounts explicitly. [Cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) · [Cost Categories](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html)
-- **Decision surfaces.** Bills answer payable questions. Cost Explorer groups trends and Data Exports provides line-item analysis. Match the data view and cost metric to the question. [Cost Explorer](aws-cost-explorer.md) · [Data Exports](aws-data-exports.md)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Billing close | Compare the billing period, payer, service, invoice entity and currency before comparing totals. Open-month costs can change as more data arrives. Use matching finalized-period detail and retain signed credits and tax lines when reconciling payable charges. | [Understanding your bill](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html) |
+| Consolidated billing | The management account pays member account charges in an organization using consolidated billing. Usage accounts identify where usage occurred. Carry both identifiers in an allocation model and retain the invoice scope. | [Consolidated billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html) |
+| Business allocation | Use accounts, activated cost allocation tags and Cost Categories to map charges to business owners. Decide how to treat untagged charges, shared services, credits and tax. Report unallocated amounts explicitly. | [Cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) · [Cost Categories](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html) |
+| Decision surfaces | Bills answer payable questions. Cost Explorer groups trends and Data Exports provides line-item analysis. Match the data view and cost metric to the question. | [Cost Explorer](aws-cost-explorer.md) · [Data Exports](aws-data-exports.md) |
 
 ### Reconcile an invoice and allocate shared costs
 
@@ -66,24 +70,31 @@ Invoice reconciled: $145.00
 
 ## Development and troubleshooting tools
 
-| Symptom | First evidence to inspect |
-| --- | --- |
-| A report differs from an invoice | Match finalization date, payer, invoice entity, currency, credits and charge types. [Understanding your bill](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html) |
-| Tagged resources show unallocated charges | Verify tag spelling, activation, freshness and whether each charge type has a resource tag. [Cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) |
-| A billing analyst cannot read data | Verify console access settings, role permissions and the intended scope. [Billing access permissions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A report differs from an invoice | Match finalization date, payer, invoice entity, currency, credits and charge types. | [Understanding your bill](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html) |
+| Tagged resources show unallocated charges | Verify tag spelling, activation, freshness and whether each charge type has a resource tag. | [Cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) |
+| A billing analyst cannot read data | Verify console access settings, role permissions and the intended scope. | [Billing access permissions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html) |
 
 ## Videos and training
 
-- [Which AWS Cost Allocation Tool is right for you?](https://www.youtube.com/watch?v=l2_YfGQL1Sg) · Amazon Web Services. Compare account, tag and category dimensions for allocation.
-- [AWS Cost Categories](https://www.youtube.com/watch?v=84GYnBBM0Cg) · Amazon Web Services. Trace allocation rules and grouping.
-- [How can I tag my AWS resources to divide up my bill by cost center or project?](https://www.youtube.com/watch?v=HmXkLtSYHtk) · Amazon Web Services. Connect resource tags to activated billing dimensions.
-- [AWS Billing Unifies Cost Visibility into a Single View](https://www.youtube.com/watch?v=mLCcEIQmVCY) · FinOps Weekly. Review billing views from an independent practitioner perspective.
-- [Streamline Multi-Organization Billing with AWS Billing Transfer (COP366)](https://www.youtube.com/watch?v=hAO6y7CwYIQ) · AWS Events. Trace billing responsibility across organizational boundaries.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Which AWS Cost Allocation Tool is right for you?](https://www.youtube.com/watch?v=l2_YfGQL1Sg) | Amazon Web Services | 2025-01 | Compare account, tag and category dimensions for allocation. |
+| [AWS Cost Categories](https://www.youtube.com/watch?v=84GYnBBM0Cg) | Amazon Web Services | 2024-03 | Trace allocation rules and grouping. |
+| [How can I tag my AWS resources to divide up my bill by cost center or project?](https://www.youtube.com/watch?v=HmXkLtSYHtk) | Amazon Web Services | 2024-12 | Connect resource tags to activated billing dimensions. |
+| [AWS Billing Unifies Cost Visibility into a Single View](https://www.youtube.com/watch?v=mLCcEIQmVCY) | FinOps Weekly | 2025-10 | Review billing views from an independent practitioner perspective. |
+| [Streamline Multi-Organization Billing with AWS Billing Transfer (COP366)](https://www.youtube.com/watch?v=hAO6y7CwYIQ) | AWS Events | 2025-12 | Trace billing responsibility across organizational boundaries. |
 
 ## DevOps and infrastructure as code
 
-- Version account ownership and cost category rules with effective periods. Test precedence and unmatched charges before changing a rule. [CloudFormation CostCategory](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-costcategory.html)
-- Reconcile export snapshots to invoice totals before publishing showback. Preserve finalized inputs and restate corrections in an auditable revision. [Data Exports delivery](https://docs.aws.amazon.com/cur/latest/userguide/dataexports-export-delivery.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Version account ownership and cost category rules with effective periods. Test precedence and unmatched charges before changing a rule. | [CloudFormation CostCategory](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-costcategory.html) |
+| Configuration and change review | Reconcile export snapshots to invoice totals before publishing showback. Preserve finalized inputs and restate corrections in an auditable revision. | [Data Exports delivery](https://docs.aws.amazon.com/cur/latest/userguide/dataexports-export-delivery.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform ce_cost_category](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ce_cost_category) |
+| AWS CLI and SDK | Inspect the request and response for `describe-cost-category-definition`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-cost-category-definition](https://docs.aws.amazon.com/cli/latest/reference/ce/describe-cost-category-definition.html) · [Boto3 ce](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ce.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. Product receives $81.00, Platform $54.00 and Finance $10.00. | [CloudFormation CostCategory](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-costcategory.html) |
 
 ## Security and enterprise architecture
 
@@ -92,9 +103,11 @@ Invoice reconciled: $145.00
 
 ## Study plan
 
-1. Read [Understanding your bill](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html) and identify which costs can change before close.
-2. Run the [allocation exercise](#reconcile-an-invoice-and-allocate-shared-costs) and predict what happens if corporate tax moves to Product.
-3. Design an allocation hierarchy and explain how the finance owner detects unallocated charges.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read [Understanding your bill](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html) and identify which costs can change before close. |
+| 2 | Run the [allocation exercise](#reconcile-an-invoice-and-allocate-shared-costs) and predict what happens if corporate tax moves to Product. |
+| 3 | Design an allocation hierarchy and explain how the finance owner detects unallocated charges. |
 
 ## Start-here bookmarks
 

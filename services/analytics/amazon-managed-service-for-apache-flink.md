@@ -38,9 +38,9 @@ The fixture assigns a delayed event to its correct event-time window and the rep
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Window stalls or duplicated updates appear | Check source watermark progress and idle partitions, application logs and checkpoint state, task backpressure and the sink's key and replay behavior. [AWS guidance](https://docs.aws.amazon.com/managed-flink/latest/java/monitoring.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Window stalls or duplicated updates appear | Check source watermark progress and idle partitions, application logs and checkpoint state, task backpressure and the sink's key and replay behavior. | [AWS guidance](https://docs.aws.amazon.com/managed-flink/latest/java/monitoring.html) |
 
 ## Videos and training
 
@@ -48,32 +48,39 @@ Use public recordings as viewing material. Consult the AWS documentation for cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to Amazon Managed Service for Apache Flink \| Amazon Web Services](https://www.youtube.com/watch?v=vI1GiMSHuxM) | Amazon Web Services | Orient yourself to managed Flink applications. |
-| [Welcome to Amazon Managed Service for Apache Flink learning series \| Amazon Web Services](https://www.youtube.com/watch?v=PUmRMf8vqrE) | Amazon Web Services | Use this as an orientation to the AWS service learning series. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon Managed Service for Apache Flink \| Amazon Web Services](https://www.youtube.com/watch?v=vI1GiMSHuxM) | Amazon Web Services | 2023-08 | Orient yourself to managed Flink applications. |
+| [Welcome to Amazon Managed Service for Apache Flink learning series \| Amazon Web Services](https://www.youtube.com/watch?v=PUmRMf8vqrE) | Amazon Web Services | 2025-02 | Use this as an orientation to the AWS service learning series. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Managed Services for Apache Flink - Getting Started Series](https://www.youtube.com/watch?v=6PFupKFM8ys) | AWS Mastery Labs | Follow an independent introduction to the managed application workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Managed Services for Apache Flink - Getting Started Series](https://www.youtube.com/watch?v=6PFupKFM8ys) | AWS Mastery Labs | 2025-06 | Follow an independent introduction to the managed application workflow. |
 
 ## DevOps and infrastructure as code
 
-Review input identity, parallelism, application properties and checkpoint strategy. Coordinate connector changes with consistent state and sink updates. [CloudFormation Managed Service for Apache Flink application](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kinesisanalyticsv2-application.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review input identity, parallelism, application properties and checkpoint strategy. Coordinate connector changes with consistent state and sink updates. | [CloudFormation Managed Service for Apache Flink application](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kinesisanalyticsv2-application.html) |
+| Terraform AWS provider | Review application code, checkpoint settings, log configuration and how the application resumes saved state. | [Terraform kinesisanalyticsv2_application](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kinesisanalyticsv2_application) |
+| AWS CLI and SDK | Inspect the request and response for `describe-application`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-application](https://docs.aws.amazon.com/cli/latest/reference/kinesisanalyticsv2/describe-application.html) · [Boto3 kinesisanalyticsv2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/kinesisanalyticsv2.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation Managed Service for Apache Flink application](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kinesisanalyticsv2-application.html) |
 
 ## Security and enterprise architecture
 
-Scope application permissions to approved streams, logs and sinks. Assign ownership for failed checkpoints, data freshness, state recovery and secure replay. [Flink security](https://docs.aws.amazon.com/managed-flink/latest/java/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope application permissions to approved streams, logs and sinks. Assign ownership for failed checkpoints, data freshness, state recovery and secure replay. [Flink security](https://docs.aws.amazon.com/managed-flink/latest/java/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Assign sample records to time windows. |
-| 2 | Explain which late record needs reconciliation. |
-| 3 | Compare failure evidence from input, state and sink. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Assign sample records to time windows. |
+| 2 | Work through the example | Explain which late record needs reconciliation. |
+| 3 | Check operational evidence | Compare failure evidence from input, state and sink. |
 
 ## Start-here bookmarks
 

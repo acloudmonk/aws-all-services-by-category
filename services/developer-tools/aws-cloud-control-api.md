@@ -33,35 +33,41 @@ The fixture progresses from IN_PROGRESS to SUCCESS or FAILED. A failed operation
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Generic update does not reach SUCCESS | Check type support, request validation, request token and handler error. Compare underlying service permissions with the tool's execution policy. [Reference](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Generic update does not reach SUCCESS | Check type support, request validation, request token and handler error. Compare underlying service permissions with the tool's execution policy. | [Reference](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introducing AWS Cloud Control API \| Amazon Web Services](https://www.youtube.com/watch?v=oLnaOKZEd5E) | Amazon Web Services | Official resource model introduction. |
-| [AWS Cloud Control API MCP Server: Natural Language Infrastructure Management on AWS](https://www.youtube.com/watch?v=BR1VCntXJAY) | Kevon Mayers | Related Cloud Control tool integration and resource-operation scope. |
-| [Terraform AWS Cloud Control Provider – Under the Hood](https://www.youtube.com/watch?v=he42ugIL0PM) | HashiCorp, an IBM Company | Related Cloud Control provider internals and resource type behavior. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introducing AWS Cloud Control API \| Amazon Web Services](https://www.youtube.com/watch?v=oLnaOKZEd5E) | Amazon Web Services | 2021-09 | Official resource model introduction. |
+| [AWS Cloud Control API MCP Server: Natural Language Infrastructure Management on AWS](https://www.youtube.com/watch?v=BR1VCntXJAY) | Kevon Mayers | 2025-08 | Related Cloud Control tool integration and resource-operation scope. |
+| [Terraform AWS Cloud Control Provider – Under the Hood](https://www.youtube.com/watch?v=he42ugIL0PM) | HashiCorp, an IBM Company | 2022-10 | Related Cloud Control provider internals and resource type behavior. |
 
 ## DevOps and infrastructure as code
 
-Review intended patch operations and record the before and after state. Model idempotency and ownership across resource systems before retrying an update. [UpdateResource reference](https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/API_UpdateResource.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Review intended patch operations and record the before and after state. Model idempotency and ownership across resource systems before retrying an update. | [UpdateResource reference](https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/API_UpdateResource.html) |
+| AWS CLI and SDK | Inspect the request and response for `list-resources`. Compare service state and identifiers with those expected in the worked example. | [CLI list-resources](https://docs.aws.amazon.com/cli/latest/reference/cloudcontrol/list-resources.html) · [Boto3 cloudcontrol](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/cloudcontrol.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [UpdateResource reference](https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/API_UpdateResource.html) |
 
 ## Security and enterprise architecture
 
-Scope callers and any delegated role by resource and action. Keep progress details useful while removing sensitive properties from logs. [Cloud Control API documentation](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope callers and any delegated role by resource and action. Keep progress details useful while removing sensitive properties from logs. [Cloud Control API documentation](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Identify the applicable resource type and permissions. |
-| 2 | Trace two synthetic progress results. |
-| 3 | Explain where generic support leaves a service-specific validation step. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Identify the applicable resource type and permissions. |
+| 2 | Work through the example | Trace two synthetic progress results. |
+| 3 | Check operational evidence | Explain where generic support leaves a service-specific validation step. |
 
 ## Start-here bookmarks
 

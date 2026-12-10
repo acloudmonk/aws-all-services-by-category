@@ -45,9 +45,9 @@ The wave remains on hold until the approved database checks and a fresh worker s
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A migration status is missing or stale | Check the home Region, application association and connected migration tool. Confirm the underlying timestamps and task identity before correcting the dashboard view. [AWS guidance](https://docs.aws.amazon.com/migrationhub/latest/ug/home-region.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A migration status is missing or stale | Check the home Region, application association and connected migration tool. Confirm the underlying timestamps and task identity before correcting the dashboard view. | [AWS guidance](https://docs.aws.amazon.com/migrationhub/latest/ug/home-region.html) |
 
 ## Videos and training
 
@@ -57,38 +57,43 @@ These recordings describe existing-customer Migration Hub workflows. Use the cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Plan and Monitor Application Migration Using AWS Migration Hub](https://www.youtube.com/watch?v=T4AqU1lXI0s) | Amazon Web Services | Trace a historical migration from discovery evidence to status reporting. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Plan and Monitor Application Migration Using AWS Migration Hub](https://www.youtube.com/watch?v=T4AqU1lXI0s) | Amazon Web Services | 2020-08 | Trace a historical migration from discovery evidence to status reporting. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS On Air ft. Migration Hub Strategy Recommendations \| AWS Events](https://www.youtube.com/watch?v=TzIT31u26yg) | AWS Events | Review the legacy Strategy Recommendations workflow and check the current transition guidance. |
-| [Migration Hub Journeys \| Amazon Web Services](https://www.youtube.com/watch?v=KZP0VWnN5K4) | Amazon Web Services | Inspect how owners and steps were tracked in an existing migration journey. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS On Air ft. Migration Hub Strategy Recommendations \| AWS Events](https://www.youtube.com/watch?v=TzIT31u26yg) | AWS Events | 2022-01 | Review the legacy Strategy Recommendations workflow and check the current transition guidance. |
+| [Migration Hub Journeys \| Amazon Web Services](https://www.youtube.com/watch?v=KZP0VWnN5K4) | Amazon Web Services | 2024-01 | Inspect how owners and steps were tracked in an existing migration journey. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Templates and Journeys \| Amazon Web Services](https://www.youtube.com/watch?v=AMUo3IQvvKk) | Amazon Web Services | Compare reusable templates and a concrete migration journey. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Templates and Journeys \| Amazon Web Services](https://www.youtube.com/watch?v=AMUo3IQvvKk) | Amazon Web Services | 2024-01 | Compare reusable templates and a concrete migration journey. |
 
 ## DevOps and infrastructure as code
 
-Version inventory keys, wave definitions, and status reporting assumptions. Keep archived evidence independent of the tracking tool while migrating to a supported process. [AWS Migration Hub API and integration contract](https://docs.aws.amazon.com/migrationhub/latest/ug/api-reference.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version inventory keys, wave definitions, and status reporting assumptions. Keep archived evidence independent of the tracking tool while migrating to a supported process. | [AWS Migration Hub API and integration contract](https://docs.aws.amazon.com/migrationhub/latest/ug/api-reference.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS Migration Hub API and integration contract](https://docs.aws.amazon.com/migrationhub/latest/ug/api-reference.html) |
 
 ## Security and enterprise architecture
 
-Limit access to inventories and migration status, and retain just the accepted evidence required by the organization. Assign owners for updating stale records and reporting cutover readiness. [AWS Migration Hub security](https://docs.aws.amazon.com/migrationhub/latest/ug/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit access to inventories and migration status, and retain just the accepted evidence required by the organization. Assign owners for updating stale records and reporting cutover readiness. [AWS Migration Hub security](https://docs.aws.amazon.com/migrationhub/latest/ug/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Identify how inventory and source status reach the wave view. |
-| 2 | Prepare the example wave hold and acceptance checklist. |
-| 3 | Plan what discovery and migration evidence should be preserved during a transition. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Identify how inventory and source status reach the wave view. |
+| 2 | Work through the example | Prepare the example wave hold and acceptance checklist. |
+| 3 | Check operational evidence | Plan what discovery and migration evidence should be preserved during a transition. |
 
 ## Start-here bookmarks
 

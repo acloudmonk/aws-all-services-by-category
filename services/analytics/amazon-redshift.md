@@ -44,10 +44,10 @@ The dashboard matches the illustrative Athena result of 2 fulfilled USD orders a
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| COPY completes with missing or rejected rows | Check source prefix or manifest, data format, IAM role, target schema and the system load error evidence. Compare staged rows with the snapshot version before running a merge. [AWS guidance](https://docs.aws.amazon.com/redshift/latest/dg/SYS_LOAD_ERROR_DETAIL.html) |
-| Dashboard slows down while loads succeed | Compare queue wait and query runtime. Inspect filters, join grain, data distribution and workload concurrency before changing compute capacity. [AWS guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/query-best-practices-redshift/query-performance-factors.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| COPY completes with missing or rejected rows | Check source prefix or manifest, data format, IAM role, target schema and the system load error evidence. Compare staged rows with the snapshot version before running a merge. | [AWS guidance](https://docs.aws.amazon.com/redshift/latest/dg/SYS_LOAD_ERROR_DETAIL.html) |
+| Dashboard slows down while loads succeed | Compare queue wait and query runtime. Inspect filters, join grain, data distribution and workload concurrency before changing compute capacity. | [AWS guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/query-best-practices-redshift/query-performance-factors.html) |
 
 ## Videos and training
 
@@ -57,44 +57,52 @@ The 2015 tuning session covers older provisioned behavior. Check current AWS doc
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Getting Started with Amazon Redshift Serverless \| Amazon Web Services](https://www.youtube.com/watch?v=eq4o26Hpuac) | Amazon Web Services | See the Serverless deployment model and interface. |
-| [Amazon Redshift in Action: Key features and live demo \| AWS Public Sector](https://www.youtube.com/watch?v=lZf4g2YBprc) | AWS Public Sector | Follow a demonstration of the main warehouse features. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Getting Started with Amazon Redshift Serverless \| Amazon Web Services](https://www.youtube.com/watch?v=eq4o26Hpuac) | Amazon Web Services | 2022-07 | See the Serverless deployment model and interface. |
+| [Amazon Redshift in Action: Key features and live demo \| AWS Public Sector](https://www.youtube.com/watch?v=lZf4g2YBprc) | AWS Public Sector | 2025-01 | Follow a demonstration of the main warehouse features. |
 
 ### Query design and performance
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AI-Powered Scaling for Redshift Serverless](https://aws.amazon.com/video/watch/66562b06614/) | Amazon Web Services | Study automatically scaling Redshift Serverless workloads. |
-| [AWS re:Invent 2015 \| (BDT401) Amazon Redshift Deep Dive: Tuning and Best Practices](https://www.youtube.com/watch?v=fmy3jCxUliM) | Amazon Web Services | Study an older tuning workflow and use current AWS docs for configuration defaults. |
-| [Managing Concurrent Workloads with Amazon Redshift](https://www.youtube.com/watch?v=TsHyT-BrSOI) | Amazon Web Services | Evaluate competing queries and workload isolation. |
-| [AWS Tutorials - Access S3 Data in Amazon Redshift using Redshift Spectrum](https://www.youtube.com/watch?v=W_NVHdwptDM) | AWS Tutorials | Query an S3 source using a Spectrum external table. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AI-Powered Scaling for Redshift Serverless](https://aws.amazon.com/video/watch/66562b06614/) | Amazon Web Services | 2024-11 | Study automatically scaling Redshift Serverless workloads. |
+| [AWS re:Invent 2015 \| (BDT401) Amazon Redshift Deep Dive: Tuning and Best Practices](https://www.youtube.com/watch?v=fmy3jCxUliM) | Amazon Web Services | 2015-10 | Study an older tuning workflow and use current AWS docs for configuration defaults. |
+| [Managing Concurrent Workloads with Amazon Redshift](https://www.youtube.com/watch?v=TsHyT-BrSOI) | Amazon Web Services | 2020-06 | Evaluate competing queries and workload isolation. |
+| [AWS Tutorials - Access S3 Data in Amazon Redshift using Redshift Spectrum](https://www.youtube.com/watch?v=W_NVHdwptDM) | AWS Tutorials | 2020-11 | Query an S3 source using a Spectrum external table. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [ETL \| Auto Data Load from Amazon S3 to Amazon Redshift With S3 Event Integration \| AWS Datawarehouse](https://www.youtube.com/watch?v=pV9gcJesXvs) | Cloud Quick Labs | Follow a load from S3 into Redshift. |
-| [AWS Tutorials - Continuous S3 data ingestion to Amazon Redshift](https://www.youtube.com/watch?v=2reIpdRYscM) | AWS Tutorials | Explore continuous ingestion from S3. |
-| [AWS re:Invent 2025 - Seamless data sharing in Amazon Redshift (ANT348)](https://www.youtube.com/watch?v=82XldgCK414) | AWS Events | See how Redshift data sharing works across consumers. |
-| [AWS Lake Formation Redshift Datashare Management](https://aws.amazon.com/video/watch/7f473d80087/) | Amazon Web Services | Follow a Lake Formation-governed sharing example. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [ETL \| Auto Data Load from Amazon S3 to Amazon Redshift With S3 Event Integration \| AWS Datawarehouse](https://www.youtube.com/watch?v=pV9gcJesXvs) | Cloud Quick Labs | 2026-08 | Follow a load from S3 into Redshift. |
+| [AWS Tutorials - Continuous S3 data ingestion to Amazon Redshift](https://www.youtube.com/watch?v=2reIpdRYscM) | AWS Tutorials | 2023-01 | Explore continuous ingestion from S3. |
+| [AWS re:Invent 2025 - Seamless data sharing in Amazon Redshift (ANT348)](https://www.youtube.com/watch?v=82XldgCK414) | AWS Events | 2025-12 | See how Redshift data sharing works across consumers. |
+| [AWS Lake Formation Redshift Datashare Management](https://aws.amazon.com/video/watch/7f473d80087/) | Amazon Web Services | 2024-11 | Follow a Lake Formation-governed sharing example. |
 
 ## DevOps and infrastructure as code
 
-Review source uniqueness and target match keys before updating the warehouse. Version SQL, input snapshot identity and the release checks together. [MERGE statement](https://docs.aws.amazon.com/redshift/latest/dg/r_MERGE.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review source uniqueness and target match keys before updating the warehouse. Version SQL, input snapshot identity and the release checks together. | [MERGE statement](https://docs.aws.amazon.com/redshift/latest/dg/r_MERGE.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved redshift design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-redshift-cluster.html) |
+| Terraform AWS provider | Review cluster topology, network exposure, snapshots and ownership of persistent data during replacement. | [Terraform redshift_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/redshift_cluster) |
+| AWS CLI and SDK | Check cluster state, endpoint and network access. Check SQL query history or table health separately from cluster availability. | [CLI describe-clusters](https://docs.aws.amazon.com/cli/latest/reference/redshift/describe-clusters.html) · [Boto3 redshift](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/redshift.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [MERGE statement](https://docs.aws.amazon.com/redshift/latest/dg/r_MERGE.html) |
 
 ## Security and enterprise architecture
 
-Separate loading, warehouse operation and reporting access. Protect network access, secrets and query output. Define refresh, reconciliation and data recovery owners. [Amazon Redshift security](https://docs.aws.amazon.com/redshift/latest/dg/c_security-overview.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate loading, warehouse operation and reporting access. Protect network access, secrets and query output. Define refresh, reconciliation and data recovery owners. [Amazon Redshift security](https://docs.aws.amazon.com/redshift/latest/dg/c_security-overview.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare an external query and a repeat warehouse workload. |
-| 2 | Walk a repeat load while preserving the intended grain. |
-| 3 | Distinguish COPY rejection, query queueing and a slow join. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare an external query and a repeat warehouse workload. |
+| 2 | Work through the example | Walk a repeat load while preserving the intended grain. |
+| 3 | Check operational evidence | Distinguish COPY rejection, query queueing and a slow join. |
 
 ## Start-here bookmarks
 

@@ -36,37 +36,45 @@ The build consumes the reviewed merge revision and the fixture rejects an unappr
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Clone succeeds but approval or push is denied | Check configured authentication, repository and Region, principal permissions and approval rule state. Distinguish branch-level restrictions from Git transport failures. [Reference](https://docs.aws.amazon.com/codecommit/latest/userguide/troubleshooting.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Clone succeeds but approval or push is denied | Check configured authentication, repository and Region, principal permissions and approval rule state. Distinguish branch-level restrictions from Git transport failures. | [Reference](https://docs.aws.amazon.com/codecommit/latest/userguide/troubleshooting.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Devops CodeCommit Deep Dive \| Git Repository, Branches & Pull Requests on AWS Explained](https://www.youtube.com/watch?v=fpwSj82vacc) | DheerajTechInsight | Repository branch and review workflow. |
-| [AWS CodeCommit Tutorial - Create, Clone & Push Repositories](https://www.youtube.com/watch?v=jTywSfN4t9s) | Cloud Guru | Clone and push overview, with current availability guidance for older demos. |
-| [Introduction to AWS CodeCommit: Setting Up Permissions](https://www.youtube.com/watch?v=W-SM4m19JMA) | Amazon Web Services | Repository permission and access considerations. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Devops CodeCommit Deep Dive \| Git Repository, Branches & Pull Requests on AWS Explained](https://www.youtube.com/watch?v=fpwSj82vacc) | DheerajTechInsight | Unknown | Repository branch and review workflow. |
+| [AWS CodeCommit Tutorial - Create, Clone & Push Repositories](https://www.youtube.com/watch?v=jTywSfN4t9s) | Cloud Guru | 2024-01 | Clone and push overview, with current availability guidance for older demos. |
+| [Introduction to AWS CodeCommit: Setting Up Permissions](https://www.youtube.com/watch?v=W-SM4m19JMA) | Amazon Web Services | 2019-01 | Repository permission and access considerations. |
 
 CodeCommit returned to general availability for new customers in November 2025. Follow the service history for availability when a recording describes an earlier period.
 
 ## DevOps and infrastructure as code
 
-Document review and trigger policy. Trace the chosen branch and commit into the build artifact while keeping Git credentials out of the repository. [Approval rule templates](https://docs.aws.amazon.com/codecommit/latest/userguide/approval-rule-templates.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Document review and trigger policy. Trace the chosen branch and commit into the build artifact while keeping Git credentials out of the repository. | [Approval rule templates](https://docs.aws.amazon.com/codecommit/latest/userguide/approval-rule-templates.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved codecommit design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codecommit-repository.html) |
+| Terraform AWS provider | Review repository ownership, default branch and protection controls separately from developer access. | [Terraform codecommit_repository](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codecommit_repository) |
+| AWS CLI and SDK | Inspect the request and response for `get-repository`. Compare service state and identifiers with those expected in the worked example. | [CLI get-repository](https://docs.aws.amazon.com/cli/latest/reference/codecommit/get-repository.html) · [Boto3 codecommit](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/codecommit.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Approval rule templates](https://docs.aws.amazon.com/codecommit/latest/userguide/approval-rule-templates.html) |
 
 ## Security and enterprise architecture
 
-Assign ownership of branch rules, encryption key decisions, delivery integrations and incident recovery. Scope build identities to the required repository actions. [CodeCommit access control](https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign ownership of branch rules, encryption key decisions, delivery integrations and incident recovery. Scope build identities to the required repository actions. [CodeCommit access control](https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Sketch the review and delivery path. |
-| 2 | Explain the branch-restricted case in a fictional context. |
-| 3 | Identify the exact revision a pipeline must use. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Sketch the review and delivery path. |
+| 2 | Work through the example | Explain the branch-restricted case in a fictional context. |
+| 3 | Check operational evidence | Identify the exact revision a pipeline must use. |
 
 ## Start-here bookmarks
 

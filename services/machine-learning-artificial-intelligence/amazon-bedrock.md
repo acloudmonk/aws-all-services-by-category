@@ -51,10 +51,10 @@ The reference fixture expects two grounded answers, one clarification and one ab
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Answer cites a page that does not support the claim | Inspect the retrieved passage, source version and filters. Compare the evidence text with the answer before changing temperature or model size. [AWS guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html) |
-| Response latency or usage jumps | Separate model invocation time from retrieval and retries. Compare prompt tokens, result tokens, model and Region on the same question set. [AWS guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Answer cites a page that does not support the claim | Inspect the retrieved passage, source version and filters. Compare the evidence text with the answer before changing temperature or model size. | [AWS guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html) |
+| Response latency or usage jumps | Separate model invocation time from retrieval and retries. Compare prompt tokens, result tokens, model and Region on the same question set. | [AWS guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring.html) |
 
 ## Videos and training
 
@@ -64,56 +64,69 @@ Some older agent walkthroughs use Bedrock Agents Classic. Verify availability an
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Getting Started with Amazon Bedrock](https://aws.amazon.com/video/watch/6ff4cd6fa97/) | Amazon Web Services | Connect model choice, inference and the collection of application features. |
-| [Amazon Bedrock for Beginners – From First Prompt to AI Agent (Full Tutorial)](https://www.youtube.com/watch?v=FAgmR9VV0GQ) | AWS Developers | Follow the introductory prompt and model workflow. Check the current architecture guidance before using the agent portion. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Getting Started with Amazon Bedrock](https://aws.amazon.com/video/watch/6ff4cd6fa97/) | Amazon Web Services | 2024-11 | Connect model choice, inference and the collection of application features. |
+| [Amazon Bedrock for Beginners – From First Prompt to AI Agent (Full Tutorial)](https://www.youtube.com/watch?v=FAgmR9VV0GQ) | AWS Developers | 2026-04 | Follow the introductory prompt and model workflow. Check the current architecture guidance before using the agent portion. |
 
 ### Inference, optimization, and cost
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Bedrock Converse API Tutorial \| Build an AI Chatbot with Python & AWS](https://www.youtube.com/watch?v=hU87RNlXfVI) | Tech Guruji: AI & DevOps | Follow a simple message-based invocation and model configuration. |
-| [Amazon Bedrock Prompt Optimization Demo \| Amazon Web Services](https://www.youtube.com/watch?v=WlD2i6gT9Js) | Amazon Web Services | Review how prompt optimization changes inputs and what needs regression testing. |
-| [Amazon Bedrock: Cross-Region Inference, Endpoints & Model Selection (Video-5)](https://www.youtube.com/watch?v=2rrlAUuUgYM) | kodEdge | Compare model selection with endpoint and cross-Region deployment options. |
-| [AWS re:Invent 2025 - Balance cost, performance & reliability for AI at enterprise scale (AIM3304)](https://www.youtube.com/watch?v=Lwvv8Q33eeE) | AWS Events | Compare how throughput and reliability constraints change an enterprise inference design. |
-| [Amazon Bedrock에서 Prompt Caching 활용해보기](https://www.youtube.com/watch?v=LDj1XT562jU) | Amazon Web Services Korea | See prompt caching configuration and usage in an AWS Korean-language demo. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Bedrock Converse API Tutorial \| Build an AI Chatbot with Python & AWS](https://www.youtube.com/watch?v=hU87RNlXfVI) | Tech Guruji: AI & DevOps | Unknown | Follow a simple message-based invocation and model configuration. |
+| [Amazon Bedrock Prompt Optimization Demo \| Amazon Web Services](https://www.youtube.com/watch?v=WlD2i6gT9Js) | Amazon Web Services | 2025-04 | Review how prompt optimization changes inputs and what needs regression testing. |
+| [Amazon Bedrock: Cross-Region Inference, Endpoints & Model Selection (Video-5)](https://www.youtube.com/watch?v=2rrlAUuUgYM) | kodEdge | 2026-09 | Compare model selection with endpoint and cross-Region deployment options. |
+| [AWS re:Invent 2025 - Balance cost, performance & reliability for AI at enterprise scale (AIM3304)](https://www.youtube.com/watch?v=Lwvv8Q33eeE) | AWS Events | 2025-12 | Compare how throughput and reliability constraints change an enterprise inference design. |
+| [Amazon Bedrock에서 Prompt Caching 활용해보기](https://www.youtube.com/watch?v=LDj1XT562jU) | Amazon Web Services Korea | 2025-06 | See prompt caching configuration and usage in an AWS Korean-language demo. |
 
 ### Knowledge Bases and retrieval
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2024 - Build scalable RAG applications using Amazon Bedrock Knowledge Bases (AIM305)](https://www.youtube.com/watch?v=jSlNfr8Uuco) | AWS Events | Trace the scaling considerations of a document-based RAG application. |
-| [Demo: Amazon Bedrock Knowledge Bases - Structured Data Retrieval \| Amazon Web Services](https://www.youtube.com/watch?v=2Wd6Ig0mDe4) | Amazon Web Services | Compare structured source retrieval with retrieval over document passages. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2024 - Build scalable RAG applications using Amazon Bedrock Knowledge Bases (AIM305)](https://www.youtube.com/watch?v=jSlNfr8Uuco) | AWS Events | 2024-12 | Trace the scaling considerations of a document-based RAG application. |
+| [Demo: Amazon Bedrock Knowledge Bases - Structured Data Retrieval \| Amazon Web Services](https://www.youtube.com/watch?v=2Wd6Ig0mDe4) | Amazon Web Services | 2025-04 | Compare structured source retrieval with retrieval over document passages. |
 
 ### Evaluation and observability
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Model Evaluation in Amazon Bedrock to compare & choose the right FMs \| Amazon Web Services](https://www.youtube.com/watch?v=vyppgNFzhvM) | Amazon Web Services | Compare model outputs on a consistent evaluation task. |
-| [NEW DEMO - Amazon Bedrock Guardrails \| Amazon Web Services](https://www.youtube.com/watch?v=srQxO_o9KgM) | Amazon Web Services | Follow a guardrail demonstration and locate the configuration for blocked input and output. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Model Evaluation in Amazon Bedrock to compare & choose the right FMs \| Amazon Web Services](https://www.youtube.com/watch?v=vyppgNFzhvM) | Amazon Web Services | 2024-04 | Compare model outputs on a consistent evaluation task. |
+| [NEW DEMO - Amazon Bedrock Guardrails \| Amazon Web Services](https://www.youtube.com/watch?v=srQxO_o9KgM) | Amazon Web Services | 2024-07 | Follow a guardrail demonstration and locate the configuration for blocked input and output. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Bedrock Prompt Flows Demo](https://aws.amazon.com/video/watch/f555df58129/) | Amazon Web Services | Review how prompt and routing steps compose a multi-step workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Bedrock Prompt Flows Demo](https://aws.amazon.com/video/watch/f555df58129/) | Amazon Web Services | 2024-11 | Review how prompt and routing steps compose a multi-step workflow. |
+
+### Additional walkthroughs
+
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Bedrock RAG Evaluation ( LLM as a Judge ) \| Step-by-Step Guide](https://www.youtube.com/watch?v=HI5b0g_mELA) | Data Science Basics \| AI | Unknown | Compare evaluation cases and scoring for generated answers. Review how to distinguish poor retrieval from an unsupported answer. |
 
 ## DevOps and infrastructure as code
 
-Review execution role, embedding model, and vector storage together. Use a versioned evaluation set before switching a knowledge source or model. [AWS::Bedrock::KnowledgeBase](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-bedrock-knowledgebase.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review execution role, embedding model, and vector storage together. Use a versioned evaluation set before switching a knowledge source or model. | [AWS::Bedrock::KnowledgeBase](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-bedrock-knowledgebase.html) |
+| Terraform AWS provider | Review source data, role, vector store and isolation. Keep evaluation and approval separate from deployment of the knowledge base. | [Terraform bedrockagent_knowledge_base](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/bedrockagent_knowledge_base) |
+| AWS CLI and SDK | Read the knowledge-base status and configuration. Check the ingestion job and retrieval evidence separately before judging generated answers. | [CLI get-knowledge-base](https://docs.aws.amazon.com/cli/latest/reference/bedrock-agent/get-knowledge-base.html) · [Boto3 bedrock-agent](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock-agent.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS::Bedrock::KnowledgeBase](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-bedrock-knowledgebase.html) |
 
 ## Security and enterprise architecture
 
-Assign owners for model access, retrieval source scope, guardrail changes, metrics and approved logging. Give application calls a restricted IAM identity and apply access rules when gathering source evidence. [Security in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign owners for model access, retrieval source scope, guardrail changes, metrics and approved logging. Give application calls a restricted IAM identity and apply access rules when gathering source evidence. [Security in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Identify a supported text model and explain what the application owns. |
-| 2 | Label the expected outcome and evidence for each test question. |
-| 3 | Review a model or retrieval change against accuracy, cost, latency, and blocked-output behavior. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Identify a supported text model and explain what the application owns. |
+| 2 | Work through the example | Label the expected outcome and evidence for each test question. |
+| 3 | Check operational evidence | Review a model or retrieval change against accuracy, cost, latency, and blocked-output behavior. |
 
 ## Start-here bookmarks
 

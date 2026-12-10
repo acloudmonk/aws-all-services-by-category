@@ -48,11 +48,11 @@ For a stored video, model a 15-second clip with the parcel first visible at seco
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| An expected label disappears across a batch | Check media quality, exact operation filters and label threshold, then compare against the labeled fixture before modifying the workflow. [AWS guidance](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectLabels.html) |
-| Custom class accuracy drops on a new photo set | Compare labels and representative examples by camera and lighting. Check threshold and model version, then look for classes missing from the holdout. [AWS guidance](https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/im-metrics-use.html) |
-| Job completes and the output is incomplete | Retrieve every page for the expected job and inspect the sort mode and timestamps. Compare the returned items with the approved sample video. [AWS guidance](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetLabelDetection.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| An expected label disappears across a batch | Check media quality, exact operation filters and label threshold, then compare against the labeled fixture before modifying the workflow. | [AWS guidance](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectLabels.html) |
+| Custom class accuracy drops on a new photo set | Compare labels and representative examples by camera and lighting. Check threshold and model version, then look for classes missing from the holdout. | [AWS guidance](https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/im-metrics-use.html) |
+| Job completes and the output is incomplete | Retrieve every page for the expected job and inspect the sort mode and timestamps. Compare the returned items with the approved sample video. | [AWS guidance](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetLabelDetection.html) |
 
 ## Videos and training
 
@@ -60,40 +60,47 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Rekognition Overview and Demo: Image and Video Analysis with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=pttoTUgsqRw) | Sahil Mahajan | Compare image and video processing workflows. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Rekognition Overview and Demo: Image and Video Analysis with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=pttoTUgsqRw) | Sahil Mahajan | 2024-10 | Compare image and video processing workflows. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Rekognition Explained: Labels, Text, Faces, Content Moderation \| AIF-C01 Ch 7](https://www.youtube.com/watch?v=KOR94wTfO-s) | Technical Syntax | Focus on label and moderation concepts covered in the overview. |
-| [Quickly Create Rekognition Custom Labels Dataset Using Images In Amazon S3](https://www.youtube.com/watch?v=AXK3rhe1_FI) | Amazon Web Services | Focus on dataset setup and labels before a training run. |
-| [Training A Rekognition Custom Labels Model \| Amazon Web Services](https://www.youtube.com/watch?v=662YN3jeJWU) | Amazon Web Services | Follow a Custom Labels training workflow and locate the evaluation step. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Rekognition Explained: Labels, Text, Faces, Content Moderation \| AIF-C01 Ch 7](https://www.youtube.com/watch?v=KOR94wTfO-s) | Technical Syntax | 2026-11 | Focus on label and moderation concepts covered in the overview. |
+| [Quickly Create Rekognition Custom Labels Dataset Using Images In Amazon S3](https://www.youtube.com/watch?v=AXK3rhe1_FI) | Amazon Web Services | 2021-04 | Focus on dataset setup and labels before a training run. |
+| [Training A Rekognition Custom Labels Model \| Amazon Web Services](https://www.youtube.com/watch?v=662YN3jeJWU) | Amazon Web Services | 2021-10 | Follow a Custom Labels training workflow and locate the evaluation step. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Create Amazon Rekognition Custom Labels Project using Images in Amazon S3 \| Amazon Web Services](https://www.youtube.com/watch?v=Mse5Jgh9n3M) | Amazon Web Services | See how an S3 image dataset fits a custom label project. |
-| [AWS Supports You \| Diving Deep into Amazon Rekognition](https://www.youtube.com/watch?v=hH63wn0Y4QI) | Amazon Web Services | Compare image and stored-video operations using an AWS technical session. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Create Amazon Rekognition Custom Labels Project using Images in Amazon S3 \| Amazon Web Services](https://www.youtube.com/watch?v=Mse5Jgh9n3M) | Amazon Web Services | 2021-10 | See how an S3 image dataset fits a custom label project. |
+| [AWS Supports You \| Diving Deep into Amazon Rekognition](https://www.youtube.com/watch?v=hH63wn0Y4QI) | Amazon Web Services | 2022-07 | Compare image and stored-video operations using an AWS technical session. |
 
 ## DevOps and infrastructure as code
 
-Pin requested features and filter settings and retain the source version and resulting job context. Write tests for missing response fields and routing. [DetectLabels API](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectLabels.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Pin requested features and filter settings and retain the source version and resulting job context. Write tests for missing response fields and routing. | [DetectLabels API](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectLabels.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform rekognition_collection](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rekognition_collection) |
+| AWS CLI and SDK | Inspect the request and response for `describe-collection`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-collection](https://docs.aws.amazon.com/cli/latest/reference/rekognition/describe-collection.html) · [Boto3 rekognition](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/rekognition.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [DetectLabels API](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectLabels.html) |
 
 ## Security and enterprise architecture
 
-Limit media sources and output retention, restrict S3 and inference permissions, and assign human review ownership for decisions that depend on a classification. [Rekognition security](https://docs.aws.amazon.com/rekognition/latest/dg/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit media sources and output retention, restrict S3 and inference permissions, and assign human review ownership for decisions that depend on a classification. [Rekognition security](https://docs.aws.amazon.com/rekognition/latest/dg/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare input and output contracts for images and video. |
-| 2 | Set a provisional confidence threshold using the fixture. |
-| 3 | Explain how to investigate a false positive and a missing label. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare input and output contracts for images and video. |
+| 2 | Work through the example | Set a provisional confidence threshold using the fixture. |
+| 3 | Check operational evidence | Explain how to investigate a false positive and a missing label. |
 
 ## Start-here bookmarks
 

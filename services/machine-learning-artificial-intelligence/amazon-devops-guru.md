@@ -38,9 +38,9 @@ The replacement raises one actionable alert for the synthetic window. The incide
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Expected resource is absent from the insight | Check resource collection and Region coverage, then compare the monitored metric timestamps with the incident evidence. [AWS guidance](https://docs.aws.amazon.com/devops-guru/latest/userguide/coverage.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Expected resource is absent from the insight | Check resource collection and Region coverage, then compare the monitored metric timestamps with the incident evidence. | [AWS guidance](https://docs.aws.amazon.com/devops-guru/latest/userguide/coverage.html) |
 
 ## Videos and training
 
@@ -50,38 +50,45 @@ Treat the videos as historical service walkthroughs and check the current transi
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Episode 1: Introduction to Amazon DevOps Guru \| Amazon Web Services](https://www.youtube.com/watch?v=2uA8q-8mTZY) | Amazon Web Services | Identify the components of a historical DevOps Guru insight. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Episode 1: Introduction to Amazon DevOps Guru \| Amazon Web Services](https://www.youtube.com/watch?v=2uA8q-8mTZY) | Amazon Web Services | 2022-02 | Identify the components of a historical DevOps Guru insight. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Episode 2: Using Amazon DevOps Guru to Monitor Containers on Amazon ECS \| Amazon Web Services](https://www.youtube.com/watch?v=orPYMYCSbR8) | Amazon Web Services | Review resource coverage for a container workload. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Episode 2: Using Amazon DevOps Guru to Monitor Containers on Amazon ECS \| Amazon Web Services](https://www.youtube.com/watch?v=orPYMYCSbR8) | Amazon Web Services | 2022-02 | Review resource coverage for a container workload. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [DevOps Guru for RDS Performance Monitoring](https://aws.amazon.com/video/watch/d3d6f81911f/) | Amazon Web Services | Compare the database performance example with the migration signal inventory. |
-| [AWS re:Invent 2020: Improve application availability w ML-powered insights using Amazon DevOps Guru](https://www.youtube.com/watch?v=aTWhDYmc6H8) | AWS Events | Study the early incident workflow and compare it with current CloudWatch guidance. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [DevOps Guru for RDS Performance Monitoring](https://aws.amazon.com/video/watch/d3d6f81911f/) | Amazon Web Services | 2024-11 | Compare the database performance example with the migration signal inventory. |
+| [AWS re:Invent 2020: Improve application availability w ML-powered insights using Amazon DevOps Guru](https://www.youtube.com/watch?v=aTWhDYmc6H8) | AWS Events | 2021-02 | Study the early incident workflow and compare it with current CloudWatch guidance. |
 
 ## DevOps and infrastructure as code
 
-Use the existing configuration as migration input. Version the replacement resource scope, signal thresholds, notification ownership and rollback steps. [DevOps Guru resource collection](https://docs.aws.amazon.com/devops-guru/latest/APIReference/API_GetResourceCollection.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Use the existing configuration as migration input. Version the replacement resource scope, signal thresholds, notification ownership and rollback steps. | [DevOps Guru resource collection](https://docs.aws.amazon.com/devops-guru/latest/APIReference/API_GetResourceCollection.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform devopsguru_resource_collection](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/devopsguru_resource_collection) |
+| AWS CLI and SDK | Inspect the request and response for `get-resource-collection`. Compare service state and identifiers with those expected in the worked example. | [CLI get-resource-collection](https://docs.aws.amazon.com/cli/latest/reference/devops-guru/get-resource-collection.html) · [Boto3 devops-guru](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/devops-guru.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [DevOps Guru resource collection](https://docs.aws.amazon.com/devops-guru/latest/APIReference/API_GetResourceCollection.html) |
 
 ## Security and enterprise architecture
 
-Keep read access to existing evidence during migration. Assign owners for alert testing, routing, retention and removal of old integrations after approval. [Transition guidance](https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-transition.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Keep read access to existing evidence during migration. Assign owners for alert testing, routing, retention and removal of old integrations after approval. [Transition guidance](https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-transition.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Read the end-of-support guidance and list dependent resources. |
-| 2 | Compare the historical insight with raw telemetry. |
-| 3 | Document a reproducible cutover test and handoff. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Read the end-of-support guidance and list dependent resources. |
+| 2 | Work through the example | Compare the historical insight with raw telemetry. |
+| 3 | Check operational evidence | Document a reproducible cutover test and handoff. |
 
 ## Start-here bookmarks
 

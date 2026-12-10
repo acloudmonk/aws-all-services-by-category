@@ -35,35 +35,42 @@ The timeline shows the baseline, the simulated alarm condition, ownership of the
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| The paper stop condition never evaluates | Check the metric dimensions, whether the time series is present, evaluation period and what state triggers the stop rule. [Reference](https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| The paper stop condition never evaluates | Check the metric dimensions, whether the time series is present, evaluation period and what state triggers the stop rule. | [Reference](https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2023 - Improve application resilience with AWS Fault Injection Service (ARC317)](https://www.youtube.com/watch?v=N0aZZVVZiUw) | AWS Events | Application resilience goals and experiment guardrails. |
-| [AWS FIS Tutorial \| Chaos Experiments using AWS Fault Injection Simulator](https://www.youtube.com/watch?v=9kzCDlgZqVA) | Cloud Guru | Experiment structure and test walkthrough for viewing. |
-| [Breaking Things Purposefully With AWS Fault Injection Simulator](https://www.youtube.com/watch?v=sa4NTbzQG0w) | AWS Developers | Independent chaos engineering example and measurable outcomes. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2023 - Improve application resilience with AWS Fault Injection Service (ARC317)](https://www.youtube.com/watch?v=N0aZZVVZiUw) | AWS Events | 2023-12 | Application resilience goals and experiment guardrails. |
+| [AWS FIS Tutorial \| Chaos Experiments using AWS Fault Injection Simulator](https://www.youtube.com/watch?v=9kzCDlgZqVA) | Cloud Guru | 2024-05 | Experiment structure and test walkthrough for viewing. |
+| [Breaking Things Purposefully With AWS Fault Injection Simulator](https://www.youtube.com/watch?v=sa4NTbzQG0w) | AWS Developers | 2024-01 | Independent chaos engineering example and measurable outcomes. |
 
 ## DevOps and infrastructure as code
 
-Review Targets, RoleArn, StopConditions and the monitored accounts or scope. Keep the case as a local design exercise. [CloudFormation FIS ExperimentTemplate](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-fis-experimenttemplate.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review Targets, RoleArn, StopConditions and the monitored accounts or scope. Keep the case as a local design exercise. | [CloudFormation FIS ExperimentTemplate](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-fis-experimenttemplate.html) |
+| Terraform AWS provider | Review target selectors and stop conditions before approving any planned resilience test. Use fictional target sets for review. | [Terraform fis_experiment_template](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/fis_experiment_template) |
+| AWS CLI and SDK | Inspect the request and response for `get-experiment-template`. Compare service state and identifiers with those expected in the worked example. | [CLI get-experiment-template](https://docs.aws.amazon.com/cli/latest/reference/fis/get-experiment-template.html) · [Boto3 fis](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/fis.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation FIS ExperimentTemplate](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-fis-experimenttemplate.html) |
 
 ## Security and enterprise architecture
 
-Put real experiment permissions under change review with narrow targets and explicit observers. Keep evidence of service recovery and any residual side effects. [FIS security](https://docs.aws.amazon.com/fis/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Put real experiment permissions under change review with narrow targets and explicit observers. Keep evidence of service recovery and any residual side effects. [FIS security](https://docs.aws.amazon.com/fis/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | State one measurable hypothesis. |
-| 2 | Mark the stopping point on a synthetic metric timeline. |
-| 3 | Identify evidence needed to distinguish a stopped experiment from service recovery. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | State one measurable hypothesis. |
+| 2 | Work through the example | Mark the stopping point on a synthetic metric timeline. |
+| 3 | Check operational evidence | Identify evidence needed to distinguish a stopped experiment from service recovery. |
 
 ## Start-here bookmarks
 

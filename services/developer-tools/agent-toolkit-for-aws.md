@@ -33,35 +33,40 @@ The result explains the two failure paths with an official source and an identif
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| An agent cites an irrelevant parameter | Check the service version, resource type, evidence URL and configured tool scope. Compare the claim with the official parameter reference. [Reference](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| An agent cites an irrelevant parameter | Check the service version, resource type, evidence URL and configured tool scope. Compare the claim with the official parameter reference. | [Reference](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introducing Agent Toolkit for AWS](https://www.youtube.com/watch?v=d1GHVtEFy2A) | AWS Developers | Official toolkit introduction and capability boundaries. |
-| [Agent Toolkit for AWS Explained in 2 Minutes](https://www.youtube.com/watch?v=PGrmbZ1TDmA) | AWS Developers | Independent overview of the toolkit and its role. |
-| [AWS MCP server \| Serverless Office Hours](https://www.youtube.com/watch?v=foYaB6_hd8w) | AWS Events | Related walkthrough of the AWS MCP Server component. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introducing Agent Toolkit for AWS](https://www.youtube.com/watch?v=d1GHVtEFy2A) | AWS Developers | 2026-05 | Official toolkit introduction and capability boundaries. |
+| [Agent Toolkit for AWS Explained in 2 Minutes](https://www.youtube.com/watch?v=PGrmbZ1TDmA) | AWS Developers | 2026-06 | Independent overview of the toolkit and its role. |
+| [AWS MCP server \| Serverless Office Hours](https://www.youtube.com/watch?v=foYaB6_hd8w) | AWS Events | 2026-03 | Related walkthrough of the AWS MCP Server component. |
 
 ## DevOps and infrastructure as code
 
-Review which local instructions and tools a project makes available. Keep instructions versioned and validate the expected output against a synthetic case. [Toolkit configuration](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review which local instructions and tools a project makes available. Keep instructions versioned and validate the expected output against a synthetic case. | [Toolkit configuration](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Toolkit configuration](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html) |
 
 ## Security and enterprise architecture
 
-Limit access to the information and tools needed for the task. Give high-impact changes a named reviewer and keep credentials out of prompts and outputs. [AWS MCP Server reference](https://docs.aws.amazon.com/aws-mcp/latest/userguide/understanding-mcp-server-tools.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit access to the information and tools needed for the task. Give high-impact changes a named reviewer and keep credentials out of prompts and outputs. [AWS MCP Server reference](https://docs.aws.amazon.com/aws-mcp/latest/userguide/understanding-mcp-server-tools.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | List evidence needed for the DLQ review. |
-| 2 | Compare a reusable skill and an API tool by their permissions. |
-| 3 | Validate one proposed action against the approved task scope. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | List evidence needed for the DLQ review. |
+| 2 | Work through the example | Compare a reusable skill and an API tool by their permissions. |
+| 3 | Check operational evidence | Validate one proposed action against the approved task scope. |
 
 ## Start-here bookmarks
 

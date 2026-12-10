@@ -43,9 +43,9 @@ The dependency report lists both orders-db and the quarterly settlement endpoint
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A server appears twice or disappears from a report | Compare source identifiers and collector coverage periods. Check import and export definitions before manually changing the wave inventory. [AWS guidance](https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A server appears twice or disappears from a report | Compare source identifiers and collector coverage periods. Check import and export definitions before manually changing the wave inventory. | [AWS guidance](https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html) |
 
 ## Videos and training
 
@@ -55,37 +55,43 @@ The recordings show eligible legacy workflows. Review the current availability n
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Application Discovery Service Explained \| Inventory, Analyze and Mapping Your Migration Plan](https://www.youtube.com/watch?v=5tt6Y89oH74) | Everything at Cloud ☁️ | Map legacy inventory and discovery evidence to a planned migration wave. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Application Discovery Service Explained \| Inventory, Analyze and Mapping Your Migration Plan](https://www.youtube.com/watch?v=5tt6Y89oH74) | Everything at Cloud ☁️ | 2025-12 | Map legacy inventory and discovery evidence to a planned migration wave. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Application Discovery Service Database Inventory](https://aws.amazon.com/video/watch/fa47d85dc8e/) | Amazon Web Services | Review the historical database inventory workflow and compare its coverage with the dependency checklist in this guide. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Application Discovery Service Database Inventory](https://aws.amazon.com/video/watch/fa47d85dc8e/) | Amazon Web Services | 2024-11 | Review the historical database inventory workflow and compare its coverage with the dependency checklist in this guide. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Plan and Monitor Application Migration Using AWS Migration Hub](https://www.youtube.com/watch?v=T4AqU1lXI0s) | Amazon Web Services | See how discovery records were used by Migration Hub for inventory and status tracking. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Plan and Monitor Application Migration Using AWS Migration Hub](https://www.youtube.com/watch?v=T4AqU1lXI0s) | Amazon Web Services | 2020-08 | See how discovery records were used by Migration Hub for inventory and status tracking. |
 
 ## DevOps and infrastructure as code
 
-Version the normalization and grouping decisions separately from raw data exports. Track collection source, time, and evidence limitations in the planning artifacts. [Application Discovery Service exports](https://docs.aws.amazon.com/application-discovery/latest/APIReference/API_StartExportTask.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version the normalization and grouping decisions separately from raw data exports. Track collection source, time, and evidence limitations in the planning artifacts. | [Application Discovery Service exports](https://docs.aws.amazon.com/application-discovery/latest/APIReference/API_StartExportTask.html) |
+| AWS CLI and SDK | Inspect the request and response for `describe-agents`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-agents](https://docs.aws.amazon.com/cli/latest/reference/discovery/describe-agents.html) · [Boto3 discovery](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/discovery.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Application Discovery Service exports](https://docs.aws.amazon.com/application-discovery/latest/APIReference/API_StartExportTask.html) |
 
 ## Security and enterprise architecture
 
-Scope access to discovery inventories and limit how process and network details are shared. Set a retention owner and document migration of existing reports before replacing the collector. [Application Discovery Service security](https://docs.aws.amazon.com/application-discovery/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope access to discovery inventories and limit how process and network details are shared. Set a retention owner and document migration of existing reports before replacing the collector. [Application Discovery Service security](https://docs.aws.amazon.com/application-discovery/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare the documented sources and collection boundaries. |
-| 2 | Reconcile the operational evidence with an application-owner checklist. |
-| 3 | Propose a repeatable acceptance review for replacement discovery data. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare the documented sources and collection boundaries. |
+| 2 | Work through the example | Reconcile the operational evidence with an application-owner checklist. |
+| 3 | Check operational evidence | Propose a repeatable acceptance review for replacement discovery data. |
 
 ## Start-here bookmarks
 

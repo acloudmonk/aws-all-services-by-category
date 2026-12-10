@@ -33,37 +33,42 @@ The expected owner receives the synthetic result, while a mismatched identity fo
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A deployment fails on class loading or exception shape | Compare Composer lock and PHP runtime, confirm the expected client module, and inspect the adapter's documented error type. [Reference](https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/getting-started_installation.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A deployment fails on class loading or exception shape | Compare Composer lock and PHP runtime, confirm the expected client module, and inspect the adapter's documented error type. | [Reference](https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/getting-started_installation.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS SDK for PHP 概要【AWS Black Belt】](https://www.youtube.com/watch?v=kU8dRwS4caw) | Amazon Web Services Japan 公式 | Japanese-language official SDK orientation. |
-| [Mastering the AWS SDK for PHP (TLS306) \| AWS re:Invent 2013](https://www.youtube.com/watch?v=_zaW2VZB1ok) | Amazon Web Services | Historical service client patterns, with current v3 documentation for APIs. |
-| [Amazon S3 Presigned URLs Uploads and Downloads Tutorial](https://www.youtube.com/watch?v=V2arOZ72d6M) | Milan Jovanović | Related S3 access-link workflow and expiry considerations. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS SDK for PHP 概要【AWS Black Belt】](https://www.youtube.com/watch?v=kU8dRwS4caw) | Amazon Web Services Japan 公式 | 2022-06 | Japanese-language official SDK orientation. |
+| [Mastering the AWS SDK for PHP (TLS306) \| AWS re:Invent 2013](https://www.youtube.com/watch?v=_zaW2VZB1ok) | Amazon Web Services | 2013-11 | Historical service client patterns, with current v3 documentation for APIs. |
+| [Amazon S3 Presigned URLs Uploads and Downloads Tutorial](https://www.youtube.com/watch?v=V2arOZ72d6M) | Milan Jovanović | 2025-08 | Related S3 access-link workflow and expiry considerations. |
 
 The older talks describe historical client interfaces. Use the current PHP SDK v3 guide for service commands and credentials.
 
 ## DevOps and infrastructure as code
 
-Keep SDK calls in a server adapter, pin dependency versions and test approved presign parameters with fictional input. [PHP SDK API reference](https://docs.aws.amazon.com/aws-sdk-php/v3/api/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep SDK calls in a server adapter, pin dependency versions and test approved presign parameters with fictional input. | [PHP SDK API reference](https://docs.aws.amazon.com/aws-sdk-php/v3/api/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [PHP SDK API reference](https://docs.aws.amazon.com/aws-sdk-php/v3/api/) |
 
 ## Security and enterprise architecture
 
-Use a runtime role and protect any generated access links as sensitive. Never put credential or request details into fixtures. [PHP SDK credentials](https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/credentials.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use a runtime role and protect any generated access links as sensitive. Never put credential or request details into fixtures. [PHP SDK credentials](https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/credentials.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Test two fictional owners. |
-| 2 | Trace a rejected SDK result. |
-| 3 | Compare the PHP runtime and dependency requirements. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Test two fictional owners. |
+| 2 | Work through the example | Trace a rejected SDK result. |
+| 3 | Check operational evidence | Compare the PHP runtime and dependency requirements. |
 
 ## Start-here bookmarks
 

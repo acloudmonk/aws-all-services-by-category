@@ -42,12 +42,12 @@ Use a managed node group when the team needs that EC2-based operating model and 
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| New Pods stay Pending | Read Pod events. Check requests, placement constraints, node readiness and available IPs, then distinguish a scheduling gap from an image or application failure after scheduling. [Kubernetes debugging Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/) |
-| Pods show ImagePullBackOff | Verify the digest and architecture, node or Fargate execution identity, ECR permission and private network path. Compare Pod events with the expected image and policy. [ECR on EKS](https://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_on_EKS.html) |
-| A deployer can authenticate but cannot modify a Deployment | Check the current context, namespace, access entry or group mapping, and RBAC verb and resource. If the Kubernetes API is unreachable, inspect endpoint access separately. [EKS cluster access](https://docs.aws.amazon.com/eks/latest/userguide/cluster-auth.html) |
-| Worker Pods get AccessDenied from SQS | Check the Deployment's ServiceAccount and chosen AWS credential mechanism. Verify the role and resource permissions, then check the network path for timeout symptoms. [EKS Pod Identity Agent setup](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| New Pods stay Pending | Read Pod events. Check requests, placement constraints, node readiness and available IPs, then distinguish a scheduling gap from an image or application failure after scheduling. | [Kubernetes debugging Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/) |
+| Pods show ImagePullBackOff | Verify the digest and architecture, node or Fargate execution identity, ECR permission and private network path. Compare Pod events with the expected image and policy. | [ECR on EKS](https://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_on_EKS.html) |
+| A deployer can authenticate but cannot modify a Deployment | Check the current context, namespace, access entry or group mapping, and RBAC verb and resource. If the Kubernetes API is unreachable, inspect endpoint access separately. | [EKS cluster access](https://docs.aws.amazon.com/eks/latest/userguide/cluster-auth.html) |
+| Worker Pods get AccessDenied from SQS | Check the Deployment's ServiceAccount and chosen AWS credential mechanism. Verify the role and resource permissions, then check the network path for timeout symptoms. | [EKS Pod Identity Agent setup](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html) |
 
 ## Videos and training
 
@@ -55,49 +55,56 @@ Use public recordings as viewing material. Review current AWS, Kubernetes or Red
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon EKS Explained: Introduction to Managed Kubernetes on AWS](https://www.youtube.com/watch?v=aGI_yUbmTFU) | CodeLucky | Introduction to Kubernetes and the managed EKS control plane. |
-| [Creating an EKS Cluster Using AWS Console \| Fargate vs Node Groups](https://www.youtube.com/watch?v=ziJxFW-iL6o) | DevOps Avenue | Independent console walkthrough comparing Fargate and managed node groups. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon EKS Explained: Introduction to Managed Kubernetes on AWS](https://www.youtube.com/watch?v=aGI_yUbmTFU) | CodeLucky | 2025-10 | Introduction to Kubernetes and the managed EKS control plane. |
+| [Creating an EKS Cluster Using AWS Console \| Fargate vs Node Groups](https://www.youtube.com/watch?v=ziJxFW-iL6o) | DevOps Avenue | 2024-12 | Independent console walkthrough comparing Fargate and managed node groups. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2024 - Automate your entire Kubernetes cluster with Amazon EKS Auto Mode (KUB204-NEW)](https://www.youtube.com/watch?v=a_aDPo9oTMo) | AWS Events | Explore EKS Auto Mode responsibility boundaries, workloads, and managed infrastructure. |
-| [AWS EKS Access Patterns using Access Entries: IAM Users vs. IAM Roles \| EKS Tutorial for Beginners-9](https://www.youtube.com/watch?v=dJljyWT38wU) | DevOps4Solutions | Follow an access entry and distinguish IAM principal from Kubernetes authorization. |
-| [Back to Basics: Patterns for Securing Amazon EKS Clusters](https://www.youtube.com/watch?v=cgOPYzoX0Ig) | Amazon Web Services | AWS patterns for cluster security and authorization. |
-| [EKS Pod Identity vs IRSA \| Securely Connect Kubernetes Pods to AWS Services](https://www.youtube.com/watch?v=aUjJSorBE70) | Containers from the Couch | Compare EKS Pod Identity and IRSA workload permissions. |
-| [Amazon EKS Pod Identity Tutorial \| Architecture & Hands-On Demo #TheDevopsBucket #aws](https://www.youtube.com/watch?v=mAGAeL91Qas) | The Devops Bucket | Independent Pod Identity architecture and association walkthrough. |
-| [Choosing the right CNI for EKS: Navigating IP exhaustion and network challenges](https://www.youtube.com/watch?v=MpJZMsZik28) | DoiT | Diagnose CNI address exhaustion and compare network design options. |
-| [How do I securely access the Amazon EKS cluster API server endpoint from within a VPC or peered VPC?](https://www.youtube.com/watch?v=rNDILlKxrzg) | Amazon Web Services | Review private cluster endpoint access from a connected VPC. |
-| [How do I turn on Container Insights metrics on an Amazon EKS cluster?](https://www.youtube.com/watch?v=kTSoQA3-fHo) | Amazon Web Services | Use Container Insights to observe cluster and workload activity. |
-| [How to Roll Back an AWS EKS Cluster After Upgrade](https://www.youtube.com/watch?v=O1bPfmSKWLk) | Tech Apricate | Review an eligible control-plane rollback. Check current AWS limitations separately from an application rollout. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2024 - Automate your entire Kubernetes cluster with Amazon EKS Auto Mode (KUB204-NEW)](https://www.youtube.com/watch?v=a_aDPo9oTMo) | AWS Events | 2024-12 | Explore EKS Auto Mode responsibility boundaries, workloads, and managed infrastructure. |
+| [AWS EKS Access Patterns using Access Entries: IAM Users vs. IAM Roles \| EKS Tutorial for Beginners-9](https://www.youtube.com/watch?v=dJljyWT38wU) | DevOps4Solutions | 2025-02 | Follow an access entry and distinguish IAM principal from Kubernetes authorization. |
+| [Back to Basics: Patterns for Securing Amazon EKS Clusters](https://www.youtube.com/watch?v=cgOPYzoX0Ig) | Amazon Web Services | 2024-04 | AWS patterns for cluster security and authorization. |
+| [EKS Pod Identity vs IRSA \| Securely Connect Kubernetes Pods to AWS Services](https://www.youtube.com/watch?v=aUjJSorBE70) | Containers from the Couch | 2024-07 | Compare EKS Pod Identity and IRSA workload permissions. |
+| [Amazon EKS Pod Identity Tutorial \| Architecture & Hands-On Demo #TheDevopsBucket #aws](https://www.youtube.com/watch?v=mAGAeL91Qas) | The Devops Bucket | Unknown | Independent Pod Identity architecture and association walkthrough. |
+| [Choosing the right CNI for EKS: Navigating IP exhaustion and network challenges](https://www.youtube.com/watch?v=MpJZMsZik28) | DoiT | 2024-08 | Diagnose CNI address exhaustion and compare network design options. |
+| [How do I securely access the Amazon EKS cluster API server endpoint from within a VPC or peered VPC?](https://www.youtube.com/watch?v=rNDILlKxrzg) | Amazon Web Services | 2026-11 | Review private cluster endpoint access from a connected VPC. |
+| [How do I turn on Container Insights metrics on an Amazon EKS cluster?](https://www.youtube.com/watch?v=kTSoQA3-fHo) | Amazon Web Services | 2025-12 | Use Container Insights to observe cluster and workload activity. |
+| [How to Roll Back an AWS EKS Cluster After Upgrade](https://www.youtube.com/watch?v=O1bPfmSKWLk) | Tech Apricate | 2026-08 | Review an eligible control-plane rollback. Check current AWS limitations separately from an application rollout. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Verify Container Images with Kyverno on Amazon EKS ft. Jim Bugwadia](https://www.youtube.com/watch?v=36ORCUw8nic) | Containers from the Couch | Example of a Kubernetes admission control for image provenance and promotion. |
-| [Deploy An App with Kubernetes and Amazon EKS \| Step by Step Project Demo](https://www.youtube.com/watch?v=Mkz16k7x83Q) | NextWork | Independent Kubernetes application deployment project on EKS. |
-| [CI/CD Pipeline LIVE 🚀 Jenkins → EKS → ECR (Full AWS Deployment Demo)](https://www.youtube.com/watch?v=cs6VX0RpwUw) | Cloud Guru | Trace image publishing and Kubernetes deployment in a CI/CD project. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Verify Container Images with Kyverno on Amazon EKS ft. Jim Bugwadia](https://www.youtube.com/watch?v=36ORCUw8nic) | Containers from the Couch | 2023-10 | Example of a Kubernetes admission control for image provenance and promotion. |
+| [Deploy An App with Kubernetes and Amazon EKS \| Step by Step Project Demo](https://www.youtube.com/watch?v=Mkz16k7x83Q) | NextWork | 2024-11 | Independent Kubernetes application deployment project on EKS. |
+| [CI/CD Pipeline LIVE 🚀 Jenkins → EKS → ECR (Full AWS Deployment Demo)](https://www.youtube.com/watch?v=cs6VX0RpwUw) | Cloud Guru | Unknown | Trace image publishing and Kubernetes deployment in a CI/CD project. |
 
 ## DevOps and infrastructure as code
 
-Version EKS infrastructure and Kubernetes manifests with their own review boundaries. Plan cluster endpoint and authentication settings and managed node or Auto Mode configuration using AWS resources. Pin worker image, resources, rollout parameters, and ServiceAccount in the workload manifest. Maintain a separate change plan for Kubernetes minor-version upgrades, supported rollbacks, add-ons and workload compatibility. [CloudFormation EKS Cluster](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-eks-cluster.html) · [Kubernetes Deployment rollout](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Version EKS infrastructure and Kubernetes manifests with their own review boundaries. Plan cluster endpoint and authentication settings and managed node or Auto Mode configuration using AWS resources. Pin worker image, resources, rollout parameters, and ServiceAccount in the workload manifest. Maintain a separate change plan for Kubernetes minor-version upgrades, supported rollbacks, add-ons and workload compatibility. | [CloudFormation EKS Cluster](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-eks-cluster.html) · [Kubernetes Deployment rollout](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) |
+| Terraform AWS provider | Review endpoint access, version and IAM settings. Separate control-plane and node-group changes. | [Terraform eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_cluster) |
+| AWS CLI and SDK | Check control-plane status and access settings. Inspect node and Kubernetes workload evidence separately for readiness issues. | [CLI describe-cluster](https://docs.aws.amazon.com/cli/latest/reference/eks/describe-cluster.html) · [Boto3 eks](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/eks.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation EKS Cluster](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-eks-cluster.html) |
 
 ## Security and enterprise architecture
 
-The platform owns cluster identity and network policy, node and add-on lifecycle, and shared monitoring. Workload owners maintain image provenance, Pod IAM, resources, data effects and queue acknowledgements. Scope operator access separate from Pod access, plan subnet and address headroom, and review application restoration separately from cluster version recovery. [EKS security best practices](https://docs.aws.amazon.com/eks/latest/best-practices/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | The platform owns cluster identity and network policy, node and add-on lifecycle, and shared monitoring. Workload owners maintain image provenance, Pod IAM, resources, data effects and queue acknowledgements. Scope operator access separate from Pod access, plan subnet and address headroom, and review application restoration separately from cluster version recovery. [EKS security best practices](https://docs.aws.amazon.com/eks/latest/best-practices/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Choose a compute model for the fictional worker and name the infrastructure responsibilities that remain with the team. |
-| 2 | Trace the operator, image-pull and application IAM paths independently. |
-| 3 | Explain how desired Pods, available nodes and Pod IP capacity interact during a burst. |
-| 4 | Diagnose a failed D2 rollout and explain which recovery changes only the workload and which affect the Kubernetes cluster. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Choose a compute model for the fictional worker and name the infrastructure responsibilities that remain with the team. |
+| 2 | Work through the example | Trace the operator, image-pull and application IAM paths independently. |
+| 3 | Check operational evidence | Explain how desired Pods, available nodes and Pod IP capacity interact during a burst. |
+| 4 | Compare trade-offs and recovery | Diagnose a failed D2 rollout and explain which recovery changes only the workload and which affect the Kubernetes cluster. |
 
 ## Start-here bookmarks
 

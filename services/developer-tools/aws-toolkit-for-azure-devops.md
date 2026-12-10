@@ -33,36 +33,41 @@ The fixture shows the proposed digest, authorizing identity and target, and bloc
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Task runs in an unintended Region | Check the task Region settings, resolved configuration variable and service connection, then confirm artifact scope. [Reference](https://docs.aws.amazon.com/vsts/latest/userguide/task-reference.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Task runs in an unintended Region | Check the task Region settings, resolved configuration variable and service connection, then confirm artifact scope. | [Reference](https://docs.aws.amazon.com/vsts/latest/userguide/task-reference.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How to integrate Azure DevOps with AWS? AWS Toolkit for Azure DevOps tutorial \| Amazon Web Services](https://www.youtube.com/watch?v=DHiUX2WqyWM) | Ramesh Gupta | Official Azure DevOps and AWS Toolkit integration example. |
-| [AWS Secure CICD Pipeline: Azure DevOps Pipeline with OpenID Connect (OIDC)](https://www.youtube.com/watch?v=zhXqFQG_w8s) | Cloud Quick Labs | Independent approach to OIDC and permission boundaries. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How to integrate Azure DevOps with AWS? AWS Toolkit for Azure DevOps tutorial \| Amazon Web Services](https://www.youtube.com/watch?v=DHiUX2WqyWM) | Ramesh Gupta | 2024-08 | Official Azure DevOps and AWS Toolkit integration example. |
+| [AWS Secure CICD Pipeline: Azure DevOps Pipeline with OpenID Connect (OIDC)](https://www.youtube.com/watch?v=zhXqFQG_w8s) | Cloud Quick Labs | 2025-12 | Independent approach to OIDC and permission boundaries. |
 
 Public video coverage for this workflow is limited. Use the [Azure DevOps task reference](https://docs.aws.amazon.com/vsts/latest/userguide/task-reference.html) for task-specific behavior and supported options.
 
 ## DevOps and infrastructure as code
 
-Review the pipeline task version, environment inputs and approved AWS service connection and protect deploy tasks with review gates. [Toolkit task reference](https://docs.aws.amazon.com/vsts/latest/userguide/task-reference.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review the pipeline task version, environment inputs and approved AWS service connection and protect deploy tasks with review gates. | [Toolkit task reference](https://docs.aws.amazon.com/vsts/latest/userguide/task-reference.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Toolkit task reference](https://docs.aws.amazon.com/vsts/latest/userguide/task-reference.html) |
 
 ## Security and enterprise architecture
 
-Limit pipeline edit and connection administration access separately and keep credential information out of variables committed with the workflow. [Toolkit getting started](https://docs.aws.amazon.com/vsts/latest/userguide/getting-started.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit pipeline edit and connection administration access separately and keep credential information out of variables committed with the workflow. [Toolkit getting started](https://docs.aws.amazon.com/vsts/latest/userguide/getting-started.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Draw identities and artifacts for both systems. |
-| 2 | Explain a Region mismatch. |
-| 3 | Design the deployment gate for one immutable digest. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Draw identities and artifacts for both systems. |
+| 2 | Work through the example | Explain a Region mismatch. |
+| 3 | Check operational evidence | Design the deployment gate for one immutable digest. |
 
 ## Start-here bookmarks
 

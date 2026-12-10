@@ -51,10 +51,10 @@ A repeat input produces four curated order rows in the fixture. Athena and Redsh
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A repeated run doubles the dashboard count | Check input checkpoint behavior, target write mode, partition or merge keys, and whether the authorized snapshot contains repeated order IDs. Review bookmark resets separately from replacement of output. [AWS guidance](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html) |
-| Athena reports a schema or partition mismatch after a crawler run | Compare catalog metadata with the actual file format, expected partition values and crawler schema-change policy. Review invalid events and job logs before loading more data. [AWS guidance](https://docs.aws.amazon.com/glue/latest/dg/crawler-schema-changes-prevent.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A repeated run doubles the dashboard count | Check input checkpoint behavior, target write mode, partition or merge keys, and whether the authorized snapshot contains repeated order IDs. Review bookmark resets separately from replacement of output. | [AWS guidance](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html) |
+| Athena reports a schema or partition mismatch after a crawler run | Compare catalog metadata with the actual file format, expected partition values and crawler schema-change policy. Review invalid events and job logs before loading more data. | [AWS guidance](https://docs.aws.amazon.com/glue/latest/dg/crawler-schema-changes-prevent.html) |
 
 ## Videos and training
 
@@ -62,45 +62,58 @@ Use public recordings as viewing material. Consult the AWS documentation for cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Glue Tutorial for Beginners\| Learn everything about Glue in 30 mins\| Glue Data Catalog\| Glue ETL](https://www.youtube.com/watch?v=weWeaM5-EHc) | AWS Made Easy | Follow a hands-on Glue pipeline demonstration. |
-| [AWS Glue Introduction \| Amazon Web Services](https://www.youtube.com/watch?v=EIMf_xiZN18) | Amazon Web Services | Connect the service's catalog and integration features. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Glue Tutorial for Beginners\| Learn everything about Glue in 30 mins\| Glue Data Catalog\| Glue ETL](https://www.youtube.com/watch?v=weWeaM5-EHc) | AWS Made Easy | 2024-06 | Follow a hands-on Glue pipeline demonstration. |
+| [AWS Glue Introduction \| Amazon Web Services](https://www.youtube.com/watch?v=EIMf_xiZN18) | Amazon Web Services | 2024-05 | Connect the service's catalog and integration features. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [16. AWS Glue Crawler & data catalog - practical](https://www.youtube.com/watch?v=uY4drd9KBhM) | learn by doing it | Use a crawler to produce and inspect Glue Data Catalog metadata. |
-| [AWS Glue Data Integration Methods](https://aws.amazon.com/video/watch/b17f39da7a6/) | Amazon Web Services | Choose an integration method for the workload. |
-| [43. AWS Glue Job Bookmark Tutorial \| Reset, Rewind & Incremental Loads](https://www.youtube.com/watch?v=A855y2NeDEo) | SanjayBedwal | Work through how bookmarks affect replay behavior. |
-| [Tracking Processed Data Using AWS Glue Job Bookmarks \| Incremental ETL In-depth intuition](https://www.youtube.com/watch?v=AX2KC0_RZvA) | Knowledge Amplifier | Configure incremental processing with job bookmarks. |
-| [Measure and Monitor Data Quality in your ETL Pipeline \| Amazon Web Services](https://www.youtube.com/watch?v=DUd5s_CFtBM) | Amazon Web Services | Monitor data quality results and evaluation history. |
-| [AWS Glue Data Quality for ETL](https://aws.amazon.com/video/watch/396e6f6a4eb/) | Amazon Web Services | Use AWS Glue Data Quality checks in an ETL flow. |
-| [AWS Glue 6.0 Serverless Data Integration Simplified \| Amazon Web Services](https://www.youtube.com/watch?v=pl4MWkk5opM) | Amazon Web Services | Review the runtime changes in AWS Glue 6.0. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [16. AWS Glue Crawler & data catalog - practical](https://www.youtube.com/watch?v=uY4drd9KBhM) | learn by doing it | Unknown | Use a crawler to produce and inspect Glue Data Catalog metadata. |
+| [AWS Glue Data Integration Methods](https://aws.amazon.com/video/watch/b17f39da7a6/) | Amazon Web Services | 2024-11 | Choose an integration method for the workload. |
+| [43. AWS Glue Job Bookmark Tutorial \| Reset, Rewind & Incremental Loads](https://www.youtube.com/watch?v=A855y2NeDEo) | SanjayBedwal | 2026-05 | Work through how bookmarks affect replay behavior. |
+| [Tracking Processed Data Using AWS Glue Job Bookmarks \| Incremental ETL In-depth intuition](https://www.youtube.com/watch?v=AX2KC0_RZvA) | Knowledge Amplifier | 2022-06 | Configure incremental processing with job bookmarks. |
+| [Measure and Monitor Data Quality in your ETL Pipeline \| Amazon Web Services](https://www.youtube.com/watch?v=DUd5s_CFtBM) | Amazon Web Services | 2023-06 | Monitor data quality results and evaluation history. |
+| [AWS Glue Data Quality for ETL](https://aws.amazon.com/video/watch/396e6f6a4eb/) | Amazon Web Services | 2024-11 | Use AWS Glue Data Quality checks in an ETL flow. |
+| [AWS Glue 6.0 Serverless Data Integration Simplified \| Amazon Web Services](https://www.youtube.com/watch?v=pl4MWkk5opM) | Amazon Web Services | 2026-08 | Review the runtime changes in AWS Glue 6.0. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Fast and Easy Spark ETL with AWS Glue](https://www.youtube.com/watch?v=ZlGOW4y8oSY) | Amazon Web Services | Study managed Spark processing in Glue. |
-| [Building Serverless ETL Pipeline on AWS](https://aws.amazon.com/video/watch/e03d62b97ae/) | Amazon Web Services | Follow a serverless data integration project with AWS Glue. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Fast and Easy Spark ETL with AWS Glue](https://www.youtube.com/watch?v=ZlGOW4y8oSY) | Amazon Web Services | 2021-02 | Study managed Spark processing in Glue. |
+| [Building Serverless ETL Pipeline on AWS](https://aws.amazon.com/video/watch/e03d62b97ae/) | Amazon Web Services | 2024-11 | Follow a serverless data integration project with AWS Glue. |
+
+### Additional walkthroughs
+
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introducing AWS Glue Data Quality for ETL Pipelines \| Amazon Web Services](https://www.youtube.com/watch?v=m4OKjfgsZ00) | Amazon Web Services | 2023-02 | Trace where data-quality rules run in ETL and what evidence a failure provides. Compare this with the fictional order pipeline. |
 
 ## DevOps and infrastructure as code
 
-Review job script identity, worker or capacity settings, runtime version, role, bookkeeping and output policy. Keep schema and data quality checks versioned with the job definition. [CloudFormation Glue Job](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-glue-job.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review job script identity, worker or capacity settings, runtime version, role, bookkeeping and output policy. Keep schema and data quality checks versioned with the job definition. | [CloudFormation Glue Job](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-glue-job.html) |
+| Terraform AWS provider | Review script version, role, temporary storage, job arguments and how bookmark state affects replay. | [Terraform glue_job](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/glue_job) |
+| AWS CLI and SDK | Read job arguments, script location and role. Use run evidence to distinguish a failed job from one that completed with incomplete or rejected data. | [CLI get-job](https://docs.aws.amazon.com/cli/latest/reference/glue/get-job.html) · [Boto3 glue](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/glue.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation Glue Job](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-glue-job.html) |
 
 ## Security and enterprise architecture
 
-Scope job and crawler access to approved prefixes and catalog namespaces. Share curated datasets through owned permissions and keep raw and rejected data restricted. [AWS Glue security](https://docs.aws.amazon.com/glue/latest/dg/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope job and crawler access to approved prefixes and catalog namespaces. Share curated datasets through owned permissions and keep raw and rejected data restricted. [AWS Glue security](https://docs.aws.amazon.com/glue/latest/dg/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Use event ID and status version to select the expected rows. |
-| 2 | Explain how to correct a late or replayed input safely. |
-| 3 | Identify what the analyst should check before trusting the catalog table. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Use event ID and status version to select the expected rows. |
+| 2 | Work through the example | Explain how to correct a late or replayed input safely. |
+| 3 | Check operational evidence | Identify what the analyst should check before trusting the catalog table. |
 
 ## Start-here bookmarks
 

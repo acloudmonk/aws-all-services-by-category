@@ -38,9 +38,9 @@ The migration review identifies a category filter mismatch and maintains a rever
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A document upload finishes but the expected product is absent | Check document ID, field choices, upload and indexing state, and query filters. Compare an exact fixture identifier before reviewing scoring. [AWS guidance](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/uploading-and-indexing-data.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A document upload finishes but the expected product is absent | Check document ID, field choices, upload and indexing state, and query filters. Compare an exact fixture identifier before reviewing scoring. | [AWS guidance](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/uploading-and-indexing-data.html) |
 
 ## Videos and training
 
@@ -50,33 +50,40 @@ Both recordings use the historical console and service behavior described at pub
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Getting Started with Amazon CloudSearch](https://www.youtube.com/watch?v=mdj8RQhqOEg) | Amazon Web Services | Use this historical introduction to identify search domains and queries. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Getting Started with Amazon CloudSearch](https://www.youtube.com/watch?v=mdj8RQhqOEg) | Amazon Web Services | 2012-07 | Use this historical introduction to identify search domains and queries. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Building a Search Application Using Amazon CloudSearch](https://www.youtube.com/watch?v=jYiNmoY088E) | Amazon Web Services | See how a historical application submitted searches to a domain. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Building a Search Application Using Amazon CloudSearch](https://www.youtube.com/watch?v=jYiNmoY088E) | Amazon Web Services | 2012-04 | See how a historical application submitted searches to a domain. |
 
 The two available recordings cover the legacy domain and its search application. For migration planning, read the official [CloudSearch documentation and availability notice](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/what-is-cloudsearch.html) and compare the [OpenSearch getting-started guide](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gsg.html) with the legacy query fixtures.
 
 ## DevOps and infrastructure as code
 
-Version legacy domain settings and mock queries. Record expected indexing, relevance and permission outcomes for the planned migration. [CloudSearch API reference](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/api-ref.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version legacy domain settings and mock queries. Record expected indexing, relevance and permission outcomes for the planned migration. | [CloudSearch API reference](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/api-ref.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform cloudsearch_domain](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudsearch_domain) |
+| AWS CLI and SDK | Inspect the request and response for `describe-domains`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-domains](https://docs.aws.amazon.com/cli/latest/reference/cloudsearch/describe-domains.html) · [Boto3 cloudsearch](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/cloudsearch.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudSearch API reference](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/api-ref.html) |
 
 ## Security and enterprise architecture
 
-Keep source and search endpoint permissions scoped and define when to stop dual delivery and retire access. [Configure access to CloudSearch](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Keep source and search endpoint permissions scoped and define when to stop dual delivery and retire access. [Configure access to CloudSearch](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare text, facet and return-field settings. |
-| 2 | Choose migration checks for three queries. |
-| 3 | Describe a failed-index update's recovery path. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare text, facet and return-field settings. |
+| 2 | Work through the example | Choose migration checks for three queries. |
+| 3 | Check operational evidence | Describe a failed-index update's recovery path. |
 
 ## Start-here bookmarks
 

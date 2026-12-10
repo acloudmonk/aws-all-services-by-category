@@ -33,35 +33,40 @@ The fixture returns the intended bytes while the response remains alive and reco
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Image links but fails to load SDK libraries | Check architecture, compiler ABI, runtime dependencies and library search paths. Trace the build and deployed runtime separately. [Reference](https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/setup-linux.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Image links but fails to load SDK libraries | Check architecture, compiler ABI, runtime dependencies and library search paths. Trace the build and deployed runtime separately. | [Reference](https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/setup-linux.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2015 \| (DEV204) Building High-Performance Native Cloud Apps In C++](https://www.youtube.com/watch?v=fm4Aa3Whwos) | Amazon Web Services | Historical native AWS client and performance patterns. |
-| [CppCon 2017: Jonathan Henson “Naivety of Creating Cross-Platform, Modern C++ Libraries...”](https://www.youtube.com/watch?v=JPdohAomZD8) | CppCon | Related discussion of cross-platform C++ library lifetime and build choices. |
-| [✅ Solved - Download & install aws-sdk-cpp on Mac OS (Sonoma, Sequoia, Ventura) via Homebrew / brew](https://www.youtube.com/watch?v=Og6FyHoXXPY) | Appychip | Independent macOS SDK installation and native toolchain troubleshooting. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2015 \| (DEV204) Building High-Performance Native Cloud Apps In C++](https://www.youtube.com/watch?v=fm4Aa3Whwos) | Amazon Web Services | 2015-10 | Historical native AWS client and performance patterns. |
+| [CppCon 2017: Jonathan Henson “Naivety of Creating Cross-Platform, Modern C++ Libraries...”](https://www.youtube.com/watch?v=JPdohAomZD8) | CppCon | 2017-10 | Related discussion of cross-platform C++ library lifetime and build choices. |
+| [✅ Solved - Download & install aws-sdk-cpp on Mac OS (Sonoma, Sequoia, Ventura) via Homebrew / brew](https://www.youtube.com/watch?v=Og6FyHoXXPY) | Appychip | 2025-01 | Independent macOS SDK installation and native toolchain troubleshooting. |
 
 ## DevOps and infrastructure as code
 
-Review SDK options, service result types and build linkage for the selected modules. Test ownership and shutdown locally. [SDK API reference](https://docs.aws.amazon.com/sdk-for-cpp/latest/api/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review SDK options, service result types and build linkage for the selected modules. Test ownership and shutdown locally. | [SDK API reference](https://docs.aws.amazon.com/sdk-for-cpp/latest/api/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [SDK API reference](https://docs.aws.amazon.com/sdk-for-cpp/latest/api/) |
 
 ## Security and enterprise architecture
 
-Keep identity external to native binaries and bound timeouts and memory limits. Scope error detail to what can be shared. [SDK developer guide](https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/welcome.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Keep identity external to native binaries and bound timeouts and memory limits. Scope error detail to what can be shared. [SDK developer guide](https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/welcome.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Draw client, request, result stream and shutdown lifetimes. |
-| 2 | Choose a build check for a missing shared library. |
-| 3 | Exercise a mock partial stream. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Draw client, request, result stream and shutdown lifetimes. |
+| 2 | Work through the example | Choose a build check for a missing shared library. |
+| 3 | Check operational evidence | Exercise a mock partial stream. |
 
 ## Start-here bookmarks
 

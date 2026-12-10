@@ -39,11 +39,11 @@ The application can show public discovery without collecting a viewer's credenti
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Catalog request returns 401 | Check whether the event requires registration, then inspect the mock attendee authorization state and the required token flow. Keep credentials and token values out of evidence. [Authentication endpoints](https://docs.aws.amazon.com/events/latest/devguide/auth-endpoints.html) |
-| A second page returns 400 | Use only the next token from the previous matching request, and compare event, query, and filter state before using the token again. [ListSessions](https://docs.aws.amazon.com/events/latest/devguide/rest-op-listsessions.html) |
-| A reservation change returns an ambiguous error | Distinguish invalid request or throttle from an uncertain write result. Use the current schedule fixture to confirm the intended change. Honor the documented retry rules for the operation. [Handling errors](https://docs.aws.amazon.com/events/latest/devguide/errors.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Catalog request returns 401 | Check whether the event requires registration, then inspect the mock attendee authorization state and the required token flow. Keep credentials and token values out of evidence. | [Authentication endpoints](https://docs.aws.amazon.com/events/latest/devguide/auth-endpoints.html) |
+| A second page returns 400 | Use only the next token from the previous matching request, and compare event, query, and filter state before using the token again. | [ListSessions](https://docs.aws.amazon.com/events/latest/devguide/rest-op-listsessions.html) |
+| A reservation change returns an ambiguous error | Distinguish invalid request or throttle from an uncertain write result. Use the current schedule fixture to confirm the intended change. Honor the documented retry rules for the operation. | [Handling errors](https://docs.aws.amazon.com/events/latest/devguide/errors.html) |
 
 ## Videos and training
 
@@ -51,19 +51,24 @@ Dedicated public recordings for the AWS Events API are scarce. The published [RE
 
 ## DevOps and infrastructure as code
 
-Keep public catalog and attendee-schedule clients behind testable adapters. Use synthetic session IDs, next tokens, and error fixtures. Validate explicit confirmation, retry handling, and credential redaction locally. If the interface is exposed through an agent, keep schedule mutations subject to the user's explicit choice and verify the resulting state. [AWS Events REST API](https://docs.aws.amazon.com/events/latest/devguide/rest-api.html) · [AWS Events MCP server](https://docs.aws.amazon.com/events/latest/devguide/mcp-server.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep public catalog and attendee-schedule clients behind testable adapters. Use synthetic session IDs, next tokens, and error fixtures. Validate explicit confirmation, retry handling, and credential redaction locally. If the interface is exposed through an agent, keep schedule mutations subject to the user's explicit choice and verify the resulting state. | [AWS Events REST API](https://docs.aws.amazon.com/events/latest/devguide/rest-api.html) · [AWS Events MCP server](https://docs.aws.amazon.com/events/latest/devguide/mcp-server.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS Events REST API](https://docs.aws.amazon.com/events/latest/devguide/rest-api.html) |
 
 ## Security and enterprise architecture
 
-Minimize attendee information, protect refresh tokens and session state, and define who can view or change a schedule. Limit client storage and diagnostic output and separate public caching from attendee-specific responses. Review event eligibility and the registration and sign-out flow during release. [Authentication endpoints and values](https://docs.aws.amazon.com/events/latest/devguide/auth-endpoints.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Minimize attendee information, protect refresh tokens and session state, and define who can view or change a schedule. Limit client storage and diagnostic output and separate public caching from attendee-specific responses. Review event eligibility and the registration and sign-out flow during release. [Authentication endpoints and values](https://docs.aws.amazon.com/events/latest/devguide/auth-endpoints.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Classify public and registration-required fixtures and explain when personal schedule actions are available. |
-| 2 | Trace pagination and verify which view can show a favorite or reservation. |
-| 3 | Reconcile the lost reservation response and identify what the user should see after a throttle. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Classify public and registration-required fixtures and explain when personal schedule actions are available. |
+| 2 | Work through the example | Trace pagination and verify which view can show a favorite or reservation. |
+| 3 | Check operational evidence | Reconcile the lost reservation response and identify what the user should see after a throttle. |
 
 ## Start-here bookmarks
 

@@ -36,35 +36,42 @@ Two builds resolve the same approved versions. An unexpected public version with
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Install is denied or package is missing | Check token lifetime, repository endpoint, permissions, format, retained version and upstream origin policy. Distinguish an auth error from a dependency resolution issue. [Reference](https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Install is denied or package is missing | Check token lifetime, repository endpoint, permissions, format, retained version and upstream origin policy. Distinguish an auth error from a dependency resolution issue. | [Reference](https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Devops CodeArtifact Deep Dive \| Private Package Repository,Upstream Connections & Integration](https://www.youtube.com/watch?v=l0mYY2NUs08) | DheerajTechInsight | Repository and upstream patterns. |
-| [Use CodeArtifact to manage private npm packages in your organization \| Amazon Web Services](https://www.youtube.com/watch?v=qZdX6cftED8) | Amazon Web Services | Publish and resolve private npm packages. |
-| [Secure Access to External Package Repositories on AWS \| Amazon Web Services](https://www.youtube.com/watch?v=s_jMRs8yUQE) | Amazon Web Services | Controlled access to upstream package repositories. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Devops CodeArtifact Deep Dive \| Private Package Repository,Upstream Connections & Integration](https://www.youtube.com/watch?v=l0mYY2NUs08) | DheerajTechInsight | Unknown | Repository and upstream patterns. |
+| [Use CodeArtifact to manage private npm packages in your organization \| Amazon Web Services](https://www.youtube.com/watch?v=qZdX6cftED8) | Amazon Web Services | 2024-02 | Publish and resolve private npm packages. |
+| [Secure Access to External Package Repositories on AWS \| Amazon Web Services](https://www.youtube.com/watch?v=s_jMRs8yUQE) | Amazon Web Services | 2024-02 | Controlled access to upstream package repositories. |
 
 ## DevOps and infrastructure as code
 
-Review allowed publishers, upstreams and resource policies with the lockfile and package-promotion workflow. Keep package tokens out of configuration files. [CloudFormation CodeArtifact Repository](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codeartifact-repository.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review allowed publishers, upstreams and resource policies with the lockfile and package-promotion workflow. Keep package tokens out of configuration files. | [CloudFormation CodeArtifact Repository](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codeartifact-repository.html) |
+| Terraform AWS provider | Review domain, repository permissions and upstream relationships before publishing packages. | [Terraform codeartifact_repository](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codeartifact_repository) |
+| AWS CLI and SDK | Inspect the request and response for `describe-repository`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-repository](https://docs.aws.amazon.com/cli/latest/reference/codeartifact/describe-repository.html) · [Boto3 codeartifact](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/codeartifact.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation CodeArtifact Repository](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codeartifact-repository.html) |
 
 ## Security and enterprise architecture
 
-Separate approvers, package publishers and read-only builders. Review package retention, token scope and recovery of previous dependency sets. [CodeArtifact security](https://docs.aws.amazon.com/codeartifact/latest/ug/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate approvers, package publishers and read-only builders. Review package retention, token scope and recovery of previous dependency sets. [CodeArtifact security](https://docs.aws.amazon.com/codeartifact/latest/ug/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace an internal and public package through the allowed repositories. |
-| 2 | Explain where lockfile and origin checks apply. |
-| 3 | Diagnose an expired access token versus a missing version. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace an internal and public package through the allowed repositories. |
+| 2 | Work through the example | Explain where lockfile and origin checks apply. |
+| 3 | Check operational evidence | Diagnose an expired access token versus a missing version. |
 
 ## Start-here bookmarks
 

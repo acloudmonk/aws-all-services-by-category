@@ -38,9 +38,9 @@ The fixture produces one row per report day and product group and a failed run l
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Most tasks finish while a few run much longer | Inspect Spark stage and task metrics, input partition size and key distribution. Compare skew and shuffle with capacity limits before changing worker sizing. [AWS guidance](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-troubleshoot.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Most tasks finish while a few run much longer | Inspect Spark stage and task metrics, input partition size and key distribution. Compare skew and shuffle with capacity limits before changing worker sizing. | [AWS guidance](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-troubleshoot.html) |
 
 ## Videos and training
 
@@ -50,38 +50,46 @@ The EMR on EKS recording uses an older release. Check the EKS integration and ru
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introducing EMR Serverless \| Amazon Web Services](https://www.youtube.com/watch?v=iBDi6qFqG68) | Amazon Web Services | Understand the EMR Serverless deployment model. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introducing EMR Serverless \| Amazon Web Services](https://www.youtube.com/watch?v=iBDi6qFqG68) | Amazon Web Services | 2021-11 | Understand the EMR Serverless deployment model. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Supports You \| Reducing Costs with EMR Serverless Design Patterns](https://www.youtube.com/watch?v=-4Kk3LvtqO8) | Amazon Web Services | Study how EMR deployment and worker choices affect cost. |
-| [AWS re:Invent 2020: Run Spark on Kubernetes with Amazon EMR on Amazon EKS](https://www.youtube.com/watch?v=ANq4g01iLMM) | AWS Events | See the EMR on EKS deployment model. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Supports You \| Reducing Costs with EMR Serverless Design Patterns](https://www.youtube.com/watch?v=-4Kk3LvtqO8) | Amazon Web Services | 2022-11 | Study how EMR deployment and worker choices affect cost. |
+| [AWS re:Invent 2020: Run Spark on Kubernetes with Amazon EMR on Amazon EKS](https://www.youtube.com/watch?v=ANq4g01iLMM) | AWS Events | 2021-02 | See the EMR on EKS deployment model. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Manage and Monitor Amazon EMR Cluster](https://www.youtube.com/watch?v=-iVGPuKqNaM) | Amazon Web Services | Follow monitoring and lifecycle choices on a managed EMR cluster. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Manage and Monitor Amazon EMR Cluster](https://www.youtube.com/watch?v=-iVGPuKqNaM) | Amazon Web Services | 2020-07 | Follow monitoring and lifecycle choices on a managed EMR cluster. |
 
 ## DevOps and infrastructure as code
 
-Pin release and dependency versions and review job role, maximum capacity and output paths together. Keep fixture joins and report checks versioned. [EMR Serverless job runs](https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/jobs.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Pin release and dependency versions and review job role, maximum capacity and output paths together. Keep fixture joins and report checks versioned. | [EMR Serverless job runs](https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/jobs.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved emr design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-emr-cluster.html) |
+| Terraform AWS provider | Review cluster release, bootstrap assumptions and where application artifacts and output live. | [Terraform emr_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/emr_cluster) |
+| AWS CLI and SDK | Inspect the request and response for `describe-cluster`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-cluster](https://docs.aws.amazon.com/cli/latest/reference/emr/describe-cluster.html) · [Boto3 emr](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/emr.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [EMR Serverless job runs](https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/jobs.html) |
 
 ## Security and enterprise architecture
 
-Scope job roles and environment access. Assign responsibility for submitted code, runtime patching, transient data and cleanup and rollback. [EMR security](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope job roles and environment access. Assign responsibility for submitted code, runtime patching, transient data and cleanup and rollback. [EMR security](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare three Spark operating models. |
-| 2 | Locate a skewed join key in sample data. |
-| 3 | Decide which output becomes authoritative after a retry. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare three Spark operating models. |
+| 2 | Work through the example | Locate a skewed join key in sample data. |
+| 3 | Check operational evidence | Decide which output becomes authoritative after a retry. |
 
 ## Start-here bookmarks
 

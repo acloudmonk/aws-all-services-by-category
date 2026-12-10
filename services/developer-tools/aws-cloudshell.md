@@ -35,35 +35,40 @@ An operator can see that the mock report concerns the target environment and exp
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| The same query gives different sample results | Check Region, role, selected profile, version differences and the filter. Compare the intended resource context before diagnosing a service outage. [Reference](https://docs.aws.amazon.com/cloudshell/latest/userguide/troubleshooting.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| The same query gives different sample results | Check Region, role, selected profile, version differences and the filter. Compare the intended resource context before diagnosing a service outage. | [Reference](https://docs.aws.amazon.com/cloudshell/latest/userguide/troubleshooting.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS CloudShell - Access a Linux terminal in your browser with a single click](https://www.youtube.com/watch?v=fz4rbjRaiQM) | Amazon Web Services | Browser terminal and console context. |
-| [Cloud Computing Lab 1 \| Exploring AWS CloudShell \| Beginner Guide](https://www.youtube.com/watch?v=2RiQB7nqybA) | EDU  YODHA | Independent CloudShell walkthrough. |
-| [21. AWS CloudShell Tutorial \| Run AWS CLI in Browser Without Setup](https://www.youtube.com/watch?v=Xh4WplXNguE) | SanjayBedwal | CLI usage and context in a browser. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS CloudShell - Access a Linux terminal in your browser with a single click](https://www.youtube.com/watch?v=fz4rbjRaiQM) | Amazon Web Services | 2021-03 | Browser terminal and console context. |
+| [Cloud Computing Lab 1 \| Exploring AWS CloudShell \| Beginner Guide](https://www.youtube.com/watch?v=2RiQB7nqybA) | EDU  YODHA | 2026-03 | Independent CloudShell walkthrough. |
+| [21. AWS CloudShell Tutorial \| Run AWS CLI in Browser Without Setup](https://www.youtube.com/watch?v=Xh4WplXNguE) | SanjayBedwal | 2026-04 | CLI usage and context in a browser. |
 
 ## DevOps and infrastructure as code
 
-Keep commands and safe output examples in the reviewed runbook. Choose a read-only workflow for triage and an approved deployment pipeline for changes. [CloudShell getting started](https://docs.aws.amazon.com/cloudshell/latest/userguide/getting-started.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep commands and safe output examples in the reviewed runbook. Choose a read-only workflow for triage and an approved deployment pipeline for changes. | [CloudShell getting started](https://docs.aws.amazon.com/cloudshell/latest/userguide/getting-started.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudShell getting started](https://docs.aws.amazon.com/cloudshell/latest/userguide/getting-started.html) |
 
 ## Security and enterprise architecture
 
-Use narrow roles and keep logs and downloads scoped. Avoid copying tokens or real resource identifiers into exercises. [CloudShell security](https://docs.aws.amazon.com/cloudshell/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use narrow roles and keep logs and downloads scoped. Avoid copying tokens or real resource identifiers into exercises. [CloudShell security](https://docs.aws.amazon.com/cloudshell/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Annotate a mock console and shell context. |
-| 2 | Identify why the sample result differs. |
-| 3 | Decide where to store a repeatable diagnostic. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Annotate a mock console and shell context. |
+| 2 | Work through the example | Identify why the sample result differs. |
+| 3 | Check operational evidence | Decide where to store a repeatable diagnostic. |
 
 ## Start-here bookmarks
 

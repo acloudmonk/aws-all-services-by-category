@@ -34,35 +34,40 @@ Valid fixtures enter the correct state and an unauthorized or malformed fixture 
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Form works in testing but fails after publication | Check deployed version, app role, connector permissions, required fields and automation run history. [Reference](https://docs.aws.amazon.com/appstudio/latest/userguide/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Form works in testing but fails after publication | Check deployed version, app role, connector permissions, required fields and automation run history. | [Reference](https://docs.aws.amazon.com/appstudio/latest/userguide/) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS App Studio - The Fastest and Easiest Way to Build Business Applications \| Amazon Web Services](https://www.youtube.com/watch?v=nDP-9gaSGp0) | Amazon Web Services | App Studio product orientation. |
-| [AWS App Studio - Generative AI-Powered Application Development \| Amazon Web Services](https://www.youtube.com/watch?v=yaTHZxMaH4s) | Amazon Web Services | Build and review a low-code business application. |
-| [Introducing AWS App Studio - Generative AI-Powered Low-Code App Builder \| Amazon Web Services](https://www.youtube.com/watch?v=tCT5hnxehuA) | Amazon Web Services | Low-code workflow construction and app setup. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS App Studio - The Fastest and Easiest Way to Build Business Applications \| Amazon Web Services](https://www.youtube.com/watch?v=nDP-9gaSGp0) | Amazon Web Services | 2024-11 | App Studio product orientation. |
+| [AWS App Studio - Generative AI-Powered Application Development \| Amazon Web Services](https://www.youtube.com/watch?v=yaTHZxMaH4s) | Amazon Web Services | 2024-11 | Build and review a low-code business application. |
+| [Introducing AWS App Studio - Generative AI-Powered Low-Code App Builder \| Amazon Web Services](https://www.youtube.com/watch?v=tCT5hnxehuA) | Amazon Web Services | 2024-07 | Low-code workflow construction and app setup. |
 
 ## DevOps and infrastructure as code
 
-Review the connector and workflow alongside the form. Keep a test matrix with the required fields, threshold cases and failure results. [App Studio getting started](https://docs.aws.amazon.com/appstudio/latest/userguide/getting-started.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review the connector and workflow alongside the form. Keep a test matrix with the required fields, threshold cases and failure results. | [App Studio getting started](https://docs.aws.amazon.com/appstudio/latest/userguide/getting-started.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [App Studio getting started](https://docs.aws.amazon.com/appstudio/latest/userguide/getting-started.html) |
 
 ## Security and enterprise architecture
 
-Scope approvals and connector writes to the right roles and redact sample information. Assign ownership for release and data recovery. [App Studio security](https://docs.aws.amazon.com/appstudio/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope approvals and connector writes to the right roles and redact sample information. Assign ownership for release and data recovery. [App Studio security](https://docs.aws.amazon.com/appstudio/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Model threshold and permission cases. |
-| 2 | Predict how a failed connector action appears. |
-| 3 | Prepare a review sheet for publishing the fictional form. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Model threshold and permission cases. |
+| 2 | Work through the example | Predict how a failed connector action appears. |
+| 3 | Check operational evidence | Prepare a review sheet for publishing the fictional form. |
 
 ## Start-here bookmarks
 

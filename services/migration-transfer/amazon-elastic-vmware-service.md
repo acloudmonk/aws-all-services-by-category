@@ -48,10 +48,10 @@ The team holds the pilot until the DNS and address plan pass review. A successfu
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Environment creation stops before host readiness | Review deployment prerequisite evidence, the deployment identity, network sizes, and any required licensing checks. Confirm the selected deployment mode supports the intended configuration. [AWS guidance](https://docs.aws.amazon.com/evs/latest/userguide/evs-deployment-prereq-checklist.html) |
-| Workload starts but cannot reach a dependency | Check guest routes, VLAN subnet mapping, name resolution and approved ACL or route behavior. Identify whether the failure is inside the VMware environment or on the external path. [AWS guidance](https://docs.aws.amazon.com/evs/latest/userguide/evs-env-nacl-cong.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Environment creation stops before host readiness | Review deployment prerequisite evidence, the deployment identity, network sizes, and any required licensing checks. Confirm the selected deployment mode supports the intended configuration. | [AWS guidance](https://docs.aws.amazon.com/evs/latest/userguide/evs-deployment-prereq-checklist.html) |
+| Workload starts but cannot reach a dependency | Check guest routes, VLAN subnet mapping, name resolution and approved ACL or route behavior. Identify whether the failure is inside the VMware environment or on the external path. | [AWS guidance](https://docs.aws.amazon.com/evs/latest/userguide/evs-env-nacl-cong.html) |
 
 ## Videos and training
 
@@ -61,38 +61,44 @@ Review current AWS and VMware support for the chosen deployment. The storage ses
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon EVS explained: Run your VMware workloads on AWS \| Amazon Web Services](https://www.youtube.com/watch?v=YIz5-rid9-I) | Amazon Web Services | Identify the computing and VMware components that make up an EVS environment. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon EVS explained: Run your VMware workloads on AWS \| Amazon Web Services](https://www.youtube.com/watch?v=YIz5-rid9-I) | Amazon Web Services | 2025-08 | Identify the computing and VMware components that make up an EVS environment. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Running VCF on Amazon Elastic VMware Service: Technical Deep Dive](https://www.youtube.com/watch?v=opXlo5Cxgbo) | VMUG | Review VCF configuration, host and networking requirements in a technical walkthrough. |
-| [Save up to 50% in your VMware workload costs with Amazon FSx for NetApp ONTAP](https://www.youtube.com/watch?v=R0DPcgPxKI4) | NetApp Cloud | Study external storage for an applicable VMware design. Verify the specific EVS compatibility and current costs in AWS documentation. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Running VCF on Amazon Elastic VMware Service: Technical Deep Dive](https://www.youtube.com/watch?v=opXlo5Cxgbo) | VMUG | 2026-04 | Review VCF configuration, host and networking requirements in a technical walkthrough. |
+| [Save up to 50% in your VMware workload costs with Amazon FSx for NetApp ONTAP](https://www.youtube.com/watch?v=R0DPcgPxKI4) | NetApp Cloud | 2025-09 | Study external storage for an applicable VMware design. Verify the specific EVS compatibility and current costs in AWS documentation. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2025 - A complete guide to Amazon EVS: Unlock AWS scale for VMware workloads (MAM201)](https://www.youtube.com/watch?v=d0TLechcV74) | AWS Events | Compare EVS deployment and migration decisions for a larger VMware environment. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2025 - A complete guide to Amazon EVS: Unlock AWS scale for VMware workloads (MAM201)](https://www.youtube.com/watch?v=d0TLechcV74) | AWS Events | 2025-12 | Compare EVS deployment and migration decisions for a larger VMware environment. |
 
 ## DevOps and infrastructure as code
 
-Version approved network inputs and capacity decisions. Attach an environment readiness checklist with the hostname, management access, application dependency and restoration evidence. [EVS environment API](https://docs.aws.amazon.com/evs/latest/APIReference/Welcome.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version approved network inputs and capacity decisions. Attach an environment readiness checklist with the hostname, management access, application dependency and restoration evidence. | [EVS environment API](https://docs.aws.amazon.com/evs/latest/APIReference/Welcome.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-environment`. Compare service state and identifiers with those expected in the worked example. | [CLI get-environment](https://docs.aws.amazon.com/cli/latest/reference/evs/get-environment.html) · [Boto3 evs](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/evs.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [EVS environment API](https://docs.aws.amazon.com/evs/latest/APIReference/Welcome.html) |
 
 ## Security and enterprise architecture
 
-Limit management plane access and separate it from workload traffic. Agree how patching, licenses, monitoring and backup restore are divided between the platform and workload teams. [EVS infrastructure security](https://docs.aws.amazon.com/evs/latest/userguide/infrastructure-security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit management plane access and separate it from workload traffic. Agree how patching, licenses, monitoring and backup restore are divided between the platform and workload teams. [EVS infrastructure security](https://docs.aws.amazon.com/evs/latest/userguide/infrastructure-security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Describe the environment components and operating roles. |
-| 2 | Review the pilot's network and dependency fixture. |
-| 3 | Compare a VMware environment decision with rehosting two individual servers. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Describe the environment components and operating roles. |
+| 2 | Work through the example | Review the pilot's network and dependency fixture. |
+| 3 | Check operational evidence | Compare a VMware environment decision with rehosting two individual servers. |
 
 ## Start-here bookmarks
 

@@ -36,38 +36,46 @@ The synthetic trace shows the database call consumes most of the request. The le
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A downstream segment is missing | Check trace propagation, instrumented dependencies, sampling and exporter configuration. Compare expected IDs and timestamps with a fictional fixture. [Reference](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A downstream segment is missing | Check trace propagation, instrumented dependencies, sampling and exporter configuration. Compare expected IDs and timestamps with a fictional fixture. | [Reference](https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS X-Ray Tutorial: Distributed Tracing for Beginners \| AWS Monitoring Series](https://www.youtube.com/watch?v=Ueh7vyXNtog) | CodeLucky | Distributed tracing and path interpretation. |
-| [AWS X-Ray Hands-On Tutorial \| Distributed Tracing \| Deploying a demo app using CloudFormation](https://www.youtube.com/watch?v=kGnp9_xH2Hs) | KnoDAX | Historical X-Ray walkthrough, with current instrumentation guidance. |
-| [.NET Observability: Traces with OpenTelemetry and AWS X-Ray \| Amazon Web Services](https://www.youtube.com/watch?v=hQh12OQQoCQ) | Amazon Web Services | OpenTelemetry traces flowing to X-Ray. |
-| [Sending Traces to AWS X-Ray Using Amazon Q Developer](https://www.youtube.com/watch?v=VqIT4Qabr4o) | AWS Developers | Related workflow for inspecting a trace configuration. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS X-Ray Tutorial: Distributed Tracing for Beginners \| AWS Monitoring Series](https://www.youtube.com/watch?v=Ueh7vyXNtog) | CodeLucky | 2025-10 | Distributed tracing and path interpretation. |
+| [AWS X-Ray Hands-On Tutorial \| Distributed Tracing \| Deploying a demo app using CloudFormation](https://www.youtube.com/watch?v=kGnp9_xH2Hs) | KnoDAX | 2025-04 | Historical X-Ray walkthrough, with current instrumentation guidance. |
+| [.NET Observability: Traces with OpenTelemetry and AWS X-Ray \| Amazon Web Services](https://www.youtube.com/watch?v=hQh12OQQoCQ) | Amazon Web Services | 2024-10 | OpenTelemetry traces flowing to X-Ray. |
+| [Sending Traces to AWS X-Ray Using Amazon Q Developer](https://www.youtube.com/watch?v=VqIT4Qabr4o) | AWS Developers | 2024-05 | Related workflow for inspecting a trace configuration. |
 
 Older demos use the X-Ray SDK or daemon. AWS moved those components into maintenance mode in February 2026. Review the [OpenTelemetry migration guide](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html) for current instrumentation.
 
 ## DevOps and infrastructure as code
 
-Review context propagation, sampling, exporter permissions and field mappings. Compare trace fixtures before moving an instrumentation dependency. [OpenTelemetry migration](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review context propagation, sampling, exporter permissions and field mappings. Compare trace fixtures before moving an instrumentation dependency. | [OpenTelemetry migration](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved x ray design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-xray-samplingrule.html) |
+| Terraform AWS provider | Review sampling rule priority, matching attributes and the expected trace selection for representative requests. | [Terraform xray_sampling_rule](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/xray_sampling_rule) |
+| AWS CLI and SDK | Inspect the request and response for `get-sampling-rules`. Compare service state and identifiers with those expected in the worked example. | [CLI get-sampling-rules](https://docs.aws.amazon.com/cli/latest/reference/xray/get-sampling-rules.html) · [Boto3 xray](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/xray.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [OpenTelemetry migration](https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html) |
 
 ## Security and enterprise architecture
 
-Restrict who can read trace data, minimize request metadata and set retention and sampling ownership. [X-Ray security](https://docs.aws.amazon.com/xray/latest/devguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Restrict who can read trace data, minimize request metadata and set retention and sampling ownership. [X-Ray security](https://docs.aws.amazon.com/xray/latest/devguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Draw the synthetic trace timing. |
-| 2 | Separate correlation from proof of the failing component. |
-| 3 | Identify success criteria for OpenTelemetry migration. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Draw the synthetic trace timing. |
+| 2 | Work through the example | Separate correlation from proof of the failing component. |
+| 3 | Check operational evidence | Identify success criteria for OpenTelemetry migration. |
 
 ## Start-here bookmarks
 

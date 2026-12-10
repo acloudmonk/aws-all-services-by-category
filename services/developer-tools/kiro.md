@@ -34,35 +34,40 @@ The spec gives one observable test for each requested behavior and separates dep
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A generated implementation ignores a safety requirement | Compare design, tasks, steering and tests with the original behavior contract. Add a failing fixture and narrow the implementation scope. [Reference](https://kiro.dev/docs/specs/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A generated implementation ignores a safety requirement | Compare design, tasks, steering and tests with the original behavior contract. Add a failing fixture and narrow the implementation scope. | [Reference](https://kiro.dev/docs/specs/) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Spec driven development with Kiro \| How to Build with AWS](https://www.youtube.com/watch?v=YRbFUi7l3MA) | AWS Events | Write and review a specification. |
-| [AWS re:Invent 2025 - Spec-driven development with Kiro  (DEV314)](https://www.youtube.com/watch?v=4qcWgPb-8Fk) | AWS Events | Spec-driven development workflow and implementation tasks. |
-| [AWS Tech Tales \| Catching Up with Kiro](https://www.youtube.com/watch?v=w-fn-vELIEs) | AWS Events | Recent Kiro tool and workflow changes to confirm in the current docs. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Spec driven development with Kiro \| How to Build with AWS](https://www.youtube.com/watch?v=YRbFUi7l3MA) | AWS Events | 2026-03 | Write and review a specification. |
+| [AWS re:Invent 2025 - Spec-driven development with Kiro  (DEV314)](https://www.youtube.com/watch?v=4qcWgPb-8Fk) | AWS Events | 2025-12 | Spec-driven development workflow and implementation tasks. |
+| [AWS Tech Tales \| Catching Up with Kiro](https://www.youtube.com/watch?v=w-fn-vELIEs) | AWS Events | 2026-05 | Recent Kiro tool and workflow changes to confirm in the current docs. |
 
 ## DevOps and infrastructure as code
 
-Keep specifications and reviewable rules alongside the work where appropriate. Run repository checks independently of agent suggestions and inspect generated config. [Kiro project steering](https://kiro.dev/docs/steering/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep specifications and reviewable rules alongside the work where appropriate. Run repository checks independently of agent suggestions and inspect generated config. | [Kiro project steering](https://kiro.dev/docs/steering/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Kiro project steering](https://kiro.dev/docs/steering/) |
 
 ## Security and enterprise architecture
 
-Protect proprietary and credential material, approve connected actions separately, and assign a reviewer for generated changes. [Kiro documentation](https://kiro.dev/docs/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Protect proprietary and credential material, approve connected actions separately, and assign a reviewer for generated changes. [Kiro documentation](https://kiro.dev/docs/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Write acceptance criteria for a duplicate event. |
-| 2 | Identify a test that fails if the event is acknowledged early. |
-| 3 | Review a proposed task list for excess scope. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Write acceptance criteria for a duplicate event. |
+| 2 | Work through the example | Identify a test that fails if the event is acknowledged early. |
+| 3 | Check operational evidence | Review a proposed task list for excess scope. |
 
 ## Start-here bookmarks
 

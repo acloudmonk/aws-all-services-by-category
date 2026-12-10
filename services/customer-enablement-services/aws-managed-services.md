@@ -47,11 +47,11 @@ One production worker remains healthy while the patched node is investigated. Th
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| An expected instance is missing from the patch cohort | Verify the approved account, resource eligibility, tags, maintenance configuration and management agent registration. Compare the current population with the reviewed matrix. [AWS guidance](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-get-feature-patching-onboarding.html) |
-| Patch completion is reported and the application is unhealthy | Check patch events, instance readiness and the business smoke test. Follow the documented notification and remediation path before approving the next node. [AWS guidance](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-patch-mon-remediate.html) |
-| Application alerts do not reach the expected owner | Confirm which alarms are managed by AMS and which remain with the application team. Check resource scope, alarm routing, and the on-call contact in the simulated rehearsal. [AWS guidance](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/how-monitoring-works.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| An expected instance is missing from the patch cohort | Verify the approved account, resource eligibility, tags, maintenance configuration and management agent registration. Compare the current population with the reviewed matrix. | [AWS guidance](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-get-feature-patching-onboarding.html) |
+| Patch completion is reported and the application is unhealthy | Check patch events, instance readiness and the business smoke test. Follow the documented notification and remediation path before approving the next node. | [AWS guidance](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-patch-mon-remediate.html) |
+| Application alerts do not reach the expected owner | Confirm which alarms are managed by AMS and which remain with the application team. Check resource scope, alarm routing, and the on-call contact in the simulated rehearsal. | [AWS guidance](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/how-monitoring-works.html) |
 
 ## Videos and training
 
@@ -61,39 +61,44 @@ Some recordings show the historical AMS operating model. Compare them with the c
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Use Cases for AWS Managed Services \| Amazon Web Services](https://www.youtube.com/watch?v=wtoI49B-wwU) | Amazon Web Services | Identify workloads and operating tasks that fit a managed operations model. |
-| [Meets the AWS Managed Services team (AMS)](https://www.youtube.com/watch?v=-T6mvivmmfA) | Amazon Web Services | Identify the roles in managed operations and who handles customer handoff. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Use Cases for AWS Managed Services \| Amazon Web Services](https://www.youtube.com/watch?v=wtoI49B-wwU) | Amazon Web Services | 2022-05 | Identify workloads and operating tasks that fit a managed operations model. |
+| [Meets the AWS Managed Services team (AMS)](https://www.youtube.com/watch?v=-T6mvivmmfA) | Amazon Web Services | 2022-05 | Identify the roles in managed operations and who handles customer handoff. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Managed Services: Use Cases & Scaling \| Amazon Web Services](https://www.youtube.com/watch?v=53ZcolwiZDo) | Amazon Web Services | Review how the operating model scales and separate current coverage from historical examples. |
-| [AWS Systems Manager Patching at Scale](https://aws.amazon.com/video/watch/5c64c6a2a17/) | Amazon Web Services | Use this related Systems Manager session to understand patch rollout and maintenance controls. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Managed Services: Use Cases & Scaling \| Amazon Web Services](https://www.youtube.com/watch?v=53ZcolwiZDo) | Amazon Web Services | 2025-04 | Review how the operating model scales and separate current coverage from historical examples. |
+| [AWS Systems Manager Patching at Scale](https://aws.amazon.com/video/watch/5c64c6a2a17/) | Amazon Web Services | 2024-11 | Use this related Systems Manager session to understand patch rollout and maintenance controls. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2021 - Cloud operations at scale with AWS Managed Services](https://www.youtube.com/watch?v=OCK8GCImWZw) | AWS Events | Use the historical architecture session to review fleet ownership, automation and operations at scale. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2021 - Cloud operations at scale with AWS Managed Services](https://www.youtube.com/watch?v=OCK8GCImWZw) | AWS Events | 2021-12 | Use the historical architecture session to review fleet ownership, automation and operations at scale. |
 
 ## DevOps and infrastructure as code
 
-Version the resource tagging policy, patch waves, maintenance windows, and evidence checklist. Track which configuration is customer-controlled and require a reviewed recovery plan for critical services. [AMS Accelerate patch management](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-patching.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version the resource tagging policy, patch waves, maintenance windows, and evidence checklist. Track which configuration is customer-controlled and require a reviewed recovery plan for critical services. | [AMS Accelerate patch management](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-patching.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AMS Accelerate patch management](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-patching.html) |
 
 ## Security and enterprise architecture
 
-Define management roles, instance access, logging, break-glass authority and patch approval. Keep application-level access and retention rules separate from the managed operations scope. [AMS Accelerate service description](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-sd.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Define management roles, instance access, logging, break-glass authority and patch approval. Keep application-level access and retention rules separate from the managed operations scope. [AMS Accelerate service description](https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-sd.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map service ownership and included resources in the fictional fleet. |
-| 2 | Trace a patch failure from notification to hold and recovery. |
-| 3 | Review an AMS Advanced transition item and decide how it will be handled in Accelerate or by the workload team. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map service ownership and included resources in the fictional fleet. |
+| 2 | Work through the example | Trace a patch failure from notification to hold and recovery. |
+| 3 | Check operational evidence | Review an AMS Advanced transition item and decide how it will be handled in Accelerate or by the workload team. |
 
 ## Start-here bookmarks
 

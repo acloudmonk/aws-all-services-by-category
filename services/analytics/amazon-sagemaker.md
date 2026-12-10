@@ -37,9 +37,9 @@ The fixture shows an analyst using the approved checkout table and a producer re
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Asset appears but a notebook or query cannot read it | Check project environment, asset subscription and fulfilled grant, and the selected compute service's role and supported data connection. [AWS guidance](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Asset appears but a notebook or query cannot read it | Check project environment, asset subscription and fulfilled grant, and the selected compute service's role and supported data connection. | [AWS guidance](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/) |
 
 ## Videos and training
 
@@ -47,37 +47,45 @@ Use public recordings as viewing material. Consult the AWS documentation for cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon SageMaker Unified Studio Overview \| Amazon Web Services](https://www.youtube.com/watch?v=f9Xhj635neM) | Amazon Web Services | Orient yourself to the Unified Studio workspace. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon SageMaker Unified Studio Overview \| Amazon Web Services](https://www.youtube.com/watch?v=f9Xhj635neM) | Amazon Web Services | 2025-03 | Orient yourself to the Unified Studio workspace. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon SageMaker demo: Semantic search capabilities \| Amazon Web Services](https://www.youtube.com/watch?v=14IgTPKc1fo) | Amazon Web Services | See semantic search applied to catalog discovery. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon SageMaker demo: Semantic search capabilities \| Amazon Web Services](https://www.youtube.com/watch?v=14IgTPKc1fo) | Amazon Web Services | 2026-09 | See semantic search applied to catalog discovery. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon SageMaker demo: Data discovery \| Amazon Web Services](https://www.youtube.com/watch?v=FkrMtW01PQY) | Amazon Web Services | Follow the data-discovery workflow in a unified project. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon SageMaker demo: Data discovery \| Amazon Web Services](https://www.youtube.com/watch?v=FkrMtW01PQY) | Amazon Web Services | 2026-09 | Follow the data-discovery workflow in a unified project. |
 
 ## DevOps and infrastructure as code
 
-Review domain and project profile configuration, deployment permissions and access paths. Keep data model and workload checks testable as fixtures. [SageMaker Unified Studio administration](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review domain and project profile configuration, deployment permissions and access paths. Keep data model and workload checks testable as fixtures. | [SageMaker Unified Studio administration](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved sagemaker design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sagemaker-domain.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform sagemaker_domain](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sagemaker_domain) |
+| AWS CLI and SDK | Inspect the request and response for `describe-domain`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-domain](https://docs.aws.amazon.com/cli/latest/reference/sagemaker/describe-domain.html) · [Boto3 sagemaker](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/sagemaker.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [SageMaker Unified Studio administration](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/) |
 
 ## Security and enterprise architecture
 
-Assign owners for workspace access, compute, catalog publication and spend. Keep scientific or personal data out of generic analytics examples. [SageMaker Unified Studio security](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign owners for workspace access, compute, catalog publication and spend. Keep scientific or personal data out of generic analytics examples. [SageMaker Unified Studio security](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map a project to catalog and compute. |
-| 2 | Separate visibility from permission in a failure example. |
-| 3 | Choose evidence needed for a reviewed refresh. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map a project to catalog and compute. |
+| 2 | Work through the example | Separate visibility from permission in a failure example. |
+| 3 | Check operational evidence | Choose evidence needed for a reviewed refresh. |
 
 ## Start-here bookmarks
 

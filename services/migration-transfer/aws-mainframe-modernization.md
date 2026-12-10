@@ -46,10 +46,10 @@ The target produces the same total and exception count for the fixture. The inte
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Batch output differs by one unit | Check record encoding, scale and rounding convention, and where the exchange or business-date logic is evaluated. Trace the affected source record through both calculations. [AWS guidance](https://docs.aws.amazon.com/m2/latest/userguide/modernization-m2.html) |
-| Deployment passes and the next cycle fails | Review secrets and input paths, schedule dependencies, job identity and batch recovery behavior. Compare the restart point with the approved checkpoint. [AWS guidance](https://docs.aws.amazon.com/m2/latest/userguide/applications-m2-deploy.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Batch output differs by one unit | Check record encoding, scale and rounding convention, and where the exchange or business-date logic is evaluated. Trace the affected source record through both calculations. | [AWS guidance](https://docs.aws.amazon.com/m2/latest/userguide/modernization-m2.html) |
+| Deployment passes and the next cycle fails | Review secrets and input paths, schedule dependencies, job identity and batch recovery behavior. Compare the restart point with the approved checkpoint. | [AWS guidance](https://docs.aws.amazon.com/m2/latest/userguide/applications-m2-deploy.html) |
 
 ## Videos and training
 
@@ -59,40 +59,46 @@ The older runtime and vendor recordings show workflows in use at publication. Ap
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Mainframe Modernization Overview \| Amazon Web Services](https://www.youtube.com/watch?v=4_6MqYJEfOU) | Amazon Web Services | Review the historical service family and distinguish refactoring from replatforming. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Mainframe Modernization Overview \| Amazon Web Services](https://www.youtube.com/watch?v=4_6MqYJEfOU) | Amazon Web Services | 2024-10 | Review the historical service family and distinguish refactoring from replatforming. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Mainframe Modernization - Micro Focus Replatforming Demo - AWS Online Tech Talks](https://www.youtube.com/watch?v=-sE2jIQ1lrQ) | AWS Developers | Trace a historical runtime replatform demo and check current vendor and service availability. |
-| [AWS Mainframe Modernization - Blu Age Refactoring Demo - AWS Online Tech Talks](https://www.youtube.com/watch?v=51lc6igyDwc) | AWS Developers | Review a refactoring demonstration and identify what still needs a parity test. |
-| [AWS Transform for Mainframe \| Amazon Web Services](https://www.youtube.com/watch?v=eAKjiI9UdEg) | Amazon Web Services | Orient yourself to the current AWS Transform for mainframe workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Mainframe Modernization - Micro Focus Replatforming Demo - AWS Online Tech Talks](https://www.youtube.com/watch?v=-sE2jIQ1lrQ) | AWS Developers | 2022-09 | Trace a historical runtime replatform demo and check current vendor and service availability. |
+| [AWS Mainframe Modernization - Blu Age Refactoring Demo - AWS Online Tech Talks](https://www.youtube.com/watch?v=51lc6igyDwc) | AWS Developers | 2022-09 | Review a refactoring demonstration and identify what still needs a parity test. |
+| [AWS Transform for Mainframe \| Amazon Web Services](https://www.youtube.com/watch?v=eAKjiI9UdEg) | Amazon Web Services | 2025-05 | Orient yourself to the current AWS Transform for mainframe workflow. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2024 - Accelerate your mainframe exit with AWS Mainframe Modernization (MAM114)](https://www.youtube.com/watch?v=W1cHcB1qnX0) | AWS Events | Compare program-level modernization phases and their operational dependencies. |
-| [AWS Mainframe Modernization: transform telco legacy systems \| Amazon Web Services](https://www.youtube.com/watch?v=M8xNsq_bT_Y) | Amazon Web Services | Review a customer scenario for the constraints that influence modernization sequencing. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2024 - Accelerate your mainframe exit with AWS Mainframe Modernization (MAM114)](https://www.youtube.com/watch?v=W1cHcB1qnX0) | AWS Events | 2024-12 | Compare program-level modernization phases and their operational dependencies. |
+| [AWS Mainframe Modernization: transform telco legacy systems \| Amazon Web Services](https://www.youtube.com/watch?v=M8xNsq_bT_Y) | Amazon Web Services | 2025-05 | Review a customer scenario for the constraints that influence modernization sequencing. |
 
 ## DevOps and infrastructure as code
 
-Keep build inputs, converted artifacts, job dependencies and parity outputs in review. Preserve a release identity for each supported runtime and each critical batch path. [Mainframe Modernization application deployment](https://docs.aws.amazon.com/m2/latest/userguide/applications-m2-deploy.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep build inputs, converted artifacts, job dependencies and parity outputs in review. Preserve a release identity for each supported runtime and each critical batch path. | [Mainframe Modernization application deployment](https://docs.aws.amazon.com/m2/latest/userguide/applications-m2-deploy.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-application`. Compare service state and identifiers with those expected in the worked example. | [CLI get-application](https://docs.aws.amazon.com/cli/latest/reference/m2/get-application.html) · [Boto3 m2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/m2.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Mainframe Modernization application deployment](https://docs.aws.amazon.com/m2/latest/userguide/applications-m2-deploy.html) |
 
 ## Security and enterprise architecture
 
-Give runtime, data migration, and production acceptance separate owners. Scope identities for batch access and protect reports and supporting input records. Keep approved recovery boundaries and cycle signoff evidence. [AWS Mainframe Modernization security](https://docs.aws.amazon.com/m2/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Give runtime, data migration, and production acceptance separate owners. Scope identities for batch access and protect reports and supporting input records. Keep approved recovery boundaries and cycle signoff evidence. [AWS Mainframe Modernization security](https://docs.aws.amazon.com/m2/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map batch, online, and external dependency groups for the sample. |
-| 2 | Compare a refactor and a replatform with three output tests. |
-| 3 | Use the current notice to identify current options and plan a rollback rehearsal. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map batch, online, and external dependency groups for the sample. |
+| 2 | Work through the example | Compare a refactor and a replatform with three output tests. |
+| 3 | Check operational evidence | Use the current notice to identify current options and plan a rollback rehearsal. |
 
 ## Start-here bookmarks
 

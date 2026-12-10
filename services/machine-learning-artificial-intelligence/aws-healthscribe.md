@@ -38,9 +38,9 @@ The unsupported date is removed from the draft before approval. The example reco
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Draft sentence has no usable evidence link | Compare the transcript segment IDs and draft output file. Review the full relevant exchange and send the statement back for human correction. [AWS guidance](https://docs.aws.amazon.com/transcribe/latest/dg/health-scribe-insights.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Draft sentence has no usable evidence link | Compare the transcript segment IDs and draft output file. Review the full relevant exchange and send the statement back for human correction. | [AWS guidance](https://docs.aws.amazon.com/transcribe/latest/dg/health-scribe-insights.html) |
 
 ## Videos and training
 
@@ -48,37 +48,43 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Demo: Clinical note generation with AWS HealthScribe \| Amazon Web Services](https://www.youtube.com/watch?v=lmklf-yP50s) | Amazon Web Services | Follow the progression from conversation audio to draft and evidence. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Demo: Clinical note generation with AWS HealthScribe \| Amazon Web Services](https://www.youtube.com/watch?v=lmklf-yP50s) | Amazon Web Services | 2024-03 | Follow the progression from conversation audio to draft and evidence. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS HealthScribe: AI for Clinical Documentation](https://aws.amazon.com/video/watch/5e3354312d2/) | Amazon Web Services | Review how clinical documentation uses draft generation and human review. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS HealthScribe: AI for Clinical Documentation](https://aws.amazon.com/video/watch/5e3354312d2/) | Amazon Web Services | 2024-11 | Review how clinical documentation uses draft generation and human review. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2025 - Reclaiming Clinical Time: How Veradigm Uses AI to Transform Workflows (IND208)](https://www.youtube.com/watch?v=xCsyVhGAdzM) | AWS Events | Compare operational ownership in a clinical documentation case study. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2025 - Reclaiming Clinical Time: How Veradigm Uses AI to Transform Workflows (IND208)](https://www.youtube.com/watch?v=xCsyVhGAdzM) | AWS Events | 2025-12 | Compare operational ownership in a clinical documentation case study. |
 
 ## DevOps and infrastructure as code
 
-Version the source format and output handling. Keep the job result separate from any later approval state and use a controlled retry handle. [StartMedicalScribeJob API](https://docs.aws.amazon.com/transcribe/latest/APIReference/API_StartMedicalScribeJob.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version the source format and output handling. Keep the job result separate from any later approval state and use a controlled retry handle. | [StartMedicalScribeJob API](https://docs.aws.amazon.com/transcribe/latest/APIReference/API_StartMedicalScribeJob.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-medical-scribe-job`. Compare service state and identifiers with those expected in the worked example. | [CLI get-medical-scribe-job](https://docs.aws.amazon.com/cli/latest/reference/transcribe/get-medical-scribe-job.html) · [Boto3 transcribe](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/transcribe.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [StartMedicalScribeJob API](https://docs.aws.amazon.com/transcribe/latest/APIReference/API_StartMedicalScribeJob.html) |
 
 ## Security and enterprise architecture
 
-Assign ownership for recording permission, data access, retention and review. Protect audio, transcript and draft artifacts and use only invented conversation data in training materials. [Transcribe security](https://docs.aws.amazon.com/transcribe/latest/dg/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign ownership for recording permission, data access, retention and review. Protect audio, transcript and draft artifacts and use only invented conversation data in training materials. [Transcribe security](https://docs.aws.amazon.com/transcribe/latest/dg/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Identify the audio, transcript and note artifacts. |
-| 2 | Trace and correct one unsupported sentence. |
-| 3 | Describe review responsibilities and a safe fallback on job failure. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Identify the audio, transcript and note artifacts. |
+| 2 | Work through the example | Trace and correct one unsupported sentence. |
+| 3 | Check operational evidence | Describe review responsibilities and a safe fallback on job failure. |
 
 ## Start-here bookmarks
 

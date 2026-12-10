@@ -63,12 +63,12 @@ If v2 is processed before a late v1, the authorization scope remains the same an
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A GraphQL response contains partial data and an error | Inspect the GraphQL errors, field path and resolver logs. Check whether the selected auth mode was accepted, which resolver ran, and whether the data-source role and ownership rules permit that lookup. [AppSync CloudWatch monitoring](https://docs.aws.amazon.com/appsync/latest/devguide/monitoring.html) |
-| GraphQL query sees the new status but the subscription stayed quiet | In a GraphQL subscription design, trace the triggering mutation, its selection set and filter values. In the Events design, check publisher acknowledgement, channel namespace, subscriber authorization, and reconnection. The snapshot and publish paths have independent checkpoints. [GraphQL subscriptions](https://docs.aws.amazon.com/appsync/latest/devguide/aws-appsync-real-time-data.html) · [Event API WebSocket protocol](https://docs.aws.amazon.com/appsync/latest/eventapi/event-api-websocket-protocol.html) |
-| Subscriber receives v1 after observing v2 | Check the stable event ID and version through projection, publication, and client handling. Compare against an authorized snapshot. Confirm that both the projection and the view model retain the newest known version. [DynamoDB condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
-| One shopper can subscribe to more orders than expected | Compare the auth mode with namespace and handler rules. Check normalization, wildcard requests, and the tenant and shopper values derived from authenticated identity. Use fixtures for a valid same-owner request and a failing cross-owner request. [Events authorization](https://docs.aws.amazon.com/appsync/latest/eventapi/configure-event-api-auth.html) · [Writing event handlers](https://docs.aws.amazon.com/appsync/latest/eventapi/writing-event-handlers.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A GraphQL response contains partial data and an error | Inspect the GraphQL errors, field path and resolver logs. Check whether the selected auth mode was accepted, which resolver ran, and whether the data-source role and ownership rules permit that lookup. | [AppSync CloudWatch monitoring](https://docs.aws.amazon.com/appsync/latest/devguide/monitoring.html) |
+| GraphQL query sees the new status but the subscription stayed quiet | In a GraphQL subscription design, trace the triggering mutation, its selection set and filter values. In the Events design, check publisher acknowledgement, channel namespace, subscriber authorization, and reconnection. The snapshot and publish paths have independent checkpoints. | [GraphQL subscriptions](https://docs.aws.amazon.com/appsync/latest/devguide/aws-appsync-real-time-data.html) · [Event API WebSocket protocol](https://docs.aws.amazon.com/appsync/latest/eventapi/event-api-websocket-protocol.html) |
+| Subscriber receives v1 after observing v2 | Check the stable event ID and version through projection, publication, and client handling. Compare against an authorized snapshot. Confirm that both the projection and the view model retain the newest known version. | [DynamoDB condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) |
+| One shopper can subscribe to more orders than expected | Compare the auth mode with namespace and handler rules. Check normalization, wildcard requests, and the tenant and shopper values derived from authenticated identity. Use fixtures for a valid same-owner request and a failing cross-owner request. | [Events authorization](https://docs.aws.amazon.com/appsync/latest/eventapi/configure-event-api-auth.html) · [Writing event handlers](https://docs.aws.amazon.com/appsync/latest/eventapi/writing-event-handlers.html) |
 
 ## Videos and training
 
@@ -76,49 +76,56 @@ Use public recordings as viewing material. Consult current AWS documentation for
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Creating Your First AWS AppSync GraphQL API](https://www.youtube.com/watch?v=_ayZeVjwRPk) | Amazon Web Services | Create a first GraphQL API and understand the schema workflow. |
-| [Executing Queries within the AWS AppSync Console](https://www.youtube.com/watch?v=SxwMHqRUrBk) | Amazon Web Services | Read GraphQL selection sets and execute example queries in the AppSync console. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Creating Your First AWS AppSync GraphQL API](https://www.youtube.com/watch?v=_ayZeVjwRPk) | Amazon Web Services | 2018-11 | Create a first GraphQL API and understand the schema workflow. |
+| [Executing Queries within the AWS AppSync Console](https://www.youtube.com/watch?v=SxwMHqRUrBk) | Amazon Web Services | 2018-11 | Read GraphQL selection sets and execute example queries in the AppSync console. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2020: Unify access to siloed data with AWS AppSync GraphQL resolvers](https://www.youtube.com/watch?v=wj33jJ6DQdo) | AWS Events | Combine data sources and map fields through resolvers. Use the current JavaScript runtime guide when adapting older examples. |
-| [How do I configure an AWS AppSync schema to handle nested JSON data in DynamoDB?](https://www.youtube.com/watch?v=nz4ErDhcwVY) | Amazon Web Services | Map nested JSON document fields to an AppSync schema. |
-| [Implementing GraphQL API security best practices with AWS AppSync \| AWS Events](https://www.youtube.com/watch?v=1ASMLeJ_15U) | AWS Events | Design GraphQL authorization controls and validate access boundaries. |
-| [Filtering GraphQL Subscriptions with Arguments with AWS Amplify & AWS AppSync](https://www.youtube.com/watch?v=CeeoFqE2OU0) | Nader Dabit | Understand GraphQL subscription arguments and their basic filtering behavior. Pair this with current identity-based filtering guidance. |
-| [AWS re:Invent 2020: Best practices to securely operate GraphQL at scale with AWS AppSync](https://www.youtube.com/watch?v=f6jupY6inDM) | AWS Events | Historical session on operating GraphQL securely at scale. Use the current docs for runtime and feature details. |
-| [Building Real-Time Applications at Scale \| Serverless Office Hours](https://www.youtube.com/watch?v=BEYav6kl0vM) | AWS Events | Evaluate the real-time Events service, channel-based updates, and delivery architecture. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2020: Unify access to siloed data with AWS AppSync GraphQL resolvers](https://www.youtube.com/watch?v=wj33jJ6DQdo) | AWS Events | 2021-02 | Combine data sources and map fields through resolvers. Use the current JavaScript runtime guide when adapting older examples. |
+| [How do I configure an AWS AppSync schema to handle nested JSON data in DynamoDB?](https://www.youtube.com/watch?v=nz4ErDhcwVY) | Amazon Web Services | 2022-10 | Map nested JSON document fields to an AppSync schema. |
+| [Implementing GraphQL API security best practices with AWS AppSync \| AWS Events](https://www.youtube.com/watch?v=1ASMLeJ_15U) | AWS Events | 2022-02 | Design GraphQL authorization controls and validate access boundaries. |
+| [Filtering GraphQL Subscriptions with Arguments with AWS Amplify & AWS AppSync](https://www.youtube.com/watch?v=CeeoFqE2OU0) | Nader Dabit | 2020-12 | Understand GraphQL subscription arguments and their basic filtering behavior. Pair this with current identity-based filtering guidance. |
+| [AWS re:Invent 2020: Best practices to securely operate GraphQL at scale with AWS AppSync](https://www.youtube.com/watch?v=f6jupY6inDM) | AWS Events | 2021-02 | Historical session on operating GraphQL securely at scale. Use the current docs for runtime and feature details. |
+| [Building Real-Time Applications at Scale \| Serverless Office Hours](https://www.youtube.com/watch?v=BEYav6kl0vM) | AWS Events | 2026-04 | Evaluate the real-time Events service, channel-based updates, and delivery architecture. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Summit London 2025 - Building real-time interactive applications with AWS AppSync](https://www.youtube.com/watch?v=wX6koR0kJ0I) | AWS Events | Design interactive client applications with AppSync. |
-| [AWS Workshop: Build a real-time multiplayer game with AWS Amplify & AWS AppSync](https://www.youtube.com/watch?v=ZVcLy7_05YQ) | RS School in English | Follow a multiplayer application workshop and trace client-side update handling. |
-| [Next.js with AWS Amplify Gen 2 Ultimate Guide (With AppSync Events)](https://www.youtube.com/watch?v=fRG4HllTkfs) | AWS Developers | Independent Next.js and Amplify Gen 2 walkthrough that includes AppSync Events. |
-| [AWS re:Invent 2022 - Create real-time, event-driven apps w/Amazon EventBridge & AWS AppSync (FWM315)](https://www.youtube.com/watch?v=zFk-iePwyY8) | AWS Events | Study an EventBridge and GraphQL integration that predates the dedicated AppSync Events API. |
-| [Building GraphQL APIs with AWS AppSync \| AWS CDK \| AWS Amplify \| Zero to Hero Tutorial for Beginners](https://www.youtube.com/watch?v=5cqotVEkaVc) | Coderjony | Independent GraphQL application walkthrough using AWS CDK and Amplify. |
-| [Building Serverless SAM Applications with GraphQL and AWS AppSync and Cognito](https://www.youtube.com/watch?v=RQ634iOKHVQ) | Cloud Guru | Trace a sample AppSync, Cognito, and AWS SAM application across its identity and data boundaries. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Summit London 2025 - Building real-time interactive applications with AWS AppSync](https://www.youtube.com/watch?v=wX6koR0kJ0I) | AWS Events | 2025-11 | Design interactive client applications with AppSync. |
+| [AWS Workshop: Build a real-time multiplayer game with AWS Amplify & AWS AppSync](https://www.youtube.com/watch?v=ZVcLy7_05YQ) | RS School in English | 2023-09 | Follow a multiplayer application workshop and trace client-side update handling. |
+| [Next.js with AWS Amplify Gen 2 Ultimate Guide (With AppSync Events)](https://www.youtube.com/watch?v=fRG4HllTkfs) | AWS Developers | 2025-04 | Independent Next.js and Amplify Gen 2 walkthrough that includes AppSync Events. |
+| [AWS re:Invent 2022 - Create real-time, event-driven apps w/Amazon EventBridge & AWS AppSync (FWM315)](https://www.youtube.com/watch?v=zFk-iePwyY8) | AWS Events | 2022-11 | Study an EventBridge and GraphQL integration that predates the dedicated AppSync Events API. |
+| [Building GraphQL APIs with AWS AppSync \| AWS CDK \| AWS Amplify \| Zero to Hero Tutorial for Beginners](https://www.youtube.com/watch?v=5cqotVEkaVc) | Coderjony | 2024-08 | Independent GraphQL application walkthrough using AWS CDK and Amplify. |
+| [Building Serverless SAM Applications with GraphQL and AWS AppSync and Cognito](https://www.youtube.com/watch?v=RQ634iOKHVQ) | Cloud Guru | 2024-12 | Trace a sample AppSync, Cognito, and AWS SAM application across its identity and data boundaries. |
 
 ## DevOps and infrastructure as code
 
-Review the GraphQL API auth modes, schema, data sources, resolver runtime and access roles together. For the Event API, review namespace configuration, connection and publish or subscribe auth modes, and handler code as separate resources. Keep schema and event fixtures that test authorization, mixed versions, and subscription routing. Add schema fields compatibly and account for older clients on reconnect. [CloudFormation AppSync resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_AppSync.html) · [GraphQL Resolver resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appsync-resolver.html) · [ChannelNamespace resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appsync-channelnamespace.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review the GraphQL API auth modes, schema, data sources, resolver runtime and access roles together. For the Event API, review namespace configuration, connection and publish or subscribe auth modes, and handler code as separate resources. Keep schema and event fixtures that test authorization, mixed versions, and subscription routing. Add schema fields compatibly and account for older clients on reconnect. | [CloudFormation AppSync resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_AppSync.html) · [GraphQL Resolver resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appsync-resolver.html) · [ChannelNamespace resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-appsync-channelnamespace.html) |
+| Terraform AWS provider | Review resolver type, data source and field-level authorization. Check the input and response contract with a sample operation. | [Terraform appsync_resolver](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/appsync_resolver) |
+| AWS CLI and SDK | Inspect the request and response for `get-resolver`. Compare service state and identifiers with those expected in the worked example. | [CLI get-resolver](https://docs.aws.amazon.com/cli/latest/reference/appsync/get-resolver.html) · [Boto3 appsync](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/appsync.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation AppSync resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_AppSync.html) |
 
 ## Security and enterprise architecture
 
-The API owner sets authorization modes, channel policies, query limits and logging. The ledger and projection owners define order ownership, versioning and repeat handling. Scope service publishers separately from browser subscribers, avoid placing credentials or personal information in events and log payloads, and protect identity-sensitive cache entries. Establish a read-after-reconnect process, alert on write-to-publish lag, and estimate query, message and connection load independently. [GraphQL auth](https://docs.aws.amazon.com/appsync/latest/devguide/security-authz.html) · [Events auth](https://docs.aws.amazon.com/appsync/latest/eventapi/configure-event-api-auth.html) · [AppSync pricing](https://aws.amazon.com/appsync/pricing/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | The API owner sets authorization modes, channel policies, query limits and logging. The ledger and projection owners define order ownership, versioning and repeat handling. Scope service publishers separately from browser subscribers, avoid placing credentials or personal information in events and log payloads, and protect identity-sensitive cache entries. Establish a read-after-reconnect process, alert on write-to-publish lag, and estimate query, message and connection load independently. [GraphQL auth](https://docs.aws.amazon.com/appsync/latest/devguide/security-authz.html) · [Events auth](https://docs.aws.amazon.com/appsync/latest/eventapi/configure-event-api-auth.html) · [AppSync pricing](https://aws.amazon.com/appsync/pricing/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Define an order-status field and its authorized data path to DynamoDB. Explain which identity controls the lookup. |
-| 2 | Trace an update through either a GraphQL mutation and subscription or an AppSync Events publish and subscribe path. |
-| 3 | Compare v1 and v2 delivery in order, out of order, and across a disconnect. Explain when to fetch a fresh snapshot. |
-| 4 | Review two authorized channel requests and two cross-owner or wildcard requests and predict the handler decisions. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Define an order-status field and its authorized data path to DynamoDB. Explain which identity controls the lookup. |
+| 2 | Work through the example | Trace an update through either a GraphQL mutation and subscription or an AppSync Events publish and subscribe path. |
+| 3 | Check operational evidence | Compare v1 and v2 delivery in order, out of order, and across a disconnect. Explain when to fetch a fresh snapshot. |
+| 4 | Compare trade-offs and recovery | Review two authorized channel requests and two cross-owner or wildcard requests and predict the handler decisions. |
 
 ## Start-here bookmarks
 

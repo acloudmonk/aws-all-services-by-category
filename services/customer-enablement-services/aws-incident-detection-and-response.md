@@ -84,11 +84,11 @@ The mock timeline detects first impact, measures a two-minute alarm-to-acknowled
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Alarm is breaching but no responder is engaged | Trace alarm Region, account, configured routing and onboarding approval. Verify the contact roster and use the documented inbound path if the situation requires assistance. [AWS guidance](https://docs.aws.amazon.com/IDR/latest/userguide/inbound-incident-idr.html) |
-| Responder has the alarm but cannot determine scope | Check the runbook's owner and dependency list. Match the alarm dimensions, release and Region with baseline telemetry and update the case packet. [AWS guidance](https://docs.aws.amazon.com/IDR/latest/userguide/idr-workloads-dev-runbook.html) |
-| Recovery is declared while errors still recur | Compare two windows at normal traffic with the report and confirm the rollback is active. Keep the owner and next update explicit until recovery is supported. [AWS guidance](https://docs.aws.amazon.com/IDR/latest/userguide/incidents-idr.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Alarm is breaching but no responder is engaged | Trace alarm Region, account, configured routing and onboarding approval. Verify the contact roster and use the documented inbound path if the situation requires assistance. | [AWS guidance](https://docs.aws.amazon.com/IDR/latest/userguide/inbound-incident-idr.html) |
+| Responder has the alarm but cannot determine scope | Check the runbook's owner and dependency list. Match the alarm dimensions, release and Region with baseline telemetry and update the case packet. | [AWS guidance](https://docs.aws.amazon.com/IDR/latest/userguide/idr-workloads-dev-runbook.html) |
+| Recovery is declared while errors still recur | Compare two windows at normal traffic with the report and confirm the rollback is active. Keep the owner and next update explicit until recovery is supported. | [AWS guidance](https://docs.aws.amazon.com/IDR/latest/userguide/incidents-idr.html) |
 
 ## Videos and training
 
@@ -98,39 +98,44 @@ The recordings show onboarding, alert review and customer experience at differen
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS support Incident Detection and Response - What is it? How does it work? \| Amazon Web Services](https://www.youtube.com/watch?v=aOucA-SIm-M) | Amazon Web Services | Identify the workload, alarm and response team responsibilities. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS support Incident Detection and Response - What is it? How does it work? \| Amazon Web Services](https://www.youtube.com/watch?v=aOucA-SIm-M) | Amazon Web Services | 2026-02 | Identify the workload, alarm and response team responsibilities. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Supports You \| Onboarding Your Workloads with Incident Detection and Response (IDR)](https://www.youtube.com/watch?v=52KLe4TkQZo) | Amazon Web Services | Walk through workload onboarding and compare it with the alarm and contacts checklist. |
-| [The Tale of AWS Incident Detection & Response \| AWS Tech Tales](https://www.youtube.com/watch?v=8QHs7ftP98c) | AWS Events | Compare the human handoff points in an incident response walkthrough. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Supports You \| Onboarding Your Workloads with Incident Detection and Response (IDR)](https://www.youtube.com/watch?v=52KLe4TkQZo) | Amazon Web Services | 2023-03 | Walk through workload onboarding and compare it with the alarm and contacts checklist. |
+| [The Tale of AWS Incident Detection & Response \| AWS Tech Tales](https://www.youtube.com/watch?v=8QHs7ftP98c) | AWS Events | 2026-03 | Compare the human handoff points in an incident response walkthrough. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2022 - AWS Incident Detection and Response (SUP201)](https://www.youtube.com/watch?v=IbSgM4IP9IE) | AWS Events | Review the historical incident workflow and how workload preparation informs response. |
-| [How Salesforce improved their case resolution process by leveraging AWS IDR \| Amazon Web Services](https://www.youtube.com/watch?v=D1x5j7rEEqQ) | Amazon Web Services | Study a customer case focused on incident coordination and case resolution. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2022 - AWS Incident Detection and Response (SUP201)](https://www.youtube.com/watch?v=IbSgM4IP9IE) | AWS Events | 2022-12 | Review the historical incident workflow and how workload preparation informs response. |
+| [How Salesforce improved their case resolution process by leveraging AWS IDR \| Amazon Web Services](https://www.youtube.com/watch?v=D1x5j7rEEqQ) | Amazon Web Services | 2025-04 | Study a customer case focused on incident coordination and case resolution. |
 
 ## DevOps and infrastructure as code
 
-Version the alarm definition with workload scope, response plan, and reviewed contact references. Test an alert and failover of the communication route before relying on the setup. [IDR alarm review and feedback](https://docs.aws.amazon.com/IDR/latest/userguide/idr-gs-alarm-review.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version the alarm definition with workload scope, response plan, and reviewed contact references. Test an alert and failover of the communication route before relying on the setup. | [IDR alarm review and feedback](https://docs.aws.amazon.com/IDR/latest/userguide/idr-gs-alarm-review.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [IDR alarm review and feedback](https://docs.aws.amazon.com/IDR/latest/userguide/idr-gs-alarm-review.html) |
 
 ## Security and enterprise architecture
 
-Scope monitoring and case access and separate mitigation authorization from triage and communications. Agree where sanitized logs are stored and who can amend the response plan. [IDR roles and responsibilities](https://docs.aws.amazon.com/IDR/latest/userguide/idr-raci.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope monitoring and case access and separate mitigation authorization from triage and communications. Agree where sanitized logs are stored and who can amend the response plan. [IDR roles and responsibilities](https://docs.aws.amazon.com/IDR/latest/userguide/idr-raci.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Review current eligibility and map the fictional workload's dependencies and alarm. |
-| 2 | Run the timeline fixture and prepare the corresponding Support case packet. |
-| 3 | Rehearse authorizing a rollback, proving recovery, and recording follow-up work. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Review current eligibility and map the fictional workload's dependencies and alarm. |
+| 2 | Work through the example | Run the timeline fixture and prepare the corresponding Support case packet. |
+| 3 | Check operational evidence | Rehearse authorizing a rollback, proving recovery, and recording follow-up work. |
 
 ## Start-here bookmarks
 

@@ -39,9 +39,9 @@ A supported answer points to the curated snapshot and reproduces two orders tota
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A consumer retrieves a plausible but wrong definition | Check configured context scope, vocabulary, activity period, source permissions and definition ownership. Compare the generated interpretation with a reviewed query fixture. [AWS guidance](https://docs.aws.amazon.com/context/latest/userguide/retrieving-context.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A consumer retrieves a plausible but wrong definition | Check configured context scope, vocabulary, activity period, source permissions and definition ownership. Compare the generated interpretation with a reviewed query fixture. | [AWS guidance](https://docs.aws.amazon.com/context/latest/userguide/retrieving-context.html) |
 
 ## Videos and training
 
@@ -49,19 +49,24 @@ Use the official [context retrieval walkthrough](https://docs.aws.amazon.com/con
 
 ## DevOps and infrastructure as code
 
-Version metric definitions, sample questions and expected evidence. Review access and freshness alongside retrieval configuration. [AWS Context API reference](https://docs.aws.amazon.com/context/latest/APIReference/Welcome.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version metric definitions, sample questions and expected evidence. Review access and freshness alongside retrieval configuration. | [AWS Context API reference](https://docs.aws.amazon.com/context/latest/APIReference/Welcome.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS Context API reference](https://docs.aws.amazon.com/context/latest/APIReference/Welcome.html) |
 
 ## Security and enterprise architecture
 
-Scope retrieval and source access, avoid sensitive context payloads, and review changes and interpretation with the owners of the definitions. [AWS Context integration with AWS Quick](https://docs.aws.amazon.com/context/latest/userguide/use-aws-context-from-quick.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope retrieval and source access, avoid sensitive context payloads, and review changes and interpretation with the owners of the definitions. [AWS Context integration with AWS Quick](https://docs.aws.amazon.com/context/latest/userguide/use-aws-context-from-quick.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Write one precise Finance metric definition. |
-| 2 | Compare two ambiguous sample questions. |
-| 3 | Identify which source and permissions establish the intended answer. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Write one precise Finance metric definition. |
+| 2 | Work through the example | Compare two ambiguous sample questions. |
+| 3 | Check operational evidence | Identify which source and permissions establish the intended answer. |
 
 ## Start-here bookmarks
 

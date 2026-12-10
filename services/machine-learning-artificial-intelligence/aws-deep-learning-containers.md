@@ -34,9 +34,9 @@ The compatible candidate satisfies the offline manifest check. The training imag
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Container starts and then fails to load the model | Compare platform manifest, CPU or GPU variant, framework and serving entry point. Inspect model artifact accessibility and input shape. [AWS guidance](https://aws.github.io/deep-learning-containers/reference/available_images/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Container starts and then fails to load the model | Compare platform manifest, CPU or GPU variant, framework and serving entry point. Inspect model artifact accessibility and input shape. | [AWS guidance](https://aws.github.io/deep-learning-containers/reference/available_images/) |
 
 ## Videos and training
 
@@ -44,37 +44,42 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Deep Learning Containers \| Amazon Web Services](https://www.youtube.com/watch?v=qAFUQwTFnkY) | Amazon Web Services | Identify the purpose of AWS-maintained framework images. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Deep Learning Containers \| Amazon Web Services](https://www.youtube.com/watch?v=qAFUQwTFnkY) | Amazon Web Services | 2021-11 | Identify the purpose of AWS-maintained framework images. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Deep Learning on AWS made simple - AWS Online Tech Talks](https://www.youtube.com/watch?v=1zn7UIHrVw0) | AWS Developers | Compare deep learning environment choices in an AWS technical session. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Deep Learning on AWS made simple - AWS Online Tech Talks](https://www.youtube.com/watch?v=1zn7UIHrVw0) | AWS Developers | 2022-05 | Compare deep learning environment choices in an AWS technical session. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Containers Office Hours \| S1 E3 – Build Your First Image and Store It in ECR](https://www.youtube.com/watch?v=29WbHPDyRIs) | Amazon Web Services | Use this related ECR workflow to learn image identity and publishing when a project builds its own derivative image. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Containers Office Hours \| S1 E3 – Build Your First Image and Store It in ECR](https://www.youtube.com/watch?v=29WbHPDyRIs) | Amazon Web Services | 2019-05 | Use this related ECR workflow to learn image identity and publishing when a project builds its own derivative image. |
 
 ## DevOps and infrastructure as code
 
-Review the base image, target platform, registry identity and digest. Pair image promotion with dependency and model loading checks. [AWS Deep Learning Containers source](https://github.com/aws/deep-learning-containers)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review the base image, target platform, registry identity and digest. Pair image promotion with dependency and model loading checks. | [AWS Deep Learning Containers source](https://github.com/aws/deep-learning-containers) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS Deep Learning Containers source](https://github.com/aws/deep-learning-containers) |
 
 ## Security and enterprise architecture
 
-Restrict registry and deployment roles, review supply chain and runtime findings, and assign an owner for image replacement and rollback. [Amazon ECR image scanning](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Restrict registry and deployment roles, review supply chain and runtime findings, and assign an owner for image replacement and rollback. [Amazon ECR image scanning](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare training and serving variants. |
-| 2 | Explain the manifest mismatch in the fixture. |
-| 3 | Design one model-load acceptance check for an approved image. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare training and serving variants. |
+| 2 | Work through the example | Explain the manifest mismatch in the fixture. |
+| 3 | Check operational evidence | Design one model-load acceptance check for an approved image. |
 
 ## Start-here bookmarks
 

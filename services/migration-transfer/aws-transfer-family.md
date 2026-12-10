@@ -50,11 +50,11 @@ Partner A can submit to its own prefix and its retry creates one logical process
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Partner cannot authenticate | Check protocol, endpoint reachability, user status, public-key match or identity-provider response, and whether the partner verified the expected server host key. [AWS guidance](https://docs.aws.amazon.com/transfer/latest/userguide/service-managed-users.html) |
-| Authentication succeeds and listing or upload fails | Inspect logical directory mapping and effective storage access. Verify the S3 role or EFS permissions and the encryption key policy where applicable. [AWS guidance](https://docs.aws.amazon.com/transfer/latest/userguide/implement-log-dirs.html) |
-| Upload arrives but downstream data is missing | Check complete versus partial upload status, workflow logs, validation and retry outcomes. Compare delivery ID with the latest approved processing record before replay. [AWS guidance](https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Partner cannot authenticate | Check protocol, endpoint reachability, user status, public-key match or identity-provider response, and whether the partner verified the expected server host key. | [AWS guidance](https://docs.aws.amazon.com/transfer/latest/userguide/service-managed-users.html) |
+| Authentication succeeds and listing or upload fails | Inspect logical directory mapping and effective storage access. Verify the S3 role or EFS permissions and the encryption key policy where applicable. | [AWS guidance](https://docs.aws.amazon.com/transfer/latest/userguide/implement-log-dirs.html) |
+| Upload arrives but downstream data is missing | Check complete versus partial upload status, workflow logs, validation and retry outcomes. Compare delivery ID with the latest approved processing record before replay. | [AWS guidance](https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html) |
 
 ## Videos and training
 
@@ -64,42 +64,49 @@ The recordings cover distinct server, connector and web app flows. Check the cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Transfer Family Explained \| Secure File Transfers to AWS (SFTP, AS2, FTPS, FTP)](https://www.youtube.com/watch?v=DT0JkCHNqkU) | Everything at Cloud ☁️ | Compare partner workflows by protocol and identify the differences between file transfer and AS2 messaging. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Transfer Family Explained \| Secure File Transfers to AWS (SFTP, AS2, FTPS, FTP)](https://www.youtube.com/watch?v=DT0JkCHNqkU) | Everything at Cloud ☁️ | 2025-12 | Compare partner workflows by protocol and identify the differences between file transfer and AS2 messaging. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Transfer Family Managed Workflows Demo \| Amazon Web Services](https://www.youtube.com/watch?v=t-iNqCRospw) | Amazon Web Services | Follow a managed post-upload workflow and check where to handle failures or retries. |
-| [AWS Transfer Family: SFTP connectors \| Amazon Web Services](https://www.youtube.com/watch?v=Gm-FMGrVpAg) | Amazon Web Services | Review a connector that initiates requests to a remote SFTP server. |
-| [How to create AWS Transfer Family web app inside Amazon VPC \| Amazon Web Services](https://www.youtube.com/watch?v=Zoa3j4Oo0_Y) | Amazon Web Services | Review network and access configuration for a Transfer Family web app in a VPC. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Transfer Family Managed Workflows Demo \| Amazon Web Services](https://www.youtube.com/watch?v=t-iNqCRospw) | Amazon Web Services | 2021-09 | Follow a managed post-upload workflow and check where to handle failures or retries. |
+| [AWS Transfer Family: SFTP connectors \| Amazon Web Services](https://www.youtube.com/watch?v=Gm-FMGrVpAg) | Amazon Web Services | 2023-07 | Review a connector that initiates requests to a remote SFTP server. |
+| [How to create AWS Transfer Family web app inside Amazon VPC \| Amazon Web Services](https://www.youtube.com/watch?v=Zoa3j4Oo0_Y) | Amazon Web Services | 2026-05 | Review network and access configuration for a Transfer Family web app in a VPC. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Transfer Family Tutorial \| Build an SFTP Server Backed by Amazon S3](https://www.youtube.com/watch?v=L32mHW9a9GE) | vCloudBitsBytes | Follow a scoped SFTP endpoint backed by S3. Compare identity setup with the folder's partner-role fixture. |
-| [AWS re:Invent 2025 - Modern SFTP: Deploy AWS Transfer Family, Identity, and Automation (STG419)](https://www.youtube.com/watch?v=qwOob9s3kaI) | AWS Events | Trace a production-style SFTP deployment with identity and automation boundaries. |
-| [Getting started with AWS Transfer Family Web App \| Amazon Web Services](https://www.youtube.com/watch?v=Ie9M0qBGrCE) | Amazon Web Services | Follow the browser-based web app workflow and compare it with a protocol client. |
-| [Modernize Managed File Transfer with AWS](https://aws.amazon.com/video/watch/8cbda5ac379/) | Amazon Web Services | Review a larger managed file-transfer architecture and ownership of operational controls. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Transfer Family Tutorial \| Build an SFTP Server Backed by Amazon S3](https://www.youtube.com/watch?v=L32mHW9a9GE) | vCloudBitsBytes | 2026-07 | Follow a scoped SFTP endpoint backed by S3. Compare identity setup with the folder's partner-role fixture. |
+| [AWS re:Invent 2025 - Modern SFTP: Deploy AWS Transfer Family, Identity, and Automation (STG419)](https://www.youtube.com/watch?v=qwOob9s3kaI) | AWS Events | 2025-12 | Trace a production-style SFTP deployment with identity and automation boundaries. |
+| [Getting started with AWS Transfer Family Web App \| Amazon Web Services](https://www.youtube.com/watch?v=Ie9M0qBGrCE) | Amazon Web Services | 2025-04 | Follow the browser-based web app workflow and compare it with a protocol client. |
+| [Modernize Managed File Transfer with AWS](https://aws.amazon.com/video/watch/8cbda5ac379/) | Amazon Web Services | 2024-11 | Review a larger managed file-transfer architecture and ownership of operational controls. |
 
 ## DevOps and infrastructure as code
 
-Version endpoint mode, identity configuration, storage path mapping and workflow rules together. Test allowed and denied paths before enabling a partner and handle host-key changes as a managed rollout. [CloudFormation Transfer Server](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-transfer-server.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Version endpoint mode, identity configuration, storage path mapping and workflow rules together. Test allowed and denied paths before enabling a partner and handle host-key changes as a managed rollout. | [CloudFormation Transfer Server](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-transfer-server.html) |
+| Terraform AWS provider | Review protocol, endpoint type, user identity and which storage paths each role can access. | [Terraform transfer_server](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/transfer_server) |
+| AWS CLI and SDK | Inspect the request and response for `describe-server`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-server](https://docs.aws.amazon.com/cli/latest/reference/transfer/describe-server.html) · [Boto3 transfer](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/transfer.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation Transfer Server](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-transfer-server.html) |
 
 ## Security and enterprise architecture
 
-Separate partner credentials, storage roles and downstream processing identities. Document encryption, host-key and certificate handling, log retention and ongoing access review. Assign clear ownership to retries and quarantine. [AWS Transfer Family security](https://docs.aws.amazon.com/transfer/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate partner credentials, storage roles and downstream processing identities. Document encryption, host-key and certificate handling, log retention and ongoing access review. Assign clear ownership to retries and quarantine. [AWS Transfer Family security](https://docs.aws.amazon.com/transfer/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Select the partner protocol, identity, endpoint and storage path. |
-| 2 | Walk two partner identities and one duplicate delivery through the fixture. |
-| 3 | Trace a setup issue to authentication, storage authorization or post-upload processing. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Select the partner protocol, identity, endpoint and storage path. |
+| 2 | Work through the example | Walk two partner identities and one duplicate delivery through the fixture. |
+| 3 | Check operational evidence | Trace a setup issue to authentication, storage authorization or post-upload processing. |
 
 ## Start-here bookmarks
 

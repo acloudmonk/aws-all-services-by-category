@@ -45,10 +45,10 @@ Design the publication guard explicitly. CodeBuild's `CODEBUILD_BUILD_SUCCEEDING
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Tests passed but image publishing fails | Check which build phase returned the error, registry Region, service-role authorizations, endpoint reachability, and whether the source revision already used the release tag. [Reference](https://docs.aws.amazon.com/codebuild/latest/userguide/troubleshooting.html) |
-| A rebuilt candidate differs after a cache hit | Compare base image digests, lockfile and build environment, then repeat the documented build design using a cold cache. Check which runtime and inputs produced each artifact. [Reference](https://docs.aws.amazon.com/codebuild/latest/userguide/build-caching.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Tests passed but image publishing fails | Check which build phase returned the error, registry Region, service-role authorizations, endpoint reachability, and whether the source revision already used the release tag. | [Reference](https://docs.aws.amazon.com/codebuild/latest/userguide/troubleshooting.html) |
+| A rebuilt candidate differs after a cache hit | Compare base image digests, lockfile and build environment, then repeat the documented build design using a cold cache. Check which runtime and inputs produced each artifact. | [Reference](https://docs.aws.amazon.com/codebuild/latest/userguide/build-caching.html) |
 
 ## Videos and training
 
@@ -56,45 +56,52 @@ Use public recordings as viewing material. Check the current official documentat
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Devops  CodeBuild Deep Dive \| buildspec.yml, Build Phases, Environments & Demo for Beginners](https://www.youtube.com/watch?v=aGLXfb21Khs) | DheerajTechInsight | Build environments and configured phases. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Devops  CodeBuild Deep Dive \| buildspec.yml, Build Phases, Environments & Demo for Beginners](https://www.youtube.com/watch?v=aGLXfb21Khs) | DheerajTechInsight | Unknown | Build environments and configured phases. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2020: Turbocharge your code builds with AWS CodeBuild](https://www.youtube.com/watch?v=YGSJMpNTSaA) | AWS Events | Build performance and concurrency patterns. |
-| [Build Applications Locally Using AWS CodeBuild](https://www.youtube.com/watch?v=N3pW4ZCeCxA) | Amazon Web Services | Local build agent workflow as a viewing example. |
-| [Using serverless, hosted Github Action runners on AWS CodeBuild #cicd #aws #developers](https://www.youtube.com/watch?v=RdHY67eG1cg) | Build. Automate. Ship Smarter in the Cloud. | GitHub Actions runner use case. |
-| [How to Get a Report for Test Coverage in AWS CodeBuild Using pytest](https://www.youtube.com/watch?v=RP1KXNxvbMs) | vlogize | Test coverage reports using pytest. |
-| [Setting up a CICD Pipeline for Containers on AWS](https://www.youtube.com/watch?v=jJ4WgX2aOcs) | Amazon Web Services | Container build and release context. |
-| [Mastering CI/CD With AWS ECS + CodePipeline + CodeDeploy + CodeCommit + CodeBuild + Docker](https://www.youtube.com/watch?v=YzFsKssPtA8) | Cloud Guru | Trace a worker image from build to deployment. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2020: Turbocharge your code builds with AWS CodeBuild](https://www.youtube.com/watch?v=YGSJMpNTSaA) | AWS Events | 2021-02 | Build performance and concurrency patterns. |
+| [Build Applications Locally Using AWS CodeBuild](https://www.youtube.com/watch?v=N3pW4ZCeCxA) | Amazon Web Services | 2020-10 | Local build agent workflow as a viewing example. |
+| [Using serverless, hosted Github Action runners on AWS CodeBuild #cicd #aws #developers](https://www.youtube.com/watch?v=RdHY67eG1cg) | Build. Automate. Ship Smarter in the Cloud. | 2024-04 | GitHub Actions runner use case. |
+| [How to Get a Report for Test Coverage in AWS CodeBuild Using pytest](https://www.youtube.com/watch?v=RP1KXNxvbMs) | vlogize | 2025-05 | Test coverage reports using pytest. |
+| [Setting up a CICD Pipeline for Containers on AWS](https://www.youtube.com/watch?v=jJ4WgX2aOcs) | Amazon Web Services | 2017-08 | Container build and release context. |
+| [Mastering CI/CD With AWS ECS + CodePipeline + CodeDeploy + CodeCommit + CodeBuild + Docker](https://www.youtube.com/watch?v=YzFsKssPtA8) | Cloud Guru | 2025-02 | Trace a worker image from build to deployment. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Back to Basics: Deploying Code to ECS](https://www.youtube.com/watch?v=lC_fxY9uBrw) | Amazon Web Services | Related ECS deployment workshop and build-to-release handoff. |
-| [Managing Application Secrets in AWS CI/CD Pipelines \| SSM Parameter Store, KMS Encryption](https://www.youtube.com/watch?v=zGyX1kk_-sA) | DheerajTechInsight | Related build secret handling and CI/CD permission boundaries. |
-| [Enable Amazon VPC Access for AWS CodeBuild](https://www.youtube.com/watch?v=wlsVsEwnBxA) | Amazon Web Services | VPC access for a build environment and why its network path can differ from the runtime. |
-| [AWS CodeBuild Tutorial - Understanding Output Artifacts](https://www.youtube.com/watch?v=aBF_FP_N3dM) | Cloud Guru | Review CodeBuild build outputs and how an artifact enters a downstream stage. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Back to Basics: Deploying Code to ECS](https://www.youtube.com/watch?v=lC_fxY9uBrw) | Amazon Web Services | 2024-05 | Related ECS deployment workshop and build-to-release handoff. |
+| [Managing Application Secrets in AWS CI/CD Pipelines \| SSM Parameter Store, KMS Encryption](https://www.youtube.com/watch?v=zGyX1kk_-sA) | DheerajTechInsight | Unknown | Related build secret handling and CI/CD permission boundaries. |
+| [Enable Amazon VPC Access for AWS CodeBuild](https://www.youtube.com/watch?v=wlsVsEwnBxA) | Amazon Web Services | 2020-10 | VPC access for a build environment and why its network path can differ from the runtime. |
+| [AWS CodeBuild Tutorial - Understanding Output Artifacts](https://www.youtube.com/watch?v=aBF_FP_N3dM) | Cloud Guru | 2022-04 | Review CodeBuild build outputs and how an artifact enters a downstream stage. |
 
 ## DevOps and infrastructure as code
 
-Review ServiceRole, Environment, Source, Artifacts and the buildspec together. Trace the artifact revision into the downstream ECS action and keep evidence for every input change. [CloudFormation CodeBuild Project](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codebuild-project.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review ServiceRole, Environment, Source, Artifacts and the buildspec together. Trace the artifact revision into the downstream ECS action and keep evidence for every input change. | [CloudFormation CodeBuild Project](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codebuild-project.html) |
+| Terraform AWS provider | Review build image, role and artifact settings. Keep source and build instructions pinned where reproducibility is needed. | [Terraform codebuild_project](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codebuild_project) |
+| AWS CLI and SDK | Inspect the request and response for `batch-get-projects`. Compare service state and identifiers with those expected in the worked example. | [CLI batch-get-projects](https://docs.aws.amazon.com/cli/latest/reference/codebuild/batch-get-projects.html) · [Boto3 codebuild](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/codebuild.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation CodeBuild Project](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codebuild-project.html) |
 
 ## Security and enterprise architecture
 
-Scope builder, approver and runtime roles separately. Keep secrets out of logs and artifacts and review who can alter the buildspec or enable privileged build settings. [CodeBuild security](https://docs.aws.amazon.com/codebuild/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope builder, approver and runtime roles separately. Keep secrets out of logs and artifacts and review who can alter the buildspec or enable privileged build settings. [CodeBuild security](https://docs.aws.amazon.com/codebuild/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace C42 from the buildspec to a digest and report. |
-| 2 | Diagnose a failed test, a missing artifact, and an ECR permission problem. |
-| 3 | Propose an approval record that binds the candidate digest and source revision. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace C42 from the buildspec to a digest and report. |
+| 2 | Work through the example | Diagnose a failed test, a missing artifact, and an ECR permission problem. |
+| 3 | Check operational evidence | Propose an approval record that binds the candidate digest and source revision. |
 
 ## Start-here bookmarks
 

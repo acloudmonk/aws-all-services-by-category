@@ -33,35 +33,40 @@ The application returns the expected status when the fake reports an absent obje
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A migrated response causes a null reference | Compare the SDK version and documented collection defaults. Check whether the fake preserved a missing property separately from an empty collection. [Reference](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A migrated response causes a null reference | Compare the SDK version and documented collection defaults. Check whether the fake preserved a missing property separately from an empty collection. | [Reference](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-v4.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS SDK for .NET V4.0: Migrating from v3 and Breaking Changes Explained \| .NET on AWS](https://www.youtube.com/watch?v=9o_t6S_K9NE) | Rahul Nath | SDK v4 migration and breaking changes. |
-| [Dependency Injection in AWS SDK \| .NET ON AWS](https://www.youtube.com/watch?v=0EI1B3xApwE) | Rahul Nath | Dependency injection and service client configuration. |
-| [Introduction to Developing on .NET with AWS](https://www.youtube.com/watch?v=_ZgMwPKNSH0) | Amazon Web Services | Application development on .NET and AWS service adapters. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS SDK for .NET V4.0: Migrating from v3 and Breaking Changes Explained \| .NET on AWS](https://www.youtube.com/watch?v=9o_t6S_K9NE) | Rahul Nath | 2025-10 | SDK v4 migration and breaking changes. |
+| [Dependency Injection in AWS SDK \| .NET ON AWS](https://www.youtube.com/watch?v=0EI1B3xApwE) | Rahul Nath | 2025-08 | Dependency injection and service client configuration. |
+| [Introduction to Developing on .NET with AWS](https://www.youtube.com/watch?v=_ZgMwPKNSH0) | Amazon Web Services | 2019-01 | Application development on .NET and AWS service adapters. |
 
 ## DevOps and infrastructure as code
 
-Pin the SDK dependency and review client lifetime, cancellation and application role outside business logic. Test response mapping with fake results. [.NET configuration](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-config-netcore.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Pin the SDK dependency and review client lifetime, cancellation and application role outside business logic. Test response mapping with fake results. | [.NET configuration](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-config-netcore.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [.NET configuration](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-config-netcore.html) |
 
 ## Security and enterprise architecture
 
-Keep the deployment role external to the app and redact request details in logs. Review secret loading and retries under the host configuration. [.NET credential configuration](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/creds-assign.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Keep the deployment role external to the app and redact request details in logs. Review secret loading and retries under the host configuration. [.NET credential configuration](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/creds-assign.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map a dependency injection lifetime to the scenario. |
-| 2 | Compare a null and empty fake result. |
-| 3 | Explain the adapter's error and cancellation behavior. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map a dependency injection lifetime to the scenario. |
+| 2 | Work through the example | Compare a null and empty fake result. |
+| 3 | Check operational evidence | Explain the adapter's error and cancellation behavior. |
 
 ## Start-here bookmarks
 

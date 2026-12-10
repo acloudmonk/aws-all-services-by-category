@@ -51,11 +51,11 @@ The exporter can write and cannot read the sample data. The reporting role can r
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| S3 upload is denied | Check the S3 write policy and the KMS key policy and caller scope. Confirm the configured key and Region and whether the operation also requires decrypt, for example multipart upload. [AWS guidance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html) |
-| Reader can access the prefix but still sees AccessDenied | Inspect CloudTrail for the KMS request and the service or caller involved. Confirm key state, required decrypt permissions and any condition on the actual encryption context. [AWS guidance](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html) |
-| Latency and throttles rise together | Compare the account and Region quota, retry counts and usage for other workloads using the same operations. Review integrations, object access patterns and Bucket Keys alongside spend. [AWS guidance](https://docs.aws.amazon.com/kms/latest/developerguide/requests-per-second.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| S3 upload is denied | Check the S3 write policy and the KMS key policy and caller scope. Confirm the configured key and Region and whether the operation also requires decrypt, for example multipart upload. | [AWS guidance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html) |
+| Reader can access the prefix but still sees AccessDenied | Inspect CloudTrail for the KMS request and the service or caller involved. Confirm key state, required decrypt permissions and any condition on the actual encryption context. | [AWS guidance](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html) |
+| Latency and throttles rise together | Compare the account and Region quota, retry counts and usage for other workloads using the same operations. Review integrations, object access patterns and Bucket Keys alongside spend. | [AWS guidance](https://docs.aws.amazon.com/kms/latest/developerguide/requests-per-second.html) |
 
 ## Videos and training
 
@@ -63,45 +63,52 @@ Review the current KMS guide when comparing imported key material, rotation elig
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2025 - KMS over the decade: How architecture evolved to earn customer trust-SEC218](https://www.youtube.com/watch?v=zW88_RNxNvw) | AWS Events | Understand how the service architecture and trust boundaries evolved. |
-| [AWS Key Management Service (KMS) - SCS-C03](https://www.youtube.com/watch?v=tMli9FZBfYg) | Cybr | Review key types, management choices and common use cases from an independent creator. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2025 - KMS over the decade: How architecture evolved to earn customer trust-SEC218](https://www.youtube.com/watch?v=zW88_RNxNvw) | AWS Events | 2025-12 | Understand how the service architecture and trust boundaries evolved. |
+| [AWS Key Management Service (KMS) - SCS-C03](https://www.youtube.com/watch?v=tMli9FZBfYg) | Cybr | 2026-02 | Review key types, management choices and common use cases from an independent creator. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Envelope Encryption Explained \| Data Encryption Keys (DEK) & KMS](https://www.youtube.com/watch?v=OPCzAwY3Wj4) | CloudWolf AWS | Trace envelope encryption and the data encryption key lifecycle. |
-| [Flexible automatic key rotation with AWS Key Management Service \| Amazon Web Services](https://www.youtube.com/watch?v=CNhH1q0wNAg) | Amazon Web Services | Follow the configuration and review of supported automatic rotation. |
-| [AWS Key Management Service: Multi-Region Keys \| Amazon Web Services](https://www.youtube.com/watch?v=igikgFCd48g) | Amazon Web Services | Compare how multi-Region keys relate to recovery design. |
-| [How can I allow all accounts in AWS Organizations to use an AWS KMS key in my account?](https://www.youtube.com/watch?v=plRZzjD_CB0) | Amazon Web Services | Trace an organization-scoped KMS key policy and review the required caller permissions. |
-| [Monitoring keys and encryption - SCS-C03](https://www.youtube.com/watch?v=FN3AIFeVtuo) | Cybr | Identify the evidence that monitoring should capture when key usage changes. |
-| [How do I import my keys into AWS Key Management Service?](https://www.youtube.com/watch?v=cDelS86o55I) | Amazon Web Services | Review the imported-key lifecycle and expiry considerations. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Envelope Encryption Explained \| Data Encryption Keys (DEK) & KMS](https://www.youtube.com/watch?v=OPCzAwY3Wj4) | CloudWolf AWS | 2025-08 | Trace envelope encryption and the data encryption key lifecycle. |
+| [Flexible automatic key rotation with AWS Key Management Service \| Amazon Web Services](https://www.youtube.com/watch?v=CNhH1q0wNAg) | Amazon Web Services | 2024-05 | Follow the configuration and review of supported automatic rotation. |
+| [AWS Key Management Service: Multi-Region Keys \| Amazon Web Services](https://www.youtube.com/watch?v=igikgFCd48g) | Amazon Web Services | 2022-04 | Compare how multi-Region keys relate to recovery design. |
+| [How can I allow all accounts in AWS Organizations to use an AWS KMS key in my account?](https://www.youtube.com/watch?v=plRZzjD_CB0) | Amazon Web Services | 2025-12 | Trace an organization-scoped KMS key policy and review the required caller permissions. |
+| [Monitoring keys and encryption - SCS-C03](https://www.youtube.com/watch?v=FN3AIFeVtuo) | Cybr | 2026-02 | Identify the evidence that monitoring should capture when key usage changes. |
+| [How do I import my keys into AWS Key Management Service?](https://www.youtube.com/watch?v=cDelS86o55I) | Amazon Web Services | 2023-05 | Review the imported-key lifecycle and expiry considerations. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [S3 Bucket Access with Custom KMS](https://aws.amazon.com/video/watch/2a469bce7b3/) | Amazon Web Services | Follow an S3 and customer-managed KMS key access example and compare both permission layers. |
-| [Encrypting Data at Rest by Using AWS KMS and Auditing Key Usage with AWS CloudTrail](https://www.youtube.com/watch?v=-ETLWaI0wPE) | Deniz Yilmaz | Connect data-at-rest encryption with audit evidence in CloudTrail. |
-| [AWS KMS Crash Course for Developers \| SDKs, Envelope Encryption & Real Projects](https://www.youtube.com/watch?v=gMB-NKNilQU) | TrickSumo | Compare several application encryption paths and how a caller reaches KMS. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [S3 Bucket Access with Custom KMS](https://aws.amazon.com/video/watch/2a469bce7b3/) | Amazon Web Services | 2025-08 | Follow an S3 and customer-managed KMS key access example and compare both permission layers. |
+| [Encrypting Data at Rest by Using AWS KMS and Auditing Key Usage with AWS CloudTrail](https://www.youtube.com/watch?v=-ETLWaI0wPE) | Deniz Yilmaz | 2023-05 | Connect data-at-rest encryption with audit evidence in CloudTrail. |
+| [AWS KMS Crash Course for Developers \| SDKs, Envelope Encryption & Real Projects](https://www.youtube.com/watch?v=gMB-NKNilQU) | TrickSumo | 2025-07 | Compare several application encryption paths and how a caller reaches KMS. |
 
 ## DevOps and infrastructure as code
 
-Review key use, key policy, rotation and deletion settings before creating or replacing automation. Record allowed callers and keep fixture tests for existing ciphertext and policy changes. Use a separate change review for disablement or deletion. [CloudFormation KMS Key](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kms-key.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review key use, key policy, rotation and deletion settings before creating or replacing automation. Record allowed callers and keep fixture tests for existing ciphertext and policy changes. Use a separate change review for disablement or deletion. | [CloudFormation KMS Key](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kms-key.html) |
+| Terraform AWS provider | Review policy, key usage, rotation and deletion protection. Confirm dependent resources can decrypt data as expected. | [Terraform kms_key](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key) |
+| AWS CLI and SDK | Inspect the request and response for `describe-key`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-key](https://docs.aws.amazon.com/cli/latest/reference/kms/describe-key.html) · [Boto3 kms](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/kms.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation KMS Key](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kms-key.html) |
 
 ## Security and enterprise architecture
 
-Assign owners for policy changes, recovery, and CloudTrail retention. Review grant lifetime and any ability to change policies or schedule deletion. Recover or rewrap protected data before retiring a key that still protects it. [KMS least-privilege guidance](https://docs.aws.amazon.com/kms/latest/developerguide/least-privilege.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign owners for policy changes, recovery, and CloudTrail retention. Review grant lifetime and any ability to change policies or schedule deletion. Recover or rewrap protected data before retiring a key that still protects it. [KMS least-privilege guidance](https://docs.aws.amazon.com/kms/latest/developerguide/least-privilege.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Diagram the application, S3 and KMS authorization checks for one write and one read. |
-| 2 | Trace a denied request and identify which layer produced it. |
-| 3 | Plan rotation, restore into another Region where required, and key retirement for the stored exports. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Diagram the application, S3 and KMS authorization checks for one write and one read. |
+| 2 | Work through the example | Trace a denied request and identify which layer produced it. |
+| 3 | Check operational evidence | Plan rotation, restore into another Region where required, and key retirement for the stored exports. |
 
 ## Start-here bookmarks
 

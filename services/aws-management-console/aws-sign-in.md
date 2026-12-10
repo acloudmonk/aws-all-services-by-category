@@ -8,10 +8,12 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [AWS Sign-In User Guide](https://docs.aws.amazon.com/signin/latest/userguide/what-is-sign-in.html) · [User types](https://docs.aws.amazon.com/signin/latest/userguide/user-types-list.html) · [Sign-in URLs](https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html)
-- [Official sign-in help and common questions](https://docs.aws.amazon.com/signin/latest/userguide/sign-in-general-troubleshooting.html) · [Account sign-in troubleshooting](https://docs.aws.amazon.com/signin/latest/userguide/troubleshooting-sign-in-issues.html) · [AWS Builder Center FAQ](https://builder.aws.com/faq)
-- [Sign-In API](https://docs.aws.amazon.com/signin/latest/APIReference/) · [OAuth 2.0 overview](https://docs.aws.amazon.com/signin/latest/userguide/oauth-sign-in-overview.html) · [Regional endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/signin-service.html). The General Reference lists no increasable AWS Sign-In quotas.
-- [AWS pricing](https://aws.amazon.com/pricing/) for services accessed after authentication. Treat sign-in and the cost of the workloads or services the identity uses as separate questions.
+| Resource | Use it for |
+| --- | --- |
+| [AWS Sign-In User Guide](https://docs.aws.amazon.com/signin/latest/userguide/what-is-sign-in.html) · [User types](https://docs.aws.amazon.com/signin/latest/userguide/user-types-list.html) · [Sign-in URLs](https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html) | Read the service model and prerequisites. |
+| [Official sign-in help and common questions](https://docs.aws.amazon.com/signin/latest/userguide/sign-in-general-troubleshooting.html) · [Account sign-in troubleshooting](https://docs.aws.amazon.com/signin/latest/userguide/troubleshooting-sign-in-issues.html) · [AWS Builder Center FAQ](https://builder.aws.com/faq) | Review common use cases and operating constraints. |
+| [Sign-In API](https://docs.aws.amazon.com/signin/latest/APIReference/) · [OAuth 2.0 overview](https://docs.aws.amazon.com/signin/latest/userguide/oauth-sign-in-overview.html) · [Regional endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/signin-service.html) | The General Reference lists no increasable AWS Sign-In quotas |
+| [AWS pricing](https://aws.amazon.com/pricing/) | For services accessed after authentication. Treat sign-in and the cost of the workloads or services the identity uses as separate questions |
 
 ## Topic-wise references
 
@@ -100,32 +102,39 @@ case-06: collect sanitized identity, time and event evidence
 
 ## Development and troubleshooting tools
 
-| Symptom | Evidence to inspect |
-| --- | --- |
-| An IAM username is rejected at the sign-in page | Confirm the user selected IAM sign-in and is using the intended account alias or ID. Follow the appropriate support workflow if the entry point is correct. [Sign-in URL guide](https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html) · [Sign-in troubleshooting](https://docs.aws.amazon.com/signin/latest/userguide/troubleshooting-sign-in-issues.html) |
-| The access portal shows no expected account | Check the logged-in identity and assigned account and permission set. Verify permission-set provisioning with the Identity Center administrator. [Confirm portal access](https://docs.aws.amazon.com/singlesignon/latest/userguide/howtosigninprocedure.html) |
-| A CLI command begins failing after initial success | Compare the selected profile, credential provider and session lifetime before investigating service policies. Capture only sanitized diagnostic metadata. [CLI credential methods](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html) |
-| An expected sign-in event is missing | Check the event source, time window and Region for the identity type. For workforce federation, compare the identity provider and IAM Identity Center evidence as applicable. [Console events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html) · [Identity Center sign-in event examples](https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| An IAM username is rejected at the sign-in page | Confirm the user selected IAM sign-in and is using the intended account alias or ID. Follow the appropriate support workflow if the entry point is correct. | [Sign-in URL guide](https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html) · [Sign-in troubleshooting](https://docs.aws.amazon.com/signin/latest/userguide/troubleshooting-sign-in-issues.html) |
+| The access portal shows no expected account | Check the logged-in identity and assigned account and permission set. Verify permission-set provisioning with the Identity Center administrator. | [Confirm portal access](https://docs.aws.amazon.com/singlesignon/latest/userguide/howtosigninprocedure.html) |
+| A CLI command begins failing after initial success | Compare the selected profile, credential provider and session lifetime before investigating service policies. Capture only sanitized diagnostic metadata. | [CLI credential methods](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html) |
+| An expected sign-in event is missing | Check the event source, time window and Region for the identity type. For workforce federation, compare the identity provider and IAM Identity Center evidence as applicable. | [Console events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html) · [Identity Center sign-in event examples](https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html) |
 
 ## Videos and training
 
 ### Sign-in foundations and account recovery
 
-- [How do I sign in to the AWS Management Console?](https://www.youtube.com/watch?v=vv8tWpoB1-M) · Amazon Web Services. Identify the root, IAM user and workforce entry points.
-- [What do I do if I can’t sign in to my AWS account because my credentials don’t work?](https://www.youtube.com/watch?v=Kng_YHdVO3M) · Amazon Web Services. Learn which owner handles the different account access cases. Follow current written recovery steps.
-- [How do I reset my AWS root user account MFA device?](https://www.youtube.com/watch?v=FH34fT-2Gh8) · Amazon Web Services. Identify the official root-account recovery flow and who may use it. Treat console screens as illustrative.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How do I sign in to the AWS Management Console?](https://www.youtube.com/watch?v=vv8tWpoB1-M) | Amazon Web Services | 2022-03 | Identify the root, IAM user and workforce entry points. |
+| [What do I do if I can’t sign in to my AWS account because my credentials don’t work?](https://www.youtube.com/watch?v=Kng_YHdVO3M) | Amazon Web Services | 2024-01 | Learn which owner handles the different account access cases. Follow current written recovery steps. |
+| [How do I reset my AWS root user account MFA device?](https://www.youtube.com/watch?v=FH34fT-2Gh8) | Amazon Web Services | 2024-09 | Identify the official root-account recovery flow and who may use it. Treat console screens as illustrative. |
 
 ### Workforce and multi-account sign-in
 
-- [AWS IAM Identity Center Implementation Demonstration [AWS Black Belt]](https://www.youtube.com/watch?v=WuSLTxlAqIw) · Amazon Web Services Japan 公式. This Japanese-language demonstration shows how Identity Center configuration relates to the access portal.
-- [AWS IAM Identity Center Explained | SSO, Permission Sets & Multi-Account Access](https://www.youtube.com/watch?v=_22Exwuw_yQ) · Amitabh Soni. Follow an independent explanation of permission sets, account assignments and the role a workforce user selects.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS IAM Identity Center Implementation Demonstration [AWS Black Belt]](https://www.youtube.com/watch?v=WuSLTxlAqIw) | Amazon Web Services Japan 公式 | 2026-04 | This Japanese-language demonstration shows how Identity Center configuration relates to the access portal. |
+| [AWS IAM Identity Center Explained \| SSO, Permission Sets & Multi-Account Access](https://www.youtube.com/watch?v=_22Exwuw_yQ) | Amitabh Soni | 2026-03 | Follow an independent explanation of permission sets, account assignments and the role a workforce user selects. |
 
 Read the [CLI credential guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html) and [Identity Center event examples](https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html) for request and audit details beyond the videos.
 
 ## DevOps and infrastructure as code
 
-- **Version account and permission-set assignments through the existing identity pipeline.** Review the account target, principal and permission set before generating changes. Use [CloudFormation's AWS::SSO::Assignment resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sso-assignment.html) to locate these relationships in code. Use workload roles for automation and store no login credentials in that pipeline. [IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
-- **Keep local troubleshooting repeatable.** Define safe input fields for a support ticket and version synthetic sign-in fixtures. Test how the team distinguishes expired sessions and authorization failures. Document which evidence belongs in the identity provider, CloudTrail or the application log. [Identity Center CloudTrail logging](https://docs.aws.amazon.com/singlesignon/latest/userguide/logging-using-cloudtrail.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Version account and permission-set assignments through the existing identity pipeline | Review the account target, principal and permission set before generating changes. Use [CloudFormation's AWS::SSO::Assignment resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sso-assignment.html) to locate these relationships in code. Use workload roles for automation and store no login credentials in that pipeline. | [IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
+| Keep local troubleshooting repeatable | Define safe input fields for a support ticket and version synthetic sign-in fixtures. Test how the team distinguishes expired sessions and authorization failures. Document which evidence belongs in the identity provider, CloudTrail or the application log. | [Identity Center CloudTrail logging](https://docs.aws.amazon.com/singlesignon/latest/userguide/logging-using-cloudtrail.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. Six support reports produce six distinct routes. An unrecognized report receives an evidence-collection route. These invented fields are a support-ticket schema. Consult the audit documentation for the actual event formats. | [CloudFormation's AWS::SSO::Assignment resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sso-assignment.html) |
 
 ## Security and enterprise architecture
 
@@ -135,9 +144,11 @@ Read the [CLI credential guide](https://docs.aws.amazon.com/cli/latest/userguide
 
 ## Study plan
 
-1. Read [Determine your user type](https://docs.aws.amazon.com/signin/latest/userguide/user-types-list.html). Map each identity to its correct sign-in entry point and expected account context.
-2. Compare [workforce CLI configuration](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) with the [CLI console-credential flow](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html). Explain which prompt, profile and session belong to each.
-3. Run the [six-case triage](#triage-six-fictional-access-reports). For each case, identify the first piece of evidence and the owner who can verify it.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read [Determine your user type](https://docs.aws.amazon.com/signin/latest/userguide/user-types-list.html). Map each identity to its correct sign-in entry point and expected account context. |
+| 2 | Compare [workforce CLI configuration](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) with the [CLI console-credential flow](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html). Explain which prompt, profile and session belong to each. |
+| 3 | Run the [six-case triage](#triage-six-fictional-access-reports). For each case, identify the first piece of evidence and the owner who can verify it. |
 
 ## Start-here bookmarks
 

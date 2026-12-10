@@ -37,9 +37,9 @@ The fixture compares valid output, a missing input day, and rerun convergence. T
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Legacy report did not run | Check schedule time and activation, expected input path and dependency checks, activity logs and role access. Compare that behavior with the replacement design. [AWS guidance](https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/migration.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Legacy report did not run | Check schedule time and activation, expected input path and dependency checks, activity logs and role access. Compare that behavior with the replacement design. | [AWS guidance](https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/migration.html) |
 
 ## Videos and training
 
@@ -49,32 +49,39 @@ Use the historical recordings to inspect an existing workflow. Use the AWS migra
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Data pipeline \| AWS Tutorial](https://www.youtube.com/watch?v=jvdgnWZZiQo) | Rai Gurukul | Review the legacy pipeline model in a historical tutorial. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Data pipeline \| AWS Tutorial](https://www.youtube.com/watch?v=jvdgnWZZiQo) | Rai Gurukul | 2020-10 | Review the legacy pipeline model in a historical tutorial. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Process Web Logs with AWS Data Pipeline, Amazon EMR, and Hive](https://www.youtube.com/watch?v=rsh5F66wI9c) | Amazon Web Services | Read an older pipeline definition alongside the worked example. |
-| [Building ETL Pipelines on AWS](https://aws.amazon.com/video/watch/70a2e19f5a3/) | Amazon Web Services | Compare modern ETL pipeline choices as background for migration. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Process Web Logs with AWS Data Pipeline, Amazon EMR, and Hive](https://www.youtube.com/watch?v=rsh5F66wI9c) | Amazon Web Services | 2013-01 | Read an older pipeline definition alongside the worked example. |
+| [Building ETL Pipelines on AWS](https://aws.amazon.com/video/watch/70a2e19f5a3/) | Amazon Web Services | 2024-11 | Compare modern ETL pipeline choices as background for migration. |
 
 ## DevOps and infrastructure as code
 
-Use the legacy definition as evidence for dependencies and execution scopes. Map the resulting transition and rollback into the replacement workflow’s reviewed files. [Data Pipeline CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datapipeline-pipeline.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Use the legacy definition as evidence for dependencies and execution scopes. Map the resulting transition and rollback into the replacement workflow’s reviewed files. | [Data Pipeline CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datapipeline-pipeline.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform datapipeline_pipeline](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/datapipeline_pipeline) |
+| AWS CLI and SDK | Inspect the request and response for `describe-pipelines`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-pipelines](https://docs.aws.amazon.com/cli/latest/reference/datapipeline/describe-pipelines.html) · [Boto3 datapipeline](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/datapipeline.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Data Pipeline CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datapipeline-pipeline.html) |
 
 ## Security and enterprise architecture
 
-Protect old execution identities and outputs until migration is reviewed. Assign ownership for validation, cutover, and retiring scheduled resources and access. [Data Pipeline migration](https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/migration.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Protect old execution identities and outputs until migration is reviewed. Assign ownership for validation, cutover, and retiring scheduled resources and access. [Data Pipeline migration](https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/migration.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | List the legacy schedule and dependency contract. |
-| 2 | Compare missing-file behavior in two orchestration designs. |
-| 3 | Define a cutover and rollback condition. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | List the legacy schedule and dependency contract. |
+| 2 | Work through the example | Compare missing-file behavior in two orchestration designs. |
+| 3 | Check operational evidence | Define a cutover and rollback condition. |
 
 ## Start-here bookmarks
 

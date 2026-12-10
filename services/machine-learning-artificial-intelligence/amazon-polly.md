@@ -36,9 +36,9 @@ The expected test outcome is a correctly spoken place name with a pause before t
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Pronunciation changes after deployment | Review voice, engine, locale, SSML support and applied lexicon version. Replay the smallest fictional phrase under both configurations. [AWS guidance](https://docs.aws.amazon.com/polly/latest/dg/ssml.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Pronunciation changes after deployment | Review voice, engine, locale, SSML support and applied lexicon version. Replay the smallest fictional phrase under both configurations. | [AWS guidance](https://docs.aws.amazon.com/polly/latest/dg/ssml.html) |
 
 ## Videos and training
 
@@ -46,37 +46,43 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Polly Overview and Demo: Convert Text to Speech with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=6vi6qq35RR4) | Sahil Mahajan | Identify basic voice, language and generated audio choices. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Polly Overview and Demo: Convert Text to Speech with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=6vi6qq35RR4) | Sahil Mahajan | 2024-10 | Identify basic voice, language and generated audio choices. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Polly Tutorial \| Convert Text to Speech with Lexicons & SSML \| AWS Text-to-Speech Demo](https://www.youtube.com/watch?v=oYoTGEheP4U) | KnoDAX | Compare SSML and lexicon controls from an independent walkthrough. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Polly Tutorial \| Convert Text to Speech with Lexicons & SSML \| AWS Text-to-Speech Demo](https://www.youtube.com/watch?v=oYoTGEheP4U) | KnoDAX | 2025-04 | Compare SSML and lexicon controls from an independent walkthrough. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2016: NEW LAUNCH! Introducing Amazon Polly (MAC204)](https://www.youtube.com/watch?v=zjMqimHis3U) | Amazon Web Services | Use the historical launch session to review the original synthesis workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2016: NEW LAUNCH! Introducing Amazon Polly (MAC204)](https://www.youtube.com/watch?v=zjMqimHis3U) | Amazon Web Services | 2016-12 | Use the historical launch session to review the original synthesis workflow. |
 
 ## DevOps and infrastructure as code
 
-Version text, voice, locale and lexicon. Include all audio and timing settings in a cache key, and retain the test phrase with the release. [SynthesizeSpeech API](https://docs.aws.amazon.com/polly/latest/APIReference/API_SynthesizeSpeech.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version text, voice, locale and lexicon. Include all audio and timing settings in a cache key, and retain the test phrase with the release. | [SynthesizeSpeech API](https://docs.aws.amazon.com/polly/latest/APIReference/API_SynthesizeSpeech.html) |
+| AWS CLI and SDK | Inspect the request and response for `describe-voices`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-voices](https://docs.aws.amazon.com/cli/latest/reference/polly/describe-voices.html) · [Boto3 polly](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/polly.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [SynthesizeSpeech API](https://docs.aws.amazon.com/polly/latest/APIReference/API_SynthesizeSpeech.html) |
 
 ## Security and enterprise architecture
 
-Review user-facing voice, accessibility, and intended reuse. Restrict synthesis roles and protect generated audio that contains sensitive input. [Polly service card](https://docs.aws.amazon.com/ai/responsible-ai/amazon-polly/overview.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Review user-facing voice, accessibility, and intended reuse. Restrict synthesis roles and protect generated audio that contains sensitive input. [Polly service card](https://docs.aws.amazon.com/ai/responsible-ai/amazon-polly/overview.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Select an eligible voice and output format. |
-| 2 | Specify one pronunciation and pause check. |
-| 3 | Trace stale audio to voice, text or cache state. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Select an eligible voice and output format. |
+| 2 | Work through the example | Specify one pronunciation and pause check. |
+| 3 | Check operational evidence | Trace stale audio to voice, text or cache state. |
 
 ## Start-here bookmarks
 

@@ -48,10 +48,10 @@ A supported configuration describes the fictional blue notebook without assertin
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Chosen model rejects an image | Check the exact model ID and input modalities, message format and size limits. Review regional availability before changing the application contract. [AWS guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) |
-| Search quality changes after an embedding upgrade | Compare the model ID and index used for the query and stored records. Evaluate known matches before promoting the replacement index. [AWS guidance](https://docs.aws.amazon.com/nova/latest/nova2-userguide/embeddings.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Chosen model rejects an image | Check the exact model ID and input modalities, message format and size limits. Review regional availability before changing the application contract. | [AWS guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) |
+| Search quality changes after an embedding upgrade | Compare the model ID and index used for the query and stored records. Evaluate known matches before promoting the replacement index. | [AWS guidance](https://docs.aws.amazon.com/nova/latest/nova2-userguide/embeddings.html) |
 
 ## Videos and training
 
@@ -61,41 +61,46 @@ Model capabilities and availability change across releases. Use current model ID
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Nova Multimodal Models \| Amazon Web Services](https://www.youtube.com/watch?v=JBlRpDGc6Zk) | Amazon Web Services | Compare image and text input at the model-family level. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Nova Multimodal Models \| Amazon Web Services](https://www.youtube.com/watch?v=JBlRpDGc6Zk) | Amazon Web Services | 2025-01 | Compare image and text input at the model-family level. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Meet Amazon Nova Premier \| Amazon Web Services](https://www.youtube.com/watch?v=bUFKip3qHuM) | Amazon Web Services | Review this example of a previous Nova model and check current supported models. |
-| [Introducing Amazon Nova 2 Sonic \| Amazon Web Services](https://www.youtube.com/watch?v=pO2rZ6MoN1Y) | Amazon Web Services | Compare speech-to-speech interaction, interruptions and response timing. |
-| [Nova Multimodal Embeddings Session \| AWS Show and Tell - Generative AI](https://www.youtube.com/watch?v=zgd86PW6a1I) | AWS Events | Follow a multimodal embedding workflow and compare it with text generation. |
-| [Amazon Nova Creative Models \| Amazon Web Services](https://www.youtube.com/watch?v=lgB5sXJytec) | Amazon Web Services | Distinguish image and video generation with the Nova creative models. |
-| [Introducing Amazon Nova 2 Reasoning Models \| Amazon Web Services](https://www.youtube.com/watch?v=zHLHvBEeRMU) | Amazon Web Services | Review the reasoning use cases in the Nova 2 model family. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Meet Amazon Nova Premier \| Amazon Web Services](https://www.youtube.com/watch?v=bUFKip3qHuM) | Amazon Web Services | 2025-04 | Review this example of a previous Nova model and check current supported models. |
+| [Introducing Amazon Nova 2 Sonic \| Amazon Web Services](https://www.youtube.com/watch?v=pO2rZ6MoN1Y) | Amazon Web Services | 2025-12 | Compare speech-to-speech interaction, interruptions and response timing. |
+| [Nova Multimodal Embeddings Session \| AWS Show and Tell - Generative AI](https://www.youtube.com/watch?v=zgd86PW6a1I) | AWS Events | 2025-11 | Follow a multimodal embedding workflow and compare it with text generation. |
+| [Amazon Nova Creative Models \| Amazon Web Services](https://www.youtube.com/watch?v=lgB5sXJytec) | Amazon Web Services | 2025-03 | Distinguish image and video generation with the Nova creative models. |
+| [Introducing Amazon Nova 2 Reasoning Models \| Amazon Web Services](https://www.youtube.com/watch?v=zHLHvBEeRMU) | Amazon Web Services | 2025-12 | Review the reasoning use cases in the Nova 2 model family. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2025 - Nova 2: Enterprise intelligence optimized for the real world (AIM3342)](https://www.youtube.com/watch?v=6T7HkQ5OsKg) | AWS Events | Review Nova 2 design choices for enterprise workloads. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2025 - Nova 2: Enterprise intelligence optimized for the real world (AIM3342)](https://www.youtube.com/watch?v=6T7HkQ5OsKg) | AWS Events | 2025-12 | Review Nova 2 design choices for enterprise workloads. |
 
 ## DevOps and infrastructure as code
 
-Version model IDs and selection rules alongside prompt and response tests. Review whether a streaming, batch or on-demand interface fits each tested model. [Bedrock Converse API](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version model IDs and selection rules alongside prompt and response tests. Review whether a streaming, batch or on-demand interface fits each tested model. | [Bedrock Converse API](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Bedrock Converse API](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html) |
 
 ## Security and enterprise architecture
 
-Assign owners for input and output review. Limit media and prompt retention and review generated factual claims, rights and intended reuse before publication. [Nova responsible AI](https://docs.aws.amazon.com/nova/latest/userguide/responsible-use.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign owners for input and output review. Limit media and prompt retention and review generated factual claims, rights and intended reuse before publication. [Nova responsible AI](https://docs.aws.amazon.com/nova/latest/userguide/responsible-use.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map the sample task to a suitable modality. |
-| 2 | Compare supported model IDs and test outcomes. |
-| 3 | Write a fallback for missing facts or incompatible media. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map the sample task to a suitable modality. |
+| 2 | Work through the example | Compare supported model IDs and test outcomes. |
+| 3 | Check operational evidence | Write a fallback for missing facts or incompatible media. |
 
 ## Start-here bookmarks
 

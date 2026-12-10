@@ -37,9 +37,9 @@ Only the 920-score transaction reaches manual review. A versioned trace confirms
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Unexpected outcome for a known score | Check the event schema, detector version and matching rule outcomes for the request. Compare score evidence with the business decision as separate values. [AWS guidance](https://docs.aws.amazon.com/frauddetector/latest/api/API_GetEventPrediction.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Unexpected outcome for a known score | Check the event schema, detector version and matching rule outcomes for the request. Compare score evidence with the business decision as separate values. | [AWS guidance](https://docs.aws.amazon.com/frauddetector/latest/api/API_GetEventPrediction.html) |
 
 ## Videos and training
 
@@ -49,37 +49,43 @@ The recordings predate the onboarding restriction. Verify access and migration o
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to Amazon Fraud Detector](https://www.youtube.com/watch?v=SYhGxn6ML0k) | Amazon Web Services | Identify the legacy detector, score, and risk decision concepts. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon Fraud Detector](https://www.youtube.com/watch?v=SYhGxn6ML0k) | Amazon Web Services | 2020-10 | Identify the legacy detector, score, and risk decision concepts. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Fraud Detector Overview and Demo: AI-Powered Fraud Detection with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=c02i-pjMVRg) | Sahil Mahajan | Follow the service demo and locate detector configuration. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Fraud Detector Overview and Demo: AI-Powered Fraud Detection with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=c02i-pjMVRg) | Sahil Mahajan | 2024-11 | Follow the service demo and locate detector configuration. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Proactively Detect and Prevent Online Fraud with Amazon SageMaker and Amazon Fraud Detector](https://www.youtube.com/watch?v=viih7LpB1gg) | AWS Developers | Compare model-based screening and detector integration in an AWS presentation. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Proactively Detect and Prevent Online Fraud with Amazon SageMaker and Amazon Fraud Detector](https://www.youtube.com/watch?v=viih7LpB1gg) | AWS Developers | 2021-09 | Compare model-based screening and detector integration in an AWS presentation. |
 
 ## DevOps and infrastructure as code
 
-Preserve detector and rule versions, the event contract and expected outcomes when assessing a replacement. Keep approval and rollback steps outside the model. [GetEventPrediction API](https://docs.aws.amazon.com/frauddetector/latest/api/API_GetEventPrediction.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Preserve detector and rule versions, the event contract and expected outcomes when assessing a replacement. Keep approval and rollback steps outside the model. | [GetEventPrediction API](https://docs.aws.amazon.com/frauddetector/latest/api/API_GetEventPrediction.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-detectors`. Compare service state and identifiers with those expected in the worked example. | [CLI get-detectors](https://docs.aws.amazon.com/cli/latest/reference/frauddetector/get-detectors.html) · [Boto3 frauddetector](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/frauddetector.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [GetEventPrediction API](https://docs.aws.amazon.com/frauddetector/latest/api/API_GetEventPrediction.html) |
 
 ## Security and enterprise architecture
 
-The decision owner maintains thresholds and review capacity. Restrict access to labels and financial records, and define who can investigate false positives and approve migration. [Amazon Fraud Detector security](https://docs.aws.amazon.com/frauddetector/latest/ug/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | The decision owner maintains thresholds and review capacity. Restrict access to labels and financial records, and define who can investigate false positives and approve migration. [Amazon Fraud Detector security](https://docs.aws.amazon.com/frauddetector/latest/ug/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace an event to one detector version. |
-| 2 | Apply the threshold to the three sample records. |
-| 3 | Define tests for version drift and a supported replacement. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace an event to one detector version. |
+| 2 | Work through the example | Apply the threshold to the three sample records. |
+| 3 | Check operational evidence | Define tests for version drift and a supported replacement. |
 
 ## Start-here bookmarks
 

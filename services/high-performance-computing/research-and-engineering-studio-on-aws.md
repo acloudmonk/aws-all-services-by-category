@@ -119,13 +119,13 @@ Keep the old path available through the agreed pilot and acceptance window. Docu
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| The user signs in and the project is missing. | Compare the directory identity, synchronized group, project membership, and permission profile. Test an authorized user against the same project before changing the identity provider. [Project management permissions](https://docs.aws.amazon.com/res/latest/ug/permission-profiles-permission-project-management.html) |
-| The project is visible and desktop launch fails. | Check software stack and AMI state, allowed instance types, capacity, launch prerequisites, and RES component logs. Compare the failing stack with a previously approved one. [RES debugging and monitoring](https://docs.aws.amazon.com/res/latest/ug/res-troubleshooting-general.html) |
-| The desktop starts and the application cannot read shared data. | Check whether the target filesystem is associated with the project, the mount is present, and the user's OS or filesystem permissions allow the requested read. [File systems](https://docs.aws.amazon.com/res/latest/ug/file-system.html) |
-| A valid workload stops early or a quiet desktop continues running. | Check the idle timeout, CPU threshold, interaction state, stop versus terminate setting, and the applicable weekly schedule. Compare those settings to the job's behavior before changing the idle rule. [VDI autostop](https://docs.aws.amazon.com/res/latest/ug/virtual-desktops-autostop.html) |
-| A restored environment opens but useful data is missing. | Compare restored project and filesystem configuration with the data backup and mount evidence. Confirm storage recovery separately before redirecting users. [Apply a snapshot](https://docs.aws.amazon.com/res/latest/ug/apply-snapshot.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| The user signs in and the project is missing. | Compare the directory identity, synchronized group, project membership, and permission profile. Test an authorized user against the same project before changing the identity provider. | [Project management permissions](https://docs.aws.amazon.com/res/latest/ug/permission-profiles-permission-project-management.html) |
+| The project is visible and desktop launch fails. | Check software stack and AMI state, allowed instance types, capacity, launch prerequisites, and RES component logs. Compare the failing stack with a previously approved one. | [RES debugging and monitoring](https://docs.aws.amazon.com/res/latest/ug/res-troubleshooting-general.html) |
+| The desktop starts and the application cannot read shared data. | Check whether the target filesystem is associated with the project, the mount is present, and the user's OS or filesystem permissions allow the requested read. | [File systems](https://docs.aws.amazon.com/res/latest/ug/file-system.html) |
+| A valid workload stops early or a quiet desktop continues running. | Check the idle timeout, CPU threshold, interaction state, stop versus terminate setting, and the applicable weekly schedule. Compare those settings to the job's behavior before changing the idle rule. | [VDI autostop](https://docs.aws.amazon.com/res/latest/ug/virtual-desktops-autostop.html) |
+| A restored environment opens but useful data is missing. | Compare restored project and filesystem configuration with the data backup and mount evidence. Confirm storage recovery separately before redirecting users. | [Apply a snapshot](https://docs.aws.amazon.com/res/latest/ug/apply-snapshot.html) |
 
 ## Videos and training
 
@@ -133,39 +133,44 @@ Use the RES recordings to understand the portal and historical workflows. Check 
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Announcing Research and Engineering Studio on AWS](https://www.youtube.com/watch?v=M0rc0Rwj6Tg) | HPC Tech Shorts | Use the launch session to identify the original portal, project, and workstation model. |
-| [A walk through Research and Engineering Studio on AWS](https://www.youtube.com/watch?v=2Nku6MWDwT0) | HPC Tech Shorts | Follow the portal and virtual desktop walkthrough, then compare its interface with the installed release. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Announcing Research and Engineering Studio on AWS](https://www.youtube.com/watch?v=M0rc0Rwj6Tg) | HPC Tech Shorts | 2023-11 | Use the launch session to identify the original portal, project, and workstation model. |
+| [A walk through Research and Engineering Studio on AWS](https://www.youtube.com/watch?v=2Nku6MWDwT0) | HPC Tech Shorts | 2024-03 | Follow the portal and virtual desktop walkthrough, then compare its interface with the installed release. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Research Flow and Engineering Studio on AWS (RES) Demo](https://www.youtube.com/watch?v=tB9ceixd_Sk) | Relevance Lab | Follow a partner's research portal demo and identify which functions belong to RES and which belong to the partner workflow. |
-| [At SC23: AWS's Research and Engineering Studio Suite for HPC-Class, Cloud-Based Environments](https://www.youtube.com/watch?v=6RYdz-hPjsQ) | insideHPC Connection | Review an independent conference interview on the role of RES in HPC-class visual and interactive workflows. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Research Flow and Engineering Studio on AWS (RES) Demo](https://www.youtube.com/watch?v=tB9ceixd_Sk) | Relevance Lab | 2025-06 | Follow a partner's research portal demo and identify which functions belong to RES and which belong to the partner workflow. |
+| [At SC23: AWS's Research and Engineering Studio Suite for HPC-Class, Cloud-Based Environments](https://www.youtube.com/watch?v=6RYdz-hPjsQ) | insideHPC Connection | 2023-11 | Review an independent conference interview on the role of RES in HPC-class visual and interactive workflows. |
 
 ### Related HPC design
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Putting visual login nodes on your ParallelCluster the easy way](https://www.youtube.com/watch?v=U7zue5GJwco) | HPC Tech Shorts | Compare the interactive login node boundary with scheduled jobs in a ParallelCluster architecture. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Putting visual login nodes on your ParallelCluster the easy way](https://www.youtube.com/watch?v=U7zue5GJwco) | HPC Tech Shorts | 2024-07 | Compare the interactive login node boundary with scheduled jobs in a ParallelCluster architecture. |
 
 ## DevOps and infrastructure as code
 
-Use the RES release tag and CloudFormation parameters in the existing environment inventory. Review network and directory prerequisites, the software stack's image version, session policy and project filesystem mapping with their owners. Keep a pre-change snapshot and re-run the access matrix and a representative desktop launch before accepting a configuration or image change. Review the supported sequence for the installed release before applying an update. [RES deployment steps](https://docs.aws.amazon.com/res/latest/ug/launch-the-product.html) · [Update the product](https://docs.aws.amazon.com/res/latest/ug/update-the-product.html) · [RES source and releases](https://github.com/aws/res)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Use the RES release tag and CloudFormation parameters in the existing environment inventory. Review network and directory prerequisites, the software stack's image version, session policy and project filesystem mapping with their owners. Keep a pre-change snapshot and re-run the access matrix and a representative desktop launch before accepting a configuration or image change. Review the supported sequence for the installed release before applying an update. | [RES deployment steps](https://docs.aws.amazon.com/res/latest/ug/launch-the-product.html) · [Update the product](https://docs.aws.amazon.com/res/latest/ug/update-the-product.html) · [RES source and releases](https://github.com/aws/res) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [RES deployment steps](https://docs.aws.amazon.com/res/latest/ug/launch-the-product.html) |
 
 ## Security and enterprise architecture
 
-Separate environment administration, project management, and dataset access. Document how directory groups map to project roles, who can approve software stacks, how the desktop connects to its storage and management services, and where security evidence is retained. Protect images and shared data with the applicable IAM, filesystem, encryption, and network controls. Assign owners for backups, restore tests, vulnerability tracking, and maintenance after AWS support ends. [Security and deployment considerations](https://docs.aws.amazon.com/res/latest/ug/plan-your-deployment.html) · [Permission matrix](https://docs.aws.amazon.com/res/latest/ug/permission-matrix.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate environment administration, project management, and dataset access. Document how directory groups map to project roles, who can approve software stacks, how the desktop connects to its storage and management services, and where security evidence is retained. Protect images and shared data with the applicable IAM, filesystem, encryption, and network controls. Assign owners for backups, restore tests, vulnerability tracking, and maintenance after AWS support ends. [Security and deployment considerations](https://docs.aws.amazon.com/res/latest/ug/plan-your-deployment.html) · [Permission matrix](https://docs.aws.amazon.com/res/latest/ug/permission-matrix.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Draw the request path from sign-in to project, desktop, and shared data. Identify who grants each access decision. |
-| 2 | Run the local fixture, explain the two independent access controls, and calculate the runtime difference. |
-| 3 | Rehearse one failed launch and one failed storage request. Compare an open-source handoff with a move to a supported workspace or scheduled compute platform. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Draw the request path from sign-in to project, desktop, and shared data. Identify who grants each access decision. |
+| 2 | Work through the example | Run the local fixture, explain the two independent access controls, and calculate the runtime difference. |
+| 3 | Check operational evidence | Rehearse one failed launch and one failed storage request. Compare an open-source handoff with a move to a supported workspace or scheduled compute platform. |
 
 ## Start-here bookmarks
 

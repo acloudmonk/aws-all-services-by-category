@@ -33,35 +33,40 @@ The reviewer can see which source and dead-letter queues are connected and which
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Editor is connected to an unexpected account | Check toolkit connection status, identity and Region against the approved context. Review the selected workspace and intended target before proceeding. [Reference](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/welcome.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Editor is connected to an unexpected account | Check toolkit connection status, identity and Region against the approved context. Review the selected workspace and intended target before proceeding. | [Reference](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/welcome.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Getting Started with the AWS Toolkit for VS Code](https://www.youtube.com/watch?v=hYtYaFVWcCU) | Amazon Web Services | Toolkit setup in VS Code. |
-| [*New* AWS Lambda Local IDE Experience!](https://www.youtube.com/watch?v=rhBOuJqzABY) | AWS Developers | Local Lambda IDE workflow and debug boundaries. |
-| [Getting Started with the AWS Toolkit](https://www.youtube.com/watch?v=HxONHs-LmGg) | AWS Developers | General toolkit orientation, with the VS Code documentation for current behavior. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Getting Started with the AWS Toolkit for VS Code](https://www.youtube.com/watch?v=hYtYaFVWcCU) | Amazon Web Services | 2019-04 | Toolkit setup in VS Code. |
+| [*New* AWS Lambda Local IDE Experience!](https://www.youtube.com/watch?v=rhBOuJqzABY) | AWS Developers | 2025-01 | Local Lambda IDE workflow and debug boundaries. |
+| [Getting Started with the AWS Toolkit](https://www.youtube.com/watch?v=HxONHs-LmGg) | AWS Developers | 2024-02 | General toolkit orientation, with the VS Code documentation for current behavior. |
 
 ## DevOps and infrastructure as code
 
-Keep authoring local where possible, commit the configuration needed by CI, and verify workflow behavior with mock events. [Toolkit setup](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/setup-toolkit.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Keep authoring local where possible, commit the configuration needed by CI, and verify workflow behavior with mock events. | [Toolkit setup](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/setup-toolkit.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Toolkit setup](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/setup-toolkit.html) |
 
 ## Security and enterprise architecture
 
-Limit connected roles and keep credentials and request capture out of workspace settings and shared examples. [Toolkit documentation](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/welcome.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit connected roles and keep credentials and request capture out of workspace settings and shared examples. [Toolkit documentation](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/welcome.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace the configuration diff. |
-| 2 | Explain the safe local test boundary. |
-| 3 | Identify which approval belongs to a cloud deployment. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace the configuration diff. |
+| 2 | Work through the example | Explain the safe local test boundary. |
+| 3 | Check operational evidence | Identify which approval belongs to a cloud deployment. |
 
 ## Start-here bookmarks
 

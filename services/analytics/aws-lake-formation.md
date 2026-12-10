@@ -38,9 +38,9 @@ The analyst can query the approved scope. A synthetic attempt to read the raw pa
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Catalog table is visible but SELECT is denied | Check caller and workgroup role, Lake Formation permissions, data registration and IAM integration. Confirm which policy mode and effective grant apply to the selected table. [AWS guidance](https://docs.aws.amazon.com/lake-formation/latest/dg/permissions-reference.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Catalog table is visible but SELECT is denied | Check caller and workgroup role, Lake Formation permissions, data registration and IAM integration. Confirm which policy mode and effective grant apply to the selected table. | [AWS guidance](https://docs.aws.amazon.com/lake-formation/latest/dg/permissions-reference.html) |
 
 ## Videos and training
 
@@ -48,39 +48,46 @@ Use public recordings as viewing material. Consult the AWS documentation for cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [DEA-C01 Course #9: AWS Lake Formation: Data Lake Governance and Fine-Grained Access](https://www.youtube.com/watch?v=m6ennBu0cTA) | StackLessons | Review data lake governance and fine-grained access. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [DEA-C01 Course #9: AWS Lake Formation: Data Lake Governance and Fine-Grained Access](https://www.youtube.com/watch?v=m6ennBu0cTA) | StackLessons | 2026-05 | Review data lake governance and fine-grained access. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Lake Formation: Managing Permissions Through LF-Tags](https://www.youtube.com/watch?v=9kpkfz9QVGk) | DataEng Uncomplicated | Study LF-Tag-based permissions with an independent walkthrough. |
-| [How AWS Lake Formation Cross Account Feature Works](https://www.youtube.com/watch?v=MJ9_hsCk52w) | Amazon Web Services | Trace the basic mechanics of a cross-account grant. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Lake Formation: Managing Permissions Through LF-Tags](https://www.youtube.com/watch?v=9kpkfz9QVGk) | DataEng Uncomplicated | 2022-01 | Study LF-Tag-based permissions with an independent walkthrough. |
+| [How AWS Lake Formation Cross Account Feature Works](https://www.youtube.com/watch?v=MJ9_hsCk52w) | Amazon Web Services | 2020-10 | Trace the basic mechanics of a cross-account grant. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Simplify cross-account data sharing with AWS Lake Formation & AWS Orginization \| Amazon Web Services](https://www.youtube.com/watch?v=S-Mdcmq6oPM) | Amazon Web Services | See a Lake Formation sharing and permissions example. |
-| [AWS Lake Formation Redshift Datashare Management](https://aws.amazon.com/video/watch/7f473d80087/) | Amazon Web Services | Follow a governed Redshift sharing example with Lake Formation. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Simplify cross-account data sharing with AWS Lake Formation & AWS Orginization \| Amazon Web Services](https://www.youtube.com/watch?v=S-Mdcmq6oPM) | Amazon Web Services | 2022-05 | See a Lake Formation sharing and permissions example. |
+| [AWS Lake Formation Redshift Datashare Management](https://aws.amazon.com/video/watch/7f473d80087/) | Amazon Web Services | 2024-11 | Follow a governed Redshift sharing example with Lake Formation. |
 
 ## DevOps and infrastructure as code
 
-Review principal, data resource, grantable privileges and effective access. Keep tests for intended grants and unexpected direct data paths. [CloudFormation Lake Formation permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lakeformation-principalpermissions.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review principal, data resource, grantable privileges and effective access. Keep tests for intended grants and unexpected direct data paths. | [CloudFormation Lake Formation permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lakeformation-principalpermissions.html) |
+| Terraform AWS provider | Review the principal, resource and grant options with the data owner. Check IAM separately from Lake Formation permissions. | [Terraform lakeformation_permissions](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lakeformation_permissions) |
+| AWS CLI and SDK | Inspect the request and response for `list-permissions`. Compare service state and identifiers with those expected in the worked example. | [CLI list-permissions](https://docs.aws.amazon.com/cli/latest/reference/lakeformation/list-permissions.html) · [Boto3 lakeformation](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/lakeformation.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation Lake Formation permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lakeformation-principalpermissions.html) |
 
 ## Security and enterprise architecture
 
-Assign grant, revocation and audit ownership. Keep results separately governed and restrict where people can query sensitive data. [Lake Formation security](https://docs.aws.amazon.com/lake-formation/latest/dg/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign grant, revocation and audit ownership. Keep results separately governed and restrict where people can query sensitive data. [Lake Formation security](https://docs.aws.amazon.com/lake-formation/latest/dg/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace the permissions for one Athena query. |
-| 2 | Choose a name-based or tag-based grant fixture. |
-| 3 | Explain why seeing the catalog entry alone is weak evidence of access. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace the permissions for one Athena query. |
+| 2 | Work through the example | Choose a name-based or tag-based grant fixture. |
+| 3 | Check operational evidence | Explain why seeing the catalog entry alone is weak evidence of access. |
 
 ## Start-here bookmarks
 

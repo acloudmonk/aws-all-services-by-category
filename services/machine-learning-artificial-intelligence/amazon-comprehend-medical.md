@@ -40,10 +40,10 @@ Consider a second fictional input with placeholder `[[DEMO_NAME]]` and an invent
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Candidate looks affirmative in downstream search | Review negation traits and the exact substring. Check whether serialization dropped traits or converted an unknown state into a positive assertion. [AWS guidance](https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-entitiesv2.html) |
-| A batch includes fewer outputs than source files | Match source keys with the job result record and check missing rows against the batch status and quotas. Review every failed item before using the aggregated output. [AWS guidance](https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-batchapi.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Candidate looks affirmative in downstream search | Review negation traits and the exact substring. Check whether serialization dropped traits or converted an unknown state into a positive assertion. | [AWS guidance](https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-entitiesv2.html) |
+| A batch includes fewer outputs than source files | Match source keys with the job result record and check missing rows against the batch status and quotas. Review every failed item before using the aggregated output. | [AWS guidance](https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-batchapi.html) |
 
 ## Videos and training
 
@@ -51,32 +51,37 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Comprehend Medical Overview and Demo: Extract Insights from Health Text \| AWS For Everyone](https://www.youtube.com/watch?v=-9wCZQ6L9FY) | Sahil Mahajan | Follow entity extraction from a sample note and inspect the structure. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Comprehend Medical Overview and Demo: Extract Insights from Health Text \| AWS For Everyone](https://www.youtube.com/watch?v=-9wCZQ6L9FY) | Sahil Mahajan | 2024-12 | Follow entity extraction from a sample note and inspect the structure. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Comprehend Medical: Demo, Pricing, Data Limits \| AWS Tutorial](https://www.youtube.com/watch?v=McNnTATa0As) | Probabilistically | See a demo and consult current AWS pages for pricing and limits. |
-| [Extract Health Data - Amazon Comprehend Medical - AWS Online Tech Talks](https://www.youtube.com/watch?v=YPmU8vsDwXE) | AWS Developers | Review an AWS technical session on entity extraction and the healthcare text workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Comprehend Medical: Demo, Pricing, Data Limits \| AWS Tutorial](https://www.youtube.com/watch?v=McNnTATa0As) | Probabilistically | 2021-06 | See a demo and consult current AWS pages for pricing and limits. |
+| [Extract Health Data - Amazon Comprehend Medical - AWS Online Tech Talks](https://www.youtube.com/watch?v=YPmU8vsDwXE) | AWS Developers | 2022-03 | Review an AWS technical session on entity extraction and the healthcare text workflow. |
 
 ## DevOps and infrastructure as code
 
-Version schemas, confidence routing and source-span checks. Preserve note and model identifiers and check replay handling before updating an index. [DetectEntitiesV2 operation](https://docs.aws.amazon.com/comprehend-medical/latest/api/API_DetectEntitiesV2.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version schemas, confidence routing and source-span checks. Preserve note and model identifiers and check replay handling before updating an index. | [DetectEntitiesV2 operation](https://docs.aws.amazon.com/comprehend-medical/latest/api/API_DetectEntitiesV2.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [DetectEntitiesV2 operation](https://docs.aws.amazon.com/comprehend-medical/latest/api/API_DetectEntitiesV2.html) |
 
 ## Security and enterprise architecture
 
-Restrict input and output records to authorized reviewers. Define access auditing, retention and review responsibility. Use synthetic notes for testing. [Comprehend Medical security](https://docs.aws.amazon.com/comprehend-medical/latest/dev/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Restrict input and output records to authorized reviewers. Define access auditing, retention and review responsibility. Use synthetic notes for testing. [Comprehend Medical security](https://docs.aws.amazon.com/comprehend-medical/latest/dev/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Trace offsets and the negation flag. |
-| 2 | Compare one entity and one terminology suggestion. |
-| 3 | Explain when a reviewer must accept or correct the extraction. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Trace offsets and the negation flag. |
+| 2 | Work through the example | Compare one entity and one terminology suggestion. |
+| 3 | Check operational evidence | Explain when a reviewer must accept or correct the extraction. |
 
 ## Start-here bookmarks
 

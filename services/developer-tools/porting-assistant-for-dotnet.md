@@ -33,35 +33,40 @@ The worksheet predicts which tests must pass and which dependency requires manua
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Compatibility report is green but the app fails on startup | Check reflection, runtime bindings, configuration, native dependencies and environment-specific behavior with a controlled fixture. [Reference](https://docs.aws.amazon.com/portingassistant/latest/userguide/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Compatibility report is green but the app fails on startup | Check reflection, runtime bindings, configuration, native dependencies and environment-specific behavior with a controlled fixture. | [Reference](https://docs.aws.amazon.com/portingassistant/latest/userguide/) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Porting Assistant for .NET](https://www.youtube.com/watch?v=mMu7qahc9-0) | Amazon Web Services | Compatibility assessment overview. |
-| [AWS for the .NET Developer - Porting Assistant for .NET](https://www.youtube.com/watch?v=a3PI3klFtk8) | Isaac Levin | Assessment and migration review in a .NET project. |
-| [Modernize your Microsoft workloads on AWS \| Amazon Web Services](https://www.youtube.com/watch?v=5puNUpDclCI) | Amazon Web Services | Related application modernization options and lifecycle. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Porting Assistant for .NET](https://www.youtube.com/watch?v=mMu7qahc9-0) | Amazon Web Services | 2020-08 | Compatibility assessment overview. |
+| [AWS for the .NET Developer - Porting Assistant for .NET](https://www.youtube.com/watch?v=a3PI3klFtk8) | Isaac Levin | 2022-12 | Assessment and migration review in a .NET project. |
+| [Modernize your Microsoft workloads on AWS \| Amazon Web Services](https://www.youtube.com/watch?v=5puNUpDclCI) | Amazon Web Services | 2024-08 | Related application modernization options and lifecycle. |
 
 ## DevOps and infrastructure as code
 
-Pin package and target framework changes in small commits and retain parity tests and rollback capability. [Porting Assistant user guide](https://docs.aws.amazon.com/portingassistant/latest/userguide/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Pin package and target framework changes in small commits and retain parity tests and rollback capability. | [Porting Assistant user guide](https://docs.aws.amazon.com/portingassistant/latest/userguide/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Porting Assistant user guide](https://docs.aws.amazon.com/portingassistant/latest/userguide/) |
 
 ## Security and enterprise architecture
 
-Review what source or diagnostic material the tool accesses and use synthetic payloads. Plan dependency maintenance ownership. [Porting Assistant documentation](https://docs.aws.amazon.com/portingassistant/latest/userguide/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Review what source or diagnostic material the tool accesses and use synthetic payloads. Plan dependency maintenance ownership. [Porting Assistant documentation](https://docs.aws.amazon.com/portingassistant/latest/userguide/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Classify three package migration choices. |
-| 2 | Choose runtime tests for the report fixture. |
-| 3 | Explain what a compatibility score leaves for review. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Classify three package migration choices. |
+| 2 | Work through the example | Choose runtime tests for the report fixture. |
+| 3 | Check operational evidence | Explain what a compatibility score leaves for review. |
 
 ## Start-here bookmarks
 

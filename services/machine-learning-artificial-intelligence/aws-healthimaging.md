@@ -36,9 +36,9 @@ The two valid records contribute to the expected mock series. The rejected recor
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Completed job has fewer usable image sets | Inspect the import manifest, source paths and object-specific errors. Check that the intended study and series identifiers and access scope are used for lookup. [AWS guidance](https://docs.aws.amazon.com/healthimaging/latest/devguide/get-dicom-import-job.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Completed job has fewer usable image sets | Inspect the import manifest, source paths and object-specific errors. Check that the intended study and series identifiers and access scope are used for lookup. | [AWS guidance](https://docs.aws.amazon.com/healthimaging/latest/devguide/get-dicom-import-job.html) |
 
 ## Videos and training
 
@@ -46,37 +46,44 @@ Use public recordings as viewing material. Check documentation for current behav
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS HealthImaging: Cloud-Native Medical Imaging Solution](https://aws.amazon.com/video/watch/1135fc1fb03/) | Amazon Web Services | Identify the relationship between image data stores and consumers. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS HealthImaging: Cloud-Native Medical Imaging Solution](https://aws.amazon.com/video/watch/1135fc1fb03/) | Amazon Web Services | 2024-11 | Identify the relationship between image data stores and consumers. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon HealthImaging Overview and Demo: Revolutionizing Healthcare with AI \| AWS For Everyone](https://www.youtube.com/watch?v=CB_ofeGsvhg) | Sahil Mahajan | Use a separate demonstration to orient to import and access controls. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon HealthImaging Overview and Demo: Revolutionizing Healthcare with AI \| AWS For Everyone](https://www.youtube.com/watch?v=CB_ofeGsvhg) | Sahil Mahajan | 2024-11 | Use a separate demonstration to orient to import and access controls. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Demo: Medical Imaging in the cloud with AWS HealthImaging \| Amazon Web Services](https://www.youtube.com/watch?v=U4uApiTaowg) | Amazon Web Services | Follow the AWS imaging integration walkthrough. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Demo: Medical Imaging in the cloud with AWS HealthImaging \| Amazon Web Services](https://www.youtube.com/watch?v=U4uApiTaowg) | Amazon Web Services | 2024-03 | Follow the AWS imaging integration walkthrough. |
 
 ## DevOps and infrastructure as code
 
-Version the import specification and manifest contract. Tie source and output prefixes to a reviewed data store and service role. [HealthImaging StartDICOMImportJob](https://docs.aws.amazon.com/healthimaging/latest/APIReference/API_StartDICOMImportJob.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version the import specification and manifest contract. Tie source and output prefixes to a reviewed data store and service role. | [HealthImaging StartDICOMImportJob](https://docs.aws.amazon.com/healthimaging/latest/APIReference/API_StartDICOMImportJob.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved healthimaging design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-healthimaging-datastore.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-datastore`. Compare service state and identifiers with those expected in the worked example. | [CLI get-datastore](https://docs.aws.amazon.com/cli/latest/reference/medical-imaging/get-datastore.html) · [Boto3 medical-imaging](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/medical-imaging.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [HealthImaging StartDICOMImportJob](https://docs.aws.amazon.com/healthimaging/latest/APIReference/API_StartDICOMImportJob.html) |
 
 ## Security and enterprise architecture
 
-Restrict image and metadata access separately from administrative job permissions. Use only synthetic QA fixtures and assign owners for failures, retention, and viewer authorization. [HealthImaging security](https://docs.aws.amazon.com/healthimaging/latest/devguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Restrict image and metadata access separately from administrative job permissions. Use only synthetic QA fixtures and assign owners for failures, retention, and viewer authorization. [HealthImaging security](https://docs.aws.amazon.com/healthimaging/latest/devguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map a mock study and series to expected import output. |
-| 2 | Read one success and one failure from the fixture. |
-| 3 | Define a retry and viewer access test. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map a mock study and series to expected import output. |
+| 2 | Work through the example | Read one success and one failure from the fixture. |
+| 3 | Check operational evidence | Define a retry and viewer access test. |
 
 ## Start-here bookmarks
 

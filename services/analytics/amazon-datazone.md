@@ -38,9 +38,9 @@ The fixture can identify the correct catalog asset and distinguish a pending sub
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Subscription is approved but the query is denied | Check the subscriber project and environment identity, asset publication state, the grant's fulfillment, and the integration's permission layers. [AWS guidance](https://docs.aws.amazon.com/datazone/latest/userguide/discover-subscribe-consume-data.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Subscription is approved but the query is denied | Check the subscriber project and environment identity, asset publication state, the grant's fulfillment, and the integration's permission layers. | [AWS guidance](https://docs.aws.amazon.com/datazone/latest/userguide/discover-subscribe-consume-data.html) |
 
 ## Videos and training
 
@@ -48,38 +48,45 @@ Use public recordings as viewing material. Consult the AWS documentation for cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to Amazon DataZone \| Amazon Web Services](https://www.youtube.com/watch?v=4bSM12nPynE) | Amazon Web Services | Orient yourself to business catalogs and data consumers. |
-| [What is Amazon DataZone? \| Amazon Web Services](https://www.youtube.com/watch?v=CnWuS-KNjPM) | Amazon Web Services | Connect domains, data producers, and consumers. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon DataZone \| Amazon Web Services](https://www.youtube.com/watch?v=4bSM12nPynE) | Amazon Web Services | 2023-10 | Orient yourself to business catalogs and data consumers. |
+| [What is Amazon DataZone? \| Amazon Web Services](https://www.youtube.com/watch?v=CnWuS-KNjPM) | Amazon Web Services | 2023-10 | Connect domains, data producers, and consumers. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [How to Publish AWS Glue Tables to Amazon DataZone \| Amazon Web Services](https://www.youtube.com/watch?v=JiaIL7ftMH0) | Amazon Web Services | See how a producer publishes an asset to the catalog. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [How to Publish AWS Glue Tables to Amazon DataZone \| Amazon Web Services](https://www.youtube.com/watch?v=JiaIL7ftMH0) | Amazon Web Services | 2023-10 | See how a producer publishes an asset to the catalog. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Build a data catalog solution for both business and technical users with Amazon DataZone & AWS Glue](https://www.youtube.com/watch?v=33Ixkts1FZw) | Amazon Web Services | Walk through a data governance use case. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Build a data catalog solution for both business and technical users with Amazon DataZone & AWS Glue](https://www.youtube.com/watch?v=33Ixkts1FZw) | Amazon Web Services | 2024-04 | Walk through a data governance use case. |
 
 ## DevOps and infrastructure as code
 
-Review domain and project ownership, environment configuration and technical metadata sources. Keep review and access evidence attached to the asset lifecycle. [CloudFormation DataZone Project](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datazone-project.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review domain and project ownership, environment configuration and technical metadata sources. Keep review and access evidence attached to the asset lifecycle. | [CloudFormation DataZone Project](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datazone-project.html) |
+| Terraform AWS provider | Review the domain, project ownership and any dependent environment or subscription setup. | [Terraform datazone_project](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/datazone_project) |
+| AWS CLI and SDK | Inspect the request and response for `get-project`. Compare service state and identifiers with those expected in the worked example. | [CLI get-project](https://docs.aws.amazon.com/cli/latest/reference/datazone/get-project.html) · [Boto3 datazone](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/datazone.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation DataZone Project](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-datazone-project.html) |
 
 ## Security and enterprise architecture
 
-Limit publisher and grant permissions and treat raw data as a separately governed asset. Document revocation and who audits access or updates business definitions. [DataZone security](https://docs.aws.amazon.com/datazone/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit publisher and grant permissions and treat raw data as a separately governed asset. Document revocation and who audits access or updates business definitions. [DataZone security](https://docs.aws.amazon.com/datazone/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Write owner, grain and freshness metadata. |
-| 2 | Walk a subscription approval and grant check. |
-| 3 | Explain what the consumer can inspect before receiving data access. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Write owner, grain and freshness metadata. |
+| 2 | Work through the example | Walk a subscription approval and grant check. |
+| 3 | Check operational evidence | Explain what the consumer can inspect before receiving data access. |
 
 ## Start-here bookmarks
 

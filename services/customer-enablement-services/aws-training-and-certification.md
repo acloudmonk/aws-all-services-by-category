@@ -45,10 +45,10 @@ The learner produces three reviewed artifacts and can explain a trade-off in eac
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Courses are complete and scenario reasoning remains weak | Compare artifacts with the learning objective. Replace some review time with an independently explained design or troubleshooting case and capture what evidence supports the decision. [AWS guidance](https://aws.amazon.com/certification/certification-prep/) |
-| The exam guide changes while you are studying | Compare the currently published exam guide with the version used to draft the study plan. Map existing artifacts to the revised objectives and schedule a new exercise for uncovered concepts. [AWS guidance](https://aws.amazon.com/certification/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Courses are complete and scenario reasoning remains weak | Compare artifacts with the learning objective. Replace some review time with an independently explained design or troubleshooting case and capture what evidence supports the decision. | [AWS guidance](https://aws.amazon.com/certification/certification-prep/) |
+| The exam guide changes while you are studying | Compare the currently published exam guide with the version used to draft the study plan. Map existing artifacts to the revised objectives and schedule a new exercise for uncovered concepts. | [AWS guidance](https://aws.amazon.com/certification/) |
 
 ## Videos and training
 
@@ -58,42 +58,47 @@ Learning tools, exam versions, pricing and renewal options can change. Use the c
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Build your career in the cloud with AWS Skill Builder \| Amazon Web Services](https://www.youtube.com/watch?v=sxGwfc46wPs) | Amazon Web Services | Orient yourself to the Skill Builder learning formats and career pathways. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Build your career in the cloud with AWS Skill Builder \| Amazon Web Services](https://www.youtube.com/watch?v=sxGwfc46wPs) | Amazon Web Services | 2023-07 | Orient yourself to the Skill Builder learning formats and career pathways. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Cloud Quest 2.0 \| Amazon Web Services](https://www.youtube.com/watch?v=JnPkam4giq8) | Amazon Web Services | Compare scenario-based Cloud Quest activities with a repository design exercise. |
-| [Build Skills Through Immersive AI-Powered Simulations with AWS SimuLearn \| Amazon Web Services](https://www.youtube.com/watch?v=eQMF1Du4y94) | Amazon Web Services | See how a simulated case tests the steps a learner would take. |
-| [AWS Digital Classroom: Flexible Cloud Training](https://aws.amazon.com/video/watch/e72b7fe41bd/) | Amazon Web Services | Compare Digital Classroom instruction and pacing with self-guided study. |
-| [How to maintain your AWS Certification \| Amazon Web Services](https://www.youtube.com/watch?v=6LvmvtdZb3U) | Amazon Web Services | Review renewal options and verify the current route for the chosen certification. |
-| [AWS Cloud Quest: Recertify Cloud Practitioner](https://aws.amazon.com/video/watch/807e9b7139c/) | Amazon Web Services | Review the Cloud Practitioner-specific renewal path and confirm current eligibility in AWS guidance. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Cloud Quest 2.0 \| Amazon Web Services](https://www.youtube.com/watch?v=JnPkam4giq8) | Amazon Web Services | 2026-08 | Compare scenario-based Cloud Quest activities with a repository design exercise. |
+| [Build Skills Through Immersive AI-Powered Simulations with AWS SimuLearn \| Amazon Web Services](https://www.youtube.com/watch?v=eQMF1Du4y94) | Amazon Web Services | 2024-07 | See how a simulated case tests the steps a learner would take. |
+| [AWS Digital Classroom: Flexible Cloud Training](https://aws.amazon.com/video/watch/e72b7fe41bd/) | Amazon Web Services | 2024-11 | Compare Digital Classroom instruction and pacing with self-guided study. |
+| [How to maintain your AWS Certification \| Amazon Web Services](https://www.youtube.com/watch?v=6LvmvtdZb3U) | Amazon Web Services | 2026-06 | Review renewal options and verify the current route for the chosen certification. |
+| [AWS Cloud Quest: Recertify Cloud Practitioner](https://aws.amazon.com/video/watch/807e9b7139c/) | Amazon Web Services | 2024-11 | Review the Cloud Practitioner-specific renewal path and confirm current eligibility in AWS guidance. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Escape Room: Exam Prep for AWS Certified AI Practitioner \| Amazon Web Services](https://www.youtube.com/watch?v=0XKgyQ8yCas) | Amazon Web Services | Use a certification prep activity to identify gaps and compare it with your own review artifacts. |
-| [AWS Solutions Architect Certification: How to prepare](https://www.youtube.com/watch?v=58MYl3hBxxM) | Unus AWS | Review an independent study plan and use the current exam guide for tested domains. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Escape Room: Exam Prep for AWS Certified AI Practitioner \| Amazon Web Services](https://www.youtube.com/watch?v=0XKgyQ8yCas) | Amazon Web Services | 2024-09 | Use a certification prep activity to identify gaps and compare it with your own review artifacts. |
+| [AWS Solutions Architect Certification: How to prepare](https://www.youtube.com/watch?v=58MYl3hBxxM) | Unus AWS | 2023-07 | Review an independent study plan and use the current exam guide for tested domains. |
 
 ## DevOps and infrastructure as code
 
-Version the study objectives, environment assumptions, source links and sample outputs. Use repeatable account-free exercises and update references when tools or exam guides change. [AWS Training learning resources](https://aws.amazon.com/training/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version the study objectives, environment assumptions, source links and sample outputs. Use repeatable account-free exercises and update references when tools or exam guides change. | [AWS Training learning resources](https://aws.amazon.com/training/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS Training learning resources](https://aws.amazon.com/training/) |
 
 ## Security and enterprise architecture
 
-Use approved practice content. Keep personal candidate information and results out of public materials and document which learning artifacts may be shared. [AWS Certification policies](https://aws.amazon.com/certification/policies/before-testing/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Use approved practice content. Keep personal candidate information and results out of public materials and document which learning artifacts may be shared. [AWS Certification policies](https://aws.amazon.com/certification/policies/before-testing/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Select three outcomes and the AWS sources that support them. |
-| 2 | Complete one local or design task per topic and keep the decision evidence. |
-| 3 | Use the results and official exam guide to create a targeted review plan. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Select three outcomes and the AWS sources that support them. |
+| 2 | Work through the example | Complete one local or design task per topic and keep the decision evidence. |
+| 3 | Check operational evidence | Use the results and official exam guide to create a targeted review plan. |
 
 ## Start-here bookmarks
 

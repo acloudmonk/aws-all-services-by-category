@@ -51,11 +51,11 @@ Independent queues isolate normal processing lag. They add message copies and op
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Topic accepts the publish but one subscriber receives nothing | Check if the subscription is active, then compare filter scope, actual attributes or body, field names, and types. Account for filter policy propagation before attributing behavior to new rules. [Subscription filtering](https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html) |
-| Delivery failed to an encrypted SQS queue | Check the SQS resource policy with the topic as source and the applicable KMS key policy. Compare delivery metrics and subscription DLQ evidence. [SNS server-side encryption](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html) |
-| Consumer cannot find the event fields | Determine whether it receives the SNS envelope or raw message, then inspect what the consumer parses. Check publishing or input transformation separately. [Raw message delivery](https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Topic accepts the publish but one subscriber receives nothing | Check if the subscription is active, then compare filter scope, actual attributes or body, field names, and types. Account for filter policy propagation before attributing behavior to new rules. | [Subscription filtering](https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html) |
+| Delivery failed to an encrypted SQS queue | Check the SQS resource policy with the topic as source and the applicable KMS key policy. Compare delivery metrics and subscription DLQ evidence. | [SNS server-side encryption](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html) |
+| Consumer cannot find the event fields | Determine whether it receives the SNS envelope or raw message, then inspect what the consumer parses. Check publishing or input transformation separately. | [Raw message delivery](https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.html) |
 
 ## Videos and training
 
@@ -63,44 +63,51 @@ Use public recordings as viewing material. Check the current AWS documentation f
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [What is AWS SNS (Simple Notification Service)? (1/13)](https://www.youtube.com/watch?v=bktTomENEX8) | Be A Better Dev | Publish/subscribe and topic concepts from an independent creator. |
-| [AWS SNS Explained: Send Notifications & Trigger Lambda](https://www.youtube.com/watch?v=6RiogPIMrdU) | AWS with Jaymit | Topic creation and Lambda delivery workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [What is AWS SNS (Simple Notification Service)? (1/13)](https://www.youtube.com/watch?v=bktTomENEX8) | Be A Better Dev | 2020-10 | Publish/subscribe and topic concepts from an independent creator. |
+| [AWS SNS Explained: Send Notifications & Trigger Lambda](https://www.youtube.com/watch?v=6RiogPIMrdU) | AWS with Jaymit | 2026-06 | Topic creation and Lambda delivery workflow. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Message Filtering using AWS SNS Filter Policy \| Overview](https://www.youtube.com/watch?v=HmJ8GSlDTnA) | Be A Better Dev | Subscription filter policy behavior. |
-| [Creating an AWS SNS Subscription Filter Policy (9/13)](https://www.youtube.com/watch?v=ezrHUimmkzo) | Be A Better Dev | Configure a filter policy in a worked example and compare with the current message-body scope docs. |
-| [Why aren't messages from my Amazon SNS topic being delivered to my Amazon SQS encrypted queue?](https://www.youtube.com/watch?v=EwNRmMcKrBo) | Amazon Web Services | Diagnose delivery to an encrypted SQS queue. |
-| [How do I configure my cross-account Amazon SQS endpoint to an Amazon SNS topic?](https://www.youtube.com/watch?v=xIcNTObKIuc) | Amazon Web Services | Cross-account topic and queue policy configuration. |
-| [Day 449 \| AWS SNS Standard vs FIFO Explained 🔥 \| What’s the Real Difference? \| AWS SNS Tutorial](https://www.youtube.com/watch?v=-vZ3smc5Nzg) | CloudFolks HUB English | Independent comparison of Standard and FIFO topics. Confirm endpoint support and ordering in the current SNS documentation. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Message Filtering using AWS SNS Filter Policy \| Overview](https://www.youtube.com/watch?v=HmJ8GSlDTnA) | Be A Better Dev | 2019-09 | Subscription filter policy behavior. |
+| [Creating an AWS SNS Subscription Filter Policy (9/13)](https://www.youtube.com/watch?v=ezrHUimmkzo) | Be A Better Dev | 2020-10 | Configure a filter policy in a worked example and compare with the current message-body scope docs. |
+| [Why aren't messages from my Amazon SNS topic being delivered to my Amazon SQS encrypted queue?](https://www.youtube.com/watch?v=EwNRmMcKrBo) | Amazon Web Services | 2025-11 | Diagnose delivery to an encrypted SQS queue. |
+| [How do I configure my cross-account Amazon SQS endpoint to an Amazon SNS topic?](https://www.youtube.com/watch?v=xIcNTObKIuc) | Amazon Web Services | 2025-04 | Cross-account topic and queue policy configuration. |
+| [Day 449 \| AWS SNS Standard vs FIFO Explained 🔥 \| What’s the Real Difference? \| AWS SNS Tutorial](https://www.youtube.com/watch?v=-vZ3smc5Nzg) | CloudFolks HUB English | 2026-03 | Independent comparison of Standard and FIFO topics. Confirm endpoint support and ordering in the current SNS documentation. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Back to Basics: Building Fan-Out Serverless Architectures Using SNS, SQS and Lambda](https://www.youtube.com/watch?v=CEj0yyubNgQ) | Amazon Web Services | Fan-out with independent queues and Lambda consumers. |
-| [Day 47: Integrating AWS SQS and SNS for Reliable Messaging \| 100 Days of Cloud (AWS)](https://www.youtube.com/watch?v=XZjQmCv_NcE) | CloudRider | Independent SNS-to-SQS integration walkthrough. |
-| [Event-Driven Architecture with AWS Services](https://aws.amazon.com/video/watch/39babe11395/) | Amazon Web Services | Compare SNS fan-out with other components of an event-driven design. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Back to Basics: Building Fan-Out Serverless Architectures Using SNS, SQS and Lambda](https://www.youtube.com/watch?v=CEj0yyubNgQ) | Amazon Web Services | 2024-08 | Fan-out with independent queues and Lambda consumers. |
+| [Day 47: Integrating AWS SQS and SNS for Reliable Messaging \| 100 Days of Cloud (AWS)](https://www.youtube.com/watch?v=XZjQmCv_NcE) | CloudRider | 2026-01 | Independent SNS-to-SQS integration walkthrough. |
+| [Event-Driven Architecture with AWS Services](https://aws.amazon.com/video/watch/39babe11395/) | Amazon Web Services | 2024-11 | Compare SNS fan-out with other components of an event-driven design. |
 
 ## DevOps and infrastructure as code
 
-Review `Endpoint`, `Protocol`, `FilterPolicyScope`, `RawMessageDelivery`, and `RedrivePolicy` together in the subscription definition. Keep a matching queue policy scoped to the topic ARN and test fixture payloads when changing filters or envelope shape. [CloudFormation SNS Subscription](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sns-subscription.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review `Endpoint`, `Protocol`, `FilterPolicyScope`, `RawMessageDelivery`, and `RedrivePolicy` together in the subscription definition. Keep a matching queue policy scoped to the topic ARN and test fixture payloads when changing filters or envelope shape. | [CloudFormation SNS Subscription](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sns-subscription.html) |
+| Terraform AWS provider | Review endpoint, protocol, filter policy and raw-message delivery. Verify expected matches against example events. | [Terraform sns_topic_subscription](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sns_topic_subscription) |
+| AWS CLI and SDK | Inspect filter policy scope and endpoint state, then compare synthetic message attributes and body against the subscription filter. | [CLI get-subscription-attributes](https://docs.aws.amazon.com/cli/latest/reference/sns/get-subscription-attributes.html) · [Boto3 sns](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/sns.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation SNS Subscription](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sns-subscription.html) |
 
 ## Security and enterprise architecture
 
-Control who may publish, create subscriptions, and read DLQs. Review subscriber-side queue and encryption policy as well as topic permissions. Assign ownership for notification contract changes and recovery. Use separate consumption queues and a stable event ID when a repeat delivery could trigger an external notification twice. [SNS security](https://docs.aws.amazon.com/sns/latest/dg/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Control who may publish, create subscriptions, and read DLQs. Review subscriber-side queue and encryption policy as well as topic permissions. Assign ownership for notification contract changes and recovery. Use separate consumption queues and a stable event ID when a repeat delivery could trigger an external notification twice. [SNS security](https://docs.aws.amazon.com/sns/latest/dg/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Predict which subscribers receive web, store, and malformed event fixtures. |
-| 2 | Draw the scope of publish, delivery, and consumer permissions for the two queues. |
-| 3 | Distinguish a filtered message, delivery failure, and failure processing a message already in SQS. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Predict which subscribers receive web, store, and malformed event fixtures. |
+| 2 | Work through the example | Draw the scope of publish, delivery, and consumer permissions for the two queues. |
+| 3 | Check operational evidence | Distinguish a filtered message, delivery failure, and failure processing a message already in SQS. |
 
 ## Start-here bookmarks
 

@@ -49,11 +49,11 @@ Only a reader that accepts the approved ciphertext version and verifies the expe
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Decryption works but the application receives an unexpected document | Check that the application verifies the required context and source identity before accepting plaintext. Compare the expected purpose and environment against the authenticated metadata. [AWS guidance](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/best-practices.html) |
-| Upgrade breaks decryption of archived exports | Compare ciphertext format, commitment policy, wrapping key access, and reader version. Reconcile the fixture against the approved migration plan before moving more traffic. [AWS guidance](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/migrate-commitment-policy.html) |
-| Object payload is available but the client rejects it | Check whether the payload was written by the S3 Encryption Client version the reader accepts. Compare SDK support, keyring configuration and metadata rather than relying on object availability alone. [AWS guidance](https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/what-is-s3-encryption-client.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Decryption works but the application receives an unexpected document | Check that the application verifies the required context and source identity before accepting plaintext. Compare the expected purpose and environment against the authenticated metadata. | [AWS guidance](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/best-practices.html) |
+| Upgrade breaks decryption of archived exports | Compare ciphertext format, commitment policy, wrapping key access, and reader version. Reconcile the fixture against the approved migration plan before moving more traffic. | [AWS guidance](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/migrate-commitment-policy.html) |
+| Object payload is available but the client rejects it | Check whether the payload was written by the S3 Encryption Client version the reader accepts. Compare SDK support, keyring configuration and metadata rather than relying on object availability alone. | [AWS guidance](https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/what-is-s3-encryption-client.html) |
 
 ## Videos and training
 
@@ -61,38 +61,43 @@ The videos cover envelope encryption, the general SDK and the S3 client. For the
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2022 - Protecting secrets, keys, and data: Cryptography for the long term (SEC403)](https://www.youtube.com/watch?v=9vr3oMODIUE) | AWS Events | Review AWS cryptography design choices and data durability as architecture background. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2022 - Protecting secrets, keys, and data: Cryptography for the long term (SEC403)](https://www.youtube.com/watch?v=9vr3oMODIUE) | AWS Events | 2022-12 | Review AWS cryptography design choices and data durability as architecture background. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Envelope Encryption Explained \| Data Encryption Keys (DEK) & KMS](https://www.youtube.com/watch?v=OPCzAwY3Wj4) | CloudWolf AWS | Use this related envelope-encryption explanation to distinguish a data key from the wrapping key. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Envelope Encryption Explained \| Data Encryption Keys (DEK) & KMS](https://www.youtube.com/watch?v=OPCzAwY3Wj4) | CloudWolf AWS | 2025-08 | Use this related envelope-encryption explanation to distinguish a data key from the wrapping key. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Encryption SDK - Demo](https://www.youtube.com/watch?v=fnntkqo7qi0) | Enlear Academy | Follow an Encryption SDK encrypt and decrypt demo and identify the wrapping-key dependency. |
-| [Amazon S3 Encryption Client for .NET](https://www.youtube.com/watch?v=oUB3ObTKG4A) | Amazon Web Services | Review the .NET S3 Encryption Client workflow. Check current version interoperability before choosing a reader. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Encryption SDK - Demo](https://www.youtube.com/watch?v=fnntkqo7qi0) | Enlear Academy | 2020-01 | Follow an Encryption SDK encrypt and decrypt demo and identify the wrapping-key dependency. |
+| [Amazon S3 Encryption Client for .NET](https://www.youtube.com/watch?v=oUB3ObTKG4A) | Amazon Web Services | 2019-10 | Review the .NET S3 Encryption Client workflow. Check current version interoperability before choosing a reader. |
 
 ## DevOps and infrastructure as code
 
-Pin supported library versions and define allowed wrapping keys, commitment policy, expected context and format migration checks under version control. Use synthetic ciphertext fixtures for testing and keep production keys outside source control. [AWS Encryption SDK configuration](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/configure.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Pin supported library versions and define allowed wrapping keys, commitment policy, expected context and format migration checks under version control. Use synthetic ciphertext fixtures for testing and keep production keys outside source control. | [AWS Encryption SDK configuration](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/configure.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [AWS Encryption SDK configuration](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/configure.html) |
 
 ## Security and enterprise architecture
 
-Separate encryption and decrypt roles, document context and retention, and avoid secrets in metadata. Review the trust boundary of any application that decrypts data and who can change its wrapping-key configuration. [AWS Encryption SDK best practices](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/best-practices.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Separate encryption and decrypt roles, document context and retention, and avoid secrets in metadata. Review the trust boundary of any application that decrypts data and who can change its wrapping-key configuration. [AWS Encryption SDK best practices](https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/best-practices.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Choose the library for a file, an object-oriented client, and a database item. |
-| 2 | Tell a context mismatch apart from an incompatible ciphertext format. |
-| 3 | Write a rollout order that preserves access to previous exports and can be reversed. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Choose the library for a file, an object-oriented client, and a database item. |
+| 2 | Work through the example | Tell a context mismatch apart from an incompatible ciphertext format. |
+| 3 | Check operational evidence | Write a rollout order that preserves access to previous exports and can be reversed. |
 
 ## Start-here bookmarks
 

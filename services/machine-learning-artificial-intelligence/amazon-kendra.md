@@ -37,9 +37,9 @@ Both users can discover the allowed policy. Only the warehouse operator can rece
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Restricted title appears in search | Verify the source document permissions, identity mapping and user-context request. Check source sync before adjusting relevance settings. [AWS guidance](https://docs.aws.amazon.com/kendra/latest/dg/user-context-filter.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Restricted title appears in search | Verify the source document permissions, identity mapping and user-context request. Check source sync before adjusting relevance settings. | [AWS guidance](https://docs.aws.amazon.com/kendra/latest/dg/user-context-filter.html) |
 
 ## Videos and training
 
@@ -49,37 +49,44 @@ The listed recordings show historical onboarding. Apply the relevance and access
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Kendra: Intelligent Enterprise Search Solution](https://aws.amazon.com/video/watch/44a75409319/) | Amazon Web Services | Orient yourself to the enterprise search pipeline. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Kendra: Intelligent Enterprise Search Solution](https://aws.amazon.com/video/watch/44a75409319/) | Amazon Web Services | 2024-11 | Orient yourself to the enterprise search pipeline. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AIF-C01 AWS Certified AI Practitioner : Building & Creating Index for Searching with Kendra - Part 5](https://www.youtube.com/watch?v=xULl0e0kr3Y) | Cloud Guru Amit | See index creation and compare the role of a source connector. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AIF-C01 AWS Certified AI Practitioner : Building & Creating Index for Searching with Kendra - Part 5](https://www.youtube.com/watch?v=xULl0e0kr3Y) | Cloud Guru Amit | 2024-11 | See index creation and compare the role of a source connector. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Amazon Kendra Overview and Demo: Intelligent Search for Enterprise Data with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=jG1jqAeA1aI) | Sahil Mahajan | Trace an example from documents to search results. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Amazon Kendra Overview and Demo: Intelligent Search for Enterprise Data with AWS \| AWS For Everyone](https://www.youtube.com/watch?v=jG1jqAeA1aI) | Sahil Mahajan | 2024-11 | Trace an example from documents to search results. |
 
 ## DevOps and infrastructure as code
 
-Review edition, role, document controls and capacity with a versioned access fixture. Inventory those choices before migrating an existing index. [CloudFormation Kendra Index](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kendra-index.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review edition, role, document controls and capacity with a versioned access fixture. Inventory those choices before migrating an existing index. | [CloudFormation Kendra Index](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kendra-index.html) |
+| Terraform AWS provider | Review index edition, data collection scope and access filtering for test documents. | [Terraform kendra_index](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kendra_index) |
+| AWS CLI and SDK | Inspect the request and response for `describe-index`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-index](https://docs.aws.amazon.com/cli/latest/reference/kendra/describe-index.html) · [Boto3 kendra](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/kendra.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation Kendra Index](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kendra-index.html) |
 
 ## Security and enterprise architecture
 
-Protect connector credentials and index permissions and restrict logs. Give source owners responsibility for access changes and define sync and revocation checks. [Kendra security](https://docs.aws.amazon.com/kendra/latest/dg/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Protect connector credentials and index permissions and restrict logs. Give source owners responsibility for access changes and define sync and revocation checks. [Kendra security](https://docs.aws.amazon.com/kendra/latest/dg/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Identify index, data source and query roles. |
-| 2 | Write expected results for both users. |
-| 3 | Separate source sync errors, access mismatches, and ranking issues. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Identify index, data source and query roles. |
+| 2 | Work through the example | Write expected results for both users. |
+| 3 | Check operational evidence | Separate source sync errors, access mismatches, and ranking issues. |
 
 ## Start-here bookmarks
 

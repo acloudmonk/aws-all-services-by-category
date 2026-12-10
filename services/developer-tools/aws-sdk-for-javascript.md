@@ -33,35 +33,40 @@ A valid user sees the matching status and unrelated data is never returned by th
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| A downloaded body is unexpectedly a stream | Check runtime and SDK version, read documented response types, and choose correct disposal and size limits. [Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| A downloaded body is unexpectedly a stream | Check runtime and SDK version, read documented response types, and choose correct disposal and size limits. | [Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS SDK for JavaScript v3 - The good and bad parts](https://www.youtube.com/watch?v=YqfD0kcId10) | cloudonaut | V3 client and middleware design overview. |
-| [AWS SDK for JavaScript v3 \| Step-by-Step S3 Bucket Demo \| AWS Tutorial for Beginners](https://www.youtube.com/watch?v=twyUX2cqqKM) | KodeKloud | Independent v3 client and command walkthrough. |
-| [36. What’s new for JavaScript developers on AWS?](https://www.youtube.com/watch?v=KXBPMvPhHCo) | AWS Bites | AWS JavaScript runtime and developer context. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS SDK for JavaScript v3 - The good and bad parts](https://www.youtube.com/watch?v=YqfD0kcId10) | cloudonaut | 2021-07 | V3 client and middleware design overview. |
+| [AWS SDK for JavaScript v3 \| Step-by-Step S3 Bucket Demo \| AWS Tutorial for Beginners](https://www.youtube.com/watch?v=twyUX2cqqKM) | KodeKloud | 2025-06 | Independent v3 client and command walkthrough. |
+| [36. What’s new for JavaScript developers on AWS?](https://www.youtube.com/watch?v=KXBPMvPhHCo) | AWS Bites | 2022-05 | AWS JavaScript runtime and developer context. |
 
 ## DevOps and infrastructure as code
 
-Pin dependencies and check middleware and scoped role behavior. Test command response mapping and abort behavior locally. [v3 API reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Pin dependencies and check middleware and scoped role behavior. Test command response mapping and abort behavior locally. | [v3 API reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [v3 API reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/) |
 
 ## Security and enterprise architecture
 
-Keep secrets out of web bundles. Scope backend roles and use synthetic data to review browser versus server responsibilities. [JavaScript SDK configuration](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Keep secrets out of web bundles. Scope backend roles and use synthetic data to review browser versus server responsibilities. [JavaScript SDK configuration](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Draw the browser and server lookup boundary. |
-| 2 | Explain how to test a denied command. |
-| 3 | Identify one streaming or cancellation risk. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Draw the browser and server lookup boundary. |
+| 2 | Work through the example | Explain how to test a denied command. |
+| 3 | Check operational evidence | Identify one streaming or cancellation risk. |
 
 ## Start-here bookmarks
 

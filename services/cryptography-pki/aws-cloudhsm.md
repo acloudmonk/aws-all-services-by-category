@@ -48,11 +48,11 @@ The 09:00 restore contains the older signing key in the fixture and cannot suppl
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Client reports no reachable HSMs | Check the client's configured cluster, network path and security groups before testing HSM authentication. Compare with the current cluster state and supported SDK version. [AWS guidance](https://docs.aws.amazon.com/cloudhsm/latest/userguide/bp-cluster-management.html) |
-| New key operation fails during reduced capacity | Check HSM availability, client durability settings and key synchronization. Compare the configured requirement with the number of connected HSMs before attempting a retry. [AWS guidance](https://docs.aws.amazon.com/cloudhsm/latest/userguide/working-client-sync.html) |
-| Restored cluster is missing a recent key | Check backup creation time and the application's recorded key identity. Validate users and test cryptographic operations in a recovery environment before moving any client. [AWS guidance](https://docs.aws.amazon.com/cloudhsm/latest/userguide/manage-backups.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Client reports no reachable HSMs | Check the client's configured cluster, network path and security groups before testing HSM authentication. Compare with the current cluster state and supported SDK version. | [AWS guidance](https://docs.aws.amazon.com/cloudhsm/latest/userguide/bp-cluster-management.html) |
+| New key operation fails during reduced capacity | Check HSM availability, client durability settings and key synchronization. Compare the configured requirement with the number of connected HSMs before attempting a retry. | [AWS guidance](https://docs.aws.amazon.com/cloudhsm/latest/userguide/working-client-sync.html) |
+| Restored cluster is missing a recent key | Check backup creation time and the application's recorded key identity. Validate users and test cryptographic operations in a recovery environment before moving any client. | [AWS guidance](https://docs.aws.amazon.com/cloudhsm/latest/userguide/manage-backups.html) |
 
 ## Videos and training
 
@@ -60,39 +60,46 @@ Several recordings use older interfaces or show historical prices. Check the cur
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Summit Series 2017 - New York: Introducing the New AWS CloudHSM](https://www.youtube.com/watch?v=qW9y5lBig_8) | Amazon Web Services | Use the historical launch walkthrough to understand the cluster and client model. Verify current options in the user guide. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Summit Series 2017 - New York: Introducing the New AWS CloudHSM](https://www.youtube.com/watch?v=qW9y5lBig_8) | Amazon Web Services | 2017-08 | Use the historical launch walkthrough to understand the cluster and client model. Verify current options in the user guide. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS CloudHSM 実践編](https://www.youtube.com/watch?v=u1eTxkDUMhA) | Amazon Web Services Japan 公式 | Follow an AWS Japanese-language technical session on CloudHSM operations. |
-| [AWS re:Invent 2020: Do you need an AWS KMS custom key store?](https://www.youtube.com/watch?v=0_s2pn-84O4) | AWS Events | Compare custom key-store responsibilities with standard AWS KMS. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS CloudHSM 実践編](https://www.youtube.com/watch?v=u1eTxkDUMhA) | Amazon Web Services Japan 公式 | 2026-06 | Follow an AWS Japanese-language technical session on CloudHSM operations. |
+| [AWS re:Invent 2020: Do you need an AWS KMS custom key store?](https://www.youtube.com/watch?v=0_s2pn-84O4) | AWS Events | 2021-02 | Compare custom key-store responsibilities with standard AWS KMS. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS CloudHSM Hands on lab - How to create, initialize and activate an AWS CloudHSM cluster?](https://www.youtube.com/watch?v=Y6agOjSWAKU) | NamrataHShah | Review the HSM cluster initialization and activation workflow with the current SDK guide nearby. |
-| [BYOK to KMS for less than 15$ a year - using AWS CloudHSM \| Amazon Web Services](https://www.youtube.com/watch?v=HYfwf9izvpE) | Amazon Web Services | Review CloudHSM's role in one bring-your-own-key architecture. Check current pricing and prerequisites separately. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS CloudHSM Hands on lab - How to create, initialize and activate an AWS CloudHSM cluster?](https://www.youtube.com/watch?v=Y6agOjSWAKU) | NamrataHShah | 2021-04 | Review the HSM cluster initialization and activation workflow with the current SDK guide nearby. |
+| [BYOK to KMS for less than 15$ a year - using AWS CloudHSM \| Amazon Web Services](https://www.youtube.com/watch?v=HYfwf9izvpE) | Amazon Web Services | 2024-11 | Review CloudHSM's role in one bring-your-own-key architecture. Check current pricing and prerequisites separately. |
 
 ## DevOps and infrastructure as code
 
-Version subnet, HSM type, and approved client configuration with capacity and availability requirements. Track the backup ID and recovery procedure separately from the deployment template. Avoid putting user credentials or key material in automation state. [CloudHSM CreateCluster API](https://docs.aws.amazon.com/cloudhsm/latest/APIReference/API_CreateCluster.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Service API or SDK | Version subnet, HSM type, and approved client configuration with capacity and availability requirements. Track the backup ID and recovery procedure separately from the deployment template. Avoid putting user credentials or key material in automation state. | [CloudHSM CreateCluster API](https://docs.aws.amazon.com/cloudhsm/latest/APIReference/API_CreateCluster.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform cloudhsm_v2_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudhsm_v2_cluster) |
+| AWS CLI and SDK | Inspect the request and response for `describe-clusters`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-clusters](https://docs.aws.amazon.com/cli/latest/reference/cloudhsmv2/describe-clusters.html) · [Boto3 cloudhsmv2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/cloudhsmv2.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudHSM CreateCluster API](https://docs.aws.amazon.com/cloudhsm/latest/APIReference/API_CreateCluster.html) |
 
 ## Security and enterprise architecture
 
-Review HSM user ownership, login failure paths, key-use permissions and backup lifecycle. Give application and operations owners a tested way to distinguish a network failure, credential failure, and unavailable key. [CloudHSM cluster management best practices](https://docs.aws.amazon.com/cloudhsm/latest/userguide/bp-cluster-management.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Review HSM user ownership, login failure paths, key-use permissions and backup lifecycle. Give application and operations owners a tested way to distinguish a network failure, credential failure, and unavailable key. [CloudHSM cluster management best practices](https://docs.aws.amazon.com/cloudhsm/latest/userguide/bp-cluster-management.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Draw the path from the signing process to the available HSMs. |
-| 2 | Determine which keys exist in the isolated 09:00 restore and which operations should remain disabled. |
-| 3 | Compare the cost and governance of direct CloudHSM, a KMS custom key store, and managed KMS for the fictional case. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Draw the path from the signing process to the available HSMs. |
+| 2 | Work through the example | Determine which keys exist in the isolated 09:00 restore and which operations should remain disabled. |
+| 3 | Check operational evidence | Compare the cost and governance of direct CloudHSM, a KMS custom key store, and managed KMS for the fictional case. |
 
 ## Start-here bookmarks
 

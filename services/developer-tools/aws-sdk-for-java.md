@@ -34,35 +34,40 @@ The successful fixture consumes the stream once. The slow case exits under the a
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Worker threads remain busy after timeouts | Check API call and attempt limits, how the HTTP client is shared, and whether stream or future cancellation propagates. Inspect retry settings. [Reference](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/timeouts.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Worker threads remain busy after timeouts | Check API call and attempt limits, how the HTTP client is shared, and whether stream or future cancellation propagates. Inspect retry settings. | [Reference](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/timeouts.html) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to AWS SDK v2 for Java](https://www.youtube.com/watch?v=Edcp7cUMDek) | Maciej Walkowiak 🍃 Spring Academy | Java 2.x client and request model. |
-| [✅ Master AWS S3 with Spring Boot \| Upload Files to S3 in Java \| Full Guide + Hands-on Demo](https://www.youtube.com/watch?v=ghKZXMclcdE) | CodeSnippet by Chetan | Spring Boot integration and service boundary. |
-| [AWS re:Invent 2018: \[REPEAT 1\] Hands-on in the AWS Java Ecosystem (DEV325-R1)](https://www.youtube.com/watch?v=d8qsoeR1KdI) | Amazon Web Services | AWS Java ecosystem and client integration at the Java 2.x launch. Check current API docs before adapting. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to AWS SDK v2 for Java](https://www.youtube.com/watch?v=Edcp7cUMDek) | Maciej Walkowiak 🍃 Spring Academy | 2018-11 | Java 2.x client and request model. |
+| [✅ Master AWS S3 with Spring Boot \| Upload Files to S3 in Java \| Full Guide + Hands-on Demo](https://www.youtube.com/watch?v=ghKZXMclcdE) | CodeSnippet by Chetan | 2025-07 | Spring Boot integration and service boundary. |
+| [AWS re:Invent 2018: \[REPEAT 1\] Hands-on in the AWS Java Ecosystem (DEV325-R1)](https://www.youtube.com/watch?v=d8qsoeR1KdI) | Amazon Web Services | 2018-11 | AWS Java ecosystem and client integration at the Java 2.x launch. Check current API docs before adapting. |
 
 ## DevOps and infrastructure as code
 
-Use a consistent module BOM and map service response types in a tested adapter. Keep infrastructure role and network settings separate. [Java v2 API reference](https://sdk.amazonaws.com/java/api/latest/)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Use a consistent module BOM and map service response types in a tested adapter. Keep infrastructure role and network settings separate. | [Java v2 API reference](https://sdk.amazonaws.com/java/api/latest/) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Java v2 API reference](https://sdk.amazonaws.com/java/api/latest/) |
 
 ## Security and enterprise architecture
 
-Review runtime patching, service roles and HTTP client ownership. Limit payload details in exception logging. [Java SDK guide](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/home.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Review runtime patching, service roles and HTTP client ownership. Limit payload details in exception logging. [Java SDK guide](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/home.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare sync and async options. |
-| 2 | Trace a slow fixture through deadline and cleanup. |
-| 3 | Choose a module and client reuse strategy. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare sync and async options. |
+| 2 | Work through the example | Trace a slow fixture through deadline and cleanup. |
+| 3 | Check operational evidence | Choose a module and client reuse strategy. |
 
 ## Start-here bookmarks
 

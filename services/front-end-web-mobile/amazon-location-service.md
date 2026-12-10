@@ -40,11 +40,11 @@ Client-side map browsing supports fast exploration. A backend can coordinate rou
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Marker appears in the wrong place | Check coordinate order, expected bounds, selected place result, precision, and map layer input. Inspect the synthetic coordinates independently from the visual marker. [Geocode API](https://docs.aws.amazon.com/location/latest/APIReference/API_geoplaces_Geocode.html) |
-| Map works in staging and fails on another origin | Check the endpoint and access key restrictions, origin and request parameters. Compare public config between deployments and keep keys and addresses out of logs. [API key usage](https://docs.aws.amazon.com/location/latest/developerguide/using-apikeys.html) |
-| Route estimate does not match the shopper's expectations | Check chosen mode, endpoints, time assumptions, and coverage. Distinguish a different route definition from a stale response after a new selection. [CalculateRoutes](https://docs.aws.amazon.com/location/latest/developerguide/calculate-routes.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Marker appears in the wrong place | Check coordinate order, expected bounds, selected place result, precision, and map layer input. Inspect the synthetic coordinates independently from the visual marker. | [Geocode API](https://docs.aws.amazon.com/location/latest/APIReference/API_geoplaces_Geocode.html) |
+| Map works in staging and fails on another origin | Check the endpoint and access key restrictions, origin and request parameters. Compare public config between deployments and keep keys and addresses out of logs. | [API key usage](https://docs.aws.amazon.com/location/latest/developerguide/using-apikeys.html) |
+| Route estimate does not match the shopper's expectations | Check chosen mode, endpoints, time assumptions, and coverage. Distinguish a different route definition from a stale response after a new selection. | [CalculateRoutes](https://docs.aws.amazon.com/location/latest/developerguide/calculate-routes.html) |
 
 ## Videos and training
 
@@ -52,42 +52,50 @@ Use these recordings as viewing material. Consult the current documentation for 
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Introduction to Amazon Location Service](https://www.youtube.com/watch?v=8ZqMSVVaGPA) | Amazon Web Services | Compare maps, places, routes and device-position features. |
-| [Explore the Capabilities of Amazon Location Service](https://www.youtube.com/watch?v=wBYYm2XxZ7U) | Amazon Web Services | Review Amazon Location capabilities and what each part contributes to an app. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Introduction to Amazon Location Service](https://www.youtube.com/watch?v=8ZqMSVVaGPA) | Amazon Web Services | 2021-02 | Compare maps, places, routes and device-position features. |
+| [Explore the Capabilities of Amazon Location Service](https://www.youtube.com/watch?v=wBYYm2XxZ7U) | Amazon Web Services | 2021-06 | Review Amazon Location capabilities and what each part contributes to an app. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Use Geocoding and Reverse Geocoding in Amazon Location Service \| Amazon Web Services](https://www.youtube.com/watch?v=Hmw5xjo183U) | Amazon Web Services | Trace geocoding and reverse geocoding and evaluate result ambiguity. |
-| [Add Amazon Location Service Maps to your Web Applications](https://www.youtube.com/watch?v=mtV3uJY917g) | Amazon Web Services | Map display and frontend integration. Check the current Maps API and MapLibre guide. |
-| [AWS AMER Summit Aug 2021: Build secure, location-based applications on AWS](https://www.youtube.com/watch?v=uHk5CYVyx-s) | AWS Events | Location application access and security patterns. Check current authentication options. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Use Geocoding and Reverse Geocoding in Amazon Location Service \| Amazon Web Services](https://www.youtube.com/watch?v=Hmw5xjo183U) | Amazon Web Services | 2022-07 | Trace geocoding and reverse geocoding and evaluate result ambiguity. |
+| [Add Amazon Location Service Maps to your Web Applications](https://www.youtube.com/watch?v=mtV3uJY917g) | Amazon Web Services | 2021-06 | Map display and frontend integration. Check the current Maps API and MapLibre guide. |
+| [AWS AMER Summit Aug 2021: Build secure, location-based applications on AWS](https://www.youtube.com/watch?v=uHk5CYVyx-s) | AWS Events | 2021-11 | Location application access and security patterns. Check current authentication options. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Notify Customers of Incoming Deliveries Using Amazon Location Service](https://www.youtube.com/watch?v=VHSFb9bPqMM) | Amazon Web Services | Review the delivery notification project and the role of tracking and geofencing. |
-| [Building Apps in Southeast Asia with GrabMaps and Amazon Location Service \| Amazon Web Services](https://www.youtube.com/watch?v=I0_Rp-SvLWQ) | Amazon Web Services | Study a regional provider and coverage decision in an app. |
-| [Amazon Location Service enhancements & automated horizontal scaling w/ Amazon Aurora PostgreSQL](https://www.youtube.com/watch?v=9Hn0Bb0qoM8) | AWS Events | AWS On Air update. Follow the segment covering Amazon Location service enhancements. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Notify Customers of Incoming Deliveries Using Amazon Location Service](https://www.youtube.com/watch?v=VHSFb9bPqMM) | Amazon Web Services | 2021-06 | Review the delivery notification project and the role of tracking and geofencing. |
+| [Building Apps in Southeast Asia with GrabMaps and Amazon Location Service \| Amazon Web Services](https://www.youtube.com/watch?v=I0_Rp-SvLWQ) | Amazon Web Services | 2023-01 | Study a regional provider and coverage decision in an app. |
+| [Amazon Location Service enhancements & automated horizontal scaling w/ Amazon Aurora PostgreSQL](https://www.youtube.com/watch?v=9Hn0Bb0qoM8) | AWS Events | 2024-11 | AWS On Air update. Follow the segment covering Amazon Location service enhancements. |
 
 ## DevOps and infrastructure as code
 
-Version map and routing configuration for the intended Region and environment. Use local contract fixtures for ambiguous addresses, reversed coordinates, network errors and delayed route results. Review browser request allowances separately from IAM roles for backend route, tracking, or geofence operations. [Amazon Location IAM authorization](https://docs.aws.amazon.com/location/latest/developerguide/security-iam.html) · [MapLibre integration](https://docs.aws.amazon.com/location/latest/developerguide/dev-maplibre.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version map and routing configuration for the intended Region and environment. Use local contract fixtures for ambiguous addresses, reversed coordinates, network errors and delayed route results. Review browser request allowances separately from IAM roles for backend route, tracking, or geofence operations. | [Amazon Location IAM authorization](https://docs.aws.amazon.com/location/latest/developerguide/security-iam.html) · [MapLibre integration](https://docs.aws.amazon.com/location/latest/developerguide/dev-maplibre.html) |
+| AWS CloudFormation | Review the resource properties and update behavior before applying a change. Compare them with the approved location service design. | [CloudFormation resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-location-placeindex.html) |
+| Terraform AWS provider | Review the resource arguments, state and documented update behavior alongside the guide’s design requirements. | [Terraform location_place_index](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/location_place_index) |
+| AWS CLI and SDK | Inspect the request and response for `describe-place-index`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-place-index](https://docs.aws.amazon.com/cli/latest/reference/location/describe-place-index.html) · [Boto3 location](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/location.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Amazon Location IAM authorization](https://docs.aws.amazon.com/location/latest/developerguide/security-iam.html) |
 
 ## Security and enterprise architecture
 
-Limit location precision, collection, and retention to the approved product need. Review applicable data provider terms and attribution and check response caching and log redaction. Define who owns user consent, map availability, provider coverage, request budgets, and any follow-up processing of geofence events. [Amazon Location security](https://docs.aws.amazon.com/location/latest/developerguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Limit location precision, collection, and retention to the approved product need. Review applicable data provider terms and attribution and check response caching and log redaction. Define who owns user consent, map availability, provider coverage, request budgets, and any follow-up processing of geofence events. [Amazon Location security](https://docs.aws.amazon.com/location/latest/developerguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Map the pickup page requirements to maps, search, geocoding and routes. |
-| 2 | Choose a result from an ambiguous fixture and explain how the UI handles an unavailable route. |
-| 3 | Review map access and design a test for reversed coordinates and stale search results. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Map the pickup page requirements to maps, search, geocoding and routes. |
+| 2 | Work through the example | Choose a result from an ambiguous fixture and explain how the UI handles an unavailable route. |
+| 3 | Check operational evidence | Review map access and design a test for reversed coordinates and stale search results. |
 
 ## Start-here bookmarks
 

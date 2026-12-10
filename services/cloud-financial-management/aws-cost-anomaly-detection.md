@@ -8,14 +8,18 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [User Guide](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · [Getting started](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) · [FAQ and pricing](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/faqs/)
-- [GetAnomalies](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetAnomalies.html) · [Cost Management limits](https://docs.aws.amazon.com/cost-management/latest/userguide/management-limits.html) · [Endpoints](https://docs.aws.amazon.com/general/latest/gr/billing.html)
+| Resource |
+| --- |
+| [User Guide](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · [Getting started](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) · [FAQ and pricing](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/faqs/) |
+| [GetAnomalies](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetAnomalies.html) · [Cost Management limits](https://docs.aws.amazon.com/cost-management/latest/userguide/management-limits.html) · [Endpoints](https://docs.aws.amazon.com/general/latest/gr/billing.html) |
 
 ## Topic-wise references
 
-- **Monitor scope.** A monitor defines the spend being evaluated. Start with a broad service-oriented view or pick a supported custom scope tied to a responding team. Compare coverage before adding overlapping monitors. [Getting started](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html)
-- **Detection and notification.** A model evaluates unusual spend. A subscription controls threshold, frequency and delivery. An observed anomaly can exist before or without a particular team's alert. Check billing latency and monitor learning time before treating an empty feed as evidence of normal spend. [FAQ](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/faqs/)
-- **Cost investigation.** Check impact, expected spend and reported service, account, Region and usage type. Compare with traffic or change records before attributing a cause. Use Budgets for a defined spending target and this service for deviations from learned patterns. [Manage anomalies](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · [AWS Budgets](aws-budgets.md)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Monitor scope | A monitor defines the spend being evaluated. Start with a broad service-oriented view or pick a supported custom scope tied to a responding team. Compare coverage before adding overlapping monitors. | [Getting started](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) |
+| Detection and notification | A model evaluates unusual spend. A subscription controls threshold, frequency and delivery. An observed anomaly can exist before or without a particular team's alert. Check billing latency and monitor learning time before treating an empty feed as evidence of normal spend. | [FAQ](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/faqs/) |
+| Cost investigation | Check impact, expected spend and reported service, account, Region and usage type. Compare with traffic or change records before attributing a cause. Use Budgets for a defined spending target and this service for deviations from learned patterns. | [Manage anomalies](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) · [AWS Budgets](aws-budgets.md) |
 
 ### Filter fictional anomalies for notification
 
@@ -61,24 +65,31 @@ new-service: review undefined percentage
 
 ## Development and troubleshooting tools
 
-| Symptom | First evidence to inspect |
-| --- | --- |
-| Console lists an anomaly but the team received no alert | Compare subscription scope, thresholds, update time and delivery destination. Check the SNS or email subscription state. [Getting started](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) |
-| A new monitor reports no anomalies | Verify scope, billing data arrival and detection prerequisites. [FAQ](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/faqs/) |
-| A contributor has no known owner | Use the reported account, service and usage type to group data and check the ownership map. [Manage anomalies](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Console lists an anomaly but the team received no alert | Compare subscription scope, thresholds, update time and delivery destination. Check the SNS or email subscription state. | [Getting started](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) |
+| A new monitor reports no anomalies | Verify scope, billing data arrival and detection prerequisites. | [FAQ](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/faqs/) |
+| A contributor has no known owner | Use the reported account, service and usage type to group data and check the ownership map. | [Manage anomalies](https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html) |
 
 ## Videos and training
 
-- [AWS Cost Anomaly Detection (AWS Black Belt)](https://www.youtube.com/watch?v=lrpdhXdfvnY) · Amazon Web Services Japan 公式. Use this Japanese-language session to review detection and configuration concepts.
-- [AWS Cost Anomaly Detection](https://www.youtube.com/watch?v=LjZkCuyHkqY) · Cloud Guru Amit. Follow an independent introduction and align its screen examples with current documentation.
-- [How can I use Cost Explorer to analyze my spending and usage?](https://www.youtube.com/watch?v=8oF4yDWA3qA) · Amazon Web Services. Use the related analysis workflow to verify dimensions reported in an anomaly.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Cost Anomaly Detection (AWS Black Belt)](https://www.youtube.com/watch?v=lrpdhXdfvnY) | Amazon Web Services Japan 公式 | 2024-09 | Use this Japanese-language session to review detection and configuration concepts. |
+| [AWS Cost Anomaly Detection](https://www.youtube.com/watch?v=LjZkCuyHkqY) | Cloud Guru Amit | 2024-07 | Follow an independent introduction and align its screen examples with current documentation. |
+| [How can I use Cost Explorer to analyze my spending and usage?](https://www.youtube.com/watch?v=8oF4yDWA3qA) | Amazon Web Services | 2023-10 | Use the related analysis workflow to verify dimensions reported in an anomaly. |
 
 Use the [AWS subscription walkthrough](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) for current thresholds, supported scopes and delivery setup.
 
 ## DevOps and infrastructure as code
 
-- Version monitor scope, threshold expressions and subscriber lists together. [CloudFormation AnomalyMonitor](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-anomalymonitor.html) · [CloudFormation AnomalySubscription](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-anomalysubscription.html)
-- In ticketing automation, key by anomaly ID and store the latest impact. Preserve annotation and ownership across repeated notifications. [GetAnomalies](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetAnomalies.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Version monitor scope, threshold expressions and subscriber lists together. | [CloudFormation AnomalyMonitor](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-anomalymonitor.html) · [CloudFormation AnomalySubscription](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-anomalysubscription.html) |
+| Service API or SDK | In ticketing automation, key by anomaly ID and store the latest impact. Preserve annotation and ownership across repeated notifications. | [GetAnomalies](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetAnomalies.html) |
+| Terraform AWS provider | Review monitor dimensions and scope separately from subscription thresholds and routing. | [Terraform ce_anomaly_monitor](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ce_anomaly_monitor) |
+| AWS CLI and SDK | Inspect the request and response for `get-anomaly-monitors`. Compare service state and identifiers with those expected in the worked example. | [CLI get-anomaly-monitors](https://docs.aws.amazon.com/cli/latest/reference/ce/get-anomaly-monitors.html) · [Boto3 ce](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ce.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. Notify once, suppress two candidates and send one for review. | [CloudFormation AnomalyMonitor](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ce-anomalymonitor.html) |
 
 ## Security and enterprise architecture
 
@@ -87,9 +98,11 @@ Use the [AWS subscription walkthrough](https://docs.aws.amazon.com/cost-manageme
 
 ## Study plan
 
-1. Read [Getting started](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) and draw a monitor-to-notification path.
-2. Run the [local filter](#filter-fictional-anomalies-for-notification) and predict what happens when a candidate is exactly at both thresholds.
-3. Identify the account owner and specify the evidence that would confirm whether a fictional deployment explains the cost increase.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read [Getting started](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) and draw a monitor-to-notification path. |
+| 2 | Run the [local filter](#filter-fictional-anomalies-for-notification) and predict what happens when a candidate is exactly at both thresholds. |
+| 3 | Identify the account owner and specify the evidence that would confirm whether a fictional deployment explains the cost increase. |
 
 ## Start-here bookmarks
 

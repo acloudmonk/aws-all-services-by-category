@@ -8,21 +8,25 @@ References reviewed December 9, 2026.
 
 ## Official documentation and service essentials
 
-- [V2 User Guide](https://docs.aws.amazon.com/mediapackage/latest/userguide/)
-- [Service FAQ](https://aws.amazon.com/mediapackage/faqs/)
-- [Pricing](https://aws.amazon.com/mediapackage/pricing/)
-- [V2 Live API](https://docs.aws.amazon.com/mediapackage/latest/APIReference/Welcome.html)
-- [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/mediapackage.html)
-- [General live processing flow](https://docs.aws.amazon.com/mediapackage/latest/userguide/what-is-flow-gen.html)
-- [V2 documentation](https://docs.aws.amazon.com/mediapackage/latest/userguide/) for new design decisions and [AWS lifecycle table](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html) for the MediaPackage and MediaLive isolated-Region shutdown. Check the General Reference for Regional availability.
+| Resource | Use it for |
+| --- | --- |
+| [V2 User Guide](https://docs.aws.amazon.com/mediapackage/latest/userguide/) | Read the service model and prerequisites. |
+| [Service FAQ](https://aws.amazon.com/mediapackage/faqs/) | Review common use cases and operating constraints. |
+| [Pricing](https://aws.amazon.com/mediapackage/pricing/) | Check the cost model and billing dimensions. |
+| [V2 Live API](https://docs.aws.amazon.com/mediapackage/latest/APIReference/Welcome.html) | Read the service model and prerequisites. |
+| [Endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/mediapackage.html) | Confirm limits, endpoint scope and Regional availability. |
+| [General live processing flow](https://docs.aws.amazon.com/mediapackage/latest/userguide/what-is-flow-gen.html) | Read the service model and prerequisites. |
+| [V2 documentation](https://docs.aws.amazon.com/mediapackage/latest/userguide/) · [AWS lifecycle table](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html) | For new design decisions and  for the MediaPackage and MediaLive isolated-Region shutdown. Check the General Reference for Regional availability |
 
 ## Topic-wise references
 
-- **Channel groups, channels and endpoints.** A channel receives upstream live feeds. An origin endpoint configures the viewer-facing packaged outputs at the origin. Verify the ingest contract, package format and endpoint policy together before connecting a CDN. [Channel groups, channels and endpoints](https://docs.aws.amazon.com/mediapackage/latest/userguide/endpoints.html)
-- **Manifests, segments and renditions.** In HLS, a multivariant playlist points to media playlists, which in turn describe ordered segments. In a live media playlist, the first media sequence advances as old segments leave the window. Confirm that the listed URIs resolve and the retained window covers playback needs. [Manifests, segments and renditions](https://datatracker.ietf.org/doc/html/rfc8216)
-- **Origin security and delivery.** Use the documented V2 CDN authorization and restrict direct origin requests. Configure cache keys and lifetimes around the distinct needs of manifests and segments. [CDN recommendations](https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-recommendations.html) [Origin security and delivery](https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-auth.html)
-- **Input redundancy.** Use the recommended pair of matching inputs for redundant ingest. Track encoder and origin timestamps and validate origin and CDN separately during a failover rehearsal. [Input redundancy](https://docs.aws.amazon.com/mediapackage/latest/userguide/what-is-flow-gen.html)
-- **Live-to-VOD, encryption and versions.** Review how a bounded clip from a live stream becomes a VOD asset. Check the selected version before reusing earlier endpoint examples. Compare the timeline, format, time-shift window and encryption requirements for live and replay. [MediaPackage V2 quotas](https://docs.aws.amazon.com/mediapackage/latest/userguide/quotas.html) [Live-to-VOD, encryption and versions](https://docs.aws.amazon.com/mediapackage/latest/userguide/live-to-vod.html)
+| Topic | What to learn | References |
+| --- | --- | --- |
+| Channel groups, channels and endpoints | A channel receives upstream live feeds. An origin endpoint configures the viewer-facing packaged outputs at the origin. Verify the ingest contract, package format and endpoint policy together before connecting a CDN. | [Channel groups, channels and endpoints](https://docs.aws.amazon.com/mediapackage/latest/userguide/endpoints.html) |
+| Manifests, segments and renditions | In HLS, a multivariant playlist points to media playlists, which in turn describe ordered segments. In a live media playlist, the first media sequence advances as old segments leave the window. Confirm that the listed URIs resolve and the retained window covers playback needs. | [Manifests, segments and renditions](https://datatracker.ietf.org/doc/html/rfc8216) |
+| Origin security and delivery | Use the documented V2 CDN authorization and restrict direct origin requests. Configure cache keys and lifetimes around the distinct needs of manifests and segments. | [CDN recommendations](https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-recommendations.html) · [Origin security and delivery](https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-auth.html) |
+| Input redundancy | Use the recommended pair of matching inputs for redundant ingest. Track encoder and origin timestamps and validate origin and CDN separately during a failover rehearsal. | [Input redundancy](https://docs.aws.amazon.com/mediapackage/latest/userguide/what-is-flow-gen.html) |
+| Live-to-VOD, encryption and versions | Review how a bounded clip from a live stream becomes a VOD asset. Check the selected version before reusing earlier endpoint examples. Compare the timeline, format, time-shift window and encryption requirements for live and replay. | [MediaPackage V2 quotas](https://docs.aws.amazon.com/mediapackage/latest/userguide/quotas.html) · [Live-to-VOD, encryption and versions](https://docs.aws.amazon.com/mediapackage/latest/userguide/live-to-vod.html) |
 
 ### Validate a fictional live HLS playlist
 
@@ -138,40 +142,56 @@ The available-segment set models object availability. A real playback check reso
 
 ## Development and troubleshooting tools
 
-- **The live playlist loads and a segment returns an error.** Check the absolute URL obtained from the playlist URI and the base path. Compare authorized origin evidence with the CDN response to catch stale manifests, cache rules or path mismatches. [Troubleshooting reference](https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-recommendations.html)
-- **Playback freezes during a contribution interruption.** Compare both upstream encoder paths, current origin playlist sequence and CDN cache age over the same interval. Confirm the secondary input carries matching media and observe whether the live window advances. [Troubleshooting reference](https://docs.aws.amazon.com/mediapackage/latest/userguide/what-is-flow-gen.html)
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| The live playlist loads and a segment returns an error | Check the absolute URL obtained from the playlist URI and the base path. Compare authorized origin evidence with the CDN response to catch stale manifests, cache rules or path mismatches. | [Troubleshooting reference](https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-recommendations.html) |
+| Playback freezes during a contribution interruption | Compare both upstream encoder paths, current origin playlist sequence and CDN cache age over the same interval. Confirm the secondary input carries matching media and observe whether the live window advances. | [Troubleshooting reference](https://docs.aws.amazon.com/mediapackage/latest/userguide/what-is-flow-gen.html) |
 
 ## Videos and training
 
 ### Foundations
 
-- [Service Overview: AWS Elemental MediaPackage](https://www.youtube.com/watch?v=x7yaqWvncz8) · AWS for Media & Entertainment. Identify the packager's position after an upstream encoder. Use the current V2 docs for resource and API names.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Service Overview: AWS Elemental MediaPackage](https://www.youtube.com/watch?v=x7yaqWvncz8) | AWS for Media & Entertainment | Unknown | Identify the packager's position after an upstream encoder. Use the current V2 docs for resource and API names. |
 
 ### Topic deep dives
 
-- [AWS for M&E Video Tutorials: CDN Authorization for AWS Elemental MediaPackage](https://www.youtube.com/watch?v=UQDUnsGmXOE) · AWS for Media & Entertainment. Review the motivation for protecting the origin. Follow current V2 CDN authorization guidance when implementing it.
-- [WWDC21: Improve global streaming availability with HLS Content Steering | Apple](https://www.youtube.com/watch?v=n0BZtYIQUmg) · Apple Developer. Review how HLS content steering relates to client delivery paths. This is protocol context from Apple.
-- [WWDC21: Transition media gaplessly with HLS | Apple](https://www.youtube.com/watch?v=V68mBdrjtXk) · Apple Developer. Review timeline and switching concepts for HLS transitions. Compare them with the manifest fixture's overlapping segments.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS for M&E Video Tutorials: CDN Authorization for AWS Elemental MediaPackage](https://www.youtube.com/watch?v=UQDUnsGmXOE) | AWS for Media & Entertainment | 2022-02 | Review the motivation for protecting the origin. Follow current V2 CDN authorization guidance when implementing it. |
+| [WWDC21: Improve global streaming availability with HLS Content Steering \| Apple](https://www.youtube.com/watch?v=n0BZtYIQUmg) | Apple Developer | 2025-04 | Review how HLS content steering relates to client delivery paths. This is protocol context from Apple. |
+| [WWDC21: Transition media gaplessly with HLS \| Apple](https://www.youtube.com/watch?v=V68mBdrjtXk) | Apple Developer | 2025-01 | Review timeline and switching concepts for HLS transitions. Compare them with the manifest fixture's overlapping segments. |
 
 ### Architecture and project walkthroughs
 
-- [AWS Building a Live Video Channel with MediaLive, MediaPackage and CloudFront](https://www.youtube.com/watch?v=HHZ48BQ8xc0) · VSVDev. Trace the independent MediaLive-to-CDN example. Check the current V2 ingest and authorization documentation for config details.
-- [AWS re:Invent 2019: [REPEAT 1] Hotstar: Live streaming at record scale (MDS313-R1)](https://www.youtube.com/watch?v=cd40-l-6EmI) · AWS Events. Identify the origin and CDN responsibilities in this historical large-event case study. Use it for design, with the V2 guide for current setup.
-- [AWS re:Invent 2018: How Pac-12 Streams Hundreds of Live Events (CTD306)](https://www.youtube.com/watch?v=v3N2x2s3PWM) · Amazon Web Services. Look for operational decisions about origination and delivery across many scheduled events. Current APIs and console steps may differ.
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Building a Live Video Channel with MediaLive, MediaPackage and CloudFront](https://www.youtube.com/watch?v=HHZ48BQ8xc0) | VSVDev | 2023-12 | Trace the independent MediaLive-to-CDN example. Check the current V2 ingest and authorization documentation for config details. |
+| [AWS re:Invent 2019: [REPEAT 1] Hotstar: Live streaming at record scale (MDS313-R1)](https://www.youtube.com/watch?v=cd40-l-6EmI) | AWS Events | 2019-12 | Identify the origin and CDN responsibilities in this historical large-event case study. Use it for design, with the V2 guide for current setup. |
+| [AWS re:Invent 2018: How Pac-12 Streams Hundreds of Live Events (CTD306)](https://www.youtube.com/watch?v=v3N2x2s3PWM) | Amazon Web Services | Unknown | Look for operational decisions about origination and delivery across many scheduled events. Current APIs and console steps may differ. |
 
 ## DevOps and infrastructure as code
 
-- **CloudFormation MediaPackageV2 OriginEndpoint.** Review segment and manifest properties, startover window and channel identity. Test endpoint policy and route changes before production traffic is switched. [CloudFormation MediaPackageV2 OriginEndpoint](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-mediapackagev2-originendpoint.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| CloudFormation MediaPackageV2 OriginEndpoint | Review segment and manifest properties, startover window and channel identity. Test endpoint policy and route changes before production traffic is switched. | [CloudFormation MediaPackageV2 OriginEndpoint](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-mediapackagev2-originendpoint.html) |
+| AWS CLI and SDK | Inspect the request and response for `get-origin-endpoint`. Compare service state and identifiers with those expected in the worked example. | [CLI get-origin-endpoint](https://docs.aws.amazon.com/cli/latest/reference/mediapackagev2/get-origin-endpoint.html) · [Boto3 mediapackagev2](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/mediapackagev2.html) |
+| CI/CD or operational review | Use this expected result as the acceptance check. The first sequence advances from 101 to 102. Both windows cover 18 seconds, two entries overlap consistently, and a missing segment fails validation. | [CloudFormation MediaPackageV2 OriginEndpoint](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-mediapackagev2-originendpoint.html) |
 
 ## Security and enterprise architecture
 
-- **CDN authorization setup.** Assign production staff ownership of ingest identity, origin endpoint policy and CDN access. Test restricted direct access as well as viewer playback. Model recurring CDN and origin usage alongside media settings. [CDN authorization setup](https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-auth-setup.html)
+| Design concern | What to review |
+| --- | --- |
+| CDN authorization setup | Assign production staff ownership of ingest identity, origin endpoint policy and CDN access. Test restricted direct access as well as viewer playback. Model recurring CDN and origin usage alongside media settings. [CDN authorization setup](https://docs.aws.amazon.com/mediapackage/latest/userguide/cdn-auth-setup.html) |
 
 ## Study plan
 
-1. Read the guidance on [Channel groups, channels and endpoints](https://docs.aws.amazon.com/mediapackage/latest/userguide/endpoints.html) and watch [Service Overview: AWS Elemental MediaPackage](https://www.youtube.com/watch?v=x7yaqWvncz8). Trace the live media path from encoder to origin endpoint, CDN and player.
-2. Work through [Validate a fictional live HLS playlist](#validate-a-fictional-live-hls-playlist). Run the playlist fixture locally and explain why each of the four broken inputs is rejected.
-3. Read the origin authorization and cache guidance. Identify what you would check if a current manifest references a segment that the viewer cannot retrieve.
+| Step | Study or activity |
+| --- | --- |
+| 1 | Read the guidance on [Channel groups, channels and endpoints](https://docs.aws.amazon.com/mediapackage/latest/userguide/endpoints.html) and watch [Service Overview: AWS Elemental MediaPackage](https://www.youtube.com/watch?v=x7yaqWvncz8). Trace the live media path from encoder to origin endpoint, CDN and player. |
+| 2 | Work through [Validate a fictional live HLS playlist](#validate-a-fictional-live-hls-playlist). Run the playlist fixture locally and explain why each of the four broken inputs is rejected. |
+| 3 | Read the origin authorization and cache guidance. Identify what you would check if a current manifest references a segment that the viewer cannot retrieve. |
 
 ## Start-here bookmarks
 

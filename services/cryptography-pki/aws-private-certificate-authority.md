@@ -115,11 +115,11 @@ Local validation accepts a complete chain with the approved root and intended ho
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| The client reports an unknown issuer | Compare the presented intermediate chain and the client's trust bundle. Verify the correct issuer was configured before reissuing a leaf certificate. [AWS guidance](https://docs.aws.amazon.com/privateca/latest/userguide/ca-hierarchy.html) |
-| Issuance fails or the certificate is not valid for the endpoint | Check CA state, allowed issuance template, CSR names and certificate validity. Compare server and client key usage before changing the service TLS configuration. [AWS guidance](https://docs.aws.amazon.com/privateca/latest/userguide/UsingTemplates.html) |
-| Revocation does not change enforcement | Review certificate revocation configuration and whether the client checks and can reach the advertised service. Test relying-party behavior under an unreachable status endpoint. [AWS guidance](https://docs.aws.amazon.com/privateca/latest/userguide/revocation-setup.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| The client reports an unknown issuer | Compare the presented intermediate chain and the client's trust bundle. Verify the correct issuer was configured before reissuing a leaf certificate. | [AWS guidance](https://docs.aws.amazon.com/privateca/latest/userguide/ca-hierarchy.html) |
+| Issuance fails or the certificate is not valid for the endpoint | Check CA state, allowed issuance template, CSR names and certificate validity. Compare server and client key usage before changing the service TLS configuration. | [AWS guidance](https://docs.aws.amazon.com/privateca/latest/userguide/UsingTemplates.html) |
+| Revocation does not change enforcement | Review certificate revocation configuration and whether the client checks and can reach the advertised service. Test relying-party behavior under an unreachable status endpoint. | [AWS guidance](https://docs.aws.amazon.com/privateca/latest/userguide/revocation-setup.html) |
 
 ## Videos and training
 
@@ -127,41 +127,48 @@ Older recordings use the name ACM Private CA. Check the current Private CA docum
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [What is AWS Private Certificate Authority? \| Amazon Web Services](https://www.youtube.com/watch?v=9-Mj7NNEzlY) | Amazon Web Services | Identify issuer responsibilities and the relationship between ACM and Private CA. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [What is AWS Private Certificate Authority? \| Amazon Web Services](https://www.youtube.com/watch?v=9-Mj7NNEzlY) | Amazon Web Services | 2022-10 | Identify issuer responsibilities and the relationship between ACM and Private CA. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [ACM Private CA - Reduce Costs by Sharing Private CAs Using AWS RAM](https://www.youtube.com/watch?v=Nx_k9hoWLd8) | Amazon Web Services | Follow a shared CA design and check the permissions and cost boundaries. |
-| [AWS Private CA - Fully Managed OCSP Demo \| Amazon Web Services](https://www.youtube.com/watch?v=TbDFZ5VJXhs) | Amazon Web Services | Trace OCSP, status checking, and how a relying party uses revocation information. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [ACM Private CA - Reduce Costs by Sharing Private CAs Using AWS RAM](https://www.youtube.com/watch?v=Nx_k9hoWLd8) | Amazon Web Services | 2022-04 | Follow a shared CA design and check the permissions and cost boundaries. |
+| [AWS Private CA - Fully Managed OCSP Demo \| Amazon Web Services](https://www.youtube.com/watch?v=TbDFZ5VJXhs) | Amazon Web Services | 2023-01 | Trace OCSP, status checking, and how a relying party uses revocation information. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [ACM Private CA - Creating a New Private Certificate Authority](https://www.youtube.com/watch?v=pKymN_ICpv8) | Amazon Web Services | Review the creation of a private CA and compare the old console terminology with current documentation. |
-| [AWS re:Invent 2024 - Reduce costs and operational overhead by building enterprise-scale PKI (SEC341)](https://www.youtube.com/watch?v=bL8EGTDQBxM) | AWS Events | Compare operating models for PKI at scale and review where to centralize trust. |
-| [TLS-enabled Kubernetes clusters with ACM Private CA and Amazon EKS \| Amazon Web Services](https://www.youtube.com/watch?v=IkSeDOeC1uo) | Amazon Web Services | Follow a Kubernetes TLS deployment example with a private issuer. |
-| [AWS Private CA Connector for SCEP - Integrating with Microsoft Intune \| Amazon Web Services](https://www.youtube.com/watch?v=sqlyaQqyUnw) | Amazon Web Services | Review certificate enrollment through the SCEP connector for a device-management workflow. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [ACM Private CA - Creating a New Private Certificate Authority](https://www.youtube.com/watch?v=pKymN_ICpv8) | Amazon Web Services | 2022-04 | Review the creation of a private CA and compare the old console terminology with current documentation. |
+| [AWS re:Invent 2024 - Reduce costs and operational overhead by building enterprise-scale PKI (SEC341)](https://www.youtube.com/watch?v=bL8EGTDQBxM) | AWS Events | 2024-12 | Compare operating models for PKI at scale and review where to centralize trust. |
+| [TLS-enabled Kubernetes clusters with ACM Private CA and Amazon EKS \| Amazon Web Services](https://www.youtube.com/watch?v=IkSeDOeC1uo) | Amazon Web Services | 2021-09 | Follow a Kubernetes TLS deployment example with a private issuer. |
+| [AWS Private CA Connector for SCEP - Integrating with Microsoft Intune \| Amazon Web Services](https://www.youtube.com/watch?v=sqlyaQqyUnw) | Amazon Web Services | 2024-10 | Review certificate enrollment through the SCEP connector for a device-management workflow. |
 
 ## DevOps and infrastructure as code
 
-Review CA mode, key algorithm, subject settings and revocation output configuration. Version trust bundle changes and keep an issuer rollout and rollback sequence with dependent applications. [CloudFormation ACM PCA CertificateAuthority](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-acmpca-certificateauthority.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| AWS CloudFormation | Review CA mode, key algorithm, subject settings and revocation output configuration. Version trust bundle changes and keep an issuer rollout and rollback sequence with dependent applications. | [CloudFormation ACM PCA CertificateAuthority](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-acmpca-certificateauthority.html) |
+| Terraform AWS provider | Review CA type and key algorithm. Check issuer ownership, revocation and the effect of replacing the CA. | [Terraform acmpca_certificate_authority](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/acmpca_certificate_authority) |
+| AWS CLI and SDK | Inspect the request and response for `describe-certificate-authority`. Compare service state and identifiers with those expected in the worked example. | [CLI describe-certificate-authority](https://docs.aws.amazon.com/cli/latest/reference/acm-pca/describe-certificate-authority.html) · [Boto3 acm-pca](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/acm-pca.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [CloudFormation ACM PCA CertificateAuthority](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-acmpca-certificateauthority.html) |
 
 ## Security and enterprise architecture
 
-Restrict root administration, issuance and trust-bundle updates to distinct roles. Assign owners for certificate inventory, renewal response and revocation monitoring, and record how clients respond to missing or expired status data. [AWS Private CA security](https://docs.aws.amazon.com/privateca/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Restrict root administration, issuance and trust-bundle updates to distinct roles. Assign owners for certificate inventory, renewal response and revocation monitoring, and record how clients respond to missing or expired status data. [AWS Private CA security](https://docs.aws.amazon.com/privateca/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Draw the trust root, issuing CA, workload and relying party. |
-| 2 | Trace a successful request and three local verification failures. |
-| 3 | Plan trust-bundle overlap and retirement when the issuer rotates. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Draw the trust root, issuing CA, workload and relying party. |
+| 2 | Work through the example | Trace a successful request and three local verification failures. |
+| 3 | Check operational evidence | Plan trust-bundle overlap and retirement when the issuer rotates. |
 
 ## Start-here bookmarks
 

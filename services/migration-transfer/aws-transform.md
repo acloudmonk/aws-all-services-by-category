@@ -45,10 +45,10 @@ The team accepts a routine compatibility change with passing tests, holds an unr
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Generated changes compile but behavior differs | Run the baseline regression fixture. Compare inputs, outputs and environment assumptions with the approved scope before applying broad edits. [AWS guidance](https://docs.aws.amazon.com/transform/latest/userguide/dotnet.html) |
-| Wave suggestion misses a dependency | Compare source inventory, coverage period and manually reviewed dependency edges. Record uncertainty and assign it before accepting the plan. [AWS guidance](https://docs.aws.amazon.com/transform/latest/userguide/transform-migrations-discover-assess-plan.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Generated changes compile but behavior differs | Run the baseline regression fixture. Compare inputs, outputs and environment assumptions with the approved scope before applying broad edits. | [AWS guidance](https://docs.aws.amazon.com/transform/latest/userguide/dotnet.html) |
+| Wave suggestion misses a dependency | Compare source inventory, coverage period and manually reviewed dependency edges. Record uncertainty and assign it before accepting the plan. | [AWS guidance](https://docs.aws.amazon.com/transform/latest/userguide/transform-migrations-discover-assess-plan.html) |
 
 ## Videos and training
 
@@ -58,41 +58,46 @@ Review current software versions, Regions, and workflow eligibility. The AWS Tra
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Demolish Technical Debt with AWS Transform](https://www.youtube.com/watch?v=lmZ2NQWUNsA) | AWS Events | Connect the modernizing workflow with application ownership and expected outcomes. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Demolish Technical Debt with AWS Transform](https://www.youtube.com/watch?v=lmZ2NQWUNsA) | AWS Events | 2025-12 | Connect the modernizing workflow with application ownership and expected outcomes. |
 
 ### Topic deep dives
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Transform for .NET (Demo) \| Amazon Web Services](https://www.youtube.com/watch?v=kLHwD0Bt1q0) | Amazon Web Services | Trace assessment and modernization steps for a .NET application. |
-| [AWS Transform for Mainframe \| Amazon Web Services](https://www.youtube.com/watch?v=eAKjiI9UdEg) | Amazon Web Services | Study the mainframe workflow and the role of application understanding. |
-| [Automate Lambda runtime upgrades at scale with AWS Transform custom \| Amazon Web Services](https://www.youtube.com/watch?v=gv5Gd4FI6PU) | Amazon Web Services | Follow a custom transformation for a fleet of runtimes and compare it with the release-review gates. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Transform for .NET (Demo) \| Amazon Web Services](https://www.youtube.com/watch?v=kLHwD0Bt1q0) | Amazon Web Services | 2025-05 | Trace assessment and modernization steps for a .NET application. |
+| [AWS Transform for Mainframe \| Amazon Web Services](https://www.youtube.com/watch?v=eAKjiI9UdEg) | Amazon Web Services | 2025-05 | Study the mainframe workflow and the role of application understanding. |
+| [Automate Lambda runtime upgrades at scale with AWS Transform custom \| Amazon Web Services](https://www.youtube.com/watch?v=gv5Gd4FI6PU) | Amazon Web Services | 2026-03 | Follow a custom transformation for a fleet of runtimes and compare it with the release-review gates. |
 
 ### Architecture and project walkthroughs
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS re:Invent 2025 - Agentic AI for VMware migrations with AWS Transform for VMware (MAM202)](https://www.youtube.com/watch?v=BHO_45PxguI) | AWS Events | Review VMware discovery, assessment, and wave-planning decisions. |
-| [AWS re:Invent 2025 - Breaking 25 years of tech debt using AWS Transform for .NET (MAM410)](https://www.youtube.com/watch?v=JF1KJkSpFeM) | AWS Events | Study a .NET modernization example with existing dependencies and review evidence. |
-| [AWS Transform AI Agents That Modernize Your Legacy Apps Live Demo](https://www.youtube.com/watch?v=xqvaVtbkQxs) | All in All | Use an independent live demo to identify proposed changes that still need a human review. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS re:Invent 2025 - Agentic AI for VMware migrations with AWS Transform for VMware (MAM202)](https://www.youtube.com/watch?v=BHO_45PxguI) | AWS Events | 2025-12 | Review VMware discovery, assessment, and wave-planning decisions. |
+| [AWS re:Invent 2025 - Breaking 25 years of tech debt using AWS Transform for .NET (MAM410)](https://www.youtube.com/watch?v=JF1KJkSpFeM) | AWS Events | 2025-12 | Study a .NET modernization example with existing dependencies and review evidence. |
+| [AWS Transform AI Agents That Modernize Your Legacy Apps Live Demo](https://www.youtube.com/watch?v=xqvaVtbkQxs) | All in All | 2026-09 | Use an independent live demo to identify proposed changes that still need a human review. |
 
 ## DevOps and infrastructure as code
 
-Review transformation inputs, generated diffs, tests, and acceptance as versioned artifacts. Keep changes isolated until application owners approve them. [Custom transformation guide](https://docs.aws.amazon.com/transform/latest/userguide/custom.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Review transformation inputs, generated diffs, tests, and acceptance as versioned artifacts. Keep changes isolated until application owners approve them. | [Custom transformation guide](https://docs.aws.amazon.com/transform/latest/userguide/custom.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Custom transformation guide](https://docs.aws.amazon.com/transform/latest/userguide/custom.html) |
 
 ## Security and enterprise architecture
 
-Scope repository and environment access and review what source materials the workspace may access. Use approved synthetic data for review and assign a human owner to release approval and rollback. [AWS Transform security](https://docs.aws.amazon.com/transform/latest/userguide/security.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Scope repository and environment access and review what source materials the workspace may access. Use approved synthetic data for review and assign a human owner to release approval and rollback. [AWS Transform security](https://docs.aws.amazon.com/transform/latest/userguide/security.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare supported discovery, rehost, and modernization paths. |
-| 2 | Review three fictional proposed changes against their acceptance criteria. |
-| 3 | Prepare a pilot release and a rollback decision with named owners. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare supported discovery, rehost, and modernization paths. |
+| 2 | Work through the example | Review three fictional proposed changes against their acceptance criteria. |
+| 3 | Check operational evidence | Prepare a pilot release and a rollback decision with named owners. |
 
 ## Start-here bookmarks
 

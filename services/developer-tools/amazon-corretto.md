@@ -33,35 +33,40 @@ Smoke fixtures for parsing, queue acknowledgement and connection handling behave
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Container reports UnsupportedClassVersionError | Compare compiler target, dependency bytecode and actual Java runtime in the image. Check how the pipeline chose the runtime for each phase. [Reference](https://docs.aws.amazon.com/corretto/) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Container reports UnsupportedClassVersionError | Compare compiler target, dependency bytecode and actual Java runtime in the image. Check how the pipeline chose the runtime for each phase. | [Reference](https://docs.aws.amazon.com/corretto/) |
 
 ## Videos and training
 
 Use public recordings as viewing material. Check the current official documentation for supported versions, behavior and interface details.
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [Java on Graviton - How to Use Corretto](https://www.youtube.com/watch?v=zANOBN4jZfI) | AWS Developers | Corretto and Graviton architecture considerations. |
-| [Amazon Corretto, A Journey into Latency Reduction](https://www.youtube.com/watch?v=S4IrAZ5wT3c) | SeaJUG | Corretto runtime performance investigation. |
-| [Learnings from migrating a production service from JDK 8 to JDK 11  by Yishai Galatzer](https://www.youtube.com/watch?v=moWxm8wvjpc) | Devoxx | Related JDK upgrade case and compatibility evidence. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [Java on Graviton - How to Use Corretto](https://www.youtube.com/watch?v=zANOBN4jZfI) | AWS Developers | 2023-03 | Corretto and Graviton architecture considerations. |
+| [Amazon Corretto, A Journey into Latency Reduction](https://www.youtube.com/watch?v=S4IrAZ5wT3c) | SeaJUG | 2021-04 | Corretto runtime performance investigation. |
+| [Learnings from migrating a production service from JDK 8 to JDK 11  by Yishai Galatzer](https://www.youtube.com/watch?v=moWxm8wvjpc) | Devoxx | 2019-11 | Related JDK upgrade case and compatibility evidence. |
 
 ## DevOps and infrastructure as code
 
-Version and review the base image with the build definition. Keep application tests independent of credentials and check patch updates in the release record. [Container installation guide](https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/docker-install.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version and review the base image with the build definition. Keep application tests independent of credentials and check patch updates in the release record. | [Container installation guide](https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/docker-install.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Container installation guide](https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/docker-install.html) |
 
 ## Security and enterprise architecture
 
-Assign runtime patch and compatibility ownership and reserve a previously approved image for recovery. Check architecture before promoting artifacts. [Corretto FAQ](https://aws.amazon.com/corretto/faqs/)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign runtime patch and compatibility ownership and reserve a previously approved image for recovery. Check architecture before promoting artifacts. [Corretto FAQ](https://aws.amazon.com/corretto/faqs/) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Compare the fictional compile and runtime versions. |
-| 2 | Explain why patching the runtime changes the release digest. |
-| 3 | Choose the minimum compatibility evidence for a rollback. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Compare the fictional compile and runtime versions. |
+| 2 | Work through the example | Explain why patching the runtime changes the release digest. |
+| 3 | Check operational evidence | Choose the minimum compatibility evidence for a rollback. |
 
 ## Start-here bookmarks
 

@@ -42,9 +42,9 @@ The approved-store read is permitted by the toy policy. The update and unapprove
 
 ## Development and troubleshooting tools
 
-| Symptom | First checks |
-| --- | --- |
-| Expected read is blocked | Compare the requested tool, scope, generated policy and deployment target. Check preview limitations before broadening any approved access. [AWS guidance](https://docs.aws.amazon.com/greenlight/latest/userguide/troubleshooting.html) |
+| Symptom | First checks and evidence | References |
+| --- | --- | --- |
+| Expected read is blocked | Compare the requested tool, scope, generated policy and deployment target. Check preview limitations before broadening any approved access. | [AWS guidance](https://docs.aws.amazon.com/greenlight/latest/userguide/troubleshooting.html) |
 
 ## Videos and training
 
@@ -54,27 +54,32 @@ The introductory video covers the preview launch. Current requirements, capabili
 
 ### Foundations
 
-| Video | Creator | What to watch for |
-| --- | --- | --- |
-| [AWS Greenlight - Trust agents for your most complex tasks](https://www.youtube.com/watch?v=nbVJU3Egxbc) | Amazon Web Services | See the AWS preview introduction to drafting, checking and enforcing agent rules. |
+| Video | Creator | Published | Focus |
+| --- | --- | --- | --- |
+| [AWS Greenlight - Trust agents for your most complex tasks](https://www.youtube.com/watch?v=nbVJU3Egxbc) | Amazon Web Services | 2026-12 | See the AWS preview introduction to drafting, checking and enforcing agent rules. |
 
 Dedicated recordings beyond the preview introduction were scarce. Read the official [first policy walkthrough](https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html) and [preview limitations](https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html) for deeper coverage.
 
 ## DevOps and infrastructure as code
 
-Version source policies and expected tool decisions. Require review before publishing a changed policy and preserve the prior approved version for comparison. [Greenlight setup and review workflow](https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html)
+| Tool or workflow | What to inspect or automate | References |
+| --- | --- | --- |
+| Configuration and change review | Version source policies and expected tool decisions. Require review before publishing a changed policy and preserve the prior approved version for comparison. | [Greenlight setup and review workflow](https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html) |
+| CI/CD or operational review | Use the worked example to define the expected result and the evidence required before approving a configuration change. Review the rollback or handoff where applicable. | [Greenlight setup and review workflow](https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html) |
 
 ## Security and enterprise architecture
 
-Assign a rule owner, review identity and execution boundaries, and monitor rejected or ambiguous tool requests. Keep the backing service authorization in place. [Greenlight limitations](https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html)
+| Design concern | What to review |
+| --- | --- |
+| Security and operational ownership | Assign a rule owner, review identity and execution boundaries, and monitor rejected or ambiguous tool requests. Keep the backing service authorization in place. [Greenlight limitations](https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html) |
 
 ## Study plan
 
-| Session | Outcome |
-| --- | --- |
-| 1 | Turn one business instruction into a testable rule. |
-| 2 | Compare three simulated tool decisions and resolve the conflict. |
-| 3 | Identify who can approve and deploy a policy change. |
+| Step | Study or activity | Expected outcome |
+| --- | --- | --- |
+| 1 | Read and map the core concepts | Turn one business instruction into a testable rule. |
+| 2 | Work through the example | Compare three simulated tool decisions and resolve the conflict. |
+| 3 | Check operational evidence | Identify who can approve and deploy a policy change. |
 
 ## Start-here bookmarks
 
